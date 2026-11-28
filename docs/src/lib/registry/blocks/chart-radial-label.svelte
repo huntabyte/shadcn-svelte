@@ -11,6 +11,7 @@
 		{ browser: "safari", visitors: 200, color: "var(--color-safari)" },
 		{ browser: "chrome", visitors: 275, color: "var(--color-chrome)" },
 	];
+	const maxVisitors = Math.max(...chartData.map(({ visitors }) => visitors));
 
 	const chartConfig = {
 		visitors: { label: "Visitors" },
@@ -36,7 +37,7 @@
 				innerRadius={-12.5}
 				padding={20}
 				range={[180, -290]}
-				maxValue={300}
+				maxValue={maxVisitors}
 				series={chartData.map((d) => ({
 					key: d.browser,
 					color: d.color,
