@@ -431,13 +431,3 @@ To use a custom key for tooltip label and names, use the `labelKey` and `nameKey
 ```
 
 This will use `Total Visitors` for label and `Chrome` and `Safari` for the tooltip names.
-
-## RTL
-
-Set `dir="rtl"` on the container and enable `xReverse` on the chart to show categories from right to left.
-
-<ComponentPreview name="chart-rtl-demo" previewClassName="min-h-92">
-
-<div></div>
-
-</ComponentPreview>
