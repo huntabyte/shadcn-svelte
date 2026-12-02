@@ -26,6 +26,12 @@
 	let value = $state<DateValue | undefined>(new CalendarDate(2025, 6, 1));
 	let month = $state<DateValue | undefined>(untrack(() => value));
 	let inputValue = $state(untrack(() => formatDate(value)));
+	let calendarRef = $state<HTMLElement | null>(null);
+
+	function focusDay(e: Event) {
+		e.preventDefault();
+		calendarRef?.querySelector<HTMLElement>("[data-bits-day][data-focused]")?.focus();
+	}
 </script>
 
 <Field.Field class="mx-auto w-48">
@@ -67,10 +73,12 @@
 					align="end"
 					alignOffset={-8}
 					sideOffset={10}
+					onOpenAutoFocus={focusDay}
 				>
 					<Calendar
 						type="single"
 						bind:value
+						bind:ref={calendarRef}
 						bind:placeholder={month}
 						onValueChange={(v) => {
 							inputValue = formatDate(v);
