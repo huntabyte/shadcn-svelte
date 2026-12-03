@@ -29,7 +29,7 @@
 		phosphor="CaretLeftIcon"
 		remixicon="RiArrowLeftSLine"
 		data-icon="inline-start"
-		class="cn-rtl-flip"
+		class="rtl:rotate-180"
 	/>
 	<span class="cn-pagination-previous-text hidden sm:block">{text}</span>
 </PaginationPrevious>

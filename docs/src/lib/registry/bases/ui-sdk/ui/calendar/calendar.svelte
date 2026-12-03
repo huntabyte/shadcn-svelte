@@ -61,7 +61,7 @@
 							hugeicons="ArrowLeftIcon"
 							phosphor="CaretLeftIcon"
 							remixicon="RiArrowLeftSLine"
-							class="cn-rtl-flip size-4"
+							class="size-4 rtl:rotate-180"
 						/>
 					</CalendarPrevious>
 					<CalendarNext
@@ -76,7 +76,7 @@
 							hugeicons="ArrowRightIcon"
 							phosphor="CaretRightIcon"
 							remixicon="RiArrowRightSLine"
-							class="cn-rtl-flip size-4"
+							class="size-4 rtl:rotate-180"
 						/>
 					</CalendarNext>
 				</div>

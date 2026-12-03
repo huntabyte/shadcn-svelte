@@ -9,7 +9,7 @@
 <CarouselItemPrimitive
 	data-slot="carousel-item"
 	class={cn(
-		"min-w-0 shrink-0 grow-0 basis-full group-data-horizontal/carousel:pl-4 group-data-vertical/carousel:pt-4",
+		"min-w-0 shrink-0 grow-0 basis-full group-data-horizontal/carousel:ps-4 group-data-vertical/carousel:pt-4",
 		className
 	)}
 	{...restProps}

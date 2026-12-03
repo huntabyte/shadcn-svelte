@@ -10,7 +10,7 @@
 	<CarouselContent
 		data-slot="carousel-content"
 		class={cn(
-			"flex group-data-horizontal/carousel:-ml-4 group-data-vertical/carousel:-mt-4 group-data-vertical/carousel:flex-col",
+			"flex group-data-horizontal/carousel:-ms-4 group-data-vertical/carousel:-mt-4 group-data-vertical/carousel:flex-col",
 			className
 		)}
 		{...props}

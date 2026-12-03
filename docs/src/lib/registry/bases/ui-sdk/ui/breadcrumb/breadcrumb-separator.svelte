@@ -28,7 +28,7 @@
 			hugeicons="ArrowRight01Icon"
 			phosphor="CaretRightIcon"
 			remixicon="RiArrowRightSLine"
-			class="cn-rtl-flip"
+			class="rtl:rotate-180"
 		/>
 	{/if}
 </li>

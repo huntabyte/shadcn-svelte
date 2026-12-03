@@ -23,7 +23,7 @@
 <CarouselNext
 	data-slot="carousel-next"
 	class={cn(
-		"cn-carousel-next absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-right-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-bottom-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50",
+		"cn-carousel-next absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-end-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-bottom-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50",
 		className
 	)}
 	{...props}
@@ -36,7 +36,7 @@
 				hugeicons="ArrowRight01Icon"
 				phosphor="CaretRightIcon"
 				remixicon="RiArrowRightSLine"
-				class="cn-rtl-flip"
+				class="group-data-horizontal/carousel:rtl:rotate-180"
 			/>
 			<span class="sr-only">Next slide</span>
 		</Button>

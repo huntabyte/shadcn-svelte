@@ -13,7 +13,7 @@
 <span
 	bind:this={ref}
 	data-slot="menubar-shortcut"
-	class={cn("cn-dropdown-menu-shortcut cn-menubar-shortcut ml-auto", className)}
+	class={cn("cn-dropdown-menu-shortcut cn-menubar-shortcut ms-auto", className)}
 	{...props}
 >
 	{@render children?.()}

@@ -23,7 +23,7 @@
 <CarouselPrevious
 	data-slot="carousel-previous"
 	class={cn(
-		"cn-carousel-previous absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-left-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-top-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50",
+		"cn-carousel-previous absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-start-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-top-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50",
 		className
 	)}
 	{...props}
@@ -36,7 +36,7 @@
 				hugeicons="ArrowLeft01Icon"
 				phosphor="CaretLeftIcon"
 				remixicon="RiArrowLeftSLine"
-				class="cn-rtl-flip"
+				class="group-data-horizontal/carousel:rtl:rotate-180"
 			/>
 			<span class="sr-only">Previous slide</span>
 		</Button>
