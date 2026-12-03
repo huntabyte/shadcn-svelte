@@ -13,12 +13,13 @@
 		{ value: "spinach", label: "Spinach" },
 	];
 
+	const items = [...fruits, ...vegetables];
 	let value = $state<string | null>(null);
 </script>
 
-<Select.Root items={[...fruits, ...vegetables]} bind:value>
+<Select.Root {items} placeholder="Select an option" bind:value>
 	<Select.Trigger aria-label="Available options" class="w-full max-w-48">
-		<Select.Value placeholder="Select a fruit" />
+		<Select.Value />
 	</Select.Trigger>
 	<Select.Content>
 		<Select.Group>
