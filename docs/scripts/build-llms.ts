@@ -18,6 +18,7 @@ import {
 	utils,
 	aiElements,
 } from "../.velite";
+import { getPreviewSource } from "../mdsx.config.js";
 import type { Root, Link, Node, Paragraph, Text } from "mdast";
 import type { Plugin } from "unified";
 
@@ -167,6 +168,23 @@ async function toMarkdown(rawHtml: string) {
 		}
 	}
 	const targetElement = document.getElementById("main-content");
+	for (const excerpt of targetElement?.querySelectorAll("pre[data-example-source]") ?? []) {
+		const sourcePath = excerpt.getAttribute("data-example-source") ?? "";
+		if (
+			!/^src\/lib\/registry\/bases\/(?:bits-ui|ui-sdk)\/(?:examples|blocks)\/[a-zA-Z0-9_/-]+\.svelte$/.test(
+				sourcePath
+			)
+		) {
+			continue;
+		}
+		const source = getPreviewSource(sourcePath);
+		if (!source) continue;
+		const code = document.createElement("code");
+		code.className = "language-svelte";
+		code.textContent = source;
+		excerpt.replaceChildren(code);
+		excerpt.removeAttribute("aria-hidden");
+	}
 
 	const elementsToRemove = Array.from(
 		document.querySelectorAll<HTMLElement>("[data-llm-ignore], [aria-hidden='true']")

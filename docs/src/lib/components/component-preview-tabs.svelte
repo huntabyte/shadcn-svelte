@@ -19,10 +19,12 @@
 		chromeLessOnMobile = false,
 		previewStyle,
 		direction,
+		sourcePreview,
 		...restProps
 	}: HTMLAttributes<HTMLElement> & {
 		previewClassName?: string;
 		direction?: "rtl";
+		sourcePreview?: { excerpt: string; path: string };
 		align?: "center" | "start" | "end";
 		hideCode?: boolean;
 		chromeLessOnMobile?: boolean;
@@ -100,7 +102,16 @@
 					<a href="/docs/rtl" class="underline underline-offset-4">RTL guide</a>.
 				</div>
 			{/if}
-			{@render children?.()}
+			{#if codeVisible || sourcePreview === undefined}
+				{@render children?.()}
+			{:else}
+				<pre
+					aria-hidden="true"
+					data-example-source={sourcePreview.path}
+					class="m-0 flex h-28 items-start overflow-hidden border-t bg-code px-4 py-3 text-sm leading-5 text-muted-foreground"><code
+						>{sourcePreview.excerpt}</code
+					></pre>
+			{/if}
 			{#if !codeVisible}
 				<div class="absolute inset-0 flex items-center justify-center pb-4">
 					<div

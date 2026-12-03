@@ -183,25 +183,8 @@ export function rehypeComponentExample() {
 					}
 					if (!src) return;
 
-					let sourceCode = getComponentSourceFileContent(src);
-					if (!sourceCode || sourceCode === null) return;
-
-					sourceCode = sourceCode
-						.replace(
-							/^\s*import \{ useRtlPreviewLocale \} from "\$lib\/registry\/rtl-preview-locale\.js";\n/m,
-							"\n"
-						)
-						.replace(
-							"const locale = useRtlPreviewLocale();",
-							'const locale = (): "en" | "ar" | "he" => "ar";'
-						)
-						.replaceAll(/\$lib\/registry\/bases\/(bits-ui|ui-sdk)\//g, "$lib/components/")
-						.replaceAll("$lib/registry/", "$lib/components/");
-					// The formsnap, formisch and tanstack form components are docs-only (not in the registry). Show the path users will create them at.
-					sourceCode = sourceCode.replaceAll(
-						/\$lib\/components\/forms\/(formsnap|formisch|tanstack)\//g,
-						"$lib/components/ui/form/"
-					);
+					const sourceCode = getPreviewSource(src);
+					if (!sourceCode) return;
 
 					const meta = title
 						? {
@@ -235,6 +218,18 @@ export function rehypeComponentExample() {
 						],
 					});
 					if (!index) return;
+					if (node.value.startsWith("<ComponentPreview")) {
+						// Keep collapsed examples cheap to mount. The full highlighted source
+						// remains in the children snippet for View Code.
+						const excerpt = sourceCode.trimStart().split("\n", 4).join("\n");
+						const attribute = JSON.stringify({ excerpt, path: src.replace(/^\.\.\//, "") })
+							.replaceAll("<", "\\u003c")
+							.replaceAll(">", "\\u003e");
+						node.value = node.value.replace(
+							"<ComponentPreview",
+							`<ComponentPreview sourcePreview={${attribute}}`
+						);
+					}
 					// @ts-expect-error - this is fine
 					parent?.children.splice(index + 1, 0, sourceCodeNode);
 				} catch (e) {
@@ -277,6 +272,27 @@ function rehypeHandleMetadata() {
 			}
 		});
 	};
+}
+
+/** @param {string} src */
+export function getPreviewSource(src) {
+	const sourceCode = getComponentSourceFileContent(src);
+	if (!sourceCode) return null;
+	return sourceCode
+		.replace(
+			/^\s*import \{ useRtlPreviewLocale \} from "\$lib\/registry\/rtl-preview-locale\.js";\n/m,
+			"\n"
+		)
+		.replace(
+			"const locale = useRtlPreviewLocale();",
+			'const locale = (): "en" | "ar" | "he" => "ar";'
+		)
+		.replaceAll(/\$lib\/registry\/bases\/(bits-ui|ui-sdk)\//g, "$lib/components/")
+		.replaceAll("$lib/registry/", "$lib/components/")
+		.replaceAll(
+			/\$lib\/components\/forms\/(formsnap|formisch|tanstack)\//g,
+			"$lib/components/ui/form/"
+		);
 }
 
 function getComponentSourceFileContent(src = "") {

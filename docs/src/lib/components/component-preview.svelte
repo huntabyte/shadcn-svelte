@@ -13,12 +13,14 @@
 		previewClassName,
 		previewStyle,
 		direction,
+		sourcePreview,
 		...restProps
 	}: HTMLAttributes<HTMLElement> & {
 		name: string;
 		align?: "center" | "start" | "end";
 		description?: string;
 		direction?: "rtl";
+		sourcePreview?: { excerpt: string; path: string };
 		hideCode?: boolean;
 		previewClassName?: string;
 		previewStyle?: PresetConfig["style"];
@@ -60,6 +62,7 @@
 		{previewClassName}
 		{previewStyle}
 		{direction}
+		{sourcePreview}
 		{...restProps}
 	/>
 {/if}
