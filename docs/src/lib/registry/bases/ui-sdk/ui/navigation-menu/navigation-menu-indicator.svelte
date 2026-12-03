@@ -3,11 +3,7 @@
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 
-	let {
-		class: className,
-		children: content,
-		...props
-	}: ComponentProps<typeof Primitive> = $props();
+	let { class: className, ...props }: ComponentProps<typeof Primitive> = $props();
 </script>
 
 <Primitive

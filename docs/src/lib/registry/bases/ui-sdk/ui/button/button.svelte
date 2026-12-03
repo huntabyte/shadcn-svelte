@@ -89,7 +89,7 @@
 	{@attach (element) => {
 		ref = element;
 		return () => {
-			ref = null;
+			if (ref === element) ref = null;
 		};
 	}}
 />
