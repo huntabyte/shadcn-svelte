@@ -11,6 +11,8 @@ links:
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import Demo from "$lib/registry/bases/ui-sdk/examples/label-demo.svelte";
+	import FieldExample from "$lib/registry/bases/ui-sdk/examples/field-demo.svelte";
+	import LabelRtlExample from "$lib/registry/bases/ui-sdk/examples/label-rtl-demo.svelte";
 </script>
 
 ## Installation
@@ -24,3 +26,23 @@ links:
 <div></div>
 
 </ComponentPreview>
+
+## Label in Field
+
+<ComponentPreview name="ui-sdk-field-demo" component={FieldExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## RTL
+
+<ComponentPreview name="ui-sdk-label-rtl-demo" component={LabelRtlExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## API Reference
+
+Set `for` to the ID of the control the label describes. Include identifying text that still makes sense when read on its own.

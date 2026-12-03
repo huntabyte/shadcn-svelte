@@ -11,6 +11,16 @@ links:
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import Demo from "$lib/registry/bases/ui-sdk/examples/context-menu-demo.svelte";
+	import ContextMenuBasicExample from "$lib/registry/bases/ui-sdk/examples/context-menu-basic-demo.svelte";
+	import ContextMenuSubmenuExample from "$lib/registry/bases/ui-sdk/examples/context-menu-submenu-demo.svelte";
+	import ContextMenuShortcutsExample from "$lib/registry/bases/ui-sdk/examples/context-menu-shortcuts-demo.svelte";
+	import ContextMenuGroupsExample from "$lib/registry/bases/ui-sdk/examples/context-menu-groups-demo.svelte";
+	import ContextMenuIconsExample from "$lib/registry/bases/ui-sdk/examples/context-menu-icons-demo.svelte";
+	import ContextMenuCheckboxesExample from "$lib/registry/bases/ui-sdk/examples/context-menu-checkboxes-demo.svelte";
+	import ContextMenuRadioExample from "$lib/registry/bases/ui-sdk/examples/context-menu-radio-demo.svelte";
+	import ContextMenuDestructiveExample from "$lib/registry/bases/ui-sdk/examples/context-menu-destructive-demo.svelte";
+	import ContextMenuSidesExample from "$lib/registry/bases/ui-sdk/examples/context-menu-sides-demo.svelte";
+	import ContextMenuRtlExample from "$lib/registry/bases/ui-sdk/examples/context-menu-rtl-demo.svelte";
 </script>
 
 ## Installation
@@ -26,3 +36,91 @@ links:
 </ComponentPreview>
 
 Use `ContextMenu.Trigger` around the area that owns the actions. Give menu items unique values.
+
+## Composition
+
+Put the menu trigger beside its content within the root. Give each actionable item a stable value. Use a submenu root, trigger, and content for nested actions.
+
+## Basic
+
+<ComponentPreview name="ui-sdk-context-menu-basic-demo" component={ContextMenuBasicExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Submenu
+
+<ComponentPreview name="ui-sdk-context-menu-submenu-demo" component={ContextMenuSubmenuExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Shortcuts
+
+<ComponentPreview name="ui-sdk-context-menu-shortcuts-demo" component={ContextMenuShortcutsExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Groups
+
+<ComponentPreview name="ui-sdk-context-menu-groups-demo" component={ContextMenuGroupsExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Icons
+
+<ComponentPreview name="ui-sdk-context-menu-icons-demo" component={ContextMenuIconsExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Checkboxes
+
+<ComponentPreview name="ui-sdk-context-menu-checkboxes-demo" component={ContextMenuCheckboxesExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Radio
+
+<ComponentPreview name="ui-sdk-context-menu-radio-demo" component={ContextMenuRadioExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Destructive
+
+<ComponentPreview name="ui-sdk-context-menu-destructive-demo" component={ContextMenuDestructiveExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Sides
+
+<ComponentPreview name="ui-sdk-context-menu-sides-demo" component={ContextMenuSidesExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## RTL
+
+<ComponentPreview name="ui-sdk-context-menu-rtl-demo" component={ContextMenuRtlExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## API Reference
+
+Use the UI SDK Menu reference for focus, selection, and dismissal. Set `disabled` to exclude an action from selection.

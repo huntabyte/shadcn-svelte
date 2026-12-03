@@ -11,6 +11,9 @@ links:
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import Demo from "$lib/registry/bases/ui-sdk/examples/hover-card-demo.svelte";
+	import HoverCardExample from "$lib/registry/bases/ui-sdk/examples/hover-card-demo.svelte";
+	import HoverCardSidesExample from "$lib/registry/bases/ui-sdk/examples/hover-card-sides-demo.svelte";
+	import HoverCardRtlExample from "$lib/registry/bases/ui-sdk/examples/hover-card-rtl-demo.svelte";
 </script>
 
 ## Installation
@@ -26,3 +29,43 @@ links:
 </ComponentPreview>
 
 Put supplemental information inside the card and keep the primary information in the trigger itself.
+
+## Composition
+
+Place a link trigger and content in the same root. Keep required content available on the destination page.
+
+## Trigger Delays
+
+Use `delay` for opening and `closeDelay` for closing. Hover Card opens on keyboard focus as well as on pointer hover.
+
+## Positioning
+
+Set `side`, `align`, and the offsets on the content to tune placement.
+
+## Basic
+
+<ComponentPreview name="ui-sdk-hover-card-demo" component={HoverCardExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Sides
+
+<ComponentPreview name="ui-sdk-hover-card-sides-demo" component={HoverCardSidesExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## RTL
+
+<ComponentPreview name="ui-sdk-hover-card-rtl-demo" component={HoverCardRtlExample}>
+
+<div></div>
+
+</ComponentPreview>
+
+## API Reference
+
+See UI SDK Hover Card for timing, portal placement, and controlled open state.
