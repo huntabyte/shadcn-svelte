@@ -14,7 +14,7 @@ Set both `lang` and `dir` on the root HTML element. The language identifies the 
 For a SvelteKit app that always uses Arabic, edit `src/app.html` and update its opening tag.
 
 ```html
-<html lang="ar" dir="rtl"></html>
+<html lang="ar" dir="rtl">
 ```
 
 For a multilingual app, render both attributes from the selected locale in the initial HTML. For example, Arabic and Hebrew use `rtl`, and English uses `ltr`.
@@ -54,9 +54,9 @@ If you supply a popup container elsewhere in the DOM, give that container the in
 
 ## Bits UI
 
-HTML direction sets text and layout for both bases. Bits UI primitives such as Slider, Dropdown Menu, Context Menu, Menubar, Navigation Menu, and Scroll Area expose a `dir` prop. With the primitive directly, pass it explicitly when its default is left to right. Do the same for portaled content that exposes a direction prop. Older installed wrappers can also require these props. Keep the primitive direction and the DOM direction in sync.
+The shadcn-svelte Bits UI wrappers follow the closest HTML direction after hydration, including for popup content rendered in a portal. Set `dir` on a wrapper when you need to specify its direction during server rendering.
 
-For example, a right-to-left Bits UI Slider needs its `dir` prop so pointer position and arrow keys use the intended direction.
+If you import a primitive directly from `bits-ui`, check whether it defaults to LTR and pass its `dir` prop where applicable. For example, a Bits UI Slider uses that prop for keyboard and pointer input.
 
 ```svelte
 <script lang="ts">
