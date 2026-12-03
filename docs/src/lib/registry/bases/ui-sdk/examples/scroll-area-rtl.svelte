@@ -5,10 +5,10 @@
 	const tags = Array.from({ length: 50 }).map((_, i, a) => `v1.2.0-beta.${a.length - i}`);
 </script>
 
-<div dir="rtl" class="w-full max-w-sm">
+<div dir="rtl" lang="ar" class="w-full max-w-sm">
 	<ScrollArea class="h-72 w-48 rounded-md border">
 		<div class="p-4">
-			<h4 class="mb-4 text-sm leading-none font-medium">Tags</h4>
+			<h4 class="mb-4 text-sm leading-none font-medium">الإصدارات</h4>
 			{#each tags as tag (tag)}
 				<div class="text-sm">
 					{tag}

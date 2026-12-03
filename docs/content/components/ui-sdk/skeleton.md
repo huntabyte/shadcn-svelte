@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/skeleton-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-skeleton-demo">
@@ -74,3 +75,9 @@ component: true
 ## RTL
 
 Mirror the final content's layout and direction while loading. Use logical alignment for skeleton rows and text lines. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-skeleton-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>

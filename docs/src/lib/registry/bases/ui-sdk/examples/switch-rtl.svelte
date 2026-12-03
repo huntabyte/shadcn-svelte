@@ -3,9 +3,9 @@
 	import { Switch } from "$lib/registry/bases/ui-sdk/ui/switch/index.js";
 </script>
 
-<div dir="rtl" class="w-full max-w-sm">
-	<div class="flex items-center space-x-2">
-		<Switch id="airplane-mode" />
-		<Label for="airplane-mode">Airplane Mode</Label>
+<div dir="rtl" lang="he" class="w-full max-w-sm">
+	<div class="flex items-center gap-2">
+		<Switch id="airplane-mode-rtl" />
+		<Label for="airplane-mode-rtl">מצב טיסה</Label>
 	</div>
 </div>

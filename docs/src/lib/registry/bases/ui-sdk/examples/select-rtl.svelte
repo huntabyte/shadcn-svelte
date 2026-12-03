@@ -2,15 +2,15 @@
 	import * as Select from "$lib/registry/bases/ui-sdk/ui/select/index.js";
 
 	const items = [
-		{ value: "apple", label: "Apple" },
-		{ value: "banana", label: "Banana" },
-		{ value: "orange", label: "Orange" },
+		{ value: "apple", label: "تفاح" },
+		{ value: "banana", label: "موز" },
+		{ value: "orange", label: "برتقال" },
 	];
 </script>
 
-<div dir="rtl" class="w-full max-w-sm">
+<div dir="rtl" lang="ar" class="w-full max-w-sm">
 	<Select.Root {items} defaultValue="apple">
-		<Select.Trigger aria-label="Fruit" class="w-48">
+		<Select.Trigger aria-label="الفاكهة" class="w-48">
 			<Select.Value />
 		</Select.Trigger>
 		<Select.Content>

@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/badge-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-badge-demo">
@@ -84,6 +85,12 @@ You can customize the colors of a badge by adding custom classes such as `bg-gre
 ## RTL
 
 Use logical padding and margin when placing an icon next to badge text. The icon and text follow the containing element's reading order. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-badge-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

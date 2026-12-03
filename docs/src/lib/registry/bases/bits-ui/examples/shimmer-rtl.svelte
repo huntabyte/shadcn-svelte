@@ -6,7 +6,7 @@
 		<p class="font-mono text-xs">dir="ltr"</p>
 	</div>
 	<div class="flex flex-col gap-3">
-		<p dir="rtl" class="shimmer">جارٍ إنشاء الرد&hellip;</p>
+		<p dir="rtl" lang="ar" class="shimmer">جارٍ إنشاء الرد&hellip;</p>
 		<p class="font-mono text-xs">dir="rtl"</p>
 	</div>
 </div>

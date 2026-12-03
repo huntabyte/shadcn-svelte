@@ -13,34 +13,32 @@
 	}
 </script>
 
-<div dir="rtl" class="w-full">
+<div dir="rtl" lang="ar" class="w-full">
 	<Dialog.Root bind:open>
 		<form onsubmit={saveProfile}>
 			<Dialog.Trigger type="button" class={buttonVariants({ variant: "outline" })}>
-				Open Dialog
+				فتح النافذة
 			</Dialog.Trigger>
 			<Dialog.Content class="sm:max-w-sm">
 				<Dialog.Header>
-					<Dialog.Title>Edit profile</Dialog.Title>
-					<Dialog.Description>
-						Make changes to your profile here. Click save when you&apos;re done.
-					</Dialog.Description>
+					<Dialog.Title>تعديل الملف الشخصي</Dialog.Title>
+					<Dialog.Description>عدّل معلومات ملفك الشخصي ثم اضغط على حفظ.</Dialog.Description>
 				</Dialog.Header>
 				<Field.Group>
 					<Field.Field>
-						<Label for="name-1">Name</Label>
-						<Input id="name-1" name="name" value="Pedro Duarte" />
+						<Label for="name-1-rtl">الاسم</Label>
+						<Input id="name-1-rtl" name="name" value="Pedro Duarte" />
 					</Field.Field>
 					<Field.Field>
-						<Label for="username-1">Username</Label>
-						<Input id="username-1" name="username" value="@peduarte" />
+						<Label for="username-1-rtl">اسم المستخدم</Label>
+						<Input id="username-1-rtl" name="username" value="@peduarte" />
 					</Field.Field>
 				</Field.Group>
 				<Dialog.Footer>
 					<Dialog.Close type="button" class={buttonVariants({ variant: "outline" })}>
-						Cancel
+						إلغاء
 					</Dialog.Close>
-					<Button type="submit">Save changes</Button>
+					<Button type="submit">حفظ التغييرات</Button>
 				</Dialog.Footer>
 			</Dialog.Content>
 		</form>

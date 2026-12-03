@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/item-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-item-demo">
@@ -173,6 +174,12 @@ Use the `child` snippet to render the item as a link. The hover and focus states
 ## RTL
 
 Use logical margin and alignment utilities when you position media or actions. Keep action order meaningful for keyboard users. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-item-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

@@ -56,8 +56,6 @@ Send updated values from real work or from another control. The indicator and ac
 
 ## RTL
 
-Wrap the example in an element with `dir="rtl"` when its surrounding content reads right to left.
-
 <ComponentPreview name="ui-sdk-progress-rtl" component={ProgressRtl}>
 
 <div></div>

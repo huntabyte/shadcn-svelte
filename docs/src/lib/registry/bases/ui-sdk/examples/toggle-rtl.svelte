@@ -3,9 +3,9 @@
 	import { Toggle } from "$lib/registry/bases/ui-sdk/ui/toggle/index.js";
 </script>
 
-<div dir="rtl" class="w-full max-w-sm">
-	<Toggle aria-label="Toggle bookmark" size="sm" variant="outline">
+<div dir="rtl" lang="he" class="w-full max-w-sm">
+	<Toggle aria-label="שמירה בסימניות" size="sm" variant="outline">
 		<BookmarkIcon class="group-aria-pressed/toggle:fill-foreground" />
-		Bookmark
+		סימנייה
 	</Toggle>
 </div>

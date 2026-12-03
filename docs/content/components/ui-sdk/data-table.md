@@ -13,6 +13,7 @@ links:
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import Step from "$lib/components/step.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/data-table-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-data-table-demo">
@@ -792,3 +793,9 @@ Check out the [Tasks](/examples/tasks) example to learn about creating reusable 
 ## RTL
 
 Use the containing element's `dir` for the table and use logical alignment on header and cell content. Test the keyboard order of the filters, headers, and actions. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-data-table-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>

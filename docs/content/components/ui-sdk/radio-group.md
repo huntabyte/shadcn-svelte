@@ -89,8 +89,6 @@ Set `aria-invalid` on the affected controls and describe the validation issue wi
 
 ## RTL
 
-Wrap the example in an element with `dir="rtl"` when its surrounding content reads right to left.
-
 <ComponentPreview name="ui-sdk-radio-group-rtl" component={RadioGroupRtl}>
 
 <div></div>

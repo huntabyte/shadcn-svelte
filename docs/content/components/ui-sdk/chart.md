@@ -13,6 +13,7 @@ component: true
 	import Step from "$lib/components/step.svelte";
 	import ComponentSource from "$lib/components/component-source.svelte";
 	let { viewerData } = $props();
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/chart-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-chart-bar-interactive" class="-mt-2 [&_.preview]:p-0 [&_.preview]:border-t [&_.preview>div]:shadow-none [&_.preview]:border-none [&_.preview>div]:w-full [&_.preview]:lg:min-h-[404px] [&_[data-slot='card-footer']]:hidden [&_[data-slot='card']]:py-0 [&_[data-slot='card-header'].border-b]:pb-0 [&_[data-slot='card']]:bg-background [&_[data-slot='card']]:border-none" hideCode>
@@ -479,3 +480,9 @@ Describe the metric and time span in visible text. Use labels or a table alongsi
 ## RTL
 
 Set reading direction for labels and surrounding text. If the data axis must run in visual reading order, choose the domain or data ordering explicitly in LayerChart. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-chart-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>

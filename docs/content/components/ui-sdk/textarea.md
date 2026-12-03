@@ -72,8 +72,6 @@ Place a button beside a textarea to invite a related action, such as sending a m
 
 ## RTL
 
-Wrap the example in an element with `dir="rtl"` when its surrounding content reads right to left.
-
 <ComponentPreview name="ui-sdk-textarea-rtl" component={TextareaRtl}>
 
 <div></div>

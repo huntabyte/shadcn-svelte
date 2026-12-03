@@ -115,6 +115,8 @@ Put the menu trigger beside its content within the root. Give each actionable it
 
 ## RTL
 
+Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
+
 <ComponentPreview name="ui-sdk-context-menu-rtl-demo" component={ContextMenuRtlExample}>
 
 <div></div>

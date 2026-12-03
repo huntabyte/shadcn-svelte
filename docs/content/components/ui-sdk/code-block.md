@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/code-block-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-code-block-demo" previewStyle="rhea" previewClassName="h-auto min-h-0">
@@ -466,6 +467,12 @@ When placing a code block inside article prose, let [Typeset](/docs/typeset) sty
 ## RTL
 
 A reading-direction change on the page does not change the order of characters in a snippet. Set `dir="ltr"` on code content when its syntax should continue to read left to right. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-code-block-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

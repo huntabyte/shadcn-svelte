@@ -17,6 +17,7 @@ links:
 	import DrawerSnapPointsExample from "$lib/registry/bases/ui-sdk/examples/drawer-snap-points-demo.svelte";
 	import DrawerDialogExample from "$lib/registry/bases/ui-sdk/examples/drawer-dialog-demo.svelte";
 	import PreviewDrawerSwipeHandle from "$lib/registry/bases/ui-sdk/examples/drawer-swipe-handle-demo.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/drawer-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-drawer-demo" component={Demo}>
@@ -96,6 +97,16 @@ Target `data-slot` to style drawer parts and use the direction passed to the roo
 ## Migrating from Vaul
 
 Use the UI SDK `swipeDirection` and snap point API when moving from a Vaul drawer. Update any CSS selectors that target Vaul-specific attributes.
+
+## RTL
+
+Use the surrounding direction for panel content and controls. The edge supplied through `swipeDirection` is physical.
+
+<ComponentPreview name="ui-sdk-drawer-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

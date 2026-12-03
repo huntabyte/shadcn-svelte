@@ -1,6 +1,6 @@
 ---
 title: Direction
-description: Set the reading direction of UI SDK components.
+description: Set document direction and local overrides for UI SDK and Bits UI components.
 component: true
 links:
   doc: https://ui-sdk.dev/docs/svelte/installation#right-to-left
@@ -16,24 +16,10 @@ links:
 
 </ComponentPreview>
 
-## Installation
-
-Direction uses the native HTML `dir` attribute and needs no registry package.
-
 ## Usage
 
-Set the HTML `dir` attribute on the page or on the element that contains your components. UI SDK reads the direction from the DOM.
+UI SDK controls read direction from the surrounding HTML. Set `dir="rtl"` on the document or an enclosing element. A nested element with `dir="ltr"` starts a local left-to-right region. Use `lang` to identify the language of each region.
 
-```svelte
-<div dir="rtl" lang="ar">
-  <!-- UI SDK components go here. -->
-</div>
-```
+In the right-to-left tabs above, focus the first tab and press the Left Arrow key to move to the next tab in reading order. The left-to-right tabs below it move forward with the Right Arrow key.
 
-## Matching text and layout
-
-Use logical Tailwind utilities such as `ps-3`, `pe-3`, `start-0`, and `text-start` when spacing or positioning should follow the reading direction. An explicit `dir="ltr"` on a nested container starts a left-to-right region.
-
-## Keyboard navigation
-
-Horizontal keyboard navigation follows the reading direction. In the preview, focus one of the tabs and use the Left and Right Arrow keys to move between tabs.
+For document setup, CLI configuration, and Bits UI direction props, use the shared guide. [Right-to-left layouts](/docs/rtl)

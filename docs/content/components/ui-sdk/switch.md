@@ -85,8 +85,6 @@ Use `size="sm"` for a compact switch or use the default size.
 
 ## RTL
 
-Wrap the example in an element with `dir="rtl"` when its surrounding content reads right to left.
-
 <ComponentPreview name="ui-sdk-switch-rtl" component={SwitchRtl}>
 
 <div></div>

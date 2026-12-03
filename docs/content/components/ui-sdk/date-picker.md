@@ -9,6 +9,7 @@ component: true
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import { getUiSdkRegistryUrl } from "$lib/component-docs.js";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/date-picker-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-date-picker-demo">
@@ -99,4 +100,12 @@ Use Calendar's `min`, `max`, and `unavailable` options for booking windows, bloc
 
 ## RTL
 
+Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
+
 Set `dir` on the date picker container and use `align="start"` on the content. Pass Calendar's `locale` prop to localize the names and labels. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-date-picker-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>

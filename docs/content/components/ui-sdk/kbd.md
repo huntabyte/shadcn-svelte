@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/kbd-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-kbd-demo">
@@ -85,6 +86,12 @@ You can use the `Kbd.Root` component inside a `InputGroup.Addon` component to di
 ## RTL
 
 Set the surrounding direction for prose. Use `dir="ltr"` on a key combination when the shortcut notation should stay in left-to-right order. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-kbd-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

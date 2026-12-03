@@ -11,6 +11,7 @@ links:
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import Demo from "$lib/registry/bases/ui-sdk/examples/carousel-demo.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/carousel-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-carousel-demo" component={Demo}>
@@ -111,6 +112,12 @@ Add `defaultPlaying` to start rotation or bind `playing` to provide a play and p
 ## RTL
 
 Set `dir="rtl"` on the carousel or an ancestor. Use logical spacing so slides and navigation adapt to the reading direction.
+
+<ComponentPreview name="ui-sdk-carousel-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

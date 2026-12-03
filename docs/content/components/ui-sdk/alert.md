@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/alert-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-alert-demo">
@@ -95,6 +96,12 @@ You can customize the alert colors by adding custom classes such as `bg-amber-50
 ## RTL
 
 Use a right-to-left container for translated alerts. Give action links their own accessible labels and use logical positioning when overriding their layout. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-alert-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

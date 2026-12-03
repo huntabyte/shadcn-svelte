@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/breadcrumb-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-breadcrumb-demo">
@@ -115,6 +116,12 @@ To use a link just add the `href` prop to `<Breadcrumb.Link />`.
 ## RTL
 
 Set the direction on the navigation container. Point a custom arrow icon along the reading direction, for example by adding `rtl:rotate-180`. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-breadcrumb-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

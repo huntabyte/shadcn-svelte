@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/empty-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-empty-demo">
@@ -109,6 +110,12 @@ You can add an `InputGroup` component to the `Empty.Content` component.
 ## RTL
 
 Set `dir` on the container. Keep action buttons in their intended reading order and use logical spacing for custom layouts. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-empty-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

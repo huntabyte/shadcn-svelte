@@ -7,6 +7,7 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/aspect-ratio-rtl.svelte";
 </script>
 
 <ComponentPreview name="ui-sdk-aspect-ratio-demo">
@@ -56,6 +57,12 @@ A portrait aspect ratio component using the `ratio={9 / 16}` prop. This is usefu
 ## RTL
 
 The aspect ratio is independent of text direction. Set the direction on any captions or controls within the frame. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-aspect-ratio-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## API Reference
 

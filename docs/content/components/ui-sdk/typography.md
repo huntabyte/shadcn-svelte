@@ -6,6 +6,7 @@ component: true
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import RtlExample from "$lib/registry/bases/ui-sdk/examples/typography-rtl.svelte";
 </script>
 
 We do not ship any typography styles by default. This page is an example of how you can use utility classes to style your text.
@@ -123,3 +124,9 @@ We do not ship any typography styles by default. This page is an example of how 
 ## RTL
 
 Use HTML direction for the passage and logical alignment where needed. For mixed text, mark an isolated name or number with `<bdi>`. See [Direction](/docs/components/ui-sdk/direction).
+
+<ComponentPreview name="ui-sdk-typography-rtl" component={RtlExample}>
+
+<div></div>
+
+</ComponentPreview>

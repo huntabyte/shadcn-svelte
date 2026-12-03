@@ -66,8 +66,6 @@ Native Select uses the browser and operating system option picker, including the
 
 ## RTL
 
-Wrap the example in an element with `dir="rtl"` when its surrounding content reads right to left.
-
 <ComponentPreview name="ui-sdk-native-select-rtl" component={NativeSelectRtl}>
 
 <div></div>

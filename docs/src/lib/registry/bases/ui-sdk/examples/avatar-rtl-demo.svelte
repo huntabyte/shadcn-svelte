@@ -2,7 +2,7 @@
 	import * as Avatar from "$lib/registry/bases/ui-sdk/ui/avatar/index.js";
 </script>
 
-<div dir="rtl" class="w-full">
+<div dir="rtl" lang="ar" class="w-full">
 	<div class="flex flex-row flex-wrap items-center gap-6 md:gap-12">
 		<Avatar.Root>
 			<Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" class="grayscale" />
@@ -26,7 +26,7 @@
 				<Avatar.Image src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
 				<Avatar.Fallback>ER</Avatar.Fallback>
 			</Avatar.Root>
-			<Avatar.GroupCount>+3</Avatar.GroupCount>
+			<Avatar.GroupCount>+٣</Avatar.GroupCount>
 		</Avatar.Group>
 	</div>
 </div>

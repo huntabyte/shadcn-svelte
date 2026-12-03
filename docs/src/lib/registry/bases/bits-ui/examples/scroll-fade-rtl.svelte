@@ -13,7 +13,7 @@
 	];
 </script>
 
-<div class="mx-auto w-full max-w-xs overflow-hidden rounded-2xl border" dir="rtl">
+<div class="mx-auto w-full max-w-xs overflow-hidden rounded-2xl border" dir="rtl" lang="ar">
 	<div class="no-scrollbar scroll-fade-x overflow-x-auto">
 		<div class="flex w-max gap-1.5 p-1.5">
 			{#each tags as tag (tag)}

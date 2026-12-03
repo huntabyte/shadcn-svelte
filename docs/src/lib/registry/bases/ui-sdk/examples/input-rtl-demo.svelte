@@ -3,10 +3,10 @@
 	import { Input } from "$lib/registry/bases/ui-sdk/ui/input/index.js";
 </script>
 
-<div dir="rtl" class="w-full">
+<div dir="rtl" lang="ar" class="w-full">
 	<Field.Field>
-		<Field.Label for="input-demo-api-key">API Key</Field.Label>
-		<Input id="input-demo-api-key" type="password" placeholder="sk-..." />
-		<Field.Description>Your API key is encrypted and stored securely.</Field.Description>
+		<Field.Label for="input-demo-api-key-rtl">مفتاح واجهة البرمجة</Field.Label>
+		<Input id="input-demo-api-key-rtl" type="password" placeholder="sk-..." />
+		<Field.Description>يُشفّر مفتاح واجهة البرمجة ويُخزّن بأمان.</Field.Description>
 	</Field.Field>
 </div>

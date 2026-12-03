@@ -56,7 +56,9 @@ Set `showCloseButton={false}` on the content to omit the built-in icon button. K
 
 ## RTL
 
-The content inherits text direction. The `side` prop uses physical edges, so choose `left` explicitly when the panel should open from that edge.
+Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
+
+The `side` prop uses physical edges. This example opens the sheet from the left.
 
 <ComponentPreview name="ui-sdk-sheet-rtl" component={SheetRtl}>
 
