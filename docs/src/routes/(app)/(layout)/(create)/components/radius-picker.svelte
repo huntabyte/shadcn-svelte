@@ -1,8 +1,8 @@
 <script lang="ts">
 	import * as Picker from "$lib/components/picker/index.js";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
-	import { RADII, type RadiusValue } from "$lib/registry/config.js";
 	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
+	import { RADII, type RadiusValue } from "$lib/registry/config.js";
 	import LockButton from "./lock-button.svelte";
 
 	type Props = {

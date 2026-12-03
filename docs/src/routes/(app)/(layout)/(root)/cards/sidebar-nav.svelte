@@ -1,6 +1,9 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { SidebarMenuButton, SidebarMenuItem } from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
+	import {
+		SidebarMenuButton,
+		SidebarMenuItem,
+	} from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
 	import SidebarSection from "./sidebar-section.svelte";
 </script>
 

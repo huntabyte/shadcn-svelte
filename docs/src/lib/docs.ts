@@ -11,8 +11,8 @@ import {
 	changelog,
 } from "$content/index.js";
 import { error } from "@sveltejs/kit";
-import type { Component } from "svelte";
 import { getDocSlug } from "$lib/doc-paths.js";
+import type { Component } from "svelte";
 
 const allDocs = [
 	...gettingStarted,

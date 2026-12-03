@@ -1,7 +1,12 @@
 <script lang="ts">
 	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
 	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
-	import { FieldGroup, Field, FieldLabel, FieldDescription } from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import {
+		FieldGroup,
+		Field,
+		FieldLabel,
+		FieldDescription,
+	} from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
 
 	const id = $props.id();

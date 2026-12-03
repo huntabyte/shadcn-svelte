@@ -10,7 +10,12 @@
 		CardHeader,
 		CardTitle,
 	} from "$lib/registry/bases/bits-ui/ui/card/index.js";
-	import { Field, FieldDescription, FieldGroup, FieldLabel } from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import {
+		Field,
+		FieldDescription,
+		FieldGroup,
+		FieldLabel,
+	} from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import { Progress } from "$lib/registry/bases/bits-ui/ui/progress/index.js";
 	import {
 		Select,

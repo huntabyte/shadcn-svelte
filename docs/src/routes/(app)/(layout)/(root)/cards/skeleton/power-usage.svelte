@@ -1,5 +1,10 @@
 <script lang="ts">
-	import { Card, CardContent, CardFooter, CardHeader } from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import {
+		Card,
+		CardContent,
+		CardFooter,
+		CardHeader,
+	} from "$lib/registry/bases/bits-ui/ui/card/index.js";
 	import { Skeleton } from "$lib/registry/bases/bits-ui/ui/skeleton/index.js";
 	const bars = [30, 70, 80, 60, 90, 75, 100, 85];
 </script>

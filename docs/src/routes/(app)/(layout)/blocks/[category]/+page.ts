@@ -13,9 +13,12 @@ type Item = HighlightedBlock & {
 	component?: Promise<Component>;
 };
 
-const calendarComponents = import.meta.glob("/src/lib/registry/bases/bits-ui/blocks/calendar-*.svelte", {
-	import: "default",
-});
+const calendarComponents = import.meta.glob(
+	"/src/lib/registry/bases/bits-ui/blocks/calendar-*.svelte",
+	{
+		import: "default",
+	}
+);
 
 export const load: PageLoad = async ({ params, data, fetch }) => {
 	const category = params.category;

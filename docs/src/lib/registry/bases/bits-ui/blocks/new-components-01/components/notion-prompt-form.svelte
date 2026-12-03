@@ -14,7 +14,11 @@
 	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
 	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
 	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
-	import { Avatar, AvatarFallback, AvatarImage } from "$lib/registry/bases/bits-ui/ui/avatar/index.js";
+	import {
+		Avatar,
+		AvatarFallback,
+		AvatarImage,
+	} from "$lib/registry/bases/bits-ui/ui/avatar/index.js";
 	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
 	import { Switch } from "$lib/registry/bases/bits-ui/ui/switch/index.js";
 

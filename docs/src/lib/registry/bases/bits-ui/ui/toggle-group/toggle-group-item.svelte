@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { ToggleGroup as ToggleGroupPrimitive } from "bits-ui";
-	import { type ToggleVariants, toggleVariants } from "$lib/registry/bases/bits-ui/ui/toggle/index.js";
+	import {
+		type ToggleVariants,
+		toggleVariants,
+	} from "$lib/registry/bases/bits-ui/ui/toggle/index.js";
 	import { cn } from "$lib/utils.js";
 	import { getToggleGroupCtx } from "./toggle-group.svelte";
 

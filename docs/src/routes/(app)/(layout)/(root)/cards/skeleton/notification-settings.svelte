@@ -1,5 +1,10 @@
 <script lang="ts">
-	import { Card, CardContent, CardFooter, CardHeader } from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import {
+		Card,
+		CardContent,
+		CardFooter,
+		CardHeader,
+	} from "$lib/registry/bases/bits-ui/ui/card/index.js";
 	import { Skeleton } from "$lib/registry/bases/bits-ui/ui/skeleton/index.js";
 	const rows = [0, 1, 2, 3];
 </script>

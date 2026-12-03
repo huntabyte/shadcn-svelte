@@ -13,8 +13,8 @@
 	import RemixiconLogo from "$lib/registry/icons/logos/remixicon.svelte";
 	import TablerLogo from "$lib/registry/icons/logos/tabler.svelte";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
-	import { iconLibraries, type IconLibraryName } from "$lib/registry/config.js";
 	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
+	import { iconLibraries, type IconLibraryName } from "$lib/registry/config.js";
 	import type { HugeIconsIconName } from "$lib/registry/icons/__hugeicons__/index.js";
 	import type { LucideIconName } from "$lib/registry/icons/__lucide__/index.js";
 	import type { PhosphorIconName } from "$lib/registry/icons/__phosphor__/index.js";

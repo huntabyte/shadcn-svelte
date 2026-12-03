@@ -457,7 +457,10 @@ describe("source locations", () => {
 	it("formats path:line for terminals and editors", () => {
 		expect(formatSourceLocation()).toBe("");
 		expect(
-			formatSourceLocation({ path: "src/lib/registry/bases/bits-ui/ui/sheet/sheet-overlay.svelte", line: 15 })
+			formatSourceLocation({
+				path: "src/lib/registry/bases/bits-ui/ui/sheet/sheet-overlay.svelte",
+				line: 15,
+			})
 		).toBe("src/lib/registry/bases/bits-ui/ui/sheet/sheet-overlay.svelte:15");
 	});
 });

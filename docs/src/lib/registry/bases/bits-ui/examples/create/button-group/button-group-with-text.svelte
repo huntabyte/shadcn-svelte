@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { ButtonGroup, ButtonGroupText } from "$lib/registry/bases/bits-ui/ui/button-group/index.js";
+	import {
+		ButtonGroup,
+		ButtonGroupText,
+	} from "$lib/registry/bases/bits-ui/ui/button-group/index.js";
 	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
 	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";

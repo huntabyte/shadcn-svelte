@@ -7,7 +7,9 @@
 
 	let { data } = $props();
 
-	const createExampleComponents = import.meta.glob("/src/lib/registry/bases/bits-ui/examples/create/*/*.svelte");
+	const createExampleComponents = import.meta.glob(
+		"/src/lib/registry/bases/bits-ui/examples/create/*/*.svelte"
+	);
 	const exampleComponentPath = $derived(
 		`/src/lib/registry/bases/bits-ui/examples/create/${data.example.name}/${data.example.name}.svelte`
 	);

@@ -159,10 +159,10 @@
 	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
 	import * as Drawer from "$lib/registry/bases/bits-ui/ui/drawer/index.js";
 	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
-	import { baseColors, baseColorsOKLCH } from "$lib/registry/registry-base-colors.js";
 	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 	import { ScrollArea } from "$lib/registry/bases/bits-ui/ui/scroll-area/index.js";
+	import { baseColors, baseColorsOKLCH } from "$lib/registry/registry-base-colors.js";
 	import { UserConfigContext, type ActiveTheme } from "$lib/user-config.svelte.js";
 	import { cn } from "$lib/utils.js";
 	import ThemeCustomizerCode from "./theme-customizer-code.svelte";
