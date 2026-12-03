@@ -112,7 +112,7 @@ Create one `InputOTP.Slot` per index and place the slots in `InputOTP.Group`. Ad
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-input-otp-rtl-demo" component={InputOtpRtlExample}>
+<ComponentPreview name="ui-sdk-input-otp-rtl-demo" direction="rtl" component={InputOtpRtlExample}>
 
 <div></div>
 

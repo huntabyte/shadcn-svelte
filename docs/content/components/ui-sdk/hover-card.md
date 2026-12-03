@@ -62,7 +62,7 @@ Set `side`, `align`, and the offsets on the content to tune placement.
 
 Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
 
-<ComponentPreview name="ui-sdk-hover-card-rtl-demo" component={HoverCardRtlExample}>
+<ComponentPreview name="ui-sdk-hover-card-rtl-demo" direction="rtl" component={HoverCardRtlExample}>
 
 <div></div>
 

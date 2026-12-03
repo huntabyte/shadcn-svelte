@@ -170,7 +170,7 @@ Use with a `Popover` component.
 
 Set the reading direction on the group or an ancestor. For customized groups, prefer logical border and spacing utilities when positioning the first and last controls. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-button-group-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-button-group-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

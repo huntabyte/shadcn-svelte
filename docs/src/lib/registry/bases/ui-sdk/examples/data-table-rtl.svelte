@@ -1,5 +1,7 @@
 <script lang="ts">
+	import ArrowUpDownIcon from "@lucide/svelte/icons/arrow-up-down";
 	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
+	import EllipsisIcon from "@lucide/svelte/icons/ellipsis";
 	import {
 		FlexRender,
 		type RowSelectionState,
@@ -21,14 +23,81 @@
 		sortFn_text,
 		tableFeatures,
 	} from "@tanstack/svelte-table";
-	import { createRawSnippet } from "svelte";
 	import * as DropdownMenu from "$lib/registry/bases/ui-sdk/ui/dropdown-menu/index.js";
 	import * as Table from "$lib/registry/bases/ui-sdk/ui/table/index.js";
 	import { Button } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
 	import { Input } from "$lib/registry/bases/ui-sdk/ui/input/index.js";
-	import DataTableActions from "./data-table/data-table-actions.svelte";
+	import { useRtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
 	import DataTableCheckbox from "./data-table/data-table-checkbox.svelte";
-	import DataTableEmailButton from "./data-table/data-table-email-button.svelte";
+
+	const locale = useRtlPreviewLocale();
+	const text = $derived(
+		{
+			en: {
+				selectAll: "Select all rows on this page",
+				selectRow: "Select row",
+				status: "Status",
+				email: "Email",
+				amount: "Amount",
+				pending: "Pending",
+				processing: "Processing",
+				success: "Successful",
+				failed: "Failed",
+				filter: "Filter email addresses…",
+				columns: "Columns",
+				empty: "No results.",
+				previous: "Previous",
+				next: "Next",
+				openMenu: "Open actions menu",
+				actions: "Actions",
+				copy: "Copy payment ID",
+				customer: "View customer",
+				payment: "View payment details",
+			},
+			ar: {
+				selectAll: "تحديد كل الصفوف في هذه الصفحة",
+				selectRow: "تحديد صف",
+				status: "الحالة",
+				email: "البريد الإلكتروني",
+				amount: "المبلغ",
+				pending: "قيد الانتظار",
+				processing: "قيد المعالجة",
+				success: "تمت بنجاح",
+				failed: "فشل",
+				filter: "تصفية عناوين البريد…",
+				columns: "الأعمدة",
+				empty: "لا توجد نتائج.",
+				previous: "السابق",
+				next: "التالي",
+				openMenu: "افتح قائمة الإجراءات",
+				actions: "الإجراءات",
+				copy: "نسخ معرّف الدفع",
+				customer: "عرض العميل",
+				payment: "عرض تفاصيل الدفع",
+			},
+			he: {
+				selectAll: "בחירת כל השורות בדף זה",
+				selectRow: "בחירת שורה",
+				status: "סטטוס",
+				email: "דוא״ל",
+				amount: "סכום",
+				pending: "ממתין",
+				processing: "בעיבוד",
+				success: "הושלם",
+				failed: "נכשל",
+				filter: "סינון כתובות דוא״ל…",
+				columns: "עמודות",
+				empty: "אין תוצאות.",
+				previous: "הקודם",
+				next: "הבא",
+				openMenu: "פתיחת תפריט הפעולות",
+				actions: "פעולות",
+				copy: "העתקת מזהה התשלום",
+				customer: "הצגת הלקוח",
+				payment: "הצגת פרטי התשלום",
+			},
+		}[locale()]
+	);
 
 	type Payment = {
 		id: string;
@@ -98,82 +167,52 @@
 							? "indeterminate"
 							: false,
 					onCheckedChange: (value) => table.toggleAllPageRowsSelected(value === true),
-					"aria-label": "تحديد الكل",
+					"aria-label": text.selectAll,
 				}),
 			cell: ({ row }) =>
 				renderComponent(DataTableCheckbox, {
 					checked: row.getIsSelected(),
 					onCheckedChange: (value) => row.toggleSelected(value === true),
-					"aria-label": "تحديد صف",
+					"aria-label": text.selectRow,
 				}),
 			enableSorting: false,
 			enableHiding: false,
 		}),
 		columnHelper.accessor("status", {
-			header: "الحالة",
-			cell: ({ row }) => {
-				const statusSnippet = createRawSnippet<[{ status: string }]>((getStatus) => {
-					const { status } = getStatus();
-					return {
-						render: () => `<div class="capitalize">${status}</div>`,
-					};
-				});
-				return renderSnippet(statusSnippet, {
-					status: row.original.status,
-				});
-			},
+			header: () => text.status,
+			cell: ({ row }) => text[row.original.status],
 		}),
 		columnHelper.accessor("email", {
-			header: ({ column }) =>
-				renderComponent(DataTableEmailButton, {
-					onclick: column.getToggleSortingHandler(),
-				}),
-			cell: ({ row }) => {
-				const emailSnippet = createRawSnippet<[{ email: string }]>((getEmail) => {
-					const { email } = getEmail();
-					return {
-						render: () => `<div class="lowercase"><bdi>${email}</bdi></div>`,
-					};
-				});
-
-				return renderSnippet(emailSnippet, {
-					email: row.original.email,
-				});
-			},
+			header: ({ column }) => renderSnippet(EmailHeader, column.getToggleSortingHandler()),
+			cell: ({ row }) => renderSnippet(EmailCell, row.original.email),
 		}),
 		columnHelper.accessor("amount", {
-			header: () => {
-				const amountHeaderSnippet = createRawSnippet(() => {
-					return {
-						render: () => `<div class="text-end">المبلغ</div>`,
-					};
-				});
-				return renderSnippet(amountHeaderSnippet);
-			},
-			cell: ({ row }) => {
-				const formatter = new Intl.NumberFormat("ar-EG", {
-					style: "currency",
-					currency: "USD",
-				});
-
-				const amountCellSnippet = createRawSnippet<[{ amount: number }]>((getAmount) => {
-					const { amount } = getAmount();
-					const formatted = formatter.format(amount);
-					return {
-						render: () => `<div class="text-end font-medium">${formatted}</div>`,
-					};
-				});
-				return renderSnippet(amountCellSnippet, {
-					amount: row.original.amount,
-				});
-			},
+			header: () => renderSnippet(AmountHeader),
+			cell: ({ row }) => renderSnippet(AmountCell, row.original.amount),
 		}),
 		columnHelper.display({
 			id: "actions",
 			enableHiding: false,
-			cell: ({ row }) => renderComponent(DataTableActions, { id: row.original.id }),
+			cell: ({ row }) => renderSnippet(Actions, row.original.id),
 		}),
 	]);
+
+	const numberLocale = $derived(locale() === "ar" ? "ar-EG" : locale());
+	const currency = $derived(
+		new Intl.NumberFormat(numberLocale, { style: "currency", currency: "USD" })
+	);
+	const number = $derived(new Intl.NumberFormat(numberLocale));
+	const columnLabels = $derived({ status: text.status, email: text.email, amount: text.amount });
+
+	function selectionSummary(selected: number, total: number) {
+		const selectedCount = number.format(selected);
+		const totalCount = number.format(total);
+		return {
+			en: selectedCount + " of " + totalCount + " rows selected.",
+			ar: "تم تحديد " + selectedCount + " من أصل " + totalCount + " صفوف.",
+			he: "נבחרו " + selectedCount + " מתוך " + totalCount + " שורות.",
+		}[locale()];
+	}
 
 	// Keep row selection outside the table so the rest of the app can read or update it.
 	const [rowSelection, setRowSelection] = createTableState<RowSelectionState>({});
@@ -195,11 +234,53 @@
 	});
 </script>
 
-<div dir="rtl" lang="ar" class="w-full">
+{#snippet EmailHeader(sort: ((event: unknown) => void) | undefined)}
+	<Button variant="ghost" onclick={sort}>{text.email}<ArrowUpDownIcon /></Button>
+{/snippet}
+
+{#snippet EmailCell(email: string)}
+	<div class="lowercase"><bdi>{email}</bdi></div>
+{/snippet}
+
+{#snippet AmountHeader()}
+	<div class="text-end">{text.amount}</div>
+{/snippet}
+
+{#snippet AmountCell(amount: number)}
+	<div class="text-end font-medium">{currency.format(amount)}</div>
+{/snippet}
+
+{#snippet Actions(id: string)}
+	<DropdownMenu.Root>
+		<DropdownMenu.Trigger>
+			{#snippet render({ props })}
+				<Button {...props} variant="ghost" size="icon-xs" aria-label={text.openMenu}>
+					<EllipsisIcon />
+				</Button>
+			{/snippet}
+		</DropdownMenu.Trigger>
+		<DropdownMenu.Content align="end" class="w-44">
+			<DropdownMenu.Group>
+				<DropdownMenu.Label>{text.actions}</DropdownMenu.Label>
+				<DropdownMenu.Item value="copy" onSelect={() => navigator.clipboard.writeText(id)}
+					>{text.copy}</DropdownMenu.Item
+				>
+			</DropdownMenu.Group>
+			<DropdownMenu.Separator />
+			<DropdownMenu.Group>
+				<DropdownMenu.Item value="customer">{text.customer}</DropdownMenu.Item>
+				<DropdownMenu.Item value="payment">{text.payment}</DropdownMenu.Item>
+			</DropdownMenu.Group>
+		</DropdownMenu.Content>
+	</DropdownMenu.Root>
+{/snippet}
+
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
 	<div class="w-full">
 		<div class="flex items-center py-4">
 			<Input
-				placeholder="تصفية عناوين البريد…"
+				aria-label={text.filter}
+				placeholder={text.filter}
 				value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
 				oninput={(e) => table.getColumn("email")?.setFilterValue(e.currentTarget.value)}
 				onchange={(e) => {
@@ -211,7 +292,8 @@
 				<DropdownMenu.Trigger>
 					{#snippet render({ props })}
 						<Button {...props} variant="outline" class="ms-auto">
-							Columns <ChevronDownIcon />
+							{text.columns}
+							<ChevronDownIcon />
 						</Button>
 					{/snippet}
 				</DropdownMenu.Trigger>
@@ -223,7 +305,7 @@
 								class="capitalize"
 								bind:checked={() => column.getIsVisible(), (v) => column.toggleVisibility(!!v)}
 							>
-								{column.id}
+								{columnLabels[column.id as keyof typeof columnLabels] ?? column.id}
 							</DropdownMenu.CheckboxItem>
 						{/each}
 					</DropdownMenu.Group>
@@ -256,8 +338,7 @@
 						</Table.Row>
 					{:else}
 						<Table.Row>
-							<Table.Cell colspan={columns.length} class="h-24 text-center"
-								>لا توجد نتائج.</Table.Cell
+							<Table.Cell colspan={columns.length} class="h-24 text-center">{text.empty}</Table.Cell
 							>
 						</Table.Row>
 					{/each}
@@ -266,8 +347,10 @@
 		</div>
 		<div class="flex items-center justify-end space-x-2 py-4">
 			<div class="flex-1 text-sm text-muted-foreground">
-				{table.getFilteredSelectedRowModel().rows.length} of
-				{table.getFilteredRowModel().rows.length} row(s) selected.
+				{selectionSummary(
+					table.getFilteredSelectedRowModel().rows.length,
+					table.getFilteredRowModel().rows.length
+				)}
 			</div>
 			<div class="space-x-2">
 				<Button
@@ -276,7 +359,7 @@
 					onclick={() => table.previousPage()}
 					disabled={!table.getCanPreviousPage()}
 				>
-					السابق
+					{text.previous}
 				</Button>
 				<Button
 					variant="outline"
@@ -284,7 +367,7 @@
 					onclick={() => table.nextPage()}
 					disabled={!table.getCanNextPage()}
 				>
-					التالي
+					{text.next}
 				</Button>
 			</div>
 		</div>

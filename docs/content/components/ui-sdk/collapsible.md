@@ -65,7 +65,7 @@ Bind the root's `open` prop to a state variable. Set `defaultOpen` if you only n
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-collapsible-rtl-demo" component={CollapsibleRtlExample}>
+<ComponentPreview name="ui-sdk-collapsible-rtl-demo" direction="rtl" component={CollapsibleRtlExample}>
 
 <div></div>
 

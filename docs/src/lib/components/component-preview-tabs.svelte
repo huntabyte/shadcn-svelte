@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { setRtlPreviewLocale, type RtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
 	import { cn } from "$lib/utils.js";
+	import RtlPreviewToolbar from "./rtl-preview-toolbar.svelte";
 	import type { PresetConfig } from "shadcn-svelte/preset";
 	import type { Component, Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -16,9 +18,11 @@
 		hideCode = false,
 		chromeLessOnMobile = false,
 		previewStyle,
+		direction,
 		...restProps
 	}: HTMLAttributes<HTMLElement> & {
 		previewClassName?: string;
+		direction?: "rtl";
 		align?: "center" | "start" | "end";
 		hideCode?: boolean;
 		chromeLessOnMobile?: boolean;
@@ -27,6 +31,10 @@
 		component?: Component;
 		name: string;
 	} = $props();
+
+	let locale = $state<RtlPreviewLocale>("ar");
+	setRtlPreviewLocale(() => locale);
+	const rtlPreview = $derived(direction === "rtl");
 
 	let codeVisible = $state(false);
 </script>
@@ -55,7 +63,15 @@
 	)}
 	{...restProps}
 >
-	<div data-slot="preview" data-llm-ignore>
+	{#if rtlPreview}
+		<RtlPreviewToolbar bind:locale />
+	{/if}
+	<div
+		data-slot="preview"
+		data-llm-ignore
+		lang={rtlPreview ? locale : undefined}
+		dir={rtlPreview ? (locale === "en" ? "ltr" : "rtl") : undefined}
+	>
 		<div
 			data-align={align}
 			data-chromeless={chromeLessOnMobile}
@@ -78,6 +94,12 @@
 			data-code-visible={codeVisible}
 			class="relative overflow-hidden **:data-rehype-pretty-code-figure:m-0! **:data-rehype-pretty-code-figure:rounded-t-none **:data-rehype-pretty-code-figure:border-t data-[code-visible=false]:**:data-rehype-pretty-code-figure:max-h-28 data-[code-visible=false]:**:data-rehype-pretty-code-figure:overflow-hidden **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[code-visible=true]:**:data-[slot=copy-button]:flex data-[code-visible=true]:[&_pre]:max-h-72"
 		>
+			{#if rtlPreview && codeVisible}
+				<div class="border-t bg-code px-6 py-4 text-sm text-muted-foreground">
+					The preview sets its own language and direction. For app-wide RTL, see the
+					<a href="/docs/rtl" class="underline underline-offset-4">RTL guide</a>.
+				</div>
+			{/if}
 			{@render children?.()}
 			{#if !codeVisible}
 				<div class="absolute inset-0 flex items-center justify-center pb-4">

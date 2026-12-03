@@ -12,11 +12,13 @@
 		hideCode = false,
 		previewClassName,
 		previewStyle,
+		direction,
 		...restProps
 	}: HTMLAttributes<HTMLElement> & {
 		name: string;
 		align?: "center" | "start" | "end";
 		description?: string;
+		direction?: "rtl";
 		hideCode?: boolean;
 		previewClassName?: string;
 		previewStyle?: PresetConfig["style"];
@@ -57,6 +59,7 @@
 		{hideCode}
 		{previewClassName}
 		{previewStyle}
+		{direction}
 		{...restProps}
 	/>
 {/if}

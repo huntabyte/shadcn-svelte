@@ -97,7 +97,7 @@ You can customize the alert colors by adding custom classes such as `bg-amber-50
 
 Use a right-to-left container for translated alerts. Give action links their own accessible labels and use logical positioning when overriding their layout. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-alert-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-alert-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

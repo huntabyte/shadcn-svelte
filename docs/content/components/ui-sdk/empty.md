@@ -111,7 +111,7 @@ You can add an `InputGroup` component to the `Empty.Content` component.
 
 Set `dir` on the container. Keep action buttons in their intended reading order and use logical spacing for custom layouts. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-empty-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-empty-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

@@ -4,8 +4,19 @@ description: Set up right-to-left layouts with UI SDK and Bits UI.
 ---
 
 <script>
+	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import PMExecute from "$lib/components/pm-execute.svelte";
 </script>
+
+Try the sign-in card in English, Arabic, or Hebrew. The preview updates its layout and language together.
+
+<figure>
+
+<ComponentPreview name="ui-sdk-card-rtl" direction="rtl" hideCode previewClassName="min-h-0" class="mb-3" />
+
+<figcaption>A sign-in card with switchable reading direction.</figcaption>
+
+</figure>
 
 ## Set the document direction
 

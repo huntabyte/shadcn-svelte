@@ -100,7 +100,7 @@ Add an image before the card header to create a card with an image.
 
 Set the reading direction on the card or an ancestor. Use logical alignment for custom actions and content that need to follow the language. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-card-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-card-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

@@ -5,57 +5,121 @@
 	import { Checkbox } from "$lib/registry/bases/ui-sdk/ui/checkbox/index.js";
 	import { Input } from "$lib/registry/bases/ui-sdk/ui/input/index.js";
 	import { Textarea } from "$lib/registry/bases/ui-sdk/ui/textarea/index.js";
+	import { useRtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
 
-	const months = [
-		{ label: "٠١", value: "01" },
-		{ label: "٠٢", value: "02" },
-		{ label: "٠٣", value: "03" },
-		{ label: "٠٤", value: "04" },
-		{ label: "٠٥", value: "05" },
-		{ label: "٠٦", value: "06" },
-		{ label: "٠٧", value: "07" },
-		{ label: "٠٨", value: "08" },
-		{ label: "٠٩", value: "09" },
-		{ label: "١٠", value: "10" },
-		{ label: "١١", value: "11" },
-		{ label: "١٢", value: "12" },
-	];
+	const locale = useRtlPreviewLocale();
+	const text = $derived(
+		{
+			en: {
+				payment: "Payment method",
+				secure: "All transactions are secure and encrypted.",
+				cardName: "Name on card",
+				namePlaceholder: "Layla Mansour",
+				cardNumber: "Card number",
+				cardDescription: "Enter your 16-digit card number.",
+				month: "Month",
+				monthPlaceholder: "MM",
+				year: "Year",
+				yearPlaceholder: "YYYY",
+				cvv: "Security code",
+				billing: "Billing address",
+				billingDescription: "The address associated with your payment method.",
+				sameAddress: "Same as shipping address",
+				comments: "Comments",
+				commentsPlaceholder: "Add any additional comments",
+				submit: "Submit",
+				cancel: "Cancel",
+			},
+			ar: {
+				payment: "طريقة الدفع",
+				secure: "جميع المعاملات آمنة ومشفّرة",
+				cardName: "الاسم على البطاقة",
+				namePlaceholder: "ليلى منصور",
+				cardNumber: "رقم البطاقة",
+				cardDescription: "أدخل رقم البطاقة المكوّن من ١٦ رقمًا",
+				month: "الشهر",
+				monthPlaceholder: "ش.ش.",
+				year: "السنة",
+				yearPlaceholder: "س.س.س.س.",
+				cvv: "رمز التحقق",
+				billing: "عنوان الفوترة",
+				billingDescription: "عنوان الفوترة المرتبط بطريقة الدفع",
+				sameAddress: "نفس عنوان الشحن",
+				comments: "تعليقات",
+				commentsPlaceholder: "أضف أي تعليقات إضافية",
+				submit: "إرسال",
+				cancel: "إلغاء",
+			},
+			he: {
+				payment: "אמצעי תשלום",
+				secure: "כל העסקאות מאובטחות ומוצפנות.",
+				cardName: "שם בעל הכרטיס",
+				namePlaceholder: "ליילה מנסור",
+				cardNumber: "מספר הכרטיס",
+				cardDescription: "הזינו את מספר הכרטיס בן 16 הספרות.",
+				month: "חודש",
+				monthPlaceholder: "ח.ח.",
+				year: "שנה",
+				yearPlaceholder: "ש.ש.ש.ש.",
+				cvv: "קוד אבטחה",
+				billing: "כתובת לחיוב",
+				billingDescription: "הכתובת המשויכת לאמצעי התשלום.",
+				sameAddress: "זהה לכתובת למשלוח",
+				comments: "הערות",
+				commentsPlaceholder: "הוספת הערות נוספות",
+				submit: "שליחה",
+				cancel: "ביטול",
+			},
+		}[locale()]
+	);
 
-	const years = [
-		{ label: "٢٠٢٤", value: "2024" },
-		{ label: "٢٠٢٥", value: "2025" },
-		{ label: "٢٠٢٦", value: "2026" },
-		{ label: "٢٠٢٧", value: "2027" },
-		{ label: "٢٠٢٨", value: "2028" },
-		{ label: "٢٠٢٩", value: "2029" },
-	];
+	const months = $derived(
+		Array.from({ length: 12 }, (_, index) => ({
+			label: new Intl.NumberFormat(locale() === "ar" ? "ar-EG" : locale(), {
+				minimumIntegerDigits: 2,
+			}).format(index + 1),
+			value: String(index + 1).padStart(2, "0"),
+		}))
+	);
+	const years = $derived(
+		Array.from({ length: 6 }, (_, index) => ({
+			label: new Intl.NumberFormat(locale() === "ar" ? "ar-EG" : locale(), {
+				useGrouping: false,
+			}).format(2024 + index),
+			value: String(2024 + index),
+		}))
+	);
 </script>
 
-<div dir="rtl" lang="ar" class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
 	<div class="w-full max-w-md">
 		<form>
 			<Field.Group>
 				<Field.Set>
-					<Field.Legend>طريقة الدفع</Field.Legend>
-					<Field.Description>جميع المعاملات آمنة ومشفّرة</Field.Description>
+					<Field.Legend>{text.payment}</Field.Legend>
+					<Field.Description>{text.secure}</Field.Description>
 					<Field.Group>
 						<Field.Field>
-							<Field.Label for="checkout-7j9-card-name-43j-rtl">الاسم على البطاقة</Field.Label>
-							<Input id="checkout-7j9-card-name-43j-rtl" placeholder="ليلى منصور" required />
+							<Field.Label for="checkout-7j9-card-name-43j-rtl">{text.cardName}</Field.Label>
+							<Input
+								id="checkout-7j9-card-name-43j-rtl"
+								placeholder={text.namePlaceholder}
+								required
+							/>
 						</Field.Field>
 						<Field.Field>
-							<Field.Label for="checkout-7j9-card-number-uw1-rtl">رقم البطاقة</Field.Label>
+							<Field.Label for="checkout-7j9-card-number-uw1-rtl">{text.cardNumber}</Field.Label>
 							<Input
 								id="checkout-7j9-card-number-uw1-rtl"
 								placeholder="1234 5678 9012 3456"
 								required
 							/>
-							<Field.Description>أدخل رقم البطاقة المكوّن من ١٦ رقمًا</Field.Description>
+							<Field.Description>{text.cardDescription}</Field.Description>
 						</Field.Field>
 						<div class="grid grid-cols-3 gap-4">
 							<Field.Field>
-								<Field.Label for="checkout-exp-month-ts6-rtl">الشهر</Field.Label>
-								<Select.Root items={months} placeholder="ش.ش.">
+								<Field.Label for="checkout-exp-month-ts6-rtl">{text.month}</Field.Label>
+								<Select.Root items={months} placeholder={text.monthPlaceholder}>
 									<Select.Trigger id="checkout-exp-month-ts6-rtl">
 										<Select.Value />
 									</Select.Trigger>
@@ -71,8 +135,8 @@
 								</Select.Root>
 							</Field.Field>
 							<Field.Field>
-								<Field.Label for="checkout-7j9-exp-year-f59-rtl">السنة</Field.Label>
-								<Select.Root items={years} placeholder="س.س.س.س.">
+								<Field.Label for="checkout-7j9-exp-year-f59-rtl">{text.year}</Field.Label>
+								<Select.Root items={years} placeholder={text.yearPlaceholder}>
 									<Select.Trigger id="checkout-7j9-exp-year-f59-rtl">
 										<Select.Value />
 									</Select.Trigger>
@@ -88,7 +152,7 @@
 								</Select.Root>
 							</Field.Field>
 							<Field.Field>
-								<Field.Label for="checkout-7j9-cvv-rtl">رمز التحقق</Field.Label>
+								<Field.Label for="checkout-7j9-cvv-rtl">{text.cvv}</Field.Label>
 								<Input id="checkout-7j9-cvv-rtl" placeholder="123" required />
 							</Field.Field>
 						</div>
@@ -96,13 +160,13 @@
 				</Field.Set>
 				<Field.Separator />
 				<Field.Set>
-					<Field.Legend>عنوان الفوترة</Field.Legend>
-					<Field.Description>عنوان الفوترة المرتبط بطريقة الدفع</Field.Description>
+					<Field.Legend>{text.billing}</Field.Legend>
+					<Field.Description>{text.billingDescription}</Field.Description>
 					<Field.Group>
 						<Field.Field orientation="horizontal">
 							<Checkbox id="checkout-7j9-same-as-shipping-wgm-rtl" checked={true} />
 							<Field.Label for="checkout-7j9-same-as-shipping-wgm-rtl" class="font-normal">
-								نفس عنوان الشحن
+								{text.sameAddress}
 							</Field.Label>
 						</Field.Field>
 					</Field.Group>
@@ -110,18 +174,18 @@
 				<Field.Set>
 					<Field.Group>
 						<Field.Field>
-							<Field.Label for="checkout-7j9-optional-comments-rtl">تعليقات</Field.Label>
+							<Field.Label for="checkout-7j9-optional-comments-rtl">{text.comments}</Field.Label>
 							<Textarea
 								id="checkout-7j9-optional-comments-rtl"
-								placeholder="أضف أي تعليقات إضافية"
+								placeholder={text.commentsPlaceholder}
 								class="resize-none"
 							/>
 						</Field.Field>
 					</Field.Group>
 				</Field.Set>
 				<Field.Field orientation="horizontal">
-					<Button type="submit">إرسال</Button>
-					<Button variant="outline" type="button">إلغاء</Button>
+					<Button type="submit">{text.submit}</Button>
+					<Button variant="outline" type="button">{text.cancel}</Button>
 				</Field.Field>
 			</Field.Group>
 		</form>

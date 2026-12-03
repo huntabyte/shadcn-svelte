@@ -74,7 +74,7 @@ Set `disabled` when users cannot change a setting.
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-toggle-rtl" component={ToggleRtl}>
+<ComponentPreview name="ui-sdk-toggle-rtl" direction="rtl" component={ToggleRtl}>
 
 <div></div>
 

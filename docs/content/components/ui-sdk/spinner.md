@@ -110,7 +110,7 @@ Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` be
 
 The spinner's motion is independent of reading direction. Let the surrounding button or group position it with logical spacing. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-spinner-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-spinner-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

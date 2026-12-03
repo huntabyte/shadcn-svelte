@@ -1,8 +1,12 @@
 <script lang="ts">
 	import * as Avatar from "$lib/registry/bases/ui-sdk/ui/avatar/index.js";
+	import { useRtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
+
+	const locale = useRtlPreviewLocale();
+	const number = $derived(new Intl.NumberFormat(locale() === "ar" ? "ar-EG" : locale()));
 </script>
 
-<div dir="rtl" lang="ar" class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
 	<div class="flex flex-row flex-wrap items-center gap-6 md:gap-12">
 		<Avatar.Root>
 			<Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" class="grayscale" />
@@ -26,7 +30,7 @@
 				<Avatar.Image src="https://github.com/evilrabbit.png" alt="@evilrabbit" />
 				<Avatar.Fallback>ER</Avatar.Fallback>
 			</Avatar.Root>
-			<Avatar.GroupCount>+٣</Avatar.GroupCount>
+			<Avatar.GroupCount><bdi dir="ltr">+{number.format(3)}</bdi></Avatar.GroupCount>
 		</Avatar.Group>
 	</div>
 </div>

@@ -2,32 +2,59 @@
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
 	import * as Chart from "$lib/registry/bases/ui-sdk/ui/chart/index.js";
+	import { useRtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
 
-	const chartData = [
-		{ month: "يناير", desktop: 186, mobile: 80 },
-		{ month: "فبراير", desktop: 305, mobile: 200 },
-		{ month: "مارس", desktop: 237, mobile: 120 },
-		{ month: "أبريل", desktop: 73, mobile: 190 },
-		{ month: "مايو", desktop: 209, mobile: 130 },
-		{ month: "يونيو", desktop: 214, mobile: 140 },
+	const locale = useRtlPreviewLocale();
+	const translations = {
+		ar: {
+			desktop: "الحاسوب",
+			mobile: "الهاتف",
+		},
+		en: {
+			desktop: "Desktop",
+			mobile: "Mobile",
+		},
+		he: {
+			desktop: "מחשב",
+			mobile: "נייד",
+		},
+	};
+	const text = $derived(translations[locale()]);
+
+	const totals = [
+		{ desktop: 186, mobile: 80 },
+		{ desktop: 305, mobile: 200 },
+		{ desktop: 237, mobile: 120 },
+		{ desktop: 73, mobile: 190 },
+		{ desktop: 209, mobile: 130 },
+		{ desktop: 214, mobile: 140 },
 	];
 
-	const chartConfig = {
+	const chartConfig = $derived({
 		desktop: {
-			label: "الحاسوب",
+			label: text.desktop,
 			color: "#2563eb",
 		},
 		mobile: {
-			label: "الهاتف",
+			label: text.mobile,
 			color: "#60a5fa",
 		},
-	} satisfies Chart.ChartConfig;
+	} satisfies Chart.ChartConfig);
+
+	const month = $derived(new Intl.DateTimeFormat(locale(), { month: "long", timeZone: "UTC" }));
+	const chartData = $derived.by(() => {
+		const data = totals.map((total, index) => ({
+			...total,
+			month: month.format(new Date(Date.UTC(2026, index, 1))),
+		}));
+		return locale() === "en" ? data : data.toReversed();
+	});
 </script>
 
-<div dir="rtl" lang="ar" class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
 	<Chart.Container config={chartConfig} class="min-h-[200px] w-full">
 		<BarChart
-			data={chartData.toReversed()}
+			data={chartData}
 			xScale={scaleBand().padding(0.25)}
 			x="month"
 			axis="x"

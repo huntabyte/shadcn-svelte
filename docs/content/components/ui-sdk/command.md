@@ -74,7 +74,7 @@ Place an input and a list inside the root, with grouped or ungrouped items and a
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-command-rtl-demo" component={CommandRtlExample}>
+<ComponentPreview name="ui-sdk-command-rtl-demo" direction="rtl" component={CommandRtlExample}>
 
 <div></div>
 

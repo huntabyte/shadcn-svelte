@@ -56,7 +56,7 @@ Send updated values from real work or from another control. The indicator and ac
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-progress-rtl" component={ProgressRtl}>
+<ComponentPreview name="ui-sdk-progress-rtl" direction="rtl" component={ProgressRtl}>
 
 <div></div>
 

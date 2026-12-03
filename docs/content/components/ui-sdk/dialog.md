@@ -72,7 +72,7 @@ Place the trigger in the root. Provide a title and description in the content an
 
 Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
 
-<ComponentPreview name="ui-sdk-dialog-rtl-demo" component={DialogRtlExample}>
+<ComponentPreview name="ui-sdk-dialog-rtl-demo" direction="rtl" component={DialogRtlExample}>
 
 <div></div>
 

@@ -113,7 +113,7 @@ Add `defaultPlaying` to start rotation or bind `playing` to provide a play and p
 
 Set `dir="rtl"` on the carousel or an ancestor. Use logical spacing so slides and navigation adapt to the reading direction.
 
-<ComponentPreview name="ui-sdk-carousel-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-carousel-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

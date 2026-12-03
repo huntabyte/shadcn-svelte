@@ -5,6 +5,28 @@
 	import * as CodeBlock from "$lib/registry/bases/ui-sdk/ui/code-block/index.js";
 	import { useHighlightedCode } from "$lib/registry/bases/bits-ui/hooks/use-highlighted-code.svelte.js";
 	import { Button } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
+	import { useRtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
+
+	const locale = useRtlPreviewLocale();
+	const text = $derived(
+		{
+			en: {
+				wrap: "Wrap lines",
+				download: "Download",
+				copy: "Copy code",
+			},
+			ar: {
+				wrap: "التفاف الأسطر",
+				download: "تنزيل",
+				copy: "نسخ الشفرة",
+			},
+			he: {
+				wrap: "גלישת שורות",
+				download: "הורדה",
+				copy: "העתקת קוד",
+			},
+		}[locale()]
+	);
 
 	const code = `import { convertToModelMessages, streamText } from "ai"
 import type { RequestHandler } from "./$types"
@@ -38,7 +60,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	);
 </script>
 
-<div dir="rtl" lang="ar" class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
 	<div class="w-full max-w-lg">
 		<CodeBlock.Root>
 			<CodeBlock.Header>
@@ -50,7 +72,7 @@ export const POST: RequestHandler = async ({ request }) => {
 					<Button
 						variant="ghost"
 						size="icon-xs"
-						aria-label="التفاف الأسطر"
+						aria-label={text.wrap}
 						aria-pressed={wrap}
 						class="aria-pressed:text-foreground"
 						onclick={() => (wrap = !wrap)}
@@ -60,12 +82,12 @@ export const POST: RequestHandler = async ({ request }) => {
 					<Button
 						variant="ghost"
 						size="icon-xs"
-						aria-label="تنزيل"
+						aria-label={text.download}
 						onclick={() => download(code, "+server.ts")}
 					>
 						<DownloadIcon />
 					</Button>
-					<CodeBlock.CopyButton value={code} />
+					<CodeBlock.CopyButton value={code} aria-label={text.copy} />
 				</CodeBlock.Actions>
 			</CodeBlock.Header>
 			<CodeBlock.Content dir="ltr" {wrap} lineNumbers>

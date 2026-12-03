@@ -69,7 +69,7 @@ A disabled native button cannot receive focus. Attach the tooltip to a wrapper i
 
 Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
 
-<ComponentPreview name="ui-sdk-tooltip-rtl" component={TooltipRtl}>
+<ComponentPreview name="ui-sdk-tooltip-rtl" direction="rtl" component={TooltipRtl}>
 
 <div></div>
 

@@ -43,7 +43,7 @@ Set `orientation="horizontal"` and give the contents a width larger than the vie
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-scroll-area-rtl" component={ScrollAreaRtl}>
+<ComponentPreview name="ui-sdk-scroll-area-rtl" direction="rtl" component={ScrollAreaRtl}>
 
 <div></div>
 

@@ -39,7 +39,9 @@ Put a `Select.Value` inside `Select.Trigger`, and render options inside `Select.
 
 ## Align Item With Trigger
 
-By default the popup aligns the selected item with the trigger. Pass `alignItemWithTrigger={false}` on the content to position the popup beside the trigger instead.
+By default, the popup aligns the selected item with the trigger when there
+is room and opens without an animation. Pass `alignItemWithTrigger={false}`
+to anchor the popup beside the trigger and use the style’s opening animation.
 
 <ComponentPreview name="ui-sdk-select-align-item" component={SelectAlignItem}>
 
@@ -49,7 +51,13 @@ By default the popup aligns the selected item with the trigger. Pass `alignItemW
 
 ## Groups
 
-Use `Select.Group` and `Select.Label` to group options. Add a separator between groups when helpful.
+Place a `Select.Label` inside each `Select.Group` so the label names the group
+for screen readers. With named imports, use `SelectGroup` and `SelectLabel`.
+Add a `Select.Separator` between groups when helpful.
+
+`Select.Content` acts as the listbox for a popup that contains only options
+and groups. Use `Select.List` to mark the listbox when the popup also
+contains controls outside the list.
 
 <ComponentPreview name="ui-sdk-select-groups" component={SelectGroups}>
 
@@ -91,7 +99,7 @@ Set `aria-invalid` on the trigger and associate the error message with the trigg
 
 Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
 
-<ComponentPreview name="ui-sdk-select-rtl" component={SelectRtl}>
+<ComponentPreview name="ui-sdk-select-rtl" direction="rtl" component={SelectRtl}>
 
 <div></div>
 

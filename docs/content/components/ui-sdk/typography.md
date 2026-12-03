@@ -125,7 +125,7 @@ We do not ship any typography styles by default. This page is an example of how 
 
 Use HTML direction for the passage and logical alignment where needed. For mixed text, mark an isolated name or number with `<bdi>`. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-typography-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-typography-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

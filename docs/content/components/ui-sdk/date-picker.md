@@ -104,7 +104,7 @@ Keep the popup in the same direction as its trigger. Set the destination contain
 
 Set `dir` on the date picker container and use `align="start"` on the content. Pass Calendar's `locale` prop to localize the names and labels. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-date-picker-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-date-picker-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

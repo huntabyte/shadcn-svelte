@@ -1,47 +1,103 @@
 <script lang="ts">
 	import * as ContextMenu from "$lib/registry/bases/ui-sdk/ui/context-menu/index.js";
+	import { useRtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
+
+	const locale = useRtlPreviewLocale();
+	const text = $derived(
+		{
+			en: {
+				click: "Right-click here",
+				hold: "Touch and hold here",
+				navigation: "Navigation",
+				back: "Back",
+				forward: "Forward",
+				reload: "Reload",
+				tools: "More tools",
+				save: "Save page…",
+				shortcut: "Create a shortcut…",
+				delete: "Delete",
+				bookmarks: "Show bookmarks",
+				profiles: "Profiles",
+				layla: "Layla",
+				samir: "Samir",
+			},
+			ar: {
+				click: "انقر بزر الفأرة الأيمن هنا",
+				hold: "اضغط مطولًا هنا",
+				navigation: "التنقّل",
+				back: "رجوع",
+				forward: "تقدّم",
+				reload: "إعادة تحميل",
+				tools: "المزيد من الأدوات",
+				save: "حفظ الصفحة…",
+				shortcut: "إنشاء اختصار…",
+				delete: "حذف",
+				bookmarks: "إظهار الإشارات المرجعية",
+				profiles: "الملفات الشخصية",
+				layla: "ليلى",
+				samir: "سمير",
+			},
+			he: {
+				click: "לחצו כאן בלחצן הימני",
+				hold: "לחצו כאן לחיצה ממושכת",
+				navigation: "ניווט",
+				back: "חזרה",
+				forward: "קדימה",
+				reload: "טעינה מחדש",
+				tools: "כלים נוספים",
+				save: "שמירת הדף…",
+				shortcut: "יצירת קיצור דרך…",
+				delete: "מחיקה",
+				bookmarks: "הצגת סימניות",
+				profiles: "פרופילים",
+				layla: "ליילה",
+				samir: "סמיר",
+			},
+		}[locale()]
+	);
 
 	let showBookmarks = $state(true);
 	let person = $state("layla");
 </script>
 
-<div dir="rtl" lang="ar" class="w-full max-w-xs">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-xs">
 	<ContextMenu.Root>
 		<ContextMenu.Trigger
 			class="flex aspect-video items-center justify-center rounded-xl border border-dashed text-sm"
 		>
-			<span class="hidden pointer-fine:inline">انقر بزر الفأرة الأيمن هنا</span>
-			<span class="hidden pointer-coarse:inline">اضغط مطولًا هنا</span>
+			<span class="hidden pointer-fine:inline">{text.click}</span>
+			<span class="hidden pointer-coarse:inline">{text.hold}</span>
 		</ContextMenu.Trigger>
 		<ContextMenu.Content>
 			<ContextMenu.Group>
-				<ContextMenu.Label>التنقّل</ContextMenu.Label>
+				<ContextMenu.Label>{text.navigation}</ContextMenu.Label>
 				<ContextMenu.Item value="back"
-					>رجوع <ContextMenu.Shortcut dir="ltr">⌘[</ContextMenu.Shortcut></ContextMenu.Item
+					>{text.back} <ContextMenu.Shortcut dir="ltr">⌘[</ContextMenu.Shortcut></ContextMenu.Item
 				>
 				<ContextMenu.Item value="forward" disabled
-					>تقدّم <ContextMenu.Shortcut dir="ltr">⌘]</ContextMenu.Shortcut></ContextMenu.Item
+					>{text.forward}
+					<ContextMenu.Shortcut dir="ltr">⌘]</ContextMenu.Shortcut></ContextMenu.Item
 				>
 				<ContextMenu.Item value="reload"
-					>إعادة تحميل <ContextMenu.Shortcut dir="ltr">⌘R</ContextMenu.Shortcut></ContextMenu.Item
+					>{text.reload} <ContextMenu.Shortcut dir="ltr">⌘R</ContextMenu.Shortcut></ContextMenu.Item
 				>
 			</ContextMenu.Group>
 			<ContextMenu.Sub>
-				<ContextMenu.SubTrigger>المزيد من الأدوات</ContextMenu.SubTrigger>
+				<ContextMenu.SubTrigger>{text.tools}</ContextMenu.SubTrigger>
 				<ContextMenu.SubContent>
-					<ContextMenu.Item value="save">حفظ الصفحة…</ContextMenu.Item>
-					<ContextMenu.Item value="shortcut">إنشاء اختصار…</ContextMenu.Item>
-					<ContextMenu.Item value="delete" variant="destructive">حذف</ContextMenu.Item>
+					<ContextMenu.Item value="save">{text.save}</ContextMenu.Item>
+					<ContextMenu.Item value="shortcut">{text.shortcut}</ContextMenu.Item>
+					<ContextMenu.Item value="delete" variant="destructive">{text.delete}</ContextMenu.Item>
 				</ContextMenu.SubContent>
 			</ContextMenu.Sub>
 			<ContextMenu.Separator />
 			<ContextMenu.CheckboxItem value="bookmarks" bind:checked={showBookmarks}
-				>إظهار الإشارات المرجعية</ContextMenu.CheckboxItem
+				>{text.bookmarks}</ContextMenu.CheckboxItem
 			>
 			<ContextMenu.RadioGroup bind:value={person}>
-				<ContextMenu.Label>الملفات الشخصية</ContextMenu.Label>
-				<ContextMenu.RadioItem value="layla">ليلى</ContextMenu.RadioItem>
-				<ContextMenu.RadioItem value="samir">سمير</ContextMenu.RadioItem>
+				<ContextMenu.Label>{text.profiles}</ContextMenu.Label>
+				<ContextMenu.RadioItem value="layla">{text.layla}</ContextMenu.RadioItem>
+				<ContextMenu.RadioItem value="samir">{text.samir}</ContextMenu.RadioItem>
 			</ContextMenu.RadioGroup>
 		</ContextMenu.Content>
 	</ContextMenu.Root>

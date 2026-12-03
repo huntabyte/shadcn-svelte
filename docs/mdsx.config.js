@@ -170,7 +170,7 @@ export function rehypeComponentExample() {
 				const titleMatch = node.value.match(titleRegex);
 				const title = titleMatch ? titleMatch[1] : null;
 
-				if (!name) return null;
+				if (!name || /\bhideCode\b/.test(node.value)) return null;
 
 				try {
 					const uiSdkExample = name.match(/^ui-sdk-([a-z0-9-]+)$/);
@@ -187,6 +187,14 @@ export function rehypeComponentExample() {
 					if (!sourceCode || sourceCode === null) return;
 
 					sourceCode = sourceCode
+						.replace(
+							/^\s*import \{ useRtlPreviewLocale \} from "\$lib\/registry\/rtl-preview-locale\.js";\n/m,
+							"\n"
+						)
+						.replace(
+							"const locale = useRtlPreviewLocale();",
+							'const locale = (): "en" | "ar" | "he" => "ar";'
+						)
 						.replaceAll(/\$lib\/registry\/bases\/(bits-ui|ui-sdk)\//g, "$lib/components/")
 						.replaceAll("$lib/registry/", "$lib/components/");
 					// The formsnap, formisch and tanstack form components are docs-only (not in the registry). Show the path users will create them at.

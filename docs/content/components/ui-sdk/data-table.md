@@ -794,7 +794,7 @@ Check out the [Tasks](/examples/tasks) example to learn about creating reusable 
 
 Use the containing element's `dir` for the table and use logical alignment on header and cell content. Test the keyboard order of the filters, headers, and actions. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-data-table-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-data-table-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

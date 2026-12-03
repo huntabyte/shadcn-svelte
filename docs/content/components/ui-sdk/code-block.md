@@ -468,7 +468,7 @@ When placing a code block inside article prose, let [Typeset](/docs/typeset) sty
 
 A reading-direction change on the page does not change the order of characters in a snippet. Set `dir="ltr"` on code content when its syntax should continue to read left to right. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-code-block-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-code-block-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

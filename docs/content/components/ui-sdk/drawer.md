@@ -102,7 +102,7 @@ Use the UI SDK `swipeDirection` and snap point API when moving from a Vaul drawe
 
 Use the surrounding direction for panel content and controls. The edge supplied through `swipeDirection` is physical.
 
-<ComponentPreview name="ui-sdk-drawer-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-drawer-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

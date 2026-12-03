@@ -61,7 +61,7 @@ Place a horizontal separator between rows to visually distinguish them.
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-separator-rtl" component={SeparatorRtl}>
+<ComponentPreview name="ui-sdk-separator-rtl" direction="rtl" component={SeparatorRtl}>
 
 <div></div>
 

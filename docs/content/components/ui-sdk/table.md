@@ -109,7 +109,7 @@ You can also see an example of a data table in the [Tasks](/examples/tasks) demo
 
 Set `dir` on the table container. Use `text-start` for textual columns and `text-end` for numeric columns when they should follow reading direction. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-table-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-table-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

@@ -147,7 +147,7 @@ Use a visible label or another accessible name for each input. Bind `value` to r
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-input-rtl-demo" component={InputRtlExample}>
+<ComponentPreview name="ui-sdk-input-rtl-demo" direction="rtl" component={InputRtlExample}>
 
 <div></div>
 

@@ -76,7 +76,7 @@ component: true
 
 Mirror the final content's layout and direction while loading. Use logical alignment for skeleton rows and text lines. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-skeleton-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-skeleton-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 

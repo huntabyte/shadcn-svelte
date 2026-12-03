@@ -60,7 +60,7 @@ Keep the popup in the same direction as its trigger. Set the destination contain
 
 The `side` prop uses physical edges. This example opens the sheet from the left.
 
-<ComponentPreview name="ui-sdk-sheet-rtl" component={SheetRtl}>
+<ComponentPreview name="ui-sdk-sheet-rtl" direction="rtl" component={SheetRtl}>
 
 <div></div>
 

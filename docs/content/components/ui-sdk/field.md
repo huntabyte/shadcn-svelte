@@ -140,7 +140,7 @@ Use your form's validation results to set control attributes and populate `Field
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-field-rtl-demo" component={FieldRtlExample}>
+<ComponentPreview name="ui-sdk-field-rtl-demo" direction="rtl" component={FieldRtlExample}>
 
 <div></div>
 

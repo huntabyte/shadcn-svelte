@@ -136,7 +136,7 @@ Use a custom `CalendarGrid` to add a week number column. This example uses ISO w
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-calendar-rtl-demo" component={CalendarRtlExample}>
+<ComponentPreview name="ui-sdk-calendar-rtl-demo" direction="rtl" component={CalendarRtlExample}>
 
 <div></div>
 

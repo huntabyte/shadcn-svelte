@@ -69,7 +69,7 @@ Put the fields inside the content and label each field. Keep the fields within t
 
 Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
 
-<ComponentPreview name="ui-sdk-popover-rtl" component={PopoverRtl}>
+<ComponentPreview name="ui-sdk-popover-rtl" direction="rtl" component={PopoverRtl}>
 
 <div></div>
 

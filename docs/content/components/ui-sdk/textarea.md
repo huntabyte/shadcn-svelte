@@ -72,7 +72,7 @@ Place a button beside a textarea to invite a related action, such as sending a m
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-textarea-rtl" component={TextareaRtl}>
+<ComponentPreview name="ui-sdk-textarea-rtl" direction="rtl" component={TextareaRtl}>
 
 <div></div>
 

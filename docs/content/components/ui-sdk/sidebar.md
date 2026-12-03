@@ -141,7 +141,7 @@ Style expanded and collapsed layouts with the root's `data-state` and `data-coll
 
 Set `dir="rtl"` around the layout and choose `side="right"` when the panel should appear on the right.
 
-<ComponentPreview name="ui-sdk-sidebar-rtl" component={Rtl}>
+<ComponentPreview name="ui-sdk-sidebar-rtl" direction="rtl" component={Rtl}>
 
 <div></div>
 

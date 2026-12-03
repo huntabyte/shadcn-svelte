@@ -141,7 +141,7 @@ Use `align` on an addon to position it before or after the editable field on its
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-input-group-rtl-demo" component={InputGroupRtlExample}>
+<ComponentPreview name="ui-sdk-input-group-rtl-demo" direction="rtl" component={InputGroupRtlExample}>
 
 <div></div>
 

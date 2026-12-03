@@ -37,7 +37,7 @@ links:
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-label-rtl-demo" component={LabelRtlExample}>
+<ComponentPreview name="ui-sdk-label-rtl-demo" direction="rtl" component={LabelRtlExample}>
 
 <div></div>
 

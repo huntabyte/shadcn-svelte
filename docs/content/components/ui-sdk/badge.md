@@ -86,7 +86,7 @@ You can customize the colors of a badge by adding custom classes such as `bg-gre
 
 Use logical padding and margin when placing an icon next to badge text. The icon and text follow the containing element's reading order. See [Direction](/docs/components/ui-sdk/direction).
 
-<ComponentPreview name="ui-sdk-badge-rtl" component={RtlExample}>
+<ComponentPreview name="ui-sdk-badge-rtl" direction="rtl" component={RtlExample}>
 
 <div></div>
 
