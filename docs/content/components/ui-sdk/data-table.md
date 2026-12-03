@@ -657,6 +657,7 @@ Adding column visibility is fairly simple using the `@tanstack/svelte-table` vis
           .getAllColumns()
           .filter((col) => col.getCanHide()) as column (column.id)}
           <DropdownMenu.CheckboxItem
+            value={column.id}
             class="capitalize"
             bind:checked={
               () => column.getIsVisible(), (v) => column.toggleVisibility(!!v)
@@ -693,14 +694,10 @@ We'll start by defining the checkbox component in our `data-table-checkbox.svelt
   import type { ComponentProps } from "svelte";
   import { Checkbox } from "$lib/components/ui/checkbox/index.js";
 
-  let {
-    checked = false,
-    onCheckedChange = (v) => (checked = v),
-    ...restProps
-  }: ComponentProps<typeof Checkbox> = $props();
+  let props: ComponentProps<typeof Checkbox> = $props();
 </script>
 
-<Checkbox bind:checked={() => checked, onCheckedChange} {...restProps} />
+<Checkbox {...props} />
 ```
 
 ### Update columns definition
@@ -720,14 +717,14 @@ export const columns = columnHelper.columns([
         indeterminate:
           table.getIsSomePageRowsSelected() &&
           !table.getIsAllPageRowsSelected(),
-        onCheckedChange: (value: boolean) =>
-          table.toggleAllPageRowsSelected(!!value),
+        onCheckedChange: (value) =>
+          table.toggleAllPageRowsSelected(value === true),
         "aria-label": "Select all",
       }),
     cell: ({ row }) =>
       renderComponent(DataTableCheckbox, {
         checked: row.getIsSelected(),
-        onCheckedChange: (value: boolean) => row.toggleSelected(!!value),
+        onCheckedChange: (value) => row.toggleSelected(value === true),
         "aria-label": "Select row",
       }),
     enableSorting: false,

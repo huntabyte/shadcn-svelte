@@ -92,15 +92,18 @@
 			id: "select",
 			header: ({ table }) =>
 				renderComponent(DataTableCheckbox, {
-					checked: table.getIsAllPageRowsSelected(),
-					indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
-					onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(!!value),
+					checked: table.getIsAllPageRowsSelected()
+						? true
+						: table.getIsSomePageRowsSelected()
+							? "indeterminate"
+							: false,
+					onCheckedChange: (value) => table.toggleAllPageRowsSelected(value === true),
 					"aria-label": "Select all",
 				}),
 			cell: ({ row }) =>
 				renderComponent(DataTableCheckbox, {
 					checked: row.getIsSelected(),
-					onCheckedChange: (value: boolean) => row.toggleSelected(!!value),
+					onCheckedChange: (value) => row.toggleSelected(value === true),
 					"aria-label": "Select row",
 				}),
 			enableSorting: false,
@@ -205,7 +208,7 @@
 		/>
 		<DropdownMenu.Root>
 			<DropdownMenu.Trigger>
-				{#snippet child({ props })}
+				{#snippet render({ props })}
 					<Button {...props} variant="outline" class="ms-auto">
 						Columns <ChevronDownIcon />
 					</Button>
@@ -215,6 +218,7 @@
 				<DropdownMenu.Group>
 					{#each table.getAllColumns().filter((col) => col.getCanHide()) as column (column.id)}
 						<DropdownMenu.CheckboxItem
+							value={column.id}
 							class="capitalize"
 							bind:checked={() => column.getIsVisible(), (v) => column.toggleVisibility(!!v)}
 						>
