@@ -19,7 +19,7 @@
 	{sideOffset}
 	{alignOffset}
 	class={cn(
-		"cn-dropdown-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
+		"cn-dropdown-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden data-closed:fill-mode-forwards",
 		className
 	)}
 	{...props}

@@ -18,6 +18,9 @@
 	{sideOffset}
 	{align}
 	{alignOffset}
-	class={cn("cn-hover-card-content origin-(--transform-origin) outline-hidden", className)}
+	class={cn(
+		"cn-hover-card-content origin-(--transform-origin) outline-hidden data-closed:fill-mode-forwards",
+		className
+	)}
 	{...props}
 />

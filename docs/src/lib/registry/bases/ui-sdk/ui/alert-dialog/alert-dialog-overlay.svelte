@@ -6,4 +6,10 @@
 	let { class: className, ...props }: ComponentProps<typeof Primitive> = $props();
 </script>
 
-<Primitive class={cn("cn-alert-dialog-overlay fixed inset-0 isolate z-50", className)} {...props} />
+<Primitive
+	class={cn(
+		"cn-alert-dialog-overlay fixed inset-0 isolate z-50 data-closed:fill-mode-forwards",
+		className
+	)}
+	{...props}
+/>

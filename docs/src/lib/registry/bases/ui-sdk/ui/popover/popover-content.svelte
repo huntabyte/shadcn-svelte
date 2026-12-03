@@ -18,6 +18,9 @@
 	{sideOffset}
 	{align}
 	{alignOffset}
-	class={cn("cn-popover-content w-72 origin-(--transform-origin) outline-hidden", className)}
+	class={cn(
+		"cn-popover-content w-72 origin-(--transform-origin) outline-hidden data-closed:fill-mode-forwards",
+		className
+	)}
 	{...props}
 />

@@ -22,7 +22,7 @@
 	{anchor}
 	data-chips={Boolean(anchor)}
 	class={cn(
-		"cn-combobox-content cn-menu-target cn-menu-translucent group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
+		"cn-combobox-content cn-menu-target cn-menu-translucent group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width) data-closed:fill-mode-forwards",
 		className
 	)}
 	{...props}
