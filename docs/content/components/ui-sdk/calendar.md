@@ -19,6 +19,9 @@ links:
 	import CalendarBookedDatesExample from "$lib/registry/bases/ui-sdk/examples/calendar-booked-dates-demo.svelte";
 	import CalendarCustomDaysExample from "$lib/registry/bases/ui-sdk/examples/calendar-custom-days-demo.svelte";
 	import CalendarRtlExample from "$lib/registry/bases/ui-sdk/examples/calendar-rtl-demo.svelte";
+	import CalendarDatePickerExample from "$lib/registry/bases/ui-sdk/examples/calendar-date-picker-demo.svelte";
+	import CalendarLocalizedExample from "$lib/registry/bases/ui-sdk/examples/calendar-localized-demo.svelte";
+	import CalendarWeekNumbersExample from "$lib/registry/bases/ui-sdk/examples/calendar-week-numbers-demo.svelte";
 </script>
 
 ## Installation
@@ -45,9 +48,21 @@ Calendar uses UI SDK's calendar primitive and exposes date values through `bind:
 
 Place Calendar in a [Popover](/docs/components/ui-sdk/popover) to choose a date from a form field. Use [Range Calendar](/docs/components/ui-sdk/range-calendar) when the field requires a start and end date.
 
+<ComponentPreview name="ui-sdk-calendar-date-picker-demo" component={CalendarDatePickerExample}>
+
+<div></div>
+
+</ComponentPreview>
+
 ## Persian / Hijri / Jalali Calendar
 
 The installed component displays an ISO/Gregorian month grid. The `locale` prop localizes labels and week starts. Applications that need a Persian or Hijri month grid need a calendar implementation with that calendar system.
+
+<ComponentPreview name="ui-sdk-calendar-localized-demo" component={CalendarLocalizedExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## Selected Date (With TimeZone)
 
@@ -111,7 +126,13 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 ## Week Numbers
 
-The stock UI SDK calendar renders seven day columns. A week-number column requires a custom grid renderer.
+Use a custom `CalendarGrid` to add a week number column. This example uses ISO week numbers, with Monday as the first day and the week containing January 4 as week one.
+
+<ComponentPreview name="ui-sdk-calendar-week-numbers-demo" component={CalendarWeekNumbersExample}>
+
+<div></div>
+
+</ComponentPreview>
 
 ## RTL
 
