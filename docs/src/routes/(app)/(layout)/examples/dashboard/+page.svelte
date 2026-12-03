@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
 	import Metadata from "$lib/components/metadata.svelte";
 	import AppSidebar from "./components/app-sidebar.svelte";
 	import ChartAreaInteractive from "./components/chart-area-interactive.svelte";

@@ -74,13 +74,13 @@ function componentPreviews() {
 				const query = style ? `?flattened=${style}` : "";
 				let importStatement;
 				if (name.startsWith("chart") && !name.includes("demo")) {
-					importStatement = `import ${identifier} from "$lib/registry/blocks/${name}.svelte${query}";`;
+					importStatement = `import ${identifier} from "$lib/registry/bases/bits-ui/blocks/${name}.svelte${query}";`;
 				} else if (name.includes("sidebar") || name.includes("Sidebar")) {
 					continue;
 				} else if (/^calendar-\d+$/.test(name)) {
-					importStatement = `import ${identifier} from "$lib/registry/blocks/${name}.svelte${query}";`;
+					importStatement = `import ${identifier} from "$lib/registry/bases/bits-ui/blocks/${name}.svelte${query}";`;
 				} else {
-					importStatement = `import ${identifier} from "$lib/registry/examples/${name}.svelte${query}";`;
+					importStatement = `import ${identifier} from "$lib/registry/bases/bits-ui/examples/${name}.svelte${query}";`;
 				}
 
 				ms.appendLeft(importIndex, importStatement);

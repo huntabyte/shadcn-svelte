@@ -6,7 +6,7 @@
 	import MousePointer2Icon from "@lucide/svelte/icons/mouse-pointer-2";
 	import PieChartIcon from "@lucide/svelte/icons/pie-chart";
 	import RadarIcon from "@lucide/svelte/icons/radar";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
 	import { cn } from "$lib/utils.js";
 	import ChartCodeViewer from "./chart-code-viewer.svelte";
 	import ChartCopyButton from "./chart-copy-button.svelte";

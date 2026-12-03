@@ -23,7 +23,7 @@ export const ogDirPath = path.join(__dirname, "src/routes/og");
 
 /**
  * Serve docs examples and blocks with *flattened* UI components, with the `cn-*` classes already
- * replaced by the docs style's utilities, instead of the raw `src/lib/registry/ui` source.
+ * replaced by the docs style's utilities, instead of the raw `src/lib/registry/bases/bits-ui/ui` source.
  *
  * The raw components lean on the stylesheet (loaded in the `base` layer, e.g. `cn-*` classes) to finish their
  * styling. A stylesheet rule can never beat a tailwind utility that the component sets itself (e.g.
@@ -50,15 +50,15 @@ function flattenedRegistry(): Plugin {
 	// Keep in sync with the style loaded by `app.css` and set on `<body>` in `app.html`.
 	const DEFAULT_STYLE = "nova";
 	const QUERY = "flattened";
-	const rawUiDir = path.join(__dirname, "src/lib/registry/ui");
+	const rawUiDir = path.join(__dirname, "src/lib/registry/bases/bits-ui/ui");
 	const stylesDir = path.join(__dirname, "src/lib/registry/styles");
 	const flattenedImporters = [
-		path.join(__dirname, "src/lib/registry/examples"),
-		path.join(__dirname, "src/lib/registry/blocks"),
+		path.join(__dirname, "src/lib/registry/bases/bits-ui/examples"),
+		path.join(__dirname, "src/lib/registry/bases/bits-ui/blocks"),
 		path.join(__dirname, "src/lib/components/forms"),
 		path.join(__dirname, "content"),
 	];
-	const rawImporters = [path.join(__dirname, "src/lib/registry/examples/create")];
+	const rawImporters = [path.join(__dirname, "src/lib/registry/bases/bits-ui/examples/create")];
 	const TEXT_EXTENSIONS = new Set([".svelte", ".ts", ".js"]);
 
 	const within = (file: string, dirs: string[]) =>
