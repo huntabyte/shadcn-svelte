@@ -33,6 +33,10 @@ Popover.Root
     └── Calendar
 ```
 
+## Usage
+
+Compose a calendar with a trigger and a popover. Use a date field when a form needs a directly editable value.
+
 ## Basic
 
 Bind the selected date as an ISO date string and use it as the trigger label. When the selection changes, close the popover so focus returns to the trigger. The example formats the stored date for display with `Intl.DateTimeFormat`.

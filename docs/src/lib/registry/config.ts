@@ -18,6 +18,7 @@ export { fonts };
 export { iconLibraries, type IconLibrary, type IconLibraryName };
 
 export type StyleName = Style["name"];
+export const UI_SDK_DOCS_STYLE = "nova" satisfies StyleName;
 export type ThemeName = Theme["name"];
 export type BaseColorName = BaseTheme["name"];
 

@@ -1,4 +1,5 @@
 import { components } from "$content/index.js";
+import { UI_SDK_DOCS_STYLE } from "$lib/registry/config.js";
 
 export const COMPONENTS_PATH = "/docs/components";
 export const UI_SDK_DOCS_PATH = `${COMPONENTS_PATH}/ui-sdk`;
@@ -36,5 +37,5 @@ export function getComponentBaseHref(pathname: string, base: ComponentBase) {
 }
 
 export function getUiSdkRegistryUrl(name: string) {
-	return `https://shadcn-svelte.com/registry/bases/ui-sdk/styles/nova/${name}.json`;
+	return `https://shadcn-svelte.com/registry/bases/ui-sdk/styles/${UI_SDK_DOCS_STYLE}/${name}.json`;
 }

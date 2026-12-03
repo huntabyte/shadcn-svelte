@@ -6,6 +6,7 @@ import { highlightCode } from "$lib/highlight-code.js";
 import {
 	DEFAULT_CONFIG,
 	MENU_COLORS,
+	UI_SDK_DOCS_STYLE,
 	getIconLibrary,
 	getStyle,
 	type IconLibraryName,
@@ -134,7 +135,9 @@ export const GET: RequestHandler = async ({ params, url }) => {
 	const { block } = params;
 	const item = await loadItem(block, {
 		designSystem: {
-			style: getStyle((style ?? "") as StyleName)?.name ?? DEFAULT_CONFIG.style,
+			style:
+				getStyle((style ?? "") as StyleName)?.name ??
+				(block.startsWith("ui-sdk-") ? UI_SDK_DOCS_STYLE : DEFAULT_CONFIG.style),
 			iconLibrary:
 				getIconLibrary((iconLibrary ?? "") as IconLibraryName)?.name ?? DEFAULT_CONFIG.iconLibrary,
 			menuColor: menuColorValues.includes((menuColor ?? "") as MenuColorValue)

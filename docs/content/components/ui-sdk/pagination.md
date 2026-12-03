@@ -54,7 +54,7 @@ Use `Pagination.Previous` and `Pagination.Next` without children for compact nav
 
 </ComponentPreview>
 
-## Routing
+## SvelteKit Routing
 
 Render `Pagination.Link` with its destination `href` and drive `Pagination.Root`’s `page` from the current route. In SvelteKit, the anchor works with the normal client-side link navigation and remains usable without JavaScript.
 
