@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Switch } from "$lib/registry/ui/switch/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Switch } from "$lib/registry/bases/bits-ui/ui/switch/index.js";
 </script>
 
 <Card.Root>

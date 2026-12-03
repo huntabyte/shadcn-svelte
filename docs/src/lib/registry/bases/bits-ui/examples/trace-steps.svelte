@@ -2,9 +2,9 @@
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import FileTextIcon from "@lucide/svelte/icons/file-text";
 	import SearchIcon from "@lucide/svelte/icons/search";
-	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import * as CodeBlock from "$lib/registry/bases/bits-ui/ui/code-block/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
+	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
 </script>
 
 <div class="w-full max-w-sm">

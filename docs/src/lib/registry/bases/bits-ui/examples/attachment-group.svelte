@@ -3,7 +3,7 @@
 	import FileTextIcon from "@lucide/svelte/icons/file-text";
 	import TableIcon from "@lucide/svelte/icons/table";
 	import XIcon from "@lucide/svelte/icons/x";
-	import * as Attachment from "$lib/registry/ui/attachment/index.js";
+	import * as Attachment from "$lib/registry/bases/bits-ui/ui/attachment/index.js";
 	import type { Component } from "svelte";
 
 	type Item = {

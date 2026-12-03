@@ -4,9 +4,9 @@
 	import LinkIcon from "@lucide/svelte/icons/link";
 	import StarOffIcon from "@lucide/svelte/icons/star-off";
 	import Trash2Icon from "@lucide/svelte/icons/trash-2";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import { useSidebar } from "$lib/registry/ui/sidebar/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
+	import { useSidebar } from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
 
 	let { favorites }: { favorites: { name: string; url: string; emoji: string }[] } = $props();
 

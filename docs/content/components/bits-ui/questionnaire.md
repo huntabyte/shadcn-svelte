@@ -3,7 +3,7 @@ title: Questionnaire
 description: A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/questionnaire
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/questionnaire
 ---
 
 <script>

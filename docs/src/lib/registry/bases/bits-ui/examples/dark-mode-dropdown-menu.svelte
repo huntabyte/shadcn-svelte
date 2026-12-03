@@ -2,8 +2,8 @@
 	import MoonIcon from "@lucide/svelte/icons/moon";
 	import SunIcon from "@lucide/svelte/icons/sun";
 	import { resetMode, setMode } from "mode-watcher";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import { buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 </script>
 
 <DropdownMenu.Root>

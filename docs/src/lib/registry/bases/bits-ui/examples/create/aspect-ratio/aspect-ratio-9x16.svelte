@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { AspectRatio } from "$lib/registry/ui/aspect-ratio/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import { AspectRatio } from "$lib/registry/bases/bits-ui/ui/aspect-ratio/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="9:16" class="items-center justify-center">

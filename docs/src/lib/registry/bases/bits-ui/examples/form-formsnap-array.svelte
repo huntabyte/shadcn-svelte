@@ -19,10 +19,10 @@
 	import { defaults, superForm } from "sveltekit-superforms";
 	import { zod4 } from "sveltekit-superforms/adapters";
 	import * as Form from "$lib/components/forms/formsnap/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	const form = superForm(defaults({ emails: [{ address: "" }] }, zod4(formSchema)), {
 		validators: zod4(formSchema),

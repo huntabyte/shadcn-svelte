@@ -3,7 +3,7 @@ title: Context Menu
 description: Displays a menu of actions triggered by a right click.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/context-menu
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/context-menu
   doc: https://bits-ui.com/docs/components/context-menu
   api: https://bits-ui.com/docs/components/context-menu#api-reference
 ---

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Item from "$lib/registry/ui/item/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Item from "$lib/registry/bases/bits-ui/ui/item/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="ItemHeader + ItemFooter">

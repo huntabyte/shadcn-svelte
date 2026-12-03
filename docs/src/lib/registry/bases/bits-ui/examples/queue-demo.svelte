@@ -5,11 +5,11 @@
 	import ListChecksIcon from "@lucide/svelte/icons/list-checks";
 	import ListTodoIcon from "@lucide/svelte/icons/list-todo";
 	import { Chat } from "@ai-sdk/svelte";
-	import * as Bubble from "$lib/registry/ui/bubble/index.js";
-	import * as Message from "$lib/registry/ui/message/index.js";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
+	import * as Bubble from "$lib/registry/bases/bits-ui/ui/bubble/index.js";
+	import * as Message from "$lib/registry/bases/bits-ui/ui/message/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 
 	type ChatMessage = UIMessage<

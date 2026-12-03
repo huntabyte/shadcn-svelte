@@ -3,7 +3,7 @@ title: Code Block
 description: Displays code, terminal output and diffs with an optional header, line numbers and a copy button.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/ui/code-block
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/code-block
 ---
 
 <script>

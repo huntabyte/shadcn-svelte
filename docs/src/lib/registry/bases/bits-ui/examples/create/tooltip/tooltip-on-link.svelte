@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="On Link">

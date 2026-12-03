@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Questionnaire from "$lib/registry/ui/questionnaire/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Questionnaire from "$lib/registry/bases/bits-ui/ui/questionnaire/index.js";
 	import QuestionnaireNavigation from "./questionnaire-navigation.svelte";
 	import { questionnaireItems, handleSubmit } from "./questionnaire-data.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 
 	const uid = $props.id();
 	const directionTitleId = `${uid}-direction`;

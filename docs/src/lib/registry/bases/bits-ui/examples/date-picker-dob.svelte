@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { getLocalTimeZone, type DateValue } from "@internationalized/date";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Calendar } from "$lib/registry/ui/calendar/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Calendar } from "$lib/registry/bases/bits-ui/ui/calendar/index.js";
 
 	let open = $state(false);
 	let value = $state<DateValue | undefined>();

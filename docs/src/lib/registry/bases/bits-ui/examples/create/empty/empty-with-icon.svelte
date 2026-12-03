@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as Empty from "$lib/registry/ui/empty/index.js";
+	import * as Empty from "$lib/registry/bases/bits-ui/ui/empty/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="With Icon">

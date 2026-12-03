@@ -4,9 +4,9 @@
 	import FileTextIcon from "@lucide/svelte/icons/file-text";
 	import PlusIcon from "@lucide/svelte/icons/plus";
 	import XIcon from "@lucide/svelte/icons/x";
-	import * as Attachment from "$lib/registry/ui/attachment/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
+	import * as Attachment from "$lib/registry/bases/bits-ui/ui/attachment/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
 
 	type AttachmentFile = {
 		id: string;

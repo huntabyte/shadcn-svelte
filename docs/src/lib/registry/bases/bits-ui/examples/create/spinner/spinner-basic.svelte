@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Spinner } from "$lib/registry/ui/spinner/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import { Spinner } from "$lib/registry/bases/bits-ui/ui/spinner/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Basic">

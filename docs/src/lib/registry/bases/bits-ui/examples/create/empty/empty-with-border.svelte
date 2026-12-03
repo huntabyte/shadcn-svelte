@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Empty from "$lib/registry/ui/empty/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import * as Kbd from "$lib/registry/ui/kbd/index.js";
+	import * as Empty from "$lib/registry/bases/bits-ui/ui/empty/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import * as Kbd from "$lib/registry/bases/bits-ui/ui/kbd/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="With Border">

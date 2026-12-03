@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from "svelte";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { Button, type ButtonProps } from "$lib/registry/ui/button/index.js";
+	import { Button, type ButtonProps } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 
 	let {

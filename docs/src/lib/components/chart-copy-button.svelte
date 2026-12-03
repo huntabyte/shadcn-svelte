@@ -1,9 +1,9 @@
 <script lang="ts">
 	import CheckIcon from "@tabler/icons-svelte/icons/check";
 	import CopyIcon from "@tabler/icons-svelte/icons/copy";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

@@ -22,8 +22,8 @@
 	import UserIcon from "@lucide/svelte/icons/user";
 	import ZoomInIcon from "@lucide/svelte/icons/zoom-in";
 	import ZoomOutIcon from "@lucide/svelte/icons/zoom-out";
-	import * as Command from "$lib/registry/ui/command/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Command from "$lib/registry/bases/bits-ui/ui/command/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	let open = $state(false);
 </script>

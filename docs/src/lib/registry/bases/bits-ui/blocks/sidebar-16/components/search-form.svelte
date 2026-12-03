@@ -1,7 +1,7 @@
 <script lang="ts">
 	import SearchIcon from "@lucide/svelte/icons/search";
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 	import type { WithElementRef } from "$lib/utils.js";
 	import type { HTMLFormAttributes } from "svelte/elements";
 

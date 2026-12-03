@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Sheet from "$lib/registry/ui/sheet/index.js";
+	import * as Sheet from "$lib/registry/bases/bits-ui/ui/sheet/index.js";
 	import { cn, type WithElementRef } from "$lib/utils.js";
 	import { SIDEBAR_WIDTH_MOBILE } from "./constants.js";
 	import { useSidebar } from "./context.svelte.js";

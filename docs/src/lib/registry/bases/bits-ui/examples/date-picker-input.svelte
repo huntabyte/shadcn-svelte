@@ -2,10 +2,10 @@
 	import CalendarIcon from "@lucide/svelte/icons/calendar";
 	import { CalendarDate, getLocalTimeZone, type DateValue } from "@internationalized/date";
 	import { untrack } from "svelte";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { Calendar } from "$lib/registry/ui/calendar/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { Calendar } from "$lib/registry/bases/bits-ui/ui/calendar/index.js";
 
 	function formatDate(date: DateValue | undefined) {
 		if (!date) return "";

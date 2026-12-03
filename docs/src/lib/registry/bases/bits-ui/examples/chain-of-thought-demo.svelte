@@ -5,13 +5,13 @@
 	import GlobeIcon from "@lucide/svelte/icons/globe";
 	import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
 	import { Chat } from "@ai-sdk/svelte";
-	import * as Bubble from "$lib/registry/ui/bubble/index.js";
-	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
-	import * as Message from "$lib/registry/ui/message/index.js";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
+	import * as Bubble from "$lib/registry/bases/bits-ui/ui/bubble/index.js";
+	import * as CodeBlock from "$lib/registry/bases/bits-ui/ui/code-block/index.js";
+	import * as Message from "$lib/registry/bases/bits-ui/ui/message/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 	import type { Snippet } from "svelte";
 

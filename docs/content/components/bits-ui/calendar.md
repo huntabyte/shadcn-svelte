@@ -3,7 +3,7 @@ title: Calendar
 description: A calendar component that allows users to select a date or a range of dates.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/calendar
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/calendar
   doc: https://bits-ui.com/docs/components/calendar
   api: https://bits-ui.com/docs/components/calendar#api-reference
 ---

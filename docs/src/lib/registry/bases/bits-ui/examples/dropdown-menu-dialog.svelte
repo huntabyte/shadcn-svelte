@@ -1,12 +1,12 @@
 <script lang="ts">
 	import MoreHorizontal from "@lucide/svelte/icons/more-horizontal";
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
-	import { Textarea } from "$lib/registry/ui/textarea/index.js";
+	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import { Button, buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
+	import { Textarea } from "$lib/registry/bases/bits-ui/ui/textarea/index.js";
 
 	let showNewDialog = $state(false);
 	let showShareDialog = $state(false);

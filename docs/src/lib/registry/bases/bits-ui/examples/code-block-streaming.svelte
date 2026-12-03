@@ -1,9 +1,9 @@
 <script lang="ts">
 	import RotateCcwIcon from "@lucide/svelte/icons/rotate-ccw";
 	import { onDestroy } from "svelte";
-	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
-	import { useHighlightedCode } from "$lib/registry/hooks/use-highlighted-code.svelte.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as CodeBlock from "$lib/registry/bases/bits-ui/ui/code-block/index.js";
+	import { useHighlightedCode } from "$lib/registry/bases/bits-ui/hooks/use-highlighted-code.svelte.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	const blocks: {
 		title?: string;

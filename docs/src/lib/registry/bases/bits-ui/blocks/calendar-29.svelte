@@ -3,11 +3,11 @@
 	import { CalendarDate, getLocalTimeZone, type DateValue } from "@internationalized/date";
 	import { parseDate } from "chrono-node";
 	import { untrack } from "svelte";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Calendar } from "$lib/registry/ui/calendar/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Calendar } from "$lib/registry/bases/bits-ui/ui/calendar/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 
 	function formatDate(date: DateValue | undefined) {
 		if (!date) return "";

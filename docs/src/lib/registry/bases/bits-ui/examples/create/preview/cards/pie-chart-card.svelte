@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { PieChart, Text } from "layerchart";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
-	import { Progress } from "$lib/registry/ui/progress/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Chart from "$lib/registry/bases/bits-ui/ui/chart/index.js";
+	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
+	import { Progress } from "$lib/registry/bases/bits-ui/ui/progress/index.js";
 
 	const pieChartData = [
 		{ browser: "Chrome", visitors: 275, color: "var(--color-Chrome)" },

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import * as RadioGroup from "$lib/registry/ui/radio-group/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import * as RadioGroup from "$lib/registry/bases/bits-ui/ui/radio-group/index.js";
 </script>
 
 <RadioGroup.Root value="comfortable" class="w-fit">

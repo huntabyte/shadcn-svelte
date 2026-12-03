@@ -4,7 +4,7 @@
 		buttonVariants,
 		type ButtonSize,
 		type ButtonVariant,
-	} from "$lib/registry/ui/button/index.js";
+	} from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 
 	let {

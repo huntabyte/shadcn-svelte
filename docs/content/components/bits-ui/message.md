@@ -3,7 +3,7 @@ title: Message
 description: Displays a message in a conversation, with optional avatar, header, footer, and alignment.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/message
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/message
 ---
 
 <script>

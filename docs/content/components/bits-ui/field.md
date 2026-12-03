@@ -3,7 +3,7 @@ title: Field
 description: Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/field
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/field
 ---
 
 <script>

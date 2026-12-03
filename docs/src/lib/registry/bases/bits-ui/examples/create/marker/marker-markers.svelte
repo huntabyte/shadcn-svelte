@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { toast } from "svelte-sonner";
-	import * as Marker from "$lib/registry/ui/marker/index.js";
+	import * as Marker from "$lib/registry/bases/bits-ui/ui/marker/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { Spinner } from "$lib/registry/ui/spinner/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import { Spinner } from "$lib/registry/bases/bits-ui/ui/spinner/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Markers" class="gap-8">

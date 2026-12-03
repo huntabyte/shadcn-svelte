@@ -3,8 +3,8 @@
 	import { scaleBand } from "d3-scale";
 	import { curveLinearClosed } from "d3-shape";
 	import { LineChart } from "layerchart";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Chart from "$lib/registry/bases/bits-ui/ui/chart/index.js";
 
 	const chartData = [
 		{ month: "January", desktop: 186, mobile: 80 },

@@ -5,7 +5,7 @@
 	import SettingsIcon from "@lucide/svelte/icons/settings";
 	import SmileIcon from "@lucide/svelte/icons/smile";
 	import UserIcon from "@lucide/svelte/icons/user";
-	import * as Command from "$lib/registry/ui/command/index.js";
+	import * as Command from "$lib/registry/bases/bits-ui/ui/command/index.js";
 </script>
 
 <Command.Root class="max-w-sm rounded-lg border">

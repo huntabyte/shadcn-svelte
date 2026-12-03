@@ -12,9 +12,9 @@ export async function load({ params }) {
 	let comp: { default: Component } | undefined;
 
 	if (params.view.startsWith("demo-") || params.view.startsWith("calendar-")) {
-		comp = await import(`../../../../lib/registry/blocks/${params.view}.svelte`);
+		comp = await import(`../../../../lib/registry/bases/bits-ui/blocks/${params.view}.svelte`);
 	} else {
-		comp = await import(`../../../../lib/registry/blocks/${params.view}/+page.svelte`);
+		comp = await import(`../../../../lib/registry/bases/bits-ui/blocks/${params.view}/+page.svelte`);
 	}
 
 	if (!comp) error(404, "Block not found");

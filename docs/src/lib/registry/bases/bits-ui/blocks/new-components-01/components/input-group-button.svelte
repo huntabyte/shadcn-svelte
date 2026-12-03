@@ -1,9 +1,9 @@
 <script lang="ts">
 	import InfoIcon from "@lucide/svelte/icons/info";
 	import StarIcon from "@lucide/svelte/icons/star";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 
 	let isFavorite = $state(false);
 </script>

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import { Skeleton } from "$lib/registry/ui/skeleton/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import { Skeleton } from "$lib/registry/bases/bits-ui/ui/skeleton/index.js";
 </script>
 
 <Card.Root>

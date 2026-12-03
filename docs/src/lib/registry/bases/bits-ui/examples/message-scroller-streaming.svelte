@@ -8,15 +8,15 @@
 	import RotateCwIcon from "@lucide/svelte/icons/rotate-cw";
 	import TelescopeIcon from "@lucide/svelte/icons/telescope";
 	import { Chat } from "@ai-sdk/svelte";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as Empty from "$lib/registry/ui/empty/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import * as MessageScroller from "$lib/registry/ui/message-scroller/index.js";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as Empty from "$lib/registry/bases/bits-ui/ui/empty/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import * as MessageScroller from "$lib/registry/bases/bits-ui/ui/message-scroller/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
 	import MessageAnimated from "$lib/components/message-animated.svelte";
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	const script = createChat()
 		.user(

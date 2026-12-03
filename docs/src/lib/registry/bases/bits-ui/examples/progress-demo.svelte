@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { Progress } from "$lib/registry/ui/progress/index.js";
+	import { Progress } from "$lib/registry/bases/bits-ui/ui/progress/index.js";
 
 	let value = $state(13);
 

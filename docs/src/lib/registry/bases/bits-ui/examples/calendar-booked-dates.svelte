@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { CalendarDate, getLocalTimeZone, today, type DateValue } from "@internationalized/date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import { Calendar } from "$lib/registry/ui/calendar/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import { Calendar } from "$lib/registry/bases/bits-ui/ui/calendar/index.js";
 
 	const year = today(getLocalTimeZone()).year;
 

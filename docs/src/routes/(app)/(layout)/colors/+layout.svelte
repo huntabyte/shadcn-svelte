@@ -6,7 +6,7 @@
 	import PageHeaderDescription from "$lib/components/page-header/page-header-description.svelte";
 	import PageHeaderHeading from "$lib/components/page-header/page-header-heading.svelte";
 	import PageHeader from "$lib/components/page-header/page-header.svelte";
-	import Button from "$lib/registry/ui/button/button.svelte";
+	import Button from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
 
 	const title = "Tailwind Colors in Every Format";
 	const description =

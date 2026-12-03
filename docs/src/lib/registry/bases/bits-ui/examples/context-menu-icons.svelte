@@ -3,7 +3,7 @@
 	import CopyIcon from "@lucide/svelte/icons/copy";
 	import ScissorsIcon from "@lucide/svelte/icons/scissors";
 	import TrashIcon from "@lucide/svelte/icons/trash";
-	import * as ContextMenu from "$lib/registry/ui/context-menu/index.js";
+	import * as ContextMenu from "$lib/registry/bases/bits-ui/ui/context-menu/index.js";
 </script>
 
 <ContextMenu.Root>

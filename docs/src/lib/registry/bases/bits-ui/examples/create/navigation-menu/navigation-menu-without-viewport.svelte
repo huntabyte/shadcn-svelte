@@ -1,8 +1,8 @@
 <script lang="ts">
 	import CircleAlertIcon from "@lucide/svelte/icons/circle-alert";
-	import * as NavigationMenu from "$lib/registry/ui/navigation-menu/index.js";
-	import { navigationMenuTriggerStyle } from "$lib/registry/ui/navigation-menu/navigation-menu-trigger.svelte";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as NavigationMenu from "$lib/registry/bases/bits-ui/ui/navigation-menu/index.js";
+	import { navigationMenuTriggerStyle } from "$lib/registry/bases/bits-ui/ui/navigation-menu/navigation-menu-trigger.svelte";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Without Viewport">

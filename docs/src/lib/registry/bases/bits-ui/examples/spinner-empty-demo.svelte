@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Empty from "$lib/registry/ui/empty/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Spinner } from "$lib/registry/ui/spinner/index.js";
+	import * as Empty from "$lib/registry/bases/bits-ui/ui/empty/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Spinner } from "$lib/registry/bases/bits-ui/ui/spinner/index.js";
 </script>
 
 <Empty.Root class="w-full">

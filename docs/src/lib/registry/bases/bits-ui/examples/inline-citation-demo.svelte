@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as HoverCard from "$lib/registry/ui/hover-card/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as HoverCard from "$lib/registry/bases/bits-ui/ui/hover-card/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	type Source = {
 		url: string;

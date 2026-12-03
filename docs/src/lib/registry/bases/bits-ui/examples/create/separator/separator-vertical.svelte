@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Separator } from "$lib/registry/ui/separator/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Vertical">

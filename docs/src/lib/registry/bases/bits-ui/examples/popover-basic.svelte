@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 </script>
 
 <Popover.Root>

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
 	import { getLocalTimeZone, today, type CalendarDate } from "@internationalized/date";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import Calendar from "$lib/registry/bases/bits-ui/ui/calendar/calendar.svelte";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 
 	const id = $props.id();
 

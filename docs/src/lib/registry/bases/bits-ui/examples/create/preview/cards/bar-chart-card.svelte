@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
-	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Chart from "$lib/registry/bases/bits-ui/ui/chart/index.js";
+	import * as ToggleGroup from "$lib/registry/bases/bits-ui/ui/toggle-group/index.js";
 
 	const barChartData = [
 		{ month: "January", desktop: 186, mobile: 80 },

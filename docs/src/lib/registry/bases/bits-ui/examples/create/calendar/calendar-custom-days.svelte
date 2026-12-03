@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import CalendarDayButton from "$lib/registry/ui/range-calendar/range-calendar-day.svelte";
-	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import CalendarDayButton from "$lib/registry/bases/bits-ui/ui/range-calendar/range-calendar-day.svelte";
+	import { RangeCalendar } from "$lib/registry/bases/bits-ui/ui/range-calendar/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 	import type { DateRange } from "bits-ui";
 
 	const currentDate = new CalendarDate(2022, 1, 20);

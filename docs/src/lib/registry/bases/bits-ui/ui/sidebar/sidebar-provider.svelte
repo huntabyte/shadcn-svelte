@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
 	import { cn, type WithElementRef } from "$lib/utils.js";
 	import {
 		SIDEBAR_COOKIE_MAX_AGE,

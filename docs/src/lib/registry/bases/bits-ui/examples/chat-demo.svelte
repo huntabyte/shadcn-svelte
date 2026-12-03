@@ -11,19 +11,19 @@
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
 	import { Chat } from "@ai-sdk/svelte";
 	import { prefersReducedMotion } from "svelte/motion";
-	import * as Bubble from "$lib/registry/ui/bubble/index.js";
-	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as Empty from "$lib/registry/ui/empty/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import * as MessageScroller from "$lib/registry/ui/message-scroller/index.js";
-	import * as Message from "$lib/registry/ui/message/index.js";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
+	import * as Bubble from "$lib/registry/bases/bits-ui/ui/bubble/index.js";
+	import * as CodeBlock from "$lib/registry/bases/bits-ui/ui/code-block/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as Empty from "$lib/registry/bases/bits-ui/ui/empty/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import * as MessageScroller from "$lib/registry/bases/bits-ui/ui/message-scroller/index.js";
+	import * as Message from "$lib/registry/bases/bits-ui/ui/message/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
 	import Markdown from "$lib/components/markdown/markdown.svelte";
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 	import { MESSAGE_ANIMATIONS, type MessageAnimationPreset } from "$lib/message-animations.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import type { UIDataTypes, UIMessage } from "ai";
 
 	type ChatMessage = UIMessage<

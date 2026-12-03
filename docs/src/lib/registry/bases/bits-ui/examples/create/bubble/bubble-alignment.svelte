@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Bubble from "$lib/registry/ui/bubble/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Bubble from "$lib/registry/bases/bits-ui/ui/bubble/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Alignment">

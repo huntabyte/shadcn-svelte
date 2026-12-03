@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
-	import * as Menubar from "$lib/registry/ui/menubar/index.js";
+	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
+	import * as Menubar from "$lib/registry/bases/bits-ui/ui/menubar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="In Dialog">

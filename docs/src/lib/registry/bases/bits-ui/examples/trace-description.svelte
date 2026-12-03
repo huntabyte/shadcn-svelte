@@ -2,7 +2,7 @@
 	import FilePenIcon from "@lucide/svelte/icons/file-pen";
 	import SearchIcon from "@lucide/svelte/icons/search";
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
 </script>
 
 <Trace.Root class="max-w-sm">

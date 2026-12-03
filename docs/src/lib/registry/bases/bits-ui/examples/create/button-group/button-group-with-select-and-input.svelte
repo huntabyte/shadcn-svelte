@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import { ButtonGroup } from "$lib/registry/ui/button-group/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
+	import { ButtonGroup } from "$lib/registry/bases/bits-ui/ui/button-group/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 
 	const durationItems = [
 		{ label: "Hours", value: "hours" },

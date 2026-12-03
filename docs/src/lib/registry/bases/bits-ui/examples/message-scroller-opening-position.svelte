@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as MessageScroller from "$lib/registry/ui/message-scroller/index.js";
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as MessageScroller from "$lib/registry/bases/bits-ui/ui/message-scroller/index.js";
+	import * as Tabs from "$lib/registry/bases/bits-ui/ui/tabs/index.js";
 	import OpeningPositionScroller from "$lib/components/message-scroller/opening-position-scroller.svelte";
 
 	const positions = [

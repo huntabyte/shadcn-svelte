@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Calendar } from "$lib/registry/ui/calendar/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Calendar } from "$lib/registry/bases/bits-ui/ui/calendar/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 
 	const currentDate = today(getLocalTimeZone());
 	let date = $state<CalendarDate | undefined>(new CalendarDate(currentDate.year, 1, 12));

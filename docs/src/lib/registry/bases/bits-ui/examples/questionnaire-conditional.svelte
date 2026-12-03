@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { toast } from "svelte-sonner";
-	import * as Questionnaire from "$lib/registry/ui/questionnaire/index.js";
+	import * as Questionnaire from "$lib/registry/bases/bits-ui/ui/questionnaire/index.js";
 
 	let runtime = $state("local");
 	const items = $derived([

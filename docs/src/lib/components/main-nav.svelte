@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import Button from "$lib/registry/ui/button/button.svelte";
+	import Button from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
 	import type { NavItem } from "$lib/navigation.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";

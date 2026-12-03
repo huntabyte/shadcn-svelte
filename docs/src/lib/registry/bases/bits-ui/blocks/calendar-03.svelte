@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { CalendarDate, type DateValue } from "@internationalized/date";
-	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
+	import Calendar from "$lib/registry/bases/bits-ui/ui/calendar/calendar.svelte";
 
 	let value = $state<CalendarDate[]>([
 		new CalendarDate(2025, 6, 12),

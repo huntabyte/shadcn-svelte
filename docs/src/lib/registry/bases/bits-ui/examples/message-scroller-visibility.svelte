@@ -1,8 +1,8 @@
 <script lang="ts">
-	import * as Bubble from "$lib/registry/ui/bubble/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as MessageScroller from "$lib/registry/ui/message-scroller/index.js";
-	import * as Message from "$lib/registry/ui/message/index.js";
+	import * as Bubble from "$lib/registry/bases/bits-ui/ui/bubble/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as MessageScroller from "$lib/registry/bases/bits-ui/ui/message-scroller/index.js";
+	import * as Message from "$lib/registry/bases/bits-ui/ui/message/index.js";
 	import VisibilityOutline from "$lib/components/message-scroller/visibility-outline.svelte";
 	import { createChat, getMessageText } from "$lib/ai-sdk.js";
 

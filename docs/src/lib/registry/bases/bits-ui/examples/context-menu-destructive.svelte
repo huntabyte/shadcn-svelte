@@ -2,7 +2,7 @@
 	import PencilIcon from "@lucide/svelte/icons/pencil";
 	import ShareIcon from "@lucide/svelte/icons/share";
 	import TrashIcon from "@lucide/svelte/icons/trash";
-	import * as ContextMenu from "$lib/registry/ui/context-menu/index.js";
+	import * as ContextMenu from "$lib/registry/bases/bits-ui/ui/context-menu/index.js";
 </script>
 
 <ContextMenu.Root>

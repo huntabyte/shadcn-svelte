@@ -1,6 +1,6 @@
 <script lang="ts">
 	import SearchIcon from "@lucide/svelte/icons/search";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
 </script>
 
 <InputGroup.Root class="max-w-xs">

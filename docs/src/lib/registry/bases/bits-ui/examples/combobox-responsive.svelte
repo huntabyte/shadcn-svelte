@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { browser } from "$app/environment";
 	import { onMount } from "svelte";
-	import * as Command from "$lib/registry/ui/command/index.js";
-	import * as Drawer from "$lib/registry/ui/drawer/index.js";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Command from "$lib/registry/bases/bits-ui/ui/command/index.js";
+	import * as Drawer from "$lib/registry/bases/bits-ui/ui/drawer/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	type Status = {
 		value: string;

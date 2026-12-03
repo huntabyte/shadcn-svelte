@@ -1,6 +1,6 @@
 <script lang="ts">
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
-	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
+	import * as CodeBlock from "$lib/registry/bases/bits-ui/ui/code-block/index.js";
 
 	const command = "pnpm add ai @ai-sdk/react zod";
 

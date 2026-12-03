@@ -1,9 +1,9 @@
 <script lang="ts">
 	import ArrowUpRightIcon from "@lucide/svelte/icons/arrow-up-right";
-	import * as Accordion from "$lib/registry/ui/accordion/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Accordion from "$lib/registry/bases/bits-ui/ui/accordion/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 
 	const items = [
 		{

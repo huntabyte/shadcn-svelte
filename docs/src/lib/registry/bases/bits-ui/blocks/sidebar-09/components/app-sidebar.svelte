@@ -131,10 +131,10 @@
 
 <script lang="ts">
 	import CommandIcon from "@lucide/svelte/icons/command";
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
-	import { useSidebar } from "$lib/registry/ui/sidebar/context.svelte.js";
-	import { Switch } from "$lib/registry/ui/switch/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
+	import { useSidebar } from "$lib/registry/bases/bits-ui/ui/sidebar/context.svelte.js";
+	import { Switch } from "$lib/registry/bases/bits-ui/ui/switch/index.js";
 	import NavUser from "./nav-user.svelte";
 	import type { ComponentProps } from "svelte";
 

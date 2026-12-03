@@ -14,10 +14,10 @@
 	import { createForm } from "@tanstack/svelte-form";
 	import { toast } from "svelte-sonner";
 	import * as Form from "$lib/components/forms/tanstack/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
 
 	const form = createForm(() => ({
 		defaultValues: {

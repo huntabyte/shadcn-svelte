@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { REGEXP_ONLY_DIGITS } from "bits-ui";
-	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
+	import * as InputOTP from "$lib/registry/bases/bits-ui/ui/input-otp/index.js";
 </script>
 
 <InputOTP.Root maxlength={4} pattern={REGEXP_ONLY_DIGITS}>

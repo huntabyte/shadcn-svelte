@@ -3,7 +3,7 @@
 	import ChevronRightIcon from "@lucide/svelte/icons/chevron-right";
 	import FileTextIcon from "@lucide/svelte/icons/file-text";
 	import GlobeIcon from "@lucide/svelte/icons/globe";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
 </script>
 
 <Trace.Root class="max-w-sm">

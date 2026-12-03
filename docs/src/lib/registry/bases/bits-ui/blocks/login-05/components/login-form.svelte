@@ -1,14 +1,14 @@
 <script lang="ts">
 	import GalleryVerticalEndIcon from "@lucide/svelte/icons/gallery-vertical-end";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import {
 		FieldGroup,
 		Field,
 		FieldLabel,
 		FieldDescription,
 		FieldSeparator,
-	} from "$lib/registry/ui/field/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
+	} from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
 	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 

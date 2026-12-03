@@ -3,7 +3,7 @@ title: Empty
 description: Use the Empty component to display an empty state.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/empty
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/empty
 ---
 
 <script>

@@ -4,8 +4,8 @@
 	import MapIcon from "@lucide/svelte/icons/map";
 	import PlusIcon from "@lucide/svelte/icons/plus";
 	import { toast } from "svelte-sonner";
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import { Toaster } from "$lib/registry/ui/sonner/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
+	import { Toaster } from "$lib/registry/bases/bits-ui/ui/sonner/index.js";
 </script>
 
 <Sidebar.Provider>

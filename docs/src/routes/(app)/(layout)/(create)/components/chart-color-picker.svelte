@@ -9,7 +9,7 @@
 		type BaseTheme,
 		type Theme,
 	} from "$lib/registry/config.js";
-	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
+	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
 	import LockButton from "./lock-button.svelte";
 
 	type ChartColorName = (typeof PRESET_CHART_COLORS)[number];

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { CalendarDate } from "@internationalized/date";
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
+	import Calendar from "$lib/registry/bases/bits-ui/ui/calendar/calendar.svelte";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 	import type { ComponentProps } from "svelte";
 
 	let value = $state<CalendarDate>(new CalendarDate(2025, 6, 12));

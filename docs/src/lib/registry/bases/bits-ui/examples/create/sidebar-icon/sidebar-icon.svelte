@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as Avatar from "$lib/registry/ui/avatar/index.js";
-	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as Item from "$lib/registry/ui/item/index.js";
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+	import * as Avatar from "$lib/registry/bases/bits-ui/ui/avatar/index.js";
+	import * as Collapsible from "$lib/registry/bases/bits-ui/ui/collapsible/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as Item from "$lib/registry/bases/bits-ui/ui/item/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { buttonVariants } from "$lib/registry/ui/button/button.svelte";
+	import { buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
 	import { cn } from "$lib/utils.js";
 
 	const data = {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, type ButtonProps } from "$lib/registry/ui/button/index.js";
+	import { Button, type ButtonProps } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 
 	let {

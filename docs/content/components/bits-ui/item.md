@@ -3,7 +3,7 @@ title: Item
 description: A versatile component for displaying content with media, title, description, and actions.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/item
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/item
 ---
 
 <script>

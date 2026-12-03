@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as MessageScroller from "$lib/registry/ui/message-scroller/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as MessageScroller from "$lib/registry/bases/bits-ui/ui/message-scroller/index.js";
 	import MessageAnimated from "$lib/components/message-animated.svelte";
 	import ScrollStateFooter from "$lib/components/message-scroller/scrollable-footer.svelte";
 

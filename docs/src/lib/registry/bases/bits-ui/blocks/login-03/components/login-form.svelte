@@ -1,14 +1,14 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import {
 		FieldGroup,
 		Field,
 		FieldLabel,
 		FieldDescription,
 		FieldSeparator,
-	} from "$lib/registry/ui/field/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
+	} from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 

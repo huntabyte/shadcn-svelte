@@ -7,9 +7,9 @@
 	import VolumeOff from "@lucide/svelte/icons/volume-off";
 	import CheckIcon from "@tabler/icons-svelte/icons/check";
 	import CopyIcon from "@tabler/icons-svelte/icons/copy";
-	import * as ButtonGroup from "$lib/registry/ui/button-group/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as ButtonGroup from "$lib/registry/bases/bits-ui/ui/button-group/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 </script>
 
 <ButtonGroup.Root>

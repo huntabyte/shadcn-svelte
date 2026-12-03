@@ -11,10 +11,10 @@
 	import PaintbrushIcon from "@lucide/svelte/icons/paintbrush";
 	import SettingsIcon from "@lucide/svelte/icons/settings";
 	import VideoIcon from "@lucide/svelte/icons/video";
-	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Breadcrumb from "$lib/registry/bases/bits-ui/ui/breadcrumb/index.js";
+	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	const data = {
 		nav: [

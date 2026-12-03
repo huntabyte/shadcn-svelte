@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Clock2Icon from "@lucide/svelte/icons/clock-2";
 	import { CalendarDate, getLocalTimeZone, today } from "@internationalized/date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import { Calendar } from "$lib/registry/ui/calendar/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import { Calendar } from "$lib/registry/bases/bits-ui/ui/calendar/index.js";
 
 	const now = today(getLocalTimeZone());
 

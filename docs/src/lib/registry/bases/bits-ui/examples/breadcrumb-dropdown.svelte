@@ -1,8 +1,8 @@
 <script lang="ts">
 	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
 	import DotIcon from "@lucide/svelte/icons/dot";
-	import * as Breadcrumb from "$lib/registry/ui/breadcrumb/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
+	import * as Breadcrumb from "$lib/registry/bases/bits-ui/ui/breadcrumb/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
 </script>
 
 <Breadcrumb.Root>

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Chart from "$lib/registry/bases/bits-ui/ui/chart/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 
 	const barChartData = [
 		{ month: "January", desktop: 186, mobile: 80 },

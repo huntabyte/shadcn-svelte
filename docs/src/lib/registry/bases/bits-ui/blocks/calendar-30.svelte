@@ -2,10 +2,10 @@
 	import ChevronDownIcon from "@lucide/svelte/icons/chevron-down";
 	import { CalendarDate, getLocalTimeZone, type DateValue } from "@internationalized/date";
 	import { formatDateRange } from "little-date";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import RangeCalendar from "$lib/registry/ui/range-calendar/range-calendar.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import RangeCalendar from "$lib/registry/bases/bits-ui/ui/range-calendar/range-calendar.svelte";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 	import type { DateRange } from "bits-ui";
 
 	const id = $props.id();

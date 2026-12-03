@@ -24,8 +24,8 @@
 	import ShieldIcon from "@lucide/svelte/icons/shield";
 	import SunIcon from "@lucide/svelte/icons/sun";
 	import UserIcon from "@lucide/svelte/icons/user";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import { buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	let notifications = $state({
 		email: true,

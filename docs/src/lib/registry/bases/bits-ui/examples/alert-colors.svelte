@@ -1,6 +1,6 @@
 <script lang="ts">
 	import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
-	import * as Alert from "$lib/registry/ui/alert/index.js";
+	import * as Alert from "$lib/registry/bases/bits-ui/ui/alert/index.js";
 </script>
 
 <Alert.Root

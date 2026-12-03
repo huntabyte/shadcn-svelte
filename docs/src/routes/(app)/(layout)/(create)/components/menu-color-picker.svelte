@@ -5,7 +5,7 @@
 	import * as Picker from "$lib/components/picker/index.js";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
 	import type { MenuColorValue } from "$lib/registry/config.js";
-	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
+	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
 	import LockButton from "./lock-button.svelte";
 
 	type ColorChoice = "default" | "inverted";

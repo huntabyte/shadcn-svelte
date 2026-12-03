@@ -3,7 +3,7 @@ title: Data Table
 description: Powerful table and datagrids built using TanStack Table.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/blob/next/docs/src/lib/registry/examples/data-table-demo.svelte
+  source: https://github.com/huntabyte/shadcn-svelte/blob/main/docs/src/lib/registry/bases/bits-ui/examples/data-table-demo.svelte
   doc: https://tanstack.com/table/latest/docs/framework/svelte/quick-start
 ---
 

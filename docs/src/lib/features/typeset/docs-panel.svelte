@@ -2,10 +2,10 @@
 	import Check from "@lucide/svelte/icons/check";
 	import Copy from "@lucide/svelte/icons/copy";
 	import { onMount } from "svelte";
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
+	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
+	import * as Tabs from "$lib/registry/bases/bits-ui/ui/tabs/index.js";
 	import PMInstall from "$lib/components/pm-install.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { TYPESET_MEASURES, findFont, type TypesetState } from "./typeset.svelte.js";
 
 	const frameworkOptions = [

@@ -5,7 +5,7 @@
 	import SaveIcon from "@lucide/svelte/icons/save";
 	import SettingsIcon from "@lucide/svelte/icons/settings";
 	import TrashIcon from "@lucide/svelte/icons/trash";
-	import * as Menubar from "$lib/registry/ui/menubar/index.js";
+	import * as Menubar from "$lib/registry/bases/bits-ui/ui/menubar/index.js";
 </script>
 
 <Menubar.Root class="w-72">

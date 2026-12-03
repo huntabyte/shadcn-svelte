@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Marker from "$lib/registry/ui/marker/index.js";
+	import * as Marker from "$lib/registry/bases/bits-ui/ui/marker/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Spinner } from "$lib/registry/ui/spinner/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Spinner } from "$lib/registry/bases/bits-ui/ui/spinner/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Separator" class="gap-8">

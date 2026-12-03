@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as Alert from "$lib/registry/ui/alert/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Item from "$lib/registry/ui/item/index.js";
+	import * as Alert from "$lib/registry/bases/bits-ui/ui/alert/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Item from "$lib/registry/bases/bits-ui/ui/item/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 </script>
 
 <Card.Root>

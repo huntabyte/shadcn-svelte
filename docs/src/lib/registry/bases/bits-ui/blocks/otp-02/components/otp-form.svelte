@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import * as InputOTP from "$lib/registry/bases/bits-ui/ui/input-otp/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 
 	let className: string | undefined = undefined;

@@ -3,7 +3,7 @@ title: Input Group
 description: Add addons, buttons, and helper content to inputs.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/input-group
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/input-group
 ---
 
 <script>

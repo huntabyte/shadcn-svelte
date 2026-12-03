@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as Button from "$lib/registry/ui/button/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Collapsible from "$lib/registry/ui/collapsible/index.js";
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
+	import * as Button from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Collapsible from "$lib/registry/bases/bits-ui/ui/collapsible/index.js";
+	import * as Tabs from "$lib/registry/bases/bits-ui/ui/tabs/index.js";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 
 	type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] };
 

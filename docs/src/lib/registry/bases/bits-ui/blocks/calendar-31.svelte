@@ -2,9 +2,9 @@
 	import PlusIcon from "@lucide/svelte/icons/plus";
 	import { CalendarDate, getLocalTimeZone, type DateValue } from "@internationalized/date";
 	import { formatDateRange } from "little-date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import Calendar from "$lib/registry/bases/bits-ui/ui/calendar/calendar.svelte";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	const events = [
 		{

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { CalendarDate, getLocalTimeZone, isWeekend, today } from "@internationalized/date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import RangeCalendarDay from "$lib/registry/ui/range-calendar/range-calendar-day.svelte";
-	import { RangeCalendar } from "$lib/registry/ui/range-calendar/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import RangeCalendarDay from "$lib/registry/bases/bits-ui/ui/range-calendar/range-calendar-day.svelte";
+	import { RangeCalendar } from "$lib/registry/bases/bits-ui/ui/range-calendar/index.js";
 	import type { DateRange } from "bits-ui";
 
 	const start = new CalendarDate(today(getLocalTimeZone()).year, 12, 8);

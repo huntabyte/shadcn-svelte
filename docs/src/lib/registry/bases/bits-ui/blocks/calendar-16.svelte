@@ -1,10 +1,10 @@
 <script lang="ts">
 	import Clock2Icon from "@lucide/svelte/icons/clock-2";
 	import { CalendarDate } from "@internationalized/date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import Calendar from "$lib/registry/bases/bits-ui/ui/calendar/calendar.svelte";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 
 	let value = $state<CalendarDate | undefined>(new CalendarDate(2025, 6, 12));
 </script>

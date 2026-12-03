@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { getLocalTimeZone, today, type DateValue } from "@internationalized/date";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Item from "$lib/registry/ui/item/index.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
-	import { Calendar } from "$lib/registry/ui/calendar/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Item from "$lib/registry/bases/bits-ui/ui/item/index.js";
+	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
+	import { Calendar } from "$lib/registry/bases/bits-ui/ui/calendar/index.js";
 
 	let date = $state<DateValue | undefined>(today(getLocalTimeZone()));
 </script>

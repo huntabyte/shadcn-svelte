@@ -3,7 +3,7 @@
 	import CircleAlertIcon from "@lucide/svelte/icons/circle-alert";
 	import CircleCheckIcon from "@lucide/svelte/icons/circle-check";
 	import LoaderCircleIcon from "@lucide/svelte/icons/loader-circle";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
 </script>
 
 <Trace.Root class="max-w-sm">

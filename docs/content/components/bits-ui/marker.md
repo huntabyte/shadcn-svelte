@@ -3,7 +3,7 @@ title: Marker
 description: Displays an inline status, system note, bordered row, or labeled separator in a conversation.
 component: true
 links:
-  source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/marker
+  source: https://github.com/huntabyte/shadcn-svelte/tree/main/docs/src/lib/registry/bases/bits-ui/ui/marker
 ---
 
 <script>

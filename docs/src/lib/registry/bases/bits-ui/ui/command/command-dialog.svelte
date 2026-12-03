@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import Command from "./command.svelte";
 	import type { Command as CommandPrimitive, Dialog as DialogPrimitive } from "bits-ui";

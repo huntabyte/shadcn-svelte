@@ -4,8 +4,8 @@
 	import FileCodeIcon from "@lucide/svelte/icons/file-code";
 	import FlaskConicalIcon from "@lucide/svelte/icons/flask-conical";
 	import XIcon from "@lucide/svelte/icons/x";
-	import * as CodeBlock from "$lib/registry/ui/code-block/index.js";
-	import * as Trace from "$lib/registry/ui/trace/index.js";
+	import * as CodeBlock from "$lib/registry/bases/bits-ui/ui/code-block/index.js";
+	import * as Trace from "$lib/registry/bases/bits-ui/ui/trace/index.js";
 
 	type Test = {
 		name: string;

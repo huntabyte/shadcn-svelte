@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { REGEXP_ONLY_DIGITS } from "bits-ui";
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import * as InputOTP from "$lib/registry/ui/input-otp/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import * as InputOTP from "$lib/registry/bases/bits-ui/ui/input-otp/index.js";
 </script>
 
 <Field.Field class="w-fit">

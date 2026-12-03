@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

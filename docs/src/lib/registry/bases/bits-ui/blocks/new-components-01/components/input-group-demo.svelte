@@ -4,10 +4,10 @@
 	import InfoIcon from "@lucide/svelte/icons/info";
 	import PlusIcon from "@lucide/svelte/icons/plus";
 	import SearchIcon from "@lucide/svelte/icons/search";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as InputGroup from "$lib/registry/ui/input-group/index.js";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as InputGroup from "$lib/registry/bases/bits-ui/ui/input-group/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
+	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
 </script>
 
 <div class="grid w-full max-w-sm gap-6">

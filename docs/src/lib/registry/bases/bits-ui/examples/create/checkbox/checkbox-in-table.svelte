@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { SvelteSet } from "svelte/reactivity";
-	import * as Checkbox from "$lib/registry/ui/checkbox/index.js";
-	import * as Table from "$lib/registry/ui/table/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Checkbox from "$lib/registry/bases/bits-ui/ui/checkbox/index.js";
+	import * as Table from "$lib/registry/bases/bits-ui/ui/table/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 
 	const tableData = [
 		{

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import PlusIcon from "@lucide/svelte/icons/plus";
-	import * as Avatar from "$lib/registry/ui/avatar/index.js";
+	import * as Avatar from "$lib/registry/bases/bits-ui/ui/avatar/index.js";
 </script>
 
 <Avatar.Group class="grayscale">

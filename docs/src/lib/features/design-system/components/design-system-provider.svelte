@@ -9,7 +9,7 @@
 		RADII,
 		type DesignSystemConfig,
 	} from "$lib/registry/config.js";
-	import { cn } from "$lib/registry/lib/utils.js";
+	import { cn } from "$lib/registry/bases/bits-ui/lib/utils.js";
 	import { setupDesignSystem } from "./design-system-provider-state.svelte.js";
 	import { syncMenuColor } from "../menu-color.js";
 

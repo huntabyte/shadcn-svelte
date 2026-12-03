@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as Avatar from "$lib/registry/ui/avatar/index.js";
-	import * as Bubble from "$lib/registry/ui/bubble/index.js";
-	import * as Marker from "$lib/registry/ui/marker/index.js";
-	import * as Message from "$lib/registry/ui/message/index.js";
-	import { Spinner } from "$lib/registry/ui/spinner/index.js";
-	import Example from "../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
+	import * as Avatar from "$lib/registry/bases/bits-ui/ui/avatar/index.js";
+	import * as Bubble from "$lib/registry/bases/bits-ui/ui/bubble/index.js";
+	import * as Marker from "$lib/registry/bases/bits-ui/ui/marker/index.js";
+	import * as Message from "$lib/registry/bases/bits-ui/ui/message/index.js";
+	import { Spinner } from "$lib/registry/bases/bits-ui/ui/spinner/index.js";
+	import Example from "../../../../../../../routes/(app)/(layout)/(create)/components/example.svelte";
 </script>
 
 <Example title="Group Chat">

@@ -2,8 +2,8 @@
 	import { scaleUtc } from "d3-scale";
 	import { BarChart, Highlight } from "layerchart";
 	import { cubicInOut } from "svelte/easing";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Chart from "$lib/registry/bases/bits-ui/ui/chart/index.js";
 
 	const chartData = [
 		{ date: new Date("2024-04-01"), desktop: 222, mobile: 150 },

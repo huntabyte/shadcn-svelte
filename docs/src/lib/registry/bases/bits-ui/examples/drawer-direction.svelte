@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Drawer from "$lib/registry/ui/drawer/index.js";
-	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
+	import * as Drawer from "$lib/registry/bases/bits-ui/ui/drawer/index.js";
+	import { Button, buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 
 	const DRAWER_SIDES = ["top", "right", "bottom", "left"] as const;
