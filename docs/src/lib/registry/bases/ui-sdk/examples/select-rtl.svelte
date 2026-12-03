@@ -37,11 +37,11 @@
 			<Select.Value />
 		</Select.Trigger>
 		<Select.Content>
-			<Select.List>
+			<Select.Group aria-label={copy.fruit}>
 				{#each items as item (item.value)}
 					<Select.Item value={item.value} label={item.label}>{item.label}</Select.Item>
 				{/each}
-			</Select.List>
+			</Select.Group>
 		</Select.Content>
 	</Select.Root>
 </div>

@@ -146,7 +146,14 @@ function flattenedRegistry(): Plugin {
 			// one style. Only registry UI source has `cn-*` tokens to inline.
 			if (!within(file, rawUiDirs) || !TEXT_EXTENSIONS.has(path.extname(file))) return content;
 			const base = path.relative(basesDir, file).split(path.sep)[0]!;
-			return injectStyleClasses(content, getStyleMap(base, params.get(QUERY) ?? DEFAULT_STYLE));
+			// Fixed-style docs previews use the default opaque menu. Raw create/view
+			// components keep the markers so the live palette can change their colors.
+			// A translucent marker would disable the first frame of the enter animation
+			// before the palette observer could remove it.
+			return injectStyleClasses(
+				content,
+				getStyleMap(base, params.get(QUERY) ?? DEFAULT_STYLE)
+			).replace(/\bcn-menu-(?:target|translucent(?:-aria)?)\b */g, "");
 		},
 		hotUpdate({ file }) {
 			const normalized = path.normalize(file);

@@ -55,13 +55,13 @@
 									<Select.Value />
 								</Select.Trigger>
 								<Select.Content>
-									<Select.List>
+									<Select.Group aria-label="Month">
 										{#each months as item (item.value)}
 											<Select.Item value={item.value} label={item.label}>
 												{item.label}
 											</Select.Item>
 										{/each}
-									</Select.List>
+									</Select.Group>
 								</Select.Content>
 							</Select.Root>
 						</Field.Field>
@@ -72,13 +72,13 @@
 									<Select.Value />
 								</Select.Trigger>
 								<Select.Content>
-									<Select.List>
+									<Select.Group aria-label="Year">
 										{#each years as item (item.value)}
 											<Select.Item value={item.value} label={item.label}>
 												{item.label}
 											</Select.Item>
 										{/each}
-									</Select.List>
+									</Select.Group>
 								</Select.Content>
 							</Select.Root>
 						</Field.Field>

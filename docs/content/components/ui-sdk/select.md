@@ -41,7 +41,7 @@ Put a `Select.Value` inside `Select.Trigger`, and render options inside `Select.
 
 By default, the popup aligns the selected item with the trigger when there
 is room and opens without an animation. Pass `alignItemWithTrigger={false}`
-to anchor the popup beside the trigger and use the style’s opening animation.
+to place the popup beside the trigger and use the style’s opening and closing animations. Use the switch below to compare both settings with the same selected option.
 
 <ComponentPreview name="ui-sdk-select-align-item" component={SelectAlignItem}>
 
@@ -51,9 +51,10 @@ to anchor the popup beside the trigger and use the style’s opening animation.
 
 ## Groups
 
-Place a `Select.Label` inside each `Select.Group` so the label names the group
-for screen readers. With named imports, use `SelectGroup` and `SelectLabel`.
-Add a `Select.Separator` between groups when helpful.
+Wrap options in `Select.Group` to apply the style’s option inset. Use
+`Select.Label` for a visible group name, or pass `aria-label` to name the
+group without a heading. With named imports, use `SelectGroup` and
+`SelectLabel`. Add a `Select.Separator` between groups when helpful.
 
 `Select.Content` acts as the listbox for a popup that contains only options
 and groups. Use `Select.List` to mark the listbox when the popup also
