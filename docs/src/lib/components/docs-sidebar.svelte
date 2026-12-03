@@ -145,7 +145,7 @@
 	<Sidebar.Content
 		bind:ref={content}
 		data-docs-sidebar-content
-		class="scrollbar-none w-(--sidebar-menu-width) scroll-fade overflow-x-hidden pl-2.5"
+		class="w-(--sidebar-menu-width) scroll-fade scrollbar-none overflow-x-hidden pl-2.5"
 	>
 		<Sidebar.Group class="pt-12">
 			<Sidebar.GroupLabel class="font-medium text-muted-foreground">Sections</Sidebar.GroupLabel>

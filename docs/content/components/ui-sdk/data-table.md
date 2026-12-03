@@ -713,10 +713,11 @@ export const columns = columnHelper.columns([
     id: "select",
     header: ({ table }) =>
       renderComponent(DataTableCheckbox, {
-        checked: table.getIsAllPageRowsSelected(),
-        indeterminate:
-          table.getIsSomePageRowsSelected() &&
-          !table.getIsAllPageRowsSelected(),
+        checked: table.getIsAllPageRowsSelected()
+          ? true
+          : table.getIsSomePageRowsSelected()
+            ? "indeterminate"
+            : false,
         onCheckedChange: (value) =>
           table.toggleAllPageRowsSelected(value === true),
         "aria-label": "Select all",
@@ -738,7 +739,7 @@ This adds a checkbox to each row and a checkbox in the header to select all rows
 
 <Callout class="mt-4">
 
-**Note:** In v9, `table.getIsSomePageRowsSelected()` returns `true` whenever at least one page row is selected — even when all are. That's why we gate the header checkbox's `indeterminate` state with `!table.getIsAllPageRowsSelected()`, so it clears at full selection.
+`table.getIsSomePageRowsSelected()` also returns `true` when all rows are selected. Check the fully selected state first, then use UI SDK's `checked="indeterminate"` state for a partial selection.
 
 </Callout>
 
