@@ -36,7 +36,7 @@
 				hugeicons="ArrowLeft01Icon"
 				phosphor="CaretLeftIcon"
 				remixicon="RiArrowLeftSLine"
-				class="group-data-horizontal/carousel:rtl:rotate-180"
+				class="group-data-horizontal/carousel:cn-rtl-flip"
 			/>
 			<span class="sr-only">Previous slide</span>
 		</Button>

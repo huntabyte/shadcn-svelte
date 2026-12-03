@@ -35,7 +35,7 @@
 		hugeicons="SidebarLeftIcon"
 		phosphor="SidebarIcon"
 		remixicon="RiSideBarLine"
-		class="rtl:rotate-180"
+		class="cn-rtl-flip"
 	/>
 	<span class="sr-only">Toggle Sidebar</span>
 </Button>

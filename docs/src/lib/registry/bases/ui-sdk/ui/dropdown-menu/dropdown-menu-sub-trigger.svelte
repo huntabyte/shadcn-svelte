@@ -30,7 +30,7 @@
 			hugeicons="ArrowRight01Icon"
 			phosphor="CaretRightIcon"
 			remixicon="RiArrowRightSLine"
-			class="ms-auto rtl:rotate-180"
+			class="ms-auto cn-rtl-flip"
 		/>
 	{/snippet}
 </Primitive>

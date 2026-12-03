@@ -26,6 +26,6 @@
 		phosphor="CaretRightIcon"
 		remixicon="RiArrowRightSLine"
 		data-icon="inline-end"
-		class="rtl:rotate-180"
+		class="cn-rtl-flip"
 	/>
 </PaginationNext>
