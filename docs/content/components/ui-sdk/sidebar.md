@@ -8,6 +8,9 @@ component: true
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import Demo from "$lib/registry/bases/ui-sdk/examples/sidebar-demo.svelte";
+	import Controlled from "$lib/registry/bases/ui-sdk/examples/sidebar-controlled.svelte";
+	import MenuParts from "$lib/registry/bases/ui-sdk/examples/sidebar-menu-parts.svelte";
+	import Rtl from "$lib/registry/bases/ui-sdk/examples/sidebar-rtl.svelte";
 </script>
 
 ## Installation
@@ -17,6 +20,128 @@ component: true
 ## Usage
 
 <ComponentPreview name="ui-sdk-sidebar-demo" component={Demo}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Composition
+
+Place a `Sidebar.Provider` around the sidebar and the content it affects. Use `Sidebar.Root` for the navigation and `Sidebar.Inset` for the page beside it. The provider supplies state to the sidebar controls.
+
+```text
+Sidebar.Provider
+├── Sidebar.Root
+│   ├── Sidebar.Header
+│   ├── Sidebar.Content
+│   │   └── Sidebar.Group
+│   ├── Sidebar.Footer
+│   └── Sidebar.Rail
+└── Sidebar.Inset
+    └── Sidebar.Trigger
+```
+
+## Structure
+
+The header and footer stay outside the scrollable group list. Put workspace and account controls there, and put the navigation groups inside the content.
+
+## SidebarProvider
+
+Use `bind:open` for the desktop open state, or use `onOpenChange` to observe changes. The provider maintains the mobile sheet state separately.
+
+### Width
+
+Set `--sidebar-width` and `--sidebar-width-icon` in the provider's `style` prop. The sidebar source also defines `SIDEBAR_WIDTH_MOBILE` for the mobile sheet.
+
+### Keyboard Shortcut
+
+Press Command+B on macOS or Control+B on other platforms to toggle the sidebar. Change `SIDEBAR_KEYBOARD_SHORTCUT` in the installed sidebar's `constants.ts` to customize the key.
+
+## Sidebar
+
+Set `side` to `left` or `right`, and set `variant` to `sidebar`, `floating`, or `inset`. Set `collapsible` to `offcanvas` to hide the panel, `icon` to retain a collapsed icon rail, or `none` for a permanent sidebar.
+
+## useSidebar
+
+Call `useSidebar()` from a component rendered inside the provider. Read `sidebar.open`, `sidebar.openMobile`, `sidebar.state`, and `sidebar.isMobile` from the returned object. Use `sidebar.toggle()` to switch the state appropriate to the viewport.
+
+## SidebarHeader
+
+Put workspace switching or the primary identity in `Sidebar.Header`.
+
+## SidebarFooter
+
+Put account controls or other persistent actions in `Sidebar.Footer`.
+
+## SidebarContent
+
+Place scrollable navigation inside `Sidebar.Content`. The header and footer stay visible when the contents scroll.
+
+## SidebarGroup
+
+Use `Sidebar.GroupLabel` to label a section and `Sidebar.GroupContent` around its items. Use `Sidebar.GroupAction` for an action that applies to the whole group.
+
+## SidebarMenu
+
+Compose a list with `Sidebar.Menu` and `Sidebar.MenuItem`. Add buttons, actions, badges, or nested menus to an item as needed.
+
+<ComponentPreview name="ui-sdk-sidebar-menu-parts" component={MenuParts}>
+
+<div></div>
+
+</ComponentPreview>
+
+## SidebarMenuButton
+
+Use `isActive` for the current item and `tooltipContent` to supply a label when the sidebar collapses to icons. Render an anchor through the `child` snippet and spread the provided props when the item is a link.
+
+## SidebarMenuAction
+
+Add an adjacent button with `Sidebar.MenuAction`. Give icon-only actions an accessible name.
+
+## SidebarMenuSub
+
+Use `Sidebar.MenuSub`, `Sidebar.MenuSubItem`, and `Sidebar.MenuSubButton` to present nested links below a parent item.
+
+## SidebarMenuBadge
+
+Use `Sidebar.MenuBadge` for contextual values such as an unread count.
+
+## SidebarMenuSkeleton
+
+Render `Sidebar.MenuSkeleton` in the list while the menu data is loading. Set `showIcon` when the loaded items include icons.
+
+## SidebarTrigger
+
+Place `Sidebar.Trigger` where it remains accessible when the panel is collapsed. It toggles the desktop sidebar or opens the mobile sheet.
+
+## SidebarRail
+
+Add `Sidebar.Rail` inside the root for a narrow desktop toggle along the sidebar edge.
+
+## Controlled Sidebar
+
+Bind the provider's `open` prop to state when the sidebar needs to coordinate with the rest of the application.
+
+<ComponentPreview name="ui-sdk-sidebar-controlled" component={Controlled}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Theming
+
+Use the existing sidebar theme variables, such as `--sidebar`, `--sidebar-foreground`, `--sidebar-accent`, and `--sidebar-border`, to change the installed sidebar's colors.
+
+## Styling
+
+Style expanded and collapsed layouts with the root's `data-state` and `data-collapsible` attributes. The menu button exposes `data-active` for the current item.
+
+## RTL
+
+Set `dir="rtl"` around the layout and choose `side="right"` when the panel should appear on the right.
+
+<ComponentPreview name="ui-sdk-sidebar-rtl" component={Rtl}>
 
 <div></div>
 

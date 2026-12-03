@@ -11,6 +11,10 @@ links:
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import Demo from "$lib/registry/bases/ui-sdk/examples/popover-demo.svelte";
+	import PopoverBasic from "$lib/registry/bases/ui-sdk/examples/popover-basic.svelte";
+	import PopoverAlignments from "$lib/registry/bases/ui-sdk/examples/popover-alignments.svelte";
+	import PopoverForm from "$lib/registry/bases/ui-sdk/examples/popover-form.svelte";
+	import PopoverRtl from "$lib/registry/bases/ui-sdk/examples/popover-rtl.svelte";
 </script>
 
 ## Installation
@@ -26,3 +30,51 @@ links:
 </ComponentPreview>
 
 Place the trigger and panel in the same popover root. Use `side` and `align` on the content to set its preferred placement.
+
+## Composition
+
+Place a trigger and content inside `Popover.Root`. Use `Header`, `Title`, and `Description` to label the popup, and use `Close` for an explicit dismiss action.
+
+## Basic
+
+Use a title and description for a compact panel of supplementary information.
+
+<ComponentPreview name="ui-sdk-popover-basic" component={PopoverBasic}>
+
+<div></div>
+
+</ComponentPreview>
+
+## Align
+
+Set `align` to `start`, `center`, or `end`. Use `side` to place the panel above, below, or to either side of the trigger.
+
+<ComponentPreview name="ui-sdk-popover-alignments" component={PopoverAlignments}>
+
+<div></div>
+
+</ComponentPreview>
+
+## With Form
+
+Put the fields inside the content and label each field. Keep the fields within the same form as their submit button.
+
+<ComponentPreview name="ui-sdk-popover-form" component={PopoverForm}>
+
+<div></div>
+
+</ComponentPreview>
+
+## RTL
+
+Wrap the example in an element with `dir="rtl"` when its surrounding content reads right to left.
+
+<ComponentPreview name="ui-sdk-popover-rtl" component={PopoverRtl}>
+
+<div></div>
+
+</ComponentPreview>
+
+## API Reference
+
+The [UI SDK API reference](https://ui-sdk.dev/docs/svelte/components/popover#api-reference) lists the primitive options, callbacks, and state available to these components.
