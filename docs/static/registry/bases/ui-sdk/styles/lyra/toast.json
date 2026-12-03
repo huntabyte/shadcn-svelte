@@ -1,0 +1,61 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "toast",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "export { createToaster, toast } from \"@ui-sdk/svelte/toast\";\nexport { default as Toaster } from \"./toaster.svelte\";\nexport { default as Toast } from \"./toast.svelte\";\nexport { default as ToastAction } from \"./toast-action.svelte\";\nexport { default as ToastClose } from \"./toast-close.svelte\";\nexport { default as ToastContent } from \"./toast-content.svelte\";\nexport { default as ToastDescription } from \"./toast-description.svelte\";\nexport { default as ToastRegion } from \"./toast-region.svelte\";\nexport { default as ToastTitle } from \"./toast-title.svelte\";\n",
+			"type": "registry:file",
+			"target": "toast/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ToastAction as Primitive } from \"@ui-sdk/svelte/toast\";\n\timport { cn } from \"$UTILS$.js\";\n\timport { Button } from \"../button/index.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\ttype Props = ComponentProps<typeof Primitive>;\n\tlet { class: className, render, ...props }: Props = $props();\n</script>\n\n{#snippet button({ props, state, children }: Parameters<NonNullable<Props[\"render\"]>>[0])}\n\t<Button\n\t\t{...props}\n\t\thref={typeof props.href === \"string\" ? props.href : undefined}\n\t\tvariant=\"outline\"\n\t\tsize=\"sm\"\n\t>\n\t\t{@render children?.(state)}\n\t</Button>\n{/snippet}\n\n<Primitive class={cn(\"shrink-0\", className)} render={render ?? button} {...props} />\n",
+			"type": "registry:file",
+			"target": "toast/toast-action.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ToastClose as Primitive } from \"@ui-sdk/svelte/toast\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport { Button } from \"../button/index.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\ttype Props = ComponentProps<typeof Primitive>;\n\tlet { class: className, children: content, render, ...props }: Props = $props();\n</script>\n\n{#snippet button({ props, state, children }: Parameters<NonNullable<Props[\"render\"]>>[0])}\n\t<Button {...props} variant=\"ghost\" size=\"icon-sm\">\n\t\t{@render children?.(state)}\n\t</Button>\n{/snippet}\n\n<Primitive\n\taria-label=\"Close toast\"\n\tclass={cn(\n\t\t\"relative shrink-0 text-muted-foreground after:absolute after:-inset-2 after:content-[''] hover:text-foreground\",\n\t\tclassName\n\t)}\n\trender={render ?? button}\n\t{...props}\n>\n\t{#snippet children(state)}\n\t\t{#if content}\n\t\t\t{@render content(state)}\n\t\t{:else}\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"XIcon\"\n\t\t\t\ttabler=\"IconX\"\n\t\t\t\thugeicons=\"Cancel01Icon\"\n\t\t\t\tphosphor=\"XIcon\"\n\t\t\t\tremixicon=\"RiCloseLine\"\n\t\t\t\taria-hidden=\"true\"\n\t\t\t/>\n\t\t{/if}\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "toast/toast-close.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet { class: className, children, ...props }: HTMLAttributes<HTMLDivElement> = $props();\n</script>\n\n<div\n\tdata-slot=\"toast-content\"\n\tclass={cn(\n\t\t\"flex h-full items-center gap-3 overflow-hidden p-4 transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-not-data-front/toast:opacity-0 group-data-expanded/toast:opacity-100\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "toast/toast-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ToastDescription as Primitive } from \"@ui-sdk/svelte/toast\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-sm text-muted-foreground\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "toast/toast-description.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport type { ToastType } from \"@ui-sdk/svelte/toast\";\n\n\tlet { type }: { type: ToastType } = $props();\n</script>\n\n{#if type !== \"default\"}\n\t<span\n\t\tdata-slot=\"toast-icon\"\n\t\tclass=\"shrink-0 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4\"\n\t>\n\t\t{#if type === \"success\"}\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"CircleCheckIcon\"\n\t\t\t\ttabler=\"IconCircleCheck\"\n\t\t\t\thugeicons=\"CheckmarkCircle02Icon\"\n\t\t\t\tphosphor=\"CheckCircleIcon\"\n\t\t\t\tremixicon=\"RiCheckboxCircleLine\"\n\t\t\t\taria-hidden=\"true\"\n\t\t\t/>\n\t\t{:else if type === \"info\"}\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"InfoIcon\"\n\t\t\t\ttabler=\"IconInfoCircle\"\n\t\t\t\thugeicons=\"InformationCircleIcon\"\n\t\t\t\tphosphor=\"InfoIcon\"\n\t\t\t\tremixicon=\"RiInformationLine\"\n\t\t\t\taria-hidden=\"true\"\n\t\t\t/>\n\t\t{:else if type === \"warning\"}\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"TriangleAlertIcon\"\n\t\t\t\ttabler=\"IconAlertTriangle\"\n\t\t\t\thugeicons=\"Alert02Icon\"\n\t\t\t\tphosphor=\"WarningIcon\"\n\t\t\t\tremixicon=\"RiErrorWarningLine\"\n\t\t\t\taria-hidden=\"true\"\n\t\t\t/>\n\t\t{:else if type === \"error\"}\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"OctagonXIcon\"\n\t\t\t\ttabler=\"IconAlertOctagon\"\n\t\t\t\thugeicons=\"MultiplicationSignCircleIcon\"\n\t\t\t\tphosphor=\"XCircleIcon\"\n\t\t\t\tremixicon=\"RiCloseCircleLine\"\n\t\t\t\tclass=\"text-destructive\"\n\t\t\t\taria-hidden=\"true\"\n\t\t\t/>\n\t\t{:else if type === \"loading\"}\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"Loader2Icon\"\n\t\t\t\ttabler=\"IconLoader\"\n\t\t\t\thugeicons=\"Loading03Icon\"\n\t\t\t\tphosphor=\"SpinnerIcon\"\n\t\t\t\tremixicon=\"RiLoaderLine\"\n\t\t\t\tclass=\"animate-spin\"\n\t\t\t\taria-hidden=\"true\"\n\t\t\t/>\n\t\t{/if}\n\t</span>\n{/if}\n",
+			"type": "registry:file",
+			"target": "toast/toast-icon.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ToastRegion as Primitive } from \"@ui-sdk/svelte/toast\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\n\t\t\"pointer-events-none fixed inset-x-4 top-auto bottom-4 z-50 m-0 mx-auto w-auto max-w-sm overflow-visible border-0 bg-transparent p-0 outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "toast/toast-region.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ToastTitle as Primitive } from \"@ui-sdk/svelte/toast\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-sm font-medium\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "toast/toast-title.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Toast as Primitive } from \"@ui-sdk/svelte/toast\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\n\t\t\"rounded-none group/toast pointer-events-auto absolute right-0 bottom-0 z-[calc(1000_-_var(--toast-index))] w-full origin-bottom border bg-popover text-popover-foreground shadow-lg will-change-transform outline-none select-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n\t\t\"[--gap:0.75rem] [--height:var(--toast-front-height,var(--toast-height))] [--offset-y:calc(var(--toast-offset,0px)*-1+calc(var(--toast-index)*var(--gap)*-1)+var(--toast-swipe-y,0px))] [--peek:0.75rem] [--scale:calc(max(0,1-(var(--toast-index)*0.1)))] [--shrink:calc(1-var(--scale))]\",\n\t\t\"h-(--height) [transform:translateX(var(--toast-swipe-x,0px))_translateY(calc(var(--toast-swipe-y,0px)-(var(--toast-index)*var(--peek))-(var(--shrink)*var(--height))))_scale(var(--scale))] [transition:transform_500ms_cubic-bezier(0.22,1,0.36,1),opacity_500ms,height_150ms] data-swiping:transition-none\",\n\t\t\"after:absolute after:top-full after:left-0 after:h-[calc(var(--gap)_+_1px)] after:w-full after:content-['']\",\n\t\t\"data-expanded:h-(--toast-height) data-expanded:[transform:translateX(var(--toast-swipe-x,0px))_translateY(var(--offset-y))]\",\n\t\t\"data-starting-style:[transform:translateY(150%)]\",\n\t\t\"[&[data-ending-style]:not([data-swipe-direction])]:[transform:translateY(150%)]\",\n\t\t\"data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-y,0px)+150%))]\",\n\t\t\"data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-x,0px)-150%))_translateY(var(--offset-y))]\",\n\t\t\"data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-x,0px)+150%))_translateY(var(--offset-y))]\",\n\t\t\"data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-y,0px)-150%))]\",\n\t\t\"data-expanded:data-ending-style:data-[swipe-direction=down]:[transform:translateY(calc(var(--toast-swipe-y,0px)+150%))]\",\n\t\t\"data-expanded:data-ending-style:data-[swipe-direction=left]:[transform:translateX(calc(var(--toast-swipe-x,0px)-150%))_translateY(var(--offset-y))]\",\n\t\t\"data-expanded:data-ending-style:data-[swipe-direction=right]:[transform:translateX(calc(var(--toast-swipe-x,0px)+150%))_translateY(var(--offset-y))]\",\n\t\t\"data-expanded:data-ending-style:data-[swipe-direction=up]:[transform:translateY(calc(var(--toast-swipe-y,0px)-150%))]\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "toast/toast.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport ToastAction from \"./toast-action.svelte\";\n\timport ToastClose from \"./toast-close.svelte\";\n\timport ToastContent from \"./toast-content.svelte\";\n\timport ToastDescription from \"./toast-description.svelte\";\n\timport ToastIcon from \"./toast-icon.svelte\";\n\timport ToastRegion from \"./toast-region.svelte\";\n\timport ToastTitle from \"./toast-title.svelte\";\n\timport Toast from \"./toast.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { children: content, ...props }: ComponentProps<typeof ToastRegion> = $props();\n</script>\n\n<ToastRegion {...props}>\n\t{#snippet children(toast, item)}\n\t\t{#if content}\n\t\t\t{@render content(toast, item)}\n\t\t{:else}\n\t\t\t<Toast>\n\t\t\t\t<ToastContent>\n\t\t\t\t\t<ToastIcon type={toast.type} />\n\t\t\t\t\t<div class=\"flex min-w-0 flex-1 flex-col gap-1\">\n\t\t\t\t\t\t<ToastTitle />\n\t\t\t\t\t\t<ToastDescription />\n\t\t\t\t\t</div>\n\t\t\t\t\t<ToastAction />\n\t\t\t\t\t<ToastClose />\n\t\t\t\t</ToastContent>\n\t\t\t</Toast>\n\t\t{/if}\n\t{/snippet}\n</ToastRegion>\n",
+			"type": "registry:file",
+			"target": "toast/toaster.svelte"
+		}
+	]
+}

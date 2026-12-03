@@ -1,5 +1,13 @@
 /* Style token overrides from shadcn/ui’s UI SDK registry. */
 
+.cn-button-group-orientation-horizontal-ui-sdk {
+	@apply [&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-r-lg!;
+}
+
+.cn-button-group-orientation-vertical-ui-sdk {
+	@apply [&>[data-slot]:not([popover]):not(:has(~[data-slot]:not([popover])))]:rounded-b-lg!;
+}
+
 .cn-command-item-ui-sdk {
 	@apply data-highlighted:bg-muted data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground;
 }
@@ -14,4 +22,8 @@
 
 .cn-tabs-trigger-ui-sdk {
 	@apply group-data-[variant=default]/tabs-list:data-[selected]:shadow-sm group-data-[variant=line]/tabs-list:data-[selected]:shadow-none;
+}
+
+.cn-toast-ui-sdk {
+	@apply rounded-2xl;
 }

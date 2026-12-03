@@ -12,6 +12,7 @@
 	import type { HTMLInputAttributes } from "svelte/elements";
 	let {
 		class: className,
+		render,
 		children,
 		disabled = false,
 		showTrigger = true,
@@ -21,14 +22,22 @@
 		children?: Snippet;
 		class?: HTMLInputAttributes["class"];
 		disabled?: boolean;
+		render?: ComponentProps<typeof ComboboxInput>["render"];
 		showTrigger?: boolean;
 		showClear?: boolean;
 	} = $props();
 </script>
 
+{#snippet control({
+	props: attributes,
+}: Parameters<NonNullable<ComponentProps<typeof ComboboxInput>["render"]>>[0])}
+	<input {...attributes} data-slot="input-group-control" />
+{/snippet}
+
 <InputGroup class={cn("cn-combobox-input w-auto", className)}>
 	<ComboboxInput
 		{disabled}
+		render={render ?? control}
 		class="cn-input cn-input-group-input w-full min-w-0 flex-1 outline-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
 		{...props}
 	/>

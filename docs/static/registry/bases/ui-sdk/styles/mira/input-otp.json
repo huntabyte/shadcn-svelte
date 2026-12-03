@@ -28,7 +28,7 @@
 			"target": "input-otp/input-otp-slot.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { OTPInput as OTPInputPrimitive } from \"@ui-sdk/svelte/otp-input\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tvalue = $bindable(),\n\t\t...restProps\n\t}: ComponentProps<typeof OTPInputPrimitive> = $props();\n</script>\n\n<OTPInputPrimitive\n\tdata-slot=\"input-otp\"\n\tbind:value\n\tclass={cn(\n\t\t\"cn-input-otp flex items-center has-disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n",
+			"content": "<script lang=\"ts\">\n\timport { OTPInput as OTPInputPrimitive } from \"@ui-sdk/svelte/otp-input\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tvalue = $bindable(),\n\t\t...restProps\n\t}: ComponentProps<typeof OTPInputPrimitive> = $props();\n</script>\n\n<OTPInputPrimitive\n\tdata-slot=\"input-otp\"\n\tbind:value\n\tclass={cn(\n\t\t\"cn-input-otp flex items-center gap-2 has-disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n",
 			"type": "registry:file",
 			"target": "input-otp/input-otp.svelte"
 		}

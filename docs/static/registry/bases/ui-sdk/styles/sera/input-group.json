@@ -27,7 +27,7 @@
 			"target": "input-group/input-group-button.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { Input } from \"$UI$/input/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { value = $bindable(), class: className, ...props }: ComponentProps<typeof Input> = $props();\n</script>\n\n<Input\n\tdata-slot=\"input-group-control\"\n\tclass={cn(\"border-0 bg-transparent ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent group-has-[>[data-align=inline-start]]/input-group:pl-2 group-has-[>[data-align=inline-end]]/input-group:pr-2 flex-1\", className)}\n\tbind:value\n\t{...props}\n/>\n",
+			"content": "<script lang=\"ts\">\n\timport { Input } from \"$UI$/input/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\trender,\n\t\t...props\n\t}: ComponentProps<typeof Input> = $props();\n</script>\n\n{#snippet control({\n\tprops: attributes,\n}: Parameters<NonNullable<ComponentProps<typeof Input>[\"render\"]>>[0])}\n\t<input {...attributes} data-slot=\"input-group-control\" />\n{/snippet}\n\n<Input\n\trender={render ?? control}\n\tclass={cn(\"border-0 bg-transparent ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent group-has-[>[data-align=inline-start]]/input-group:pl-2 group-has-[>[data-align=inline-end]]/input-group:pr-2 flex-1\", className)}\n\tbind:value\n\t{...props}\n/>\n",
 			"type": "registry:file",
 			"target": "input-group/input-group-input.svelte"
 		},
@@ -37,7 +37,7 @@
 			"target": "input-group/input-group-text.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { Textarea } from \"$UI$/textarea/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\t...props\n\t}: ComponentProps<typeof Textarea> = $props();\n</script>\n\n<Textarea\n\tdata-slot=\"input-group-control\"\n\tclass={cn(\"border-0 bg-transparent py-2.5 ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent flex-1 resize-none\", className)}\n\tbind:value\n\t{...props}\n/>\n",
+			"content": "<script lang=\"ts\">\n\timport { Textarea } from \"$UI$/textarea/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\trender,\n\t\t...props\n\t}: ComponentProps<typeof Textarea> = $props();\n</script>\n\n{#snippet control({\n\tprops: attributes,\n}: Parameters<NonNullable<ComponentProps<typeof Textarea>[\"render\"]>>[0])}\n\t<textarea {...attributes} data-slot=\"input-group-control\">{value ?? props.defaultValue}</textarea>\n{/snippet}\n\n<Textarea\n\trender={render ?? control}\n\tclass={cn(\"border-0 bg-transparent py-2.5 ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent flex-1 resize-none\", className)}\n\tbind:value\n\t{...props}\n/>\n",
 			"type": "registry:file",
 			"target": "input-group/input-group-textarea.svelte"
 		},

@@ -6,12 +6,19 @@
 	let {
 		value = $bindable(),
 		class: className,
+		render,
 		...props
 	}: ComponentProps<typeof Textarea> = $props();
 </script>
 
+{#snippet control({
+	props: attributes,
+}: Parameters<NonNullable<ComponentProps<typeof Textarea>["render"]>>[0])}
+	<textarea {...attributes} data-slot="input-group-control">{value ?? props.defaultValue}</textarea>
+{/snippet}
+
 <Textarea
-	data-slot="input-group-control"
+	render={render ?? control}
 	class={cn("cn-input-group-textarea flex-1 resize-none", className)}
 	bind:value
 	{...props}
