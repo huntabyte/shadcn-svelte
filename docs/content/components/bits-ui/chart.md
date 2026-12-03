@@ -7,7 +7,7 @@ links:
 ---
 
 <script>
-	import * as Alert from "$lib/registry/ui/alert/index.js";
+	import * as Alert from "$lib/registry/bases/bits-ui/ui/alert/index.js";
 	import TriangleAlertIcon from "@lucide/svelte/icons/triangle-alert";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 	import ComponentSource from "$lib/components/component-source.svelte";
