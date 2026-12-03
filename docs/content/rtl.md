@@ -14,7 +14,7 @@ Set both `lang` and `dir` on the root HTML element. The language identifies the 
 For a SvelteKit app that always uses Arabic, edit `src/app.html` and update its opening tag.
 
 ```html
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl"></html>
 ```
 
 For a multilingual app, render both attributes from the selected locale in the initial HTML. For example, Arabic and Hebrew use `rtl`, and English uses `ltr`.
