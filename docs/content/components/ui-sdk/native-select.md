@@ -14,17 +14,17 @@ component: true
 	import NativeSelectRtl from "$lib/registry/bases/ui-sdk/examples/native-select-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="native-select" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-native-select-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="native-select" />
+
+## Usage
 
 ## Composition
 

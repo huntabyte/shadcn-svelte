@@ -17,17 +17,17 @@ links:
 	import PopoverRtl from "$lib/registry/bases/ui-sdk/examples/popover-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="popover" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-popover-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="popover" />
+
+## Usage
 
 Place the trigger and panel in the same popover root. Use `side` and `align` on the content to set its preferred placement.
 

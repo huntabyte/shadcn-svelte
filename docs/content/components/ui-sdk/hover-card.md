@@ -16,17 +16,17 @@ links:
 	import HoverCardRtlExample from "$lib/registry/bases/ui-sdk/examples/hover-card-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="hover-card" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-hover-card-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="hover-card" />
+
+## Usage
 
 Put supplemental information inside the card and keep the primary information in the trigger itself.
 

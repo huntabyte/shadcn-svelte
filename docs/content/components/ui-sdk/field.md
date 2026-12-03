@@ -22,17 +22,17 @@ component: true
 	import PreviewFieldResponsive from "$lib/registry/bases/ui-sdk/examples/field-responsive-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="field" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-field-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="field" />
+
+## Usage
 
 ## Composition
 

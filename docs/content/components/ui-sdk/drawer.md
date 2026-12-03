@@ -19,17 +19,17 @@ links:
 	import PreviewDrawerSwipeHandle from "$lib/registry/bases/ui-sdk/examples/drawer-swipe-handle-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="drawer" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-drawer-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="drawer" />
+
+## Usage
 
 Use `Drawer.Trigger` and `Drawer.Close` to control the drawer. Use the content’s title and description to name the surface.
 

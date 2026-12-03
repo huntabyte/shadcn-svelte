@@ -24,17 +24,17 @@ links:
 	import CalendarWeekNumbersExample from "$lib/registry/bases/ui-sdk/examples/calendar-week-numbers-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="calendar" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-calendar-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="calendar" />
+
+## Usage
 
 The UI SDK calendar uses the SDK date values and supports the `single`, `multiple`, and `range` selection modes.
 

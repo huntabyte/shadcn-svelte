@@ -13,17 +13,17 @@ links:
 	import Demo from "$lib/registry/bases/ui-sdk/examples/range-calendar-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="range-calendar" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-range-calendar-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="range-calendar" />
+
+## Usage
 
 Use Range Calendar when the user selects a start and end date. Control the selected range by binding `value`.
 

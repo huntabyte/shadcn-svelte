@@ -17,17 +17,17 @@ links:
 	import SeparatorRtl from "$lib/registry/bases/ui-sdk/examples/separator-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="separator" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-separator-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="separator" />
+
+## Usage
 
 ## Vertical
 

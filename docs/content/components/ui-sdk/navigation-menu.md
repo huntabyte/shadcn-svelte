@@ -15,17 +15,17 @@ links:
 	import NavigationMenuRtl from "$lib/registry/bases/ui-sdk/examples/navigation-menu-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="navigation-menu" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-navigation-menu-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="navigation-menu" />
+
+## Usage
 
 Give each menu item a unique value. `NavigationMenu.Root` includes the shared viewport by default.
 

@@ -31,9 +31,10 @@ export function getComponentBaseHref(pathname: string, base: ComponentBase) {
 	const slug = pathname.slice(getComponentDocsPath(currentBase).length);
 	const candidate = `${targetBasePath}${slug}`;
 
-	return getComponentDocs(base).some((doc) => `/docs/${doc.path}` === candidate)
-		? candidate
-		: targetBasePath;
+	if (!slug || getComponentDocs(base).some((doc) => `/docs/${doc.path}` === candidate)) {
+		return candidate;
+	}
+	return undefined;
 }
 
 export function getUiSdkRegistryUrl(name: string) {

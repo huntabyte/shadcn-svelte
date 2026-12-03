@@ -22,17 +22,17 @@ links:
 	import AvatarRtlExample from "$lib/registry/bases/ui-sdk/examples/avatar-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="avatar" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-avatar-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="avatar" />
+
+## Usage
 
 Provide alt text for an informative image. Add a fallback for when the image is loading or unavailable.
 

@@ -18,17 +18,17 @@ links:
 	import TabsRtl from "$lib/registry/bases/ui-sdk/examples/tabs-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="tabs" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-tabs-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="tabs" />
+
+## Usage
 
 Pair each trigger and content panel with the same value. Pass `defaultValue` to select the initial panel.
 

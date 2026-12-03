@@ -27,17 +27,17 @@ links:
 	import InputRtlExample from "$lib/registry/bases/ui-sdk/examples/input-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="input" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-input-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="input" />
+
+## Usage
 
 Use a visible label or another accessible name for each input. Bind `value` to read and update the value.
 

@@ -17,17 +17,17 @@ links:
 	import CollapsibleRtlExample from "$lib/registry/bases/ui-sdk/examples/collapsible-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="collapsible" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-collapsible-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="collapsible" />
+
+## Usage
 
 Put the disclosure control in `Collapsible.Trigger`. Bind `open` to control the panel, or leave it unbound for local state.
 

@@ -16,17 +16,17 @@ links:
 	import SheetRtl from "$lib/registry/bases/ui-sdk/examples/sheet-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="sheet" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-sheet-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="sheet" />
+
+## Usage
 
 Use `side` on the content to choose the edge. Name the sheet with `Sheet.Title` and describe it with `Sheet.Description`.
 

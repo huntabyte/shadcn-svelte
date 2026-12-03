@@ -19,17 +19,17 @@ links:
 	import RadioGroupRtl from "$lib/registry/bases/ui-sdk/examples/radio-group-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="radio-group" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-radio-group-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="radio-group" />
+
+## Usage
 
 Set `defaultValue` for an initial selection, or bind `value` to control the group.
 

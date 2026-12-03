@@ -19,17 +19,17 @@ links:
 	import AccordionRtlExample from "$lib/registry/bases/ui-sdk/examples/accordion-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="accordion" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-accordion-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="accordion" />
+
+## Usage
 
 Use a unique `value` for each item. Pass an array to `defaultValue` for the initially open items, or bind `value` to control them. Set `multiple` to keep more than one item open.
 

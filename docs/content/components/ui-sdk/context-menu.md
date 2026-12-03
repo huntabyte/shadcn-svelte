@@ -23,17 +23,17 @@ links:
 	import ContextMenuRtlExample from "$lib/registry/bases/ui-sdk/examples/context-menu-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="context-menu" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-context-menu-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="context-menu" />
+
+## Usage
 
 Use `ContextMenu.Trigger` around the area that owns the actions. Give menu items unique values.
 

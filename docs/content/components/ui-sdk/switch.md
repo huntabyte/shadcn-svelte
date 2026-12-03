@@ -19,17 +19,17 @@ links:
 	import SwitchRtl from "$lib/registry/bases/ui-sdk/examples/switch-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="switch" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-switch-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="switch" />
+
+## Usage
 
 Associate a visible label with the switch. Bind `checked` to read the current on or off value.
 

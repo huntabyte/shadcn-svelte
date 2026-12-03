@@ -13,17 +13,17 @@ component: true
 	import Rtl from "$lib/registry/bases/ui-sdk/examples/sidebar-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="sidebar" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-sidebar-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="sidebar" />
+
+## Usage
 
 ## Composition
 

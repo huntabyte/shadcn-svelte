@@ -19,17 +19,17 @@ links:
 	import SelectRtl from "$lib/registry/bases/ui-sdk/examples/select-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="select" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-select-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="select" />
+
+## Usage
 
 Declare the available options in `items` so the SDK can display the selected label. Keep the visible list within `Select.Content`.
 

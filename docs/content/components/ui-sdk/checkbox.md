@@ -20,17 +20,17 @@ links:
 	import CheckboxRtlExample from "$lib/registry/bases/ui-sdk/examples/checkbox-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="checkbox" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-checkbox-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="checkbox" />
+
+## Usage
 
 Associate a visible label with the checkbox using `id` and `for`. Use `bind:checked` when the value is managed by your component.
 

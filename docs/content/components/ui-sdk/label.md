@@ -15,17 +15,17 @@ links:
 	import LabelRtlExample from "$lib/registry/bases/ui-sdk/examples/label-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="label" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-label-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="label" />
+
+## Usage
 
 ## Label in Field
 

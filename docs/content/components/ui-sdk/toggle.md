@@ -18,17 +18,17 @@ links:
 	import ToggleRtl from "$lib/registry/bases/ui-sdk/examples/toggle-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="toggle" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-toggle-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="toggle" />
+
+## Usage
 
 Use `bind:pressed` to control the toggle. Use a stable accessible name so screen readers can announce the pressed state.
 

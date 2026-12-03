@@ -25,17 +25,17 @@ links:
 	import DropdownMenuRtlExample from "$lib/registry/bases/ui-sdk/examples/dropdown-menu-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="dropdown-menu" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-dropdown-menu-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="dropdown-menu" />
+
+## Usage
 
 Give each item a unique value. Use a render snippet in the trigger if you want it to use the installed Button styles.
 

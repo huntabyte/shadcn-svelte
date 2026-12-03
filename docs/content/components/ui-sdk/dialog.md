@@ -18,17 +18,17 @@ links:
 	import DialogRtlExample from "$lib/registry/bases/ui-sdk/examples/dialog-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="dialog" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-dialog-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="dialog" />
+
+## Usage
 
 Put a title and description inside the content. `Dialog.Close` dismisses the dialog and the SDK returns focus to the trigger.
 

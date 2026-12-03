@@ -22,17 +22,17 @@ links:
 	import InputOtpRtlExample from "$lib/registry/bases/ui-sdk/examples/input-otp-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="input-otp" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-input-otp-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="input-otp" />
+
+## Usage
 
 Set the expected code length on the root and provide each slot with its zero-based index.
 

@@ -18,17 +18,17 @@ links:
 	import CommandRtlExample from "$lib/registry/bases/ui-sdk/examples/command-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="command" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-command-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="command" />
+
+## Usage
 
 Give each item a unique value. Use `Command.Empty` to describe an empty search and `Command.Dialog` for a modal command palette.
 

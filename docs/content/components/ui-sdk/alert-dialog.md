@@ -19,17 +19,17 @@ links:
 	import AlertDialogRtlExample from "$lib/registry/bases/ui-sdk/examples/alert-dialog-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="alert-dialog" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-alert-dialog-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="alert-dialog" />
+
+## Usage
 
 Use Alert Dialog when the user must make a deliberate choice. Provide a visible title, a description of the consequence, and separate cancel and action controls.
 

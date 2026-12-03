@@ -16,17 +16,17 @@ links:
 	import PaginationRtl from "$lib/registry/bases/ui-sdk/examples/pagination-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="pagination" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-pagination-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="pagination" />
+
+## Usage
 
 Pass `pageCount`, or pass `total` with `pageSize`. Page links take a page number starting at 1.
 

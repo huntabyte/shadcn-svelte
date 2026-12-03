@@ -19,17 +19,17 @@ links:
 	import SliderRtl from "$lib/registry/bases/ui-sdk/examples/slider-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="slider" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-slider-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="slider" />
+
+## Usage
 
 Provide an accessible name and set the limits with `min` and `max`. Pass an array for multiple thumbs.
 

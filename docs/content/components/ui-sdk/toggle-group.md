@@ -20,17 +20,17 @@ links:
 	import ToggleGroupRtl from "$lib/registry/bases/ui-sdk/examples/toggle-group-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="toggle-group" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-toggle-group-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="toggle-group" />
+
+## Usage
 
 ## Composition
 

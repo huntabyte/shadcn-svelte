@@ -15,17 +15,17 @@ links:
 	import ScrollAreaRtl from "$lib/registry/bases/ui-sdk/examples/scroll-area-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="scroll-area" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-scroll-area-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="scroll-area" />
+
+## Usage
 
 ## Composition
 

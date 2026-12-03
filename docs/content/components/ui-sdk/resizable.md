@@ -16,17 +16,17 @@ links:
 	import ResizableRtl from "$lib/registry/bases/ui-sdk/examples/resizable-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="resizable" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-resizable-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="resizable" />
+
+## Usage
 
 Place a handle between adjacent panes. Use `defaultSize` to set an initial pane size.
 

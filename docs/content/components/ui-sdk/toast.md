@@ -15,17 +15,17 @@ links:
 	import ToastPromise from "$lib/registry/bases/ui-sdk/examples/toast-promise.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="toast" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-toast-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="toast" />
+
+## Usage
 
 Mount `Toaster` once in your app's root layout to display notifications from the shared `toast` function. Call `toast.success`, `toast.info`, `toast.warning`, or `toast.error` to show a notification with a matching status icon.
 

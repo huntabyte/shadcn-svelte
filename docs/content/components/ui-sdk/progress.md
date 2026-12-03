@@ -16,17 +16,17 @@ links:
 	import ProgressRtl from "$lib/registry/bases/ui-sdk/examples/progress-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="progress" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-progress-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="progress" />
+
+## Usage
 
 Give the progress indicator an accessible label. Set `value` to update the displayed progress and `max` to set the end of the range.
 

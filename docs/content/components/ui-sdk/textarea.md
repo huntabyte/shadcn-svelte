@@ -18,17 +18,17 @@ links:
 	import TextareaRtl from "$lib/registry/bases/ui-sdk/examples/textarea-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="textarea" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-textarea-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="textarea" />
+
+## Usage
 
 ## Field
 

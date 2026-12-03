@@ -21,13 +21,16 @@
 	data-llm-ignore
 >
 	{#each options as { id, label } (id)}
-		<a
-			href={getComponentBaseHref(normalizedPath, id)}
-			aria-current={id === currentBase ? "page" : undefined}
-			data-active={id === currentBase}
-			class="relative inline-flex items-center justify-center gap-1 pt-1 pb-0.5 text-base font-medium text-muted-foreground transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring data-[active=true]:text-foreground data-[active=true]:after:opacity-100"
-		>
-			{label}
-		</a>
+		{@const href = getComponentBaseHref(normalizedPath, id)}
+		{#if href}
+			<a
+				{href}
+				aria-current={id === currentBase ? "page" : undefined}
+				data-active={id === currentBase}
+				class="relative inline-flex items-center justify-center gap-1 pt-1 pb-0.5 text-base font-medium text-muted-foreground transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring data-[active=true]:text-foreground data-[active=true]:after:opacity-100"
+			>
+				{label}
+			</a>
+		{/if}
 	{/each}
 </nav>

@@ -18,17 +18,17 @@ links:
 	import MenubarRtl from "$lib/registry/bases/ui-sdk/examples/menubar-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="menubar" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-menubar-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="menubar" />
+
+## Usage
 
 Wrap each menu’s trigger and content in `Menubar.Menu`. Use unique values for the actions in each menu.
 

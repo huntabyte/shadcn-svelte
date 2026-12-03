@@ -27,17 +27,17 @@ links:
 	import ButtonRtlExample from "$lib/registry/bases/ui-sdk/examples/button-rtl-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="button" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-button-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="button" />
+
+## Usage
 
 Set `aria-label` on icon-only buttons. Use a `render` snippet when the button needs to render as a different element.
 

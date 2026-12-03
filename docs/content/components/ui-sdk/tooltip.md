@@ -17,17 +17,17 @@ links:
 	import TooltipRtl from "$lib/registry/bases/ui-sdk/examples/tooltip-rtl.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="tooltip" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-tooltip-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="tooltip" />
+
+## Usage
 
 Give the trigger its own accessible name. Use the tooltip to provide short supplementary information.
 

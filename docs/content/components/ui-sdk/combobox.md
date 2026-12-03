@@ -24,17 +24,17 @@ links:
 	import ComboboxCustom from "$lib/registry/bases/ui-sdk/examples/combobox-custom-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="combobox" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-combobox-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="combobox" />
+
+## Usage
 
 Render a `Combobox.Item` with a value and label for each option inside `Combobox.List`. The combobox filters the declared items as the user types. Keep the input visibly labeled or provide an accessible name.
 

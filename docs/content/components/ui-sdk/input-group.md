@@ -23,17 +23,17 @@ component: true
 	import PreviewInputGroupCustom from "$lib/registry/bases/ui-sdk/examples/input-group-custom-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="input-group" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-input-group-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
+
+## Installation
+
+<UiSdkInstall name="input-group" />
+
+## Usage
 
 ## Composition
 
