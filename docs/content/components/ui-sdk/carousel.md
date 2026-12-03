@@ -1,6 +1,6 @@
 ---
 title: Carousel
-description: A carousel with motion and swipe built using Embla.
+description: A carousel with swipe, keyboard navigation, and optional rotation.
 component: true
 links:
   doc: https://ui-sdk.dev/docs/svelte/components/carousel
@@ -13,18 +13,105 @@ links:
 	import Demo from "$lib/registry/bases/ui-sdk/examples/carousel-demo.svelte";
 </script>
 
-## Installation
-
-<UiSdkInstall name="carousel" />
-
-## Usage
-
 <ComponentPreview name="ui-sdk-carousel-demo" component={Demo}>
 
 <div></div>
 
 </ComponentPreview>
 
-Provide an accessible name for the carousel. Put each slide inside `Carousel.Content` and bind `page` if the current page needs to be available elsewhere.
+## About
 
-Bind `page` to control the visible page. Pages are numbered from 1. Create and pass a `createCarouselController()` instance to control the carousel from outside its parts.
+The carousel uses UI SDK for drag, keyboard controls, snapping, and optional autoplay.
+
+## Installation
+
+<UiSdkInstall name="carousel" />
+
+## Usage
+
+Import the carousel parts and give the root a label that describes the slides.
+
+```svelte
+<script lang="ts">
+  import * as Carousel from "$lib/components/ui/carousel/index.js";
+</script>
+
+<Carousel.Root aria-label="Featured work">
+  <Carousel.Content>
+    <Carousel.Item>First project</Carousel.Item>
+    <Carousel.Item>Second project</Carousel.Item>
+  </Carousel.Content>
+  <Carousel.Previous />
+  <Carousel.Next />
+</Carousel.Root>
+```
+
+## Composition
+
+```text
+Carousel.Root
+├── Carousel.Content
+│   └── Carousel.Item
+├── Carousel.Previous
+└── Carousel.Next
+```
+
+## Sizes
+
+Each slide is full width by default. Set its flex basis to show multiple slides. Use `slidesPerPage="auto"` when the number of slides per page should follow the space available.
+
+<ComponentPreview name="ui-sdk-carousel-sizes">
+
+<div></div>
+
+</ComponentPreview>
+
+## Spacing
+
+Space horizontal slides with start padding on each `Carousel.Item` and a matching negative start margin on `Carousel.Content`. For vertical slides, use top padding and a negative top margin.
+
+## Orientation
+
+Use `orientation="vertical"` and give the viewport a height. The arrow keys follow the orientation.
+
+<ComponentPreview name="ui-sdk-carousel-vertical">
+
+<div></div>
+
+</ComponentPreview>
+
+## Options
+
+| Prop            | Effect                                                         |
+| --------------- | -------------------------------------------------------------- |
+| `align`         | Sets where slides line up in the viewport.                     |
+| `slidesPerPage` | Sets the number of slides in a page or measures how many fit.  |
+| `loop`          | Wraps the last page back to the first.                         |
+| `dragFree`      | Lets swipes and drags coast without snapping to a page.        |
+| `interval`      | Sets the delay between pages during autoplay, in milliseconds. |
+
+## API
+
+Bind `page` to read or control the visible page. Pages start at 1. For controls outside the carousel, pass a controller created by `createCarouselController()`.
+
+## Events
+
+Use `onPageChange` to respond as the page changes. Use `onPageChangeComplete` to run work after the carousel settles.
+
+<ComponentPreview name="ui-sdk-carousel-events">
+
+<div></div>
+
+</ComponentPreview>
+
+## Autoplay
+
+Add `defaultPlaying` to start rotation or bind `playing` to provide a play and pause control. UI SDK respects reduced-motion preferences when starting uncontrolled rotation.
+
+## RTL
+
+Set `dir="rtl"` on the carousel or an ancestor. Use logical spacing so slides and navigation adapt to the reading direction.
+
+## API Reference
+
+See the [UI SDK Carousel API](https://ui-sdk.dev/docs/svelte/components/carousel#api-reference).

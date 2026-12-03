@@ -26,6 +26,8 @@ export interface HighlightedBlock {
 	meta?: Record<string, unknown>;
 	type: string;
 	files: HighlightedFile[];
+	dependencies?: string[];
+	registryDependencies?: string[];
 }
 
 export interface HighlightedFile {
@@ -47,6 +49,8 @@ const highlightedBlockSchema = z.object({
 	description: z.string().optional(),
 	meta: z.record(z.string(), z.unknown()).optional(),
 	type: z.string(),
+	dependencies: z.array(z.string()).optional(),
+	registryDependencies: z.array(z.string()).optional(),
 	files: z.array(
 		z.object({
 			type: z.enum([
@@ -77,9 +81,13 @@ async function loadItem(
 		};
 	}
 ): Promise<HighlightedBlock> {
-	const { default: mod } = await import(
-		`../../../../__registry__/json/styles/${designSystem.style}/${block}.json`
-	);
+	const sdk = block.startsWith("ui-sdk-");
+	const name = sdk ? block.slice("ui-sdk-".length) : block;
+	const { default: mod } = sdk
+		? await import(
+				`../../../../__registry__/json/bases/ui-sdk/styles/${designSystem.style}/${name}.json`
+			)
+		: await import(`../../../../__registry__/json/styles/${designSystem.style}/${name}.json`);
 	const item = registryItemSchema.parse(mod);
 	const meta = blockMeta[item.name as keyof typeof blockMeta];
 	const files = item.files?.map(async (file) => {
@@ -102,6 +110,8 @@ async function loadItem(
 		files: files ? await Promise.all(files) : [],
 		description: meta?.description,
 		meta,
+		dependencies: sdk ? [...(item.dependencies ?? []), ...(item.devDependencies ?? [])] : undefined,
+		registryDependencies: sdk ? item.registryDependencies : undefined,
 	});
 }
 

@@ -6,18 +6,476 @@ component: true
 
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
+	import * as Alert from "$lib/registry/bases/ui-sdk/ui/alert/index.js";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
-	import Demo from "$lib/registry/bases/ui-sdk/examples/chart-demo.svelte";
+	import Callout from "$lib/components/callout.svelte";
+	import Steps from "$lib/components/steps.svelte";
+	import Step from "$lib/components/step.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
+	let { viewerData } = $props();
 </script>
+
+<ComponentPreview name="ui-sdk-chart-bar-interactive" class="-mt-2 [&_.preview]:p-0 [&_.preview]:border-t [&_.preview>div]:shadow-none [&_.preview]:border-none [&_.preview>div]:w-full [&_.preview]:lg:min-h-[404px] [&_[data-slot='card-footer']]:hidden [&_[data-slot='card']]:py-0 [&_[data-slot='card-header'].border-b]:pb-0 [&_[data-slot='card']]:bg-background [&_[data-slot='card']]:border-none" hideCode>
+
+<div></div>
+
+</ComponentPreview>
+
+Introducing **Charts**. A collection of chart components that you can copy and paste into your apps.
+
+Charts are designed to look great out of the box. They work well with the other components and are fully customizable to fit your project.
+
+[Browse the Charts Library](/charts).
+
+## Component
+
+We use [LayerChart](https://next.layerchart.com) under the hood.
+
+We designed the `Chart` component with composition in mind. **You build your charts using LayerChart components and only bring in custom components, such as `ChartTooltip`, when and where you need it**
+
+```svelte showLineNumbers /Chart.Container/ /Chart.Tooltip/
+<script lang="ts">
+  import * as Chart from "$lib/components/ui/chart/index.js";
+  import { BarChart } from "layerchart";
+
+  const data = [
+    // ...
+  ];
+</script>
+
+<Chart.Container>
+  <BarChart {data} x="date" y="value">
+    {#snippet tooltip()}
+      <Chart.Tooltip />
+    {/snippet}
+  </BarChart>
+</Chart.Container>
+```
+
+We do not wrap LayerChart. This means you're not locked into an abstraction. When a new LayerChart version is released, you can follow the official upgrade path to upgrade your charts.
+
+**The components are yours**.
 
 ## Installation
 
 <UiSdkInstall name="chart" />
 
-## Usage
+## Your First Chart
 
-<ComponentPreview name="ui-sdk-chart-demo" component={Demo}>
+Let's build your first chart. We'll build a bar chart with an axis, grid, tooltip, and legend.
+
+<Steps>
+
+### Start by defining your data
+
+The following data represents the number of desktop and mobile users for each month.
+
+<Callout class="mt-4">
+
+**Note:** Your data can be in any shape. You are not limited to the shape of the data below. Use the `dataKey` prop to map your data to the chart.
+
+</Callout>
+
+```svelte title="lib/components/example-chart.svelte" showLineNumbers
+<script lang="ts">
+  const chartData = [
+    { month: "January", desktop: 186, mobile: 80 },
+    { month: "February", desktop: 305, mobile: 200 },
+    { month: "March", desktop: 237, mobile: 120 },
+    { month: "April", desktop: 73, mobile: 190 },
+    { month: "May", desktop: 209, mobile: 130 },
+    { month: "June", desktop: 214, mobile: 140 },
+  ];
+</script>
+```
+
+### Define your chart config
+
+The chart config holds configuration for the chart. This is where you place human-readable strings, such as labels, icons, and color tokens for theming.
+
+```svelte title="lib/components/example-chart.svelte" showLineNumbers
+<script lang="ts">
+  import * as Chart from "$lib/components/ui/chart/index.js";
+
+  const chartConfig = {
+    desktop: {
+      label: "Desktop",
+      color: "#2563eb",
+    },
+    mobile: {
+      label: "Mobile",
+      color: "#60a5fa",
+    },
+  } satisfies Chart.ChartConfig;
+</script>
+```
+
+### Build your chart
+
+You can now build your chart using LayerChart components. We're using the `BarChart` component in this example, which is one of LayerChart's "Simplified Charts".
+
+These components handle a lot of the common chart scaffolding for you, while allowing you to customize them to your liking.
+
+{#if viewerData}
+<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
+
+<ComponentPreview name="ui-sdk-chart-bar-demo" class="[&_.preview]:p-4">
 
 <div></div>
 
 </ComponentPreview>
+
+</Steps>
+
+We now have a group-stacked bar chart with an x axis and a grid.
+
+### Adjusting the Axis Ticks
+
+Our bar chart is currently displaying the full month name for each tick on the x axis. Let's shorten it to just the first three letters.
+
+<Steps>
+
+### Add a custom formatter to the x axis
+
+The `props` prop is how you can pass custom props to the various components that make up the chart. Here we're passing a custom formatter to the x axis.
+
+```svelte showLineNumbers {21-25}
+<Chart.Container config={chartConfig} class="min-h-[200px] w-full">
+  <BarChart
+    data={chartData}
+    xScale={scaleBand().padding(0.25)}
+    x="month"
+    axis="x"
+    tooltipContext={false}
+    seriesLayout="group"
+    series={[
+      {
+        key: "desktop",
+        label: chartConfig.desktop.label,
+        color: chartConfig.desktop.color,
+      },
+      {
+        key: "mobile",
+        label: chartConfig.mobile.label,
+        color: chartConfig.mobile.color,
+      },
+    ]}
+    props={{
+      xAxis: {
+        format: (d) => d.slice(0, 3),
+      },
+    }}
+  />
+</Chart.Container>
+```
+
+<ComponentPreview name="ui-sdk-chart-bar-axis-tick-demo" class="[&_.preview]:p-4">
+
+<div></div>
+
+</ComponentPreview>
+
+</Steps>
+
+### Add Tooltip
+
+So far we've only used the `BarChart` component from LayerChart. They look great out of the box thanks to some customizations in the `chart` component.
+
+To add a tooltip, we'll use the custom `Chart.Tooltip` component from `chart`.
+
+<Steps>
+
+### Add the `Chart.Tooltip` component to the chart
+
+We'll replace the `tooltipContext={false}` prop with the `tooltip` snippet where we'll place the `Chart.Tooltip` component.
+
+```svelte showLineNumbers {26-28}
+<Chart.Container config={chartConfig} class="min-h-[200px] w-full">
+  <BarChart
+    data={chartData}
+    xScale={scaleBand().padding(0.25)}
+    x="month"
+    axis="x"
+    seriesLayout="group"
+    series={[
+      {
+        key: "desktop",
+        label: chartConfig.desktop.label,
+        color: chartConfig.desktop.color,
+      },
+      {
+        key: "mobile",
+        label: chartConfig.mobile.label,
+        color: chartConfig.mobile.color,
+      },
+    ]}
+    props={{
+      xAxis: {
+        format: (d) => d.slice(0, 3),
+      },
+    }}
+  >
+    {#snippet tooltip()}
+      <Chart.Tooltip />
+    {/snippet}
+  </BarChart>
+</Chart.Container>
+```
+
+<ComponentPreview name="ui-sdk-chart-bar-tooltip-demo" class="[&_.preview]:p-4">
+
+<div></div>
+
+</ComponentPreview>
+
+</Steps>
+
+### Add Legend
+
+<Steps>
+
+### Set the `legend` prop to `true`
+
+The `legend` prop is used to show a legend for the chart. We are working with LayerChart to add a payload similar to the tooltip so we can more easily create a custom legend.
+
+```svelte showLineNumbers {8}
+<Chart.Container config={chartConfig} class="min-h-[200px] w-full">
+  <BarChart
+    data={chartData}
+    xScale={scaleBand().padding(0.25)}
+    x="month"
+    axis="x"
+    seriesLayout="group"
+    legend
+    series={[
+      {
+        key: "desktop",
+        label: chartConfig.desktop.label,
+        color: chartConfig.desktop.color,
+      },
+      {
+        key: "mobile",
+        label: chartConfig.mobile.label,
+        color: chartConfig.mobile.color,
+      },
+    ]}
+    props={{
+      xAxis: {
+        format: (d) => d.slice(0, 3),
+      },
+    }}
+  >
+    {#snippet tooltip()}
+      <Chart.Tooltip />
+    {/snippet}
+  </BarChart>
+</Chart.Container>
+```
+
+<ComponentPreview name="ui-sdk-chart-bar-legend-demo" class="[&_.preview]:p-4">
+
+<div></div>
+
+</ComponentPreview>
+
+</Steps>
+
+Done. You've built your first chart! What's next?
+
+- [Themes and Colors](/docs/components/ui-sdk/chart#theming)
+- [Tooltip](/docs/components/ui-sdk/chart#tooltip)
+
+## Chart Config
+
+The chart config is where you define the labels, icons and colors for a chart.
+
+It is intentionally decoupled from chart data.
+
+This allows you to share config and color tokens between charts. It can also works independently for cases where your data or color tokens live remotely or in a different format.
+
+```svelte
+<script lang="ts">
+  import MonitorIcon from "@lucide/svelte/icons/monitor";
+  import * as Chart from "$lib/components/ui/chart/index.js";
+
+  const chartConfig = {
+    desktop: {
+      label: "Desktop",
+      icon: MonitorIcon,
+      // A color like 'hsl(220, 98%, 61%)' or 'var(--color-name)'
+      color: "#2563eb",
+      // OR a theme object with 'light' and 'dark' keys
+      theme: {
+        light: "#2563eb",
+        dark: "#dc2626",
+      },
+    },
+  } satisfies Chart.ChartConfig;
+</script>
+```
+
+## Theming
+
+Charts has built-in support for theming. You can use css variables (recommended) or color values in any color format, such as hex, hsl, or oklch.
+
+### CSS Variables
+
+<Steps>
+
+### Define your colors in your css file
+
+```css {5-6,13-14} title="src/routes/layout.css" showLineNumbers
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  /* ... */
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  /* ... */
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+}
+```
+
+### Add the color to your `chartConfig`
+
+```svelte {5,9} showLineNumbers
+<script lang="ts">
+  const chartConfig = {
+    desktop: {
+      label: "Desktop",
+      color: "var(--chart-1)",
+    },
+    mobile: {
+      label: "Mobile",
+      color: "var(--chart-2)",
+    },
+  } satisfies Chart.ChartConfig;
+</script>
+```
+
+</Steps>
+
+### hex, hsl or oklch
+
+You can also define your colors directly in the chart config. Use the color format you prefer.
+
+```svelte showLineNumbers
+<script lang="ts">
+  const chartConfig = {
+    desktop: {
+      label: "Desktop",
+      color: "#2563eb",
+    },
+  } satisfies Chart.ChartConfig;
+</script>
+```
+
+### Using Colors
+
+To use the theme colors in your chart, reference the colors using the format `var(--color-KEY)`.
+
+#### Components
+
+```svelte
+<Bar fill="var(--color-desktop)" />
+```
+
+#### Chart Data
+
+```ts showLineNumbers
+const chartData = [
+  { browser: "chrome", visitors: 275, color: "var(--color-chrome)" },
+  { browser: "safari", visitors: 200, color: "var(--color-safari)" },
+];
+```
+
+#### Tailwind
+
+```svelte
+<Label class="fill-(--color-desktop)" />
+```
+
+## Tooltip
+
+A chart tooltip contains a label, name, indicator and value. You can use a combination of these to customize your tooltip.
+
+<ComponentPreview name="ui-sdk-chart-tooltip-demo" class="[&_.preview]:p-0" hideCode>
+
+<div></div>
+
+</ComponentPreview>
+
+You can turn on/off any of these using the `hideLabel`, `hideIndicator` props and customize the indicator style using the `indicator` prop.
+
+Use `labelKey` and `nameKey` to use a custom key for the tooltip label and name.
+
+Chart comes with the `<Chart.Tooltip>` component. You can use this component to add custom tooltips to your chart.
+
+### Props
+
+Use the following props to customize the tooltip.
+
+| Prop             | Type                     | Description                                             |
+| :--------------- | :----------------------- | :------------------------------------------------------ |
+| `labelKey`       | string                   | The config or data key to use for the label.            |
+| `nameKey`        | string                   | The config or data key to use for the name.             |
+| `indicator`      | `dot` `line` or `dashed` | The indicator style for the tooltip.                    |
+| `hideLabel`      | boolean                  | Whether to hide the label.                              |
+| `hideIndicator`  | boolean                  | Whether to hide the indicator.                          |
+| `label`          | string                   | A custom label for the tooltip                          |
+| `labelFormatter` | function                 | A function to format the label.                         |
+| `formatter`      | Snippet                  | A snippet to provide flexible rendering of the tooltip. |
+
+### Colors
+
+Colors are automatically referenced from the chart config.
+
+### Custom
+
+To use a custom key for tooltip label and names, use the `labelKey` and `nameKey` props.
+
+```svelte showLineNumbers /browser/
+<script lang="ts">
+  const chartData = [
+    { browser: "chrome", visitors: 187, color: "var(--color-chrome)" },
+    { browser: "safari", visitors: 200, color: "var(--color-safari)" },
+  ];
+
+  const chartConfig = {
+    visitors: {
+      label: "Total Visitors",
+    },
+    chrome: {
+      label: "Chrome",
+      color: "var(--chart-1)",
+    },
+    safari: {
+      label: "Safari",
+      color: "var(--chart-2)",
+    },
+  } satisfies ChartConfig;
+</script>
+
+<Chart.Tooltip labelKey="visitors" nameKey="browser" />
+```
+
+This will use `Total Visitors` for label and `Chrome` and `Safari` for the tooltip names.
+
+## Legend
+
+Pass `legend={true}` to the LayerChart component for its default legend. Supply the series label and color through the chart config so legend entries and tooltips describe the same data. The [first chart walkthrough](#add-legend) shows this configuration.
+
+## Accessibility
+
+Describe the metric and time span in visible text. Use labels or a table alongside color when series cannot be distinguished by their labels alone, and offer the underlying values in an accessible format.
+
+## RTL
+
+Set reading direction for labels and surrounding text. If the data axis must run in visual reading order, choose the domain or data ordering explicitly in LayerChart. See [Direction](/docs/components/ui-sdk/direction).

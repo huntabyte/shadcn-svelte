@@ -61,7 +61,7 @@ function componentPreviews() {
 				// `component=`, which the old `name=`-first regex missed; skip those tags.
 				if (/\bcomponent=/.test(attrs)) continue;
 				const name = attrs.match(/\bname=["']([^"'\s]+)["']/)?.[1];
-				if (!name || name.includes("sidebar")) continue;
+				if (!name || (!name.startsWith("ui-sdk-") && name.includes("sidebar"))) continue;
 				const insertIndex = exec.index + TARGET.length;
 				const identifier = camelize(name);
 				ms.appendRight(insertIndex, ` component={${identifier}}`);
@@ -73,7 +73,10 @@ function componentPreviews() {
 				const identifier = camelize(name);
 				const query = style ? `?flattened=${style}` : "";
 				let importStatement;
-				if (name.startsWith("chart") && !name.includes("demo")) {
+				if (name.startsWith("ui-sdk-")) {
+					const example = name.slice("ui-sdk-".length);
+					importStatement = `import ${identifier} from "$lib/registry/bases/ui-sdk/examples/${example}.svelte${query}";`;
+				} else if (name.startsWith("chart") && !name.includes("demo")) {
 					importStatement = `import ${identifier} from "$lib/registry/bases/bits-ui/blocks/${name}.svelte${query}";`;
 				} else if (name.includes("sidebar") || name.includes("Sidebar")) {
 					continue;

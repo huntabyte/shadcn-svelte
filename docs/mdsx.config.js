@@ -173,7 +173,7 @@ export function rehypeComponentExample() {
 				if (!name) return null;
 
 				try {
-					const uiSdkExample = name.match(/^ui-sdk-([a-z0-9-]+-demo)$/);
+					const uiSdkExample = name.match(/^ui-sdk-([a-z0-9-]+)$/);
 					let src;
 					if (uiSdkExample) {
 						src = `src/lib/registry/bases/ui-sdk/examples/${uiSdkExample[1]}.svelte`;

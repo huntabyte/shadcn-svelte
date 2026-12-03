@@ -1,0 +1,98 @@
+---
+title: Date Picker
+description: Pick a date with a calendar inside a popover.
+component: true
+---
+
+<script>
+	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import PMInstall from "$lib/components/pm-install.svelte";
+	import PMAddComp from "$lib/components/pm-add-comp.svelte";
+	import { getUiSdkRegistryUrl } from "$lib/component-docs.js";
+</script>
+
+<ComponentPreview name="ui-sdk-date-picker-demo">
+
+<div></div>
+
+</ComponentPreview>
+
+## Installation
+
+Install Button, Calendar, and Popover from the UI SDK registry.
+
+<PMAddComp name={["button", "calendar", "popover"].map(getUiSdkRegistryUrl).join(" ")} />
+
+## Composition
+
+```text
+Popover.Root
+├── Popover.Trigger
+│   └── Button (render snippet)
+└── Popover.Content
+    └── Calendar
+```
+
+## Basic
+
+Bind the selected date as an ISO date string and use it as the trigger label. When the selection changes, close the popover so focus returns to the trigger. The example formats the stored date for display with `Intl.DateTimeFormat`.
+
+## Range Picker
+
+Use [Range Calendar](/docs/components/ui-sdk/range-calendar) when a start and end date are required. Wait for both values before closing the popover.
+
+<ComponentPreview name="ui-sdk-date-picker-range">
+
+<div></div>
+
+</ComponentPreview>
+
+## Date of Birth
+
+Use `captionLayout="dropdown"` with an appropriate year range for dates far from the current month.
+
+<ComponentPreview name="ui-sdk-date-picker-dob">
+
+<div></div>
+
+</ComponentPreview>
+
+## Input
+
+A native date input lets users type a date as well as choose one with the browser's picker. Bind its ISO value to the same state as your calendar if the form exposes both controls.
+
+<ComponentPreview name="ui-sdk-date-picker-input">
+
+<div></div>
+
+</ComponentPreview>
+
+## Time Picker
+
+A calendar value represents a day. Use a separate time input and keep the date and time as distinct fields until your application applies a time zone.
+
+<ComponentPreview name="ui-sdk-date-picker-time">
+
+<div></div>
+
+</ComponentPreview>
+
+## Natural Language Picker
+
+Parse natural language on field commit, show the resolved date, and keep the calendar available for corrections. This example uses Chrono.
+
+<PMInstall command="chrono-node" />
+
+<ComponentPreview name="ui-sdk-date-picker-natural-language">
+
+<div></div>
+
+</ComponentPreview>
+
+## Date Limits
+
+Use Calendar's `min`, `max`, and `unavailable` options for booking windows, blocked dates, and weekends. See the [Calendar guide](/docs/components/ui-sdk/calendar) for more calendar configurations.
+
+## RTL
+
+Set `dir` on the date picker container and use `align="start"` on the content. Pass Calendar's `locale` prop to localize the names and labels. See [Direction](/docs/components/ui-sdk/direction).

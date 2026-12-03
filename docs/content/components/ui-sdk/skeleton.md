@@ -7,8 +7,13 @@ component: true
 <script>
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 	import ComponentPreview from "$lib/components/component-preview.svelte";
-	import Demo from "$lib/registry/bases/ui-sdk/examples/skeleton-demo.svelte";
 </script>
+
+<ComponentPreview name="ui-sdk-skeleton-demo">
+
+<div></div>
+
+</ComponentPreview>
 
 ## Installation
 
@@ -16,8 +21,56 @@ component: true
 
 ## Usage
 
-<ComponentPreview name="ui-sdk-skeleton-demo" component={Demo}>
+```svelte
+<script lang="ts">
+  import { Skeleton } from "$lib/components/ui/skeleton/index.js";
+</script>
+```
+
+```svelte
+<Skeleton class="h-[20px] w-[100px] rounded-full" />
+```
+
+## Avatar
+
+<ComponentPreview name="ui-sdk-skeleton-avatar">
 
 <div></div>
 
 </ComponentPreview>
+
+## Card
+
+<ComponentPreview name="ui-sdk-skeleton-card">
+
+<div></div>
+
+</ComponentPreview>
+
+## Text
+
+<ComponentPreview name="ui-sdk-skeleton-text">
+
+<div></div>
+
+</ComponentPreview>
+
+## Form
+
+<ComponentPreview name="ui-sdk-skeleton-form">
+
+<div></div>
+
+</ComponentPreview>
+
+## Table
+
+<ComponentPreview name="ui-sdk-skeleton-table">
+
+<div></div>
+
+</ComponentPreview>
+
+## RTL
+
+Mirror the final content's layout and direction while loading. Use logical alignment for skeleton rows and text lines. See [Direction](/docs/components/ui-sdk/direction).

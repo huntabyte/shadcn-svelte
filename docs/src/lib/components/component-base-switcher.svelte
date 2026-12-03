@@ -4,7 +4,6 @@
 		getComponentDocBase,
 		type ComponentBase,
 	} from "$lib/component-docs.js";
-	import { cn } from "$lib/utils.js";
 
 	let { pathname }: { pathname: string } = $props();
 
@@ -18,17 +17,15 @@
 
 <nav
 	aria-label="Component base"
-	class="inline-flex w-fit gap-1 rounded-lg bg-muted p-1 text-muted-foreground"
+	class="not-typeset inline-flex w-full items-center gap-6"
 	data-llm-ignore
 >
 	{#each options as { id, label } (id)}
 		<a
 			href={getComponentBaseHref(normalizedPath, id)}
 			aria-current={id === currentBase ? "page" : undefined}
-			class={cn(
-				"rounded-md px-3 py-1.5 text-sm font-medium hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-				id === currentBase && "bg-background text-foreground shadow-xs"
-			)}
+			data-active={id === currentBase}
+			class="relative inline-flex items-center justify-center gap-1 pt-1 pb-0.5 text-base font-medium text-muted-foreground transition-colors after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-foreground after:opacity-0 after:transition-opacity hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring data-[active=true]:text-foreground data-[active=true]:after:opacity-100"
 		>
 			{label}
 		</a>
