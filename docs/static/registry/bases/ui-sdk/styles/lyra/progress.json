@@ -28,7 +28,7 @@
 			"target": "progress/progress-track.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { ProgressValue as Primitive } from \"@ui-sdk/svelte/progress\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} class={cn(\"text-muted-foreground ml-auto text-xs tabular-nums\", className)} />\n",
+			"content": "<script lang=\"ts\">\n\timport { ProgressValue as Primitive } from \"@ui-sdk/svelte/progress\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} class={cn(\"text-muted-foreground ms-auto text-xs tabular-nums\", className)} />\n",
 			"type": "registry:file",
 			"target": "progress/progress-value.svelte"
 		},

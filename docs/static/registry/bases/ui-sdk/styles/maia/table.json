@@ -19,7 +19,7 @@
 			"target": "table/table-caption.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLTdAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLTdAttributes> = $props();\n</script>\n\n<td bind:this={ref} data-slot=\"table-cell\" class={cn(\"p-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pr-0\", className)} {...restProps}>\n\t{@render children?.()}\n</td>\n",
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLTdAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLTdAttributes> = $props();\n</script>\n\n<td bind:this={ref} data-slot=\"table-cell\" class={cn(\"p-3 align-middle whitespace-nowrap [&:has([role=checkbox])]:pe-0\", className)} {...restProps}>\n\t{@render children?.()}\n</td>\n",
 			"type": "registry:file",
 			"target": "table/table-cell.svelte"
 		},
@@ -29,7 +29,7 @@
 			"target": "table/table-footer.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLThAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLThAttributes> = $props();\n</script>\n\n<th bind:this={ref} data-slot=\"table-head\" class={cn(\"text-foreground h-12 px-3 text-left align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pr-0\", className)} {...restProps}>\n\t{@render children?.()}\n</th>\n",
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLThAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLThAttributes> = $props();\n</script>\n\n<th bind:this={ref} data-slot=\"table-head\" class={cn(\"text-foreground h-12 px-3 text-start align-middle font-medium whitespace-nowrap [&:has([role=checkbox])]:pe-0\", className)} {...restProps}>\n\t{@render children?.()}\n</th>\n",
 			"type": "registry:file",
 			"target": "table/table-head.svelte"
 		},
