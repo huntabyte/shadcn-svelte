@@ -1,8 +1,5 @@
 <script lang="ts" module>
-	import { sheetDirection } from "./sheet.svelte";
 	export type Side = "top" | "right" | "bottom" | "left";
-
-	const direction = sheetDirection.get();
 </script>
 
 <script lang="ts">
@@ -12,6 +9,7 @@
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import SheetOverlay from "./sheet-overlay.svelte";
 	import SheetPortal from "./sheet-portal.svelte";
+	import { sheetDirection } from "./sheet.svelte";
 	import type { Snippet } from "svelte";
 	import type { ComponentProps } from "svelte";
 
@@ -30,6 +28,8 @@
 		showCloseButton?: boolean;
 		children: Snippet;
 	} = $props();
+
+	const direction = sheetDirection.get();
 </script>
 
 <SheetPortal {...portalProps}>
