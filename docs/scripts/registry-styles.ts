@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseStyleCss } from "@shadcn-svelte/parity/inject-style-classes";
-
 import { transformRtlClasses } from "shadcn-svelte/transformers/rtl";
 
 export function getRegistryStyleMap(registryPath: string, base: string, style: string) {

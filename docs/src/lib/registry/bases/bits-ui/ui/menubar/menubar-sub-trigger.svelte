@@ -31,6 +31,6 @@
 		hugeicons="ArrowRight01Icon"
 		phosphor="CaretRightIcon"
 		remixicon="RiArrowRightSLine"
-		class="cn-rtl-flip ml-auto size-4"
+		class="ml-auto size-4 cn-rtl-flip"
 	/>
 </MenubarPrimitive.SubTrigger>
