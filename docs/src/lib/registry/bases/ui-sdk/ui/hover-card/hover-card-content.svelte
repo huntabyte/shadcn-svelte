@@ -19,7 +19,7 @@
 	{align}
 	{alignOffset}
 	class={cn(
-		"cn-hover-card-content origin-(--transform-origin) outline-hidden data-closed:fill-mode-forwards",
+		"cn-hover-card-content origin-(--transform-origin) outline-hidden data-open:data-starting-style:animate-none! data-open:data-starting-style:opacity-0 data-closed:fill-mode-forwards",
 		className
 	)}
 	{...props}

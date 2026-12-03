@@ -19,7 +19,7 @@
 	{align}
 	{alignOffset}
 	class={cn(
-		"cn-popover-content w-72 origin-(--transform-origin) outline-hidden data-closed:fill-mode-forwards",
+		"cn-popover-content w-72 origin-(--transform-origin) outline-hidden data-open:data-starting-style:animate-none! data-open:data-starting-style:opacity-0 data-closed:fill-mode-forwards",
 		className
 	)}
 	{...props}

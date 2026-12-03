@@ -19,7 +19,7 @@
 	{sideOffset}
 	{alignOffset}
 	class={cn(
-		"cn-dropdown-menu-content cn-menu-target cn-menu-translucent cn-menubar-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden data-closed:fill-mode-forwards",
+		"cn-dropdown-menu-content cn-menu-target cn-menu-translucent cn-menubar-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-open:data-starting-style:animate-none! data-open:data-starting-style:opacity-0 data-closed:overflow-hidden data-closed:fill-mode-forwards",
 		className
 	)}
 	{...props}
