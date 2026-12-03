@@ -15,7 +15,7 @@
 
 	const mergedProps = $derived({
 		class: cn(
-			"cn-sidebar-group-label flex shrink-0 items-center outline-hidden [&>svg]:shrink-0",
+			"cn-sidebar-group-label flex shrink-0 items-center outline-hidden group-data-[collapsible=icon]:pointer-events-none [&>svg]:shrink-0",
 			className
 		),
 		"data-slot": "sidebar-group-label",
