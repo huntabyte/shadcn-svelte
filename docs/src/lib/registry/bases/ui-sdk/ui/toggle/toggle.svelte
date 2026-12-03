@@ -1,0 +1,47 @@
+<script lang="ts" module>
+	import { Toggle as Primitive } from "@ui-sdk/svelte/toggle";
+	import { type VariantProps, tv } from "tailwind-variants";
+	import { cn } from "$lib/utils.js";
+	import type { ComponentProps } from "svelte";
+
+	export const toggleVariants = tv({
+		base: "cn-toggle group/toggle inline-flex items-center justify-center whitespace-nowrap outline-none hover:bg-muted focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+		variants: {
+			variant: {
+				default: "cn-toggle-variant-default",
+				outline: "cn-toggle-variant-outline",
+			},
+			size: {
+				default: "cn-toggle-size-default",
+				sm: "cn-toggle-size-sm",
+				lg: "cn-toggle-size-lg",
+			},
+		},
+		defaultVariants: {
+			variant: "default",
+			size: "default",
+		},
+	});
+
+	export type ToggleVariant = VariantProps<typeof toggleVariants>["variant"];
+	export type ToggleSize = VariantProps<typeof toggleVariants>["size"];
+	export type ToggleVariants = VariantProps<typeof toggleVariants>;
+</script>
+
+<script lang="ts">
+	let {
+		variant = "default",
+		size = "default",
+		class: className,
+		pressed = $bindable(),
+		...props
+	}: ComponentProps<typeof Primitive> & ToggleVariants = $props();
+</script>
+
+<Primitive
+	{...props}
+	bind:pressed
+	data-variant={variant}
+	data-size={size}
+	class={cn(toggleVariants({ variant, size }), className)}
+/>

@@ -1,0 +1,21 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "textarea",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "export { default as Textarea } from \"./textarea.svelte\";\n",
+			"type": "registry:file",
+			"target": "textarea/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Textarea as Primitive } from \"@ui-sdk/svelte/textarea\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{...props}\n\tclass={cn(\n\t\t\"border-input dark:bg-input/30 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 disabled:bg-input/50 dark:disabled:bg-input/80 rounded-lg border bg-transparent px-2.5 py-2 text-base transition-colors focus-visible:ring-3 aria-invalid:ring-3 md:text-sm flex field-sizing-content min-h-16 w-full outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\",\n\t\tclassName\n\t)}\n\tbind:value\n/>\n",
+			"type": "registry:file",
+			"target": "textarea/textarea.svelte"
+		}
+	]
+}

@@ -1,0 +1,44 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "carousel",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"registryDependencies": [
+		"./button.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { CarouselContent, CarouselViewport } from \"@ui-sdk/svelte/carousel\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof CarouselContent> = $props();\n</script>\n\n<CarouselViewport class=\"overflow-hidden outline-none\">\n\t<CarouselContent\n\t\tdata-slot=\"carousel-content\"\n\t\tclass={cn(\n\t\t\t\"flex group-data-horizontal/carousel:-ml-4 group-data-vertical/carousel:-mt-4 group-data-vertical/carousel:flex-col\",\n\t\t\tclassName\n\t\t)}\n\t\t{...props}\n\t/>\n</CarouselViewport>\n",
+			"type": "registry:file",
+			"target": "carousel/carousel-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CarouselItem as CarouselItemPrimitive } from \"@ui-sdk/svelte/carousel\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...restProps }: ComponentProps<typeof CarouselItemPrimitive> = $props();\n</script>\n\n<CarouselItemPrimitive\n\tdata-slot=\"carousel-item\"\n\tclass={cn(\n\t\t\"min-w-0 shrink-0 grow-0 basis-full group-data-horizontal/carousel:pl-4 group-data-vertical/carousel:pt-4\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n",
+			"type": "registry:file",
+			"target": "carousel/carousel-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CarouselNext } from \"@ui-sdk/svelte/carousel\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport {\n\t\tButton,\n\t\ttype ButtonSize,\n\t\ttype ButtonVariant,\n\t} from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tsize = \"icon-sm\",\n\t\tvariant = \"outline\",\n\t\t...props\n\t}: ComponentProps<typeof CarouselNext> & {\n\t\tvariant?: ButtonVariant;\n\t\tsize?: ButtonSize;\n\t} = $props();\n</script>\n\n<CarouselNext\n\tdata-slot=\"carousel-next\"\n\tclass={cn(\n\t\t\"rounded-full absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-right-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-bottom-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet render({ props })}\n\t\t<Button {...props} {variant} {size}>\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"ChevronRightIcon\"\n\t\t\t\ttabler=\"IconChevronRight\"\n\t\t\t\thugeicons=\"ArrowRight01Icon\"\n\t\t\t\tphosphor=\"CaretRightIcon\"\n\t\t\t\tremixicon=\"RiArrowRightSLine\"\n\t\t\t\tclass=\"cn-rtl-flip\"\n\t\t\t/>\n\t\t\t<span class=\"sr-only\">Next slide</span>\n\t\t</Button>\n\t{/snippet}\n</CarouselNext>\n",
+			"type": "registry:file",
+			"target": "carousel/carousel-next.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CarouselPrevious } from \"@ui-sdk/svelte/carousel\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport {\n\t\tButton,\n\t\ttype ButtonSize,\n\t\ttype ButtonVariant,\n\t} from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tsize = \"icon-sm\",\n\t\tvariant = \"outline\",\n\t\t...props\n\t}: ComponentProps<typeof CarouselPrevious> & {\n\t\tvariant?: ButtonVariant;\n\t\tsize?: ButtonSize;\n\t} = $props();\n</script>\n\n<CarouselPrevious\n\tdata-slot=\"carousel-previous\"\n\tclass={cn(\n\t\t\"rounded-full absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-left-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-top-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet render({ props })}\n\t\t<Button {...props} {variant} {size}>\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"ChevronLeftIcon\"\n\t\t\t\ttabler=\"IconChevronLeft\"\n\t\t\t\thugeicons=\"ArrowLeft01Icon\"\n\t\t\t\tphosphor=\"CaretLeftIcon\"\n\t\t\t\tremixicon=\"RiArrowLeftSLine\"\n\t\t\t\tclass=\"cn-rtl-flip\"\n\t\t\t/>\n\t\t\t<span class=\"sr-only\">Previous slide</span>\n\t\t</Button>\n\t{/snippet}\n</CarouselPrevious>\n",
+			"type": "registry:file",
+			"target": "carousel/carousel-previous.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Carousel as CarouselPrimitive } from \"@ui-sdk/svelte/carousel\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\torientation = \"horizontal\",\n\t\tpage = $bindable(),\n\t\tplaying = $bindable(),\n\t\t...restProps\n\t}: ComponentProps<typeof CarouselPrimitive> = $props();\n</script>\n\n<CarouselPrimitive\n\tdata-slot=\"carousel\"\n\t{orientation}\n\tdata-horizontal={orientation === \"horizontal\" ? \"\" : undefined}\n\tdata-vertical={orientation === \"vertical\" ? \"\" : undefined}\n\tbind:page\n\tbind:playing\n\tclass={cn(\"group/carousel relative\", className)}\n\t{...restProps}\n/>\n",
+			"type": "registry:file",
+			"target": "carousel/carousel.svelte"
+		},
+		{
+			"content": "import Content from \"./carousel-content.svelte\";\nimport Item from \"./carousel-item.svelte\";\nimport Next from \"./carousel-next.svelte\";\nimport Previous from \"./carousel-previous.svelte\";\nimport Root from \"./carousel.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tItem,\n\tPrevious,\n\tNext,\n\t//\n\tRoot as Carousel,\n\tContent as CarouselContent,\n\tItem as CarouselItem,\n\tPrevious as CarouselPrevious,\n\tNext as CarouselNext,\n};\n\nexport { createCarouselController } from \"@ui-sdk/svelte/carousel\";\n",
+			"type": "registry:file",
+			"target": "carousel/index.ts"
+		}
+	]
+}

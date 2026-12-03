@@ -1,0 +1,61 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "drawer",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { DrawerContent as Primitive } from \"@ui-sdk/svelte/drawer\";\n\timport { cn } from \"$UTILS$.js\";\n\timport Overlay from \"./drawer-overlay.svelte\";\n\timport SwipeHandle from \"./drawer-swipe-handle.svelte\";\n\timport { getDrawerContext } from \"./drawer-context.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n\tconst drawer = getDrawerContext();\n\tconst swipeAxis = $derived(\n\t\tdrawer.swipeDirection === \"down\" || drawer.swipeDirection === \"up\" ? \"y\" : \"x\"\n\t);\n</script>\n\n{#if drawer.modal === true}<Overlay />{/if}\n<Primitive\n\tdata-swipe-axis={swipeAxis}\n\tdata-swipe-direction={drawer.swipeDirection}\n\tdata-snap-points={drawer.hasSnapPoints ? \"\" : undefined}\n\tclass={cn(\n\t\t\"bg-popover text-popover-foreground text-sm data-[swipe-direction=down]:rounded-t-xl data-[swipe-direction=down]:border-t data-[swipe-direction=left]:rounded-r-xl data-[swipe-direction=left]:border-r data-[swipe-direction=right]:rounded-l-xl data-[swipe-direction=right]:border-l data-[swipe-direction=up]:rounded-b-xl data-[swipe-direction=up]:border-b group/drawer-popup flex min-h-0 flex-col outline-none data-nested-open:overflow-hidden data-nested-open:brightness-95 data-[swipe-axis=x]:h-full data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=y]:max-h-[calc(100dvh_-_6rem)] data-[swipe-axis=y]:w-full data-[swipe-axis=x]:sm:max-w-sm\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{#if drawer.showSwipeHandle}<SwipeHandle />{/if}\n\t\t<div\n\t\t\tdata-slot=\"drawer-content\"\n\t\t\tclass=\"flex min-h-0 flex-1 flex-col overflow-hidden overscroll-contain rounded-[inherit] transition-opacity duration-300 ease-[cubic-bezier(0.45,1.005,0,1.005)] select-text group-data-dragging/drawer-popup:select-none group-data-nested-open/drawer-popup:opacity-0\"\n\t\t>\n\t\t\t{@render content?.(state)}\n\t\t</div>\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-content.svelte"
+		},
+		{
+			"content": "import { createContext } from \"svelte\";\nimport type { Drawer } from \"@ui-sdk/svelte/drawer\";\nimport type { ComponentProps } from \"svelte\";\n\nexport type SwipeDirection = \"up\" | \"down\" | \"left\" | \"right\";\n\nexport const [getDrawerContext, setDrawerContext] = createContext<{\n\treadonly modal: ComponentProps<typeof Drawer>[\"modal\"];\n\treadonly hasSnapPoints: boolean;\n\treadonly showSwipeHandle: boolean;\n\treadonly swipeDirection: SwipeDirection;\n}>();\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-context.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DrawerDescription as Primitive } from \"@ui-sdk/svelte/drawer\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-muted-foreground text-sm text-balance\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-description.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"drawer-footer\"\n\tclass={cn(\"gap-2 p-4 pt-0 mt-auto flex shrink-0 flex-col\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-footer.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"drawer-header\"\n\tclass={cn(\n\t\t\"gap-0.5 p-4 pb-0 md:gap-1.5 md:text-left flex shrink-0 flex-col group-data-[swipe-axis=y]/drawer-popup:text-center\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-header.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DrawerBackdrop as Primitive } from \"@ui-sdk/svelte/drawer\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"bg-black/10 supports-backdrop-filter:backdrop-blur-xs fixed inset-0 select-none\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-overlay.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DrawerHandle as Primitive } from \"@ui-sdk/svelte/drawer\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\taria-label=\"Resize\"\n\tclass={cn(\n\t\t\"after:bg-muted after:block after:shrink-0 after:rounded-full group-data-[swipe-axis=y]/drawer-popup:h-3 group-data-[swipe-axis=y]/drawer-popup:w-full group-data-[swipe-axis=y]/drawer-popup:justify-center group-data-[swipe-axis=y]/drawer-popup:after:h-1.5 group-data-[swipe-axis=y]/drawer-popup:after:w-[100px] group-data-[swipe-direction=down]/drawer-popup:items-end group-data-[swipe-direction=up]/drawer-popup:items-start group-data-[swipe-axis=x]/drawer-popup:h-full group-data-[swipe-axis=x]/drawer-popup:w-3 group-data-[swipe-axis=x]/drawer-popup:items-center group-data-[swipe-axis=x]/drawer-popup:after:h-[100px] group-data-[swipe-axis=x]/drawer-popup:after:w-1.5 group-data-[swipe-direction=left]/drawer-popup:justify-start group-data-[swipe-direction=right]/drawer-popup:justify-end relative z-10 flex shrink-0 cursor-grab group-data-[swipe-direction=left]/drawer-popup:order-last group-data-[swipe-direction=up]/drawer-popup:order-last active:cursor-grabbing\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-swipe-handle.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DrawerTitle as Primitive } from \"@ui-sdk/svelte/drawer\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-foreground font-medium cn-font-heading\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "drawer/drawer-title.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Drawer as Primitive } from \"@ui-sdk/svelte/drawer\";\n\timport { type SwipeDirection, setDrawerContext } from \"./drawer-context.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\topen = $bindable(),\n\t\tsnapPoint = $bindable(),\n\t\tmodal = true,\n\t\tsnapPoints,\n\t\tshowSwipeHandle = false,\n\t\tswipeDirection = \"down\",\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & {\n\t\tshowSwipeHandle?: boolean;\n\t\tswipeDirection?: SwipeDirection;\n\t} = $props();\n\n\tconst sides = { down: \"bottom\", up: \"top\", left: \"left\", right: \"right\" } as const;\n\tsetDrawerContext({\n\t\tget modal() {\n\t\t\treturn modal;\n\t\t},\n\t\tget hasSnapPoints() {\n\t\t\treturn Boolean(snapPoints?.length);\n\t\t},\n\t\tget showSwipeHandle() {\n\t\t\treturn showSwipeHandle;\n\t\t},\n\t\tget swipeDirection() {\n\t\t\treturn swipeDirection;\n\t\t},\n\t});\n</script>\n\n<Primitive {modal} {snapPoints} side={sides[swipeDirection]} {...props} bind:open bind:snapPoint />\n",
+			"type": "registry:file",
+			"target": "drawer/drawer.svelte"
+		},
+		{
+			"content": "export { default as Root } from \"./drawer.svelte\";\nexport { default as Drawer } from \"./drawer.svelte\";\nexport { DrawerTrigger as Trigger } from \"@ui-sdk/svelte/drawer\";\nexport { DrawerTrigger as DrawerTrigger } from \"@ui-sdk/svelte/drawer\";\nexport { DrawerClose as Close } from \"@ui-sdk/svelte/drawer\";\nexport { DrawerClose as DrawerClose } from \"@ui-sdk/svelte/drawer\";\nexport { default as Overlay } from \"./drawer-overlay.svelte\";\nexport { default as DrawerOverlay } from \"./drawer-overlay.svelte\";\nexport { default as SwipeHandle } from \"./drawer-swipe-handle.svelte\";\nexport { default as DrawerSwipeHandle } from \"./drawer-swipe-handle.svelte\";\nexport { default as Content } from \"./drawer-content.svelte\";\nexport { default as DrawerContent } from \"./drawer-content.svelte\";\nexport { default as Header } from \"./drawer-header.svelte\";\nexport { default as DrawerHeader } from \"./drawer-header.svelte\";\nexport { default as Footer } from \"./drawer-footer.svelte\";\nexport { default as DrawerFooter } from \"./drawer-footer.svelte\";\nexport { default as Description } from \"./drawer-description.svelte\";\nexport { default as DrawerDescription } from \"./drawer-description.svelte\";\nexport { default as Title } from \"./drawer-title.svelte\";\nexport { default as DrawerTitle } from \"./drawer-title.svelte\";\nexport { default as NestedRoot } from \"./drawer.svelte\";\nexport { default as DrawerNestedRoot } from \"./drawer.svelte\";\n",
+			"type": "registry:file",
+			"target": "drawer/index.ts"
+		}
+	]
+}

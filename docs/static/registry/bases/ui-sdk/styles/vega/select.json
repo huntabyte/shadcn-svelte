@@ -1,0 +1,51 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "select",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "export { Select as Root } from \"@ui-sdk/svelte/select\";\nexport { Select as Select } from \"@ui-sdk/svelte/select\";\nexport { SelectList as List } from \"@ui-sdk/svelte/select\";\nexport { SelectList as SelectList } from \"@ui-sdk/svelte/select\";\nexport { SelectItems as Items } from \"@ui-sdk/svelte/select\";\nexport { SelectItems as SelectItems } from \"@ui-sdk/svelte/select\";\nexport { default as Group } from \"./select-group.svelte\";\nexport { default as SelectGroup } from \"./select-group.svelte\";\nexport { default as Value } from \"./select-value.svelte\";\nexport { default as SelectValue } from \"./select-value.svelte\";\nexport { default as Label } from \"./select-label.svelte\";\nexport { default as SelectLabel } from \"./select-label.svelte\";\nexport { default as Separator } from \"./select-separator.svelte\";\nexport { default as SelectSeparator } from \"./select-separator.svelte\";\nexport { default as Content } from \"./select-content.svelte\";\nexport { default as SelectContent } from \"./select-content.svelte\";\nexport { default as Trigger } from \"./select-trigger.svelte\";\nexport { default as SelectTrigger } from \"./select-trigger.svelte\";\nexport { default as Item } from \"./select-item.svelte\";\nexport { default as SelectItem } from \"./select-item.svelte\";\nexport { default as GroupHeading } from \"./select-label.svelte\";\nexport { default as SelectGroupHeading } from \"./select-label.svelte\";\n",
+			"type": "registry:file",
+			"target": "select/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { SelectContent as Primitive } from \"@ui-sdk/svelte/select\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tside = \"bottom\",\n\t\tsideOffset = 4,\n\t\talign = \"center\",\n\t\talignOffset = 0,\n\t\talignItemWithTrigger = true,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{side}\n\t{sideOffset}\n\t{align}\n\t{alignOffset}\n\t{alignItemWithTrigger}\n\tdata-align-trigger={alignItemWithTrigger}\n\tclass={cn(\n\t\t\"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 min-w-36 rounded-md shadow-md ring-1 duration-100 cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "select/select-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { SelectGroup as Primitive } from \"@ui-sdk/svelte/select\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"scroll-my-1 p-1\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "select/select-group.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { SelectItem as Primitive } from \"@ui-sdk/svelte/select\";\n\timport { SelectItemIndicator, SelectItemText } from \"@ui-sdk/svelte/select\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\n\t\t\"focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground gap-2 rounded-sm py-1.5 pr-8 pl-2 text-sm [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2 relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{#if content}\n\t\t\t<SelectItemText class=\"flex flex-1 gap-2 shrink-0 whitespace-nowrap\"\n\t\t\t\t>{@render content(state)}</SelectItemText\n\t\t\t>\n\t\t{:else}\n\t\t\t<SelectItemText class=\"flex flex-1 gap-2 shrink-0 whitespace-nowrap\" />\n\t\t{/if}\n\t\t<SelectItemIndicator class=\"pointer-events-none absolute right-2 flex size-4 items-center justify-center\">\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"CheckIcon\"\n\t\t\t\ttabler=\"IconCheck\"\n\t\t\t\thugeicons=\"Tick02Icon\"\n\t\t\t\tphosphor=\"CheckIcon\"\n\t\t\t\tremixicon=\"RiCheckLine\"\n\t\t\t\tclass=\"pointer-events-none\"\n\t\t\t/>\n\t\t</SelectItemIndicator>\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "select/select-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { SelectGroupLabel as Primitive } from \"@ui-sdk/svelte/select\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-muted-foreground px-2 py-1.5 text-xs\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "select/select-label.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { SelectSeparator as Primitive } from \"@ui-sdk/svelte/select\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"bg-border -mx-1 my-1 h-px pointer-events-none\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "select/select-separator.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { SelectTrigger as Primitive } from \"@ui-sdk/svelte/select\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tsize = \"default\",\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { size?: \"sm\" | \"default\" } = $props();\n</script>\n\n<Primitive\n\tdata-size={size}\n\tclass={cn(\n\t\t\"border-input data-placeholder:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 gap-1.5 rounded-md border bg-transparent py-2 pr-2 pl-2.5 text-sm shadow-xs transition-[color,box-shadow] focus-visible:ring-3 aria-invalid:ring-3 data-[size=default]:h-9 data-[size=sm]:h-8 *:data-[slot=select-value]:flex *:data-[slot=select-value]:gap-1.5 [&_svg:not([class*='size-'])]:size-4 flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{@render content?.(state)}\n\t\t<IconPlaceholder\n\t\t\tlucide=\"ChevronDownIcon\"\n\t\t\ttabler=\"IconSelector\"\n\t\t\thugeicons=\"UnfoldMoreIcon\"\n\t\t\tphosphor=\"CaretDownIcon\"\n\t\t\tremixicon=\"RiArrowDownSLine\"\n\t\t\tclass=\"text-muted-foreground size-4 pointer-events-none\"\n\t\t/>\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "select/select-trigger.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { SelectValue as Primitive } from \"@ui-sdk/svelte/select\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"flex flex-1 text-left\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "select/select-value.svelte"
+		}
+	]
+}

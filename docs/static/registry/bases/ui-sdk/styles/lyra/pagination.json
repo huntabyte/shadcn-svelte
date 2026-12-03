@@ -1,0 +1,54 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "pagination",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"registryDependencies": [
+		"./button.json"
+	],
+	"files": [
+		{
+			"content": "import Content from \"./pagination-content.svelte\";\nimport Ellipsis from \"./pagination-ellipsis.svelte\";\nimport Item from \"./pagination-item.svelte\";\nimport Link from \"./pagination-link.svelte\";\nimport Next from \"./pagination-next.svelte\";\nimport Previous from \"./pagination-previous.svelte\";\nimport Root from \"./pagination.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tItem,\n\tLink,\n\tPrevious as PrevButton,\n\tNext as NextButton,\n\tEllipsis,\n\tPrevious,\n\tNext,\n\t//\n\tRoot as Pagination,\n\tContent as PaginationContent,\n\tItem as PaginationItem,\n\tLink as PaginationLink,\n\tPrevious as PaginationPrevButton,\n\tNext as PaginationNextButton,\n\tEllipsis as PaginationEllipsis,\n\tPrevious as PaginationPrevious,\n\tNext as PaginationNext,\n};\n\nexport { createPaginationController, paginationRange } from \"@ui-sdk/svelte/pagination\";\n",
+			"type": "registry:file",
+			"target": "pagination/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLUListElement>> = $props();\n</script>\n\n<ul\n\tbind:this={ref}\n\tdata-slot=\"pagination-content\"\n\tclass={cn(\"gap-0.5 flex items-center\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</ul>\n",
+			"type": "registry:file",
+			"target": "pagination/pagination-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn, type WithElementRef, type WithoutChildren } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...restProps\n\t}: WithoutChildren<WithElementRef<HTMLAttributes<HTMLSpanElement>>> = $props();\n</script>\n\n<span\n\tbind:this={ref}\n\taria-hidden=\"true\"\n\tdata-slot=\"pagination-ellipsis\"\n\tclass={cn(\"size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4 flex items-center justify-center\", className)}\n\t{...restProps}\n>\n\t<IconPlaceholder\n\t\tlucide=\"MoreHorizontalIcon\"\n\t\ttabler=\"IconDots\"\n\t\thugeicons=\"MoreHorizontalCircle01Icon\"\n\t\tphosphor=\"DotsThreeIcon\"\n\t\tremixicon=\"RiMoreLine\"\n\t/>\n\t<span class=\"sr-only\">More pages</span>\n</span>\n",
+			"type": "registry:file",
+			"target": "pagination/pagination-ellipsis.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport type { WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLLiAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLLiAttributes> = $props();\n</script>\n\n<li bind:this={ref} data-slot=\"pagination-item\" {...restProps}>\n\t{@render children?.()}\n</li>\n",
+			"type": "registry:file",
+			"target": "pagination/pagination-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { PaginationLink } from \"@ui-sdk/svelte/pagination\";\n\timport { buttonVariants, type ButtonSize } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tsize = \"icon\",\n\t\t...props\n\t}: ComponentProps<typeof PaginationLink> & { size?: ButtonSize } = $props();\n</script>\n\n<PaginationLink data-slot=\"pagination-link\" {...props}>\n\t{#snippet render({ props, state, children })}\n\t\t{@const classNameForPage = cn(\n\t\t\tbuttonVariants({ size, variant: state.current ? \"outline\" : \"ghost\" }),\n\t\t\t\"\",\n\t\t\tclassName\n\t\t)}\n\t\t{#if props.href}\n\t\t\t<a {...props} data-active={state.current} data-size={size} class={classNameForPage}>\n\t\t\t\t{@render children?.(state)}\n\t\t\t</a>\n\t\t{:else}\n\t\t\t<button {...props} data-active={state.current} data-size={size} class={classNameForPage}>\n\t\t\t\t{@render children?.(state)}\n\t\t\t</button>\n\t\t{/if}\n\t{/snippet}\n</PaginationLink>\n",
+			"type": "registry:file",
+			"target": "pagination/pagination-link.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { PaginationNext } from \"@ui-sdk/svelte/pagination\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { buttonVariants } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\ttext = \"Next\",\n\t\t...props\n\t}: ComponentProps<typeof PaginationNext> & { text?: string } = $props();\n</script>\n\n<PaginationNext\n\tdata-slot=\"pagination-next\"\n\taria-label=\"Go to next page\"\n\tclass={cn(buttonVariants({ variant: \"ghost\", size: \"default\" }), \"pr-1.5!\", className)}\n\t{...props}\n>\n\t<span class=\"hidden sm:block\">{text}</span>\n\t<IconPlaceholder\n\t\tlucide=\"ChevronRightIcon\"\n\t\ttabler=\"IconChevronRight\"\n\t\thugeicons=\"ArrowRight01Icon\"\n\t\tphosphor=\"CaretRightIcon\"\n\t\tremixicon=\"RiArrowRightSLine\"\n\t\tdata-icon=\"inline-end\"\n\t\tclass=\"cn-rtl-flip\"\n\t/>\n</PaginationNext>\n",
+			"type": "registry:file",
+			"target": "pagination/pagination-next.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { PaginationPrevious } from \"@ui-sdk/svelte/pagination\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { buttonVariants } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\ttext = \"Previous\",\n\t\t...props\n\t}: ComponentProps<typeof PaginationPrevious> & { text?: string } = $props();\n</script>\n\n<PaginationPrevious\n\tdata-slot=\"pagination-previous\"\n\taria-label=\"Go to previous page\"\n\tclass={cn(\n\t\tbuttonVariants({ variant: \"ghost\", size: \"default\" }),\n\t\t\"pl-1.5!\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t<IconPlaceholder\n\t\tlucide=\"ChevronLeftIcon\"\n\t\ttabler=\"IconChevronLeft\"\n\t\thugeicons=\"ArrowLeft01Icon\"\n\t\tphosphor=\"CaretLeftIcon\"\n\t\tremixicon=\"RiArrowLeftSLine\"\n\t\tdata-icon=\"inline-start\"\n\t\tclass=\"cn-rtl-flip\"\n\t/>\n\t<span class=\"hidden sm:block\">{text}</span>\n</PaginationPrevious>\n",
+			"type": "registry:file",
+			"target": "pagination/pagination-previous.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Pagination as PaginationPrimitive } from \"@ui-sdk/svelte/pagination\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tpage = $bindable(),\n\t\t...restProps\n\t}: ComponentProps<typeof PaginationPrimitive> = $props();\n</script>\n\n<PaginationPrimitive\n\tdata-slot=\"pagination\"\n\tbind:page\n\taria-label=\"pagination\"\n\tclass={cn(\"mx-auto flex w-full justify-center\", className)}\n\t{...restProps}\n/>\n",
+			"type": "registry:file",
+			"target": "pagination/pagination.svelte"
+		}
+	]
+}

@@ -1,0 +1,29 @@
+<script lang="ts">
+	import { ComboboxContent as Primitive } from "@ui-sdk/svelte/combobox";
+	import { cn } from "$lib/utils.js";
+	import type { ComponentProps } from "svelte";
+
+	let {
+		class: className,
+		side = "bottom",
+		sideOffset = 6,
+		align = "start",
+		alignOffset = 0,
+		anchor,
+		...props
+	}: ComponentProps<typeof Primitive> = $props();
+</script>
+
+<Primitive
+	{side}
+	{sideOffset}
+	{align}
+	{alignOffset}
+	{anchor}
+	data-chips={Boolean(anchor)}
+	class={cn(
+		"cn-combobox-content cn-menu-target cn-menu-translucent group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
+		className
+	)}
+	{...props}
+/>

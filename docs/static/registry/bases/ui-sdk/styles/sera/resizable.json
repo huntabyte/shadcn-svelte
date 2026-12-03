@@ -1,0 +1,26 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "resizable",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "import { ResizablePanel as Pane } from \"@ui-sdk/svelte/resizable\";\nimport Handle from \"./resizable-handle.svelte\";\nimport PaneGroup from \"./resizable-pane-group.svelte\";\n\nexport {\n\tPaneGroup,\n\tPane,\n\tHandle,\n\t//\n\tPaneGroup as ResizablePaneGroup,\n\tPane as ResizablePane,\n\tHandle as ResizableHandle,\n};\n",
+			"type": "registry:file",
+			"target": "resizable/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ResizableHandle as ResizableHandlePrimitive } from \"@ui-sdk/svelte/resizable\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\twithHandle = false,\n\t\t...restProps\n\t}: ComponentProps<typeof ResizableHandlePrimitive> & { withHandle?: boolean } = $props();\n</script>\n\n<ResizableHandlePrimitive\n\tdata-slot=\"resizable-handle\"\n\tclass={cn(\n\t\t\"relative flex w-px items-center justify-center bg-border ring-offset-background after:absolute after:inset-y-0 after:left-1/2 after:w-1 after:-translate-x-1/2 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-hidden aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:after:left-0 aria-[orientation=horizontal]:after:h-1 aria-[orientation=horizontal]:after:w-full aria-[orientation=horizontal]:after:translate-x-0 aria-[orientation=horizontal]:after:-translate-y-1/2 [&[aria-orientation=horizontal]>div]:rotate-90\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{#if withHandle}\n\t\t<div class=\"bg-border h-6 w-1 rounded-none z-10 flex shrink-0\"></div>\n\t{/if}\n</ResizableHandlePrimitive>\n",
+			"type": "registry:file",
+			"target": "resizable/resizable-handle.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Resizable as ResizablePrimitive } from \"@ui-sdk/svelte/resizable\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tlayout = $bindable(),\n\t\torientation = \"horizontal\",\n\t\t...restProps\n\t}: ComponentProps<typeof ResizablePrimitive> = $props();\n</script>\n\n<ResizablePrimitive\n\tdata-slot=\"resizable-pane-group\"\n\tbind:layout\n\t{orientation}\n\tdata-vertical={orientation === \"vertical\" ? \"\" : undefined}\n\tclass={cn(\"flex h-full w-full data-vertical:flex-col\", className)}\n\t{...restProps}\n/>\n",
+			"type": "registry:file",
+			"target": "resizable/resizable-pane-group.svelte"
+		}
+	]
+}

@@ -1,0 +1,66 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "context-menu",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuCheckboxItem as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { MenuItemIndicator } from \"@ui-sdk/svelte/menu\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tinset,\n\t\tchecked = $bindable(),\n\t\tvalue,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { inset?: boolean; value?: string } = $props();\n\tconst generatedId = $props.id();\n</script>\n\n<Primitive\n\tdata-inset={inset ? \"\" : undefined}\n\tvalue={value ?? generatedId}\n\tclass={cn(\n\t\t\"focus:bg-accent focus:text-accent-foreground gap-2 rounded-none py-2 pr-8 pl-2 text-xs data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n\tbind:checked\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t<span class=\"absolute right-2 pointer-events-none\"\n\t\t\t><MenuItemIndicator\n\t\t\t\t><IconPlaceholder\n\t\t\t\t\tlucide=\"CheckIcon\"\n\t\t\t\t\ttabler=\"IconCheck\"\n\t\t\t\t\thugeicons=\"Tick02Icon\"\n\t\t\t\t\tphosphor=\"CheckIcon\"\n\t\t\t\t\tremixicon=\"RiCheckLine\"\n\t\t\t\t/></MenuItemIndicator\n\t\t\t></span\n\t\t>\n\t\t{@render content?.(state)}\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-checkbox-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuContent as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tside = \"end\",\n\t\talign = \"start\",\n\t\tsideOffset = 0,\n\t\talignOffset = 4,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{side}\n\t{align}\n\t{sideOffset}\n\t{alignOffset}\n\tclass={cn(\n\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-36 rounded-none shadow-md ring-1 duration-100 cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuItem as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tinset,\n\t\tvariant = \"default\",\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & {\n\t\tinset?: boolean;\n\t\tvariant?: \"default\" | \"destructive\";\n\t} = $props();\n</script>\n\n<Primitive\n\tdata-inset={inset ? \"\" : undefined}\n\tdata-variant={variant}\n\tclass={cn(\n\t\t\"focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive focus:*:[svg]:text-accent-foreground gap-2 rounded-none px-2 py-2 text-xs data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 group/context-menu-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuGroupLabel as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tinset,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { inset?: boolean } = $props();\n</script>\n\n<Primitive\n\tdata-inset={inset ? \"\" : undefined}\n\tclass={cn(\"text-muted-foreground px-2 py-2 text-xs data-inset:pl-7\", className)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-label.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuRadioItem as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { MenuItemIndicator } from \"@ui-sdk/svelte/menu\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tinset,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { inset?: boolean } = $props();\n</script>\n\n<Primitive\n\tdata-inset={inset ? \"\" : undefined}\n\tclass={cn(\n\t\t\"focus:bg-accent focus:text-accent-foreground gap-2 rounded-none py-2 pr-8 pl-2 text-xs data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t<span class=\"absolute right-2 pointer-events-none\"\n\t\t\t><MenuItemIndicator\n\t\t\t\t><IconPlaceholder\n\t\t\t\t\tlucide=\"CheckIcon\"\n\t\t\t\t\ttabler=\"IconCheck\"\n\t\t\t\t\thugeicons=\"Tick02Icon\"\n\t\t\t\t\tphosphor=\"CheckIcon\"\n\t\t\t\t\tremixicon=\"RiCheckLine\"\n\t\t\t\t/></MenuItemIndicator\n\t\t\t></span\n\t\t>\n\t\t{@render content?.(state)}\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-radio-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuSeparator as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"bg-border -mx-1 h-px\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-separator.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLSpanElement>> = $props();\n</script>\n\n<span\n\tbind:this={ref}\n\tdata-slot=\"context-menu-shortcut\"\n\tclass={cn(\"text-muted-foreground group-focus/context-menu-item:text-accent-foreground ml-auto text-xs tracking-widest\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</span>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-shortcut.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuSubContent as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tside = \"end\",\n\t\talign = \"start\",\n\t\tsideOffset = 0,\n\t\talignOffset = -3,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{side}\n\t{align}\n\t{sideOffset}\n\t{alignOffset}\n\tclass={cn(\n\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-36 rounded-none shadow-md ring-1 duration-100 shadow-lg cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-sub-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuSubTrigger as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tinset,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { inset?: boolean } = $props();\n</script>\n\n<Primitive\n\tdata-inset={inset ? \"\" : undefined}\n\tclass={cn(\n\t\t\"focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground gap-2 rounded-none px-2 py-2 text-xs data-inset:pl-7 [&_svg:not([class*='size-'])]:size-4 flex cursor-default items-center outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{@render content?.(state)}\n\t\t<IconPlaceholder\n\t\t\tlucide=\"ChevronRightIcon\"\n\t\t\ttabler=\"IconChevronRight\"\n\t\t\thugeicons=\"ArrowRight01Icon\"\n\t\t\tphosphor=\"CaretRightIcon\"\n\t\t\tremixicon=\"RiArrowRightSLine\"\n\t\t\tclass=\"cn-rtl-flip ml-auto\"\n\t\t/>\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-sub-trigger.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { MenuContextTrigger as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"select-none\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "context-menu/context-menu-trigger.svelte"
+		},
+		{
+			"content": "export { Menu as Root } from \"@ui-sdk/svelte/menu\";\nexport { Menu as ContextMenu } from \"@ui-sdk/svelte/menu\";\nexport { MenuGroup as Group } from \"@ui-sdk/svelte/menu\";\nexport { MenuGroup as ContextMenuGroup } from \"@ui-sdk/svelte/menu\";\nexport { MenuRadioGroup as RadioGroup } from \"@ui-sdk/svelte/menu\";\nexport { MenuRadioGroup as ContextMenuRadioGroup } from \"@ui-sdk/svelte/menu\";\nexport { MenuSub as Sub } from \"@ui-sdk/svelte/menu\";\nexport { MenuSub as ContextMenuSub } from \"@ui-sdk/svelte/menu\";\nexport { default as Trigger } from \"./context-menu-trigger.svelte\";\nexport { default as ContextMenuTrigger } from \"./context-menu-trigger.svelte\";\nexport { default as Content } from \"./context-menu-content.svelte\";\nexport { default as ContextMenuContent } from \"./context-menu-content.svelte\";\nexport { default as SubContent } from \"./context-menu-sub-content.svelte\";\nexport { default as ContextMenuSubContent } from \"./context-menu-sub-content.svelte\";\nexport { default as Label } from \"./context-menu-label.svelte\";\nexport { default as ContextMenuLabel } from \"./context-menu-label.svelte\";\nexport { default as Item } from \"./context-menu-item.svelte\";\nexport { default as ContextMenuItem } from \"./context-menu-item.svelte\";\nexport { default as SubTrigger } from \"./context-menu-sub-trigger.svelte\";\nexport { default as ContextMenuSubTrigger } from \"./context-menu-sub-trigger.svelte\";\nexport { default as CheckboxItem } from \"./context-menu-checkbox-item.svelte\";\nexport { default as ContextMenuCheckboxItem } from \"./context-menu-checkbox-item.svelte\";\nexport { default as RadioItem } from \"./context-menu-radio-item.svelte\";\nexport { default as ContextMenuRadioItem } from \"./context-menu-radio-item.svelte\";\nexport { default as Separator } from \"./context-menu-separator.svelte\";\nexport { default as ContextMenuSeparator } from \"./context-menu-separator.svelte\";\nexport { default as Shortcut } from \"./context-menu-shortcut.svelte\";\nexport { default as ContextMenuShortcut } from \"./context-menu-shortcut.svelte\";\nexport { default as GroupHeading } from \"./context-menu-label.svelte\";\nexport { default as ContextMenuGroupHeading } from \"./context-menu-label.svelte\";\n",
+			"type": "registry:file",
+			"target": "context-menu/index.ts"
+		}
+	]
+}

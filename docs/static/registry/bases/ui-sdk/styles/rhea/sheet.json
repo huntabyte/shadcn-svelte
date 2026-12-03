@@ -1,0 +1,49 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "sheet",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"registryDependencies": [
+		"./button.json"
+	],
+	"files": [
+		{
+			"content": "export { Dialog as Root } from \"@ui-sdk/svelte/dialog\";\nexport { Dialog as Sheet } from \"@ui-sdk/svelte/dialog\";\nexport { DialogTrigger as Trigger } from \"@ui-sdk/svelte/dialog\";\nexport { DialogTrigger as SheetTrigger } from \"@ui-sdk/svelte/dialog\";\nexport { DialogClose as Close } from \"@ui-sdk/svelte/dialog\";\nexport { DialogClose as SheetClose } from \"@ui-sdk/svelte/dialog\";\nexport { default as Overlay } from \"./sheet-overlay.svelte\";\nexport { default as SheetOverlay } from \"./sheet-overlay.svelte\";\nexport { default as Title } from \"./sheet-title.svelte\";\nexport { default as SheetTitle } from \"./sheet-title.svelte\";\nexport { default as Description } from \"./sheet-description.svelte\";\nexport { default as SheetDescription } from \"./sheet-description.svelte\";\nexport { default as Header } from \"./sheet-header.svelte\";\nexport { default as SheetHeader } from \"./sheet-header.svelte\";\nexport { default as Footer } from \"./sheet-footer.svelte\";\nexport { default as SheetFooter } from \"./sheet-footer.svelte\";\nexport { default as Content } from \"./sheet-content.svelte\";\nexport { default as SheetContent } from \"./sheet-content.svelte\";\n",
+			"type": "registry:file",
+			"target": "sheet/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogContent as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { DialogClose } from \"@ui-sdk/svelte/dialog\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { Button } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport Overlay from \"./sheet-overlay.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tside = \"right\",\n\t\tshowCloseButton = true,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & {\n\t\tside?: \"top\" | \"right\" | \"bottom\" | \"left\";\n\t\tshowCloseButton?: boolean;\n\t} = $props();\n</script>\n\n<Overlay />\n<Primitive\n\tdata-side={side}\n\tclass={cn(\n\t\t\"bg-popover text-popover-foreground fixed z-50 flex flex-col bg-clip-padding text-sm shadow-xl transition duration-200 ease-in-out data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{@render content?.(state)}\n\n\t\t{#if showCloseButton}\n\t\t\t<DialogClose>\n\t\t\t\t{#snippet render({\n\t\t\t\t\tprops,\n\t\t\t\t}: Parameters<NonNullable<ComponentProps<typeof DialogClose>[\"render\"]>>[0])}\n\t\t\t\t\t<Button {...props} variant=\"ghost\" class=\"absolute top-4 right-4 bg-secondary\" size=\"icon-sm\">\n\t\t\t\t\t\t<IconPlaceholder\n\t\t\t\t\t\t\tlucide=\"XIcon\"\n\t\t\t\t\t\t\ttabler=\"IconX\"\n\t\t\t\t\t\t\thugeicons=\"Cancel01Icon\"\n\t\t\t\t\t\t\tphosphor=\"XIcon\"\n\t\t\t\t\t\t\tremixicon=\"RiCloseLine\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\t<span class=\"sr-only\">Close</span>\n\t\t\t\t\t</Button>\n\t\t\t\t{/snippet}\n\t\t\t</DialogClose>\n\t\t{/if}\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "sheet/sheet-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogDescription as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-muted-foreground text-sm\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "sheet/sheet-description.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"sheet-footer\"\n\tclass={cn(\"gap-2 p-6 mt-auto flex flex-col\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "sheet/sheet-footer.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"sheet-header\"\n\tclass={cn(\"gap-1.5 p-6 flex flex-col\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "sheet/sheet-header.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogBackdrop as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\n\t\t\"bg-black/30 supports-backdrop-filter:backdrop-blur-sm fixed inset-0 z-50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "sheet/sheet-overlay.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogTitle as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-foreground text-base font-medium cn-font-heading\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "sheet/sheet-title.svelte"
+		}
+	]
+}

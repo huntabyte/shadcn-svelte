@@ -8,6 +8,9 @@ import { registryItemSchema, type Registry } from "shadcn-svelte/schema";
 import { fonts } from "../src/lib/registry/fonts.js";
 
 export const DEFAULT_REGISTRY_BASE = "bits-ui";
+export const REGISTRY_BASES = [DEFAULT_REGISTRY_BASE, "ui-sdk"] as const;
+
+export type RegistryBase = (typeof REGISTRY_BASES)[number];
 const REGISTRY_BASE_IMPORT = "$lib/registry/bases/";
 
 const tsParser = acorn.Parser.extend(tsPlugin());
@@ -15,7 +18,9 @@ const tsParser = acorn.Parser.extend(tsPlugin());
 type RegistryItems = Registry["items"];
 type RegistryItemFiles = Registry["items"][number]["files"];
 
-export async function buildRegistry(base = DEFAULT_REGISTRY_BASE): Promise<RegistryItems> {
+export async function buildRegistry(
+	base: RegistryBase = DEFAULT_REGISTRY_BASE
+): Promise<RegistryItems> {
 	const registryRootPath = path.resolve("src", "lib", "registry", "bases", base);
 
 	const paths = {
@@ -29,11 +34,11 @@ export async function buildRegistry(base = DEFAULT_REGISTRY_BASE): Promise<Regis
 	return (
 		await Promise.all([
 			crawlUI(paths.ui),
-			crawlExamples(paths.examples),
-			crawlBlocks(paths.blocks),
-			crawlHooks(paths.hooks),
-			crawlLib(paths.lib),
-			assembleFonts(),
+			fs.existsSync(paths.examples) ? crawlExamples(paths.examples) : [],
+			fs.existsSync(paths.blocks) ? crawlBlocks(paths.blocks) : [],
+			fs.existsSync(paths.hooks) ? crawlHooks(paths.hooks) : [],
+			fs.existsSync(paths.lib) ? crawlLib(paths.lib) : [],
+			base === DEFAULT_REGISTRY_BASE ? assembleFonts() : [],
 		])
 	).flat();
 }

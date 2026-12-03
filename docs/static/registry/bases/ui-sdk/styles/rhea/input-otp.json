@@ -1,0 +1,36 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "input-otp",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "import Group from \"./input-otp-group.svelte\";\nimport Separator from \"./input-otp-separator.svelte\";\nimport Slot from \"./input-otp-slot.svelte\";\nimport Root from \"./input-otp.svelte\";\n\nexport {\n\tRoot,\n\tGroup,\n\tSlot,\n\tSeparator,\n\tRoot as InputOTP,\n\tGroup as InputOTPGroup,\n\tSlot as InputOTPSlot,\n\tSeparator as InputOTPSeparator,\n};\n",
+			"type": "registry:file",
+			"target": "input-otp/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { OTPInputGroup as OTPInputGroupPrimitive } from \"@ui-sdk/svelte/otp-input\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...restProps }: ComponentProps<typeof OTPInputGroupPrimitive> = $props();\n</script>\n\n<OTPInputGroupPrimitive\n\tdata-slot=\"input-otp-group\"\n\tclass={cn(\"has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive rounded-2xl has-aria-invalid:ring-3 flex items-center\", className)}\n\t{...restProps}\n/>\n",
+			"type": "registry:file",
+			"target": "input-otp/input-otp-group.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { OTPInputSeparator as OTPInputSeparatorPrimitive } from \"@ui-sdk/svelte/otp-input\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...restProps }: ComponentProps<typeof OTPInputSeparatorPrimitive> =\n\t\t$props();\n</script>\n\n<OTPInputSeparatorPrimitive\n\tdata-slot=\"input-otp-separator\"\n\tclass={cn(\"[&_svg:not([class*='size-'])]:size-4 flex items-center\", className)}\n\t{...restProps}\n>\n\t<IconPlaceholder\n\t\tlucide=\"MinusIcon\"\n\t\ttabler=\"IconMinus\"\n\t\thugeicons=\"MinusSignIcon\"\n\t\tphosphor=\"MinusIcon\"\n\t\tremixicon=\"RiSubtractLine\"\n\t/>\n</OTPInputSeparatorPrimitive>\n",
+			"type": "registry:file",
+			"target": "input-otp/input-otp-separator.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { OTPInputSlot as OTPInputSlotPrimitive } from \"@ui-sdk/svelte/otp-input\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...restProps }: ComponentProps<typeof OTPInputSlotPrimitive> = $props();\n</script>\n\n<OTPInputSlotPrimitive\n\tdata-slot=\"input-otp-slot\"\n\tclass={cn(\n\t\t\"bg-input/50 border-input data-[active=true]:border-ring data-[active=true]:ring-ring/30 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive size-8 border-y border-r text-sm transition-[color,box-shadow] duration-200 outline-none first:rounded-l-2xl first:border-l last:rounded-r-2xl data-[active=true]:ring-3 relative flex items-center justify-center data-[active=true]:z-10\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{#snippet render({ props, state })}\n\t\t<div {...props} data-active={state.active ? \"true\" : undefined}>\n\t\t\t{state.char}\n\t\t\t{#if state.hasFakeCaret}\n\t\t\t\t<div\n\t\t\t\t\tclass=\"pointer-events-none absolute inset-0 flex items-center justify-center\"\n\t\t\t\t>\n\t\t\t\t\t<div class=\"animate-caret-blink bg-foreground h-4 w-px duration-1000\"></div>\n\t\t\t\t</div>\n\t\t\t{/if}\n\t\t</div>\n\t{/snippet}\n</OTPInputSlotPrimitive>\n",
+			"type": "registry:file",
+			"target": "input-otp/input-otp-slot.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { OTPInput as OTPInputPrimitive } from \"@ui-sdk/svelte/otp-input\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tvalue = $bindable(),\n\t\t...restProps\n\t}: ComponentProps<typeof OTPInputPrimitive> = $props();\n</script>\n\n<OTPInputPrimitive\n\tdata-slot=\"input-otp\"\n\tbind:value\n\tclass={cn(\n\t\t\"cn-input-otp flex items-center has-disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...restProps}\n/>\n",
+			"type": "registry:file",
+			"target": "input-otp/input-otp.svelte"
+		}
+	]
+}

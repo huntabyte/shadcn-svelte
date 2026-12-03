@@ -1,0 +1,49 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "dialog",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"registryDependencies": [
+		"./button.json"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogContent as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { DialogClose } from \"@ui-sdk/svelte/dialog\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { Button } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport Overlay from \"./dialog-overlay.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tshowCloseButton = true,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { showCloseButton?: boolean } = $props();\n</script>\n\n<Overlay />\n<Primitive\n\tclass={cn(\n\t\t\"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-foreground/10 grid max-w-[calc(100%_-_2rem)] gap-4 rounded-none p-4 text-xs/relaxed ring-1 duration-100 sm:max-w-sm fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 outline-none\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{@render content?.(state)}\n\n\t\t{#if showCloseButton}\n\t\t\t<DialogClose>\n\t\t\t\t{#snippet render({\n\t\t\t\t\tprops,\n\t\t\t\t}: Parameters<NonNullable<ComponentProps<typeof DialogClose>[\"render\"]>>[0])}\n\t\t\t\t\t<Button {...props} variant=\"ghost\" class=\"absolute top-2 right-2\" size=\"icon-sm\">\n\t\t\t\t\t\t<IconPlaceholder\n\t\t\t\t\t\t\tlucide=\"XIcon\"\n\t\t\t\t\t\t\ttabler=\"IconX\"\n\t\t\t\t\t\t\thugeicons=\"Cancel01Icon\"\n\t\t\t\t\t\t\tphosphor=\"XIcon\"\n\t\t\t\t\t\t\tremixicon=\"RiCloseLine\"\n\t\t\t\t\t\t/>\n\t\t\t\t\t\t<span class=\"sr-only\">Close</span>\n\t\t\t\t\t</Button>\n\t\t\t\t{/snippet}\n\t\t\t</DialogClose>\n\t\t{/if}\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "dialog/dialog-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogDescription as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-muted-foreground *:[a]:hover:text-foreground text-xs/relaxed *:[a]:underline *:[a]:underline-offset-3\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "dialog/dialog-description.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogClose } from \"@ui-sdk/svelte/dialog\";\n\timport { Button } from \"$UI$/button/index.js\";\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\tshowCloseButton = false,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> & { showCloseButton?: boolean } = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"dialog-footer\"\n\tclass={cn(\"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n\n\t{#if showCloseButton}\n\t\t<DialogClose>\n\t\t\t{#snippet render({\n\t\t\t\tprops,\n\t\t\t}: Parameters<NonNullable<ComponentProps<typeof DialogClose>[\"render\"]>>[0])}\n\t\t\t\t<Button {...props} variant=\"outline\">Close</Button>\n\t\t\t{/snippet}\n\t\t</DialogClose>\n\t{/if}\n</div>\n",
+			"type": "registry:file",
+			"target": "dialog/dialog-footer.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"dialog-header\"\n\tclass={cn(\"gap-1 text-left flex flex-col\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "dialog/dialog-header.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogBackdrop as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs fixed inset-0\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "dialog/dialog-overlay.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { DialogTitle as Primitive } from \"@ui-sdk/svelte/dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-sm font-medium cn-font-heading\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "dialog/dialog-title.svelte"
+		},
+		{
+			"content": "export { Dialog as Root } from \"@ui-sdk/svelte/dialog\";\nexport { Dialog as Dialog } from \"@ui-sdk/svelte/dialog\";\nexport { DialogTrigger as Trigger } from \"@ui-sdk/svelte/dialog\";\nexport { DialogTrigger as DialogTrigger } from \"@ui-sdk/svelte/dialog\";\nexport { DialogClose as Close } from \"@ui-sdk/svelte/dialog\";\nexport { DialogClose as DialogClose } from \"@ui-sdk/svelte/dialog\";\nexport { default as Overlay } from \"./dialog-overlay.svelte\";\nexport { default as DialogOverlay } from \"./dialog-overlay.svelte\";\nexport { default as Title } from \"./dialog-title.svelte\";\nexport { default as DialogTitle } from \"./dialog-title.svelte\";\nexport { default as Description } from \"./dialog-description.svelte\";\nexport { default as DialogDescription } from \"./dialog-description.svelte\";\nexport { default as Header } from \"./dialog-header.svelte\";\nexport { default as DialogHeader } from \"./dialog-header.svelte\";\nexport { default as Footer } from \"./dialog-footer.svelte\";\nexport { default as DialogFooter } from \"./dialog-footer.svelte\";\nexport { default as Content } from \"./dialog-content.svelte\";\nexport { default as DialogContent } from \"./dialog-content.svelte\";\n",
+			"type": "registry:file",
+			"target": "dialog/index.ts"
+		}
+	]
+}

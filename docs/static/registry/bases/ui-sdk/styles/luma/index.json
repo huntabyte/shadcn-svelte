@@ -1,0 +1,452 @@
+[
+	{
+		"name": "accordion",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "accordion.json"
+	},
+	{
+		"name": "alert",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "alert.json"
+	},
+	{
+		"name": "alert-dialog",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "alert-dialog.json"
+	},
+	{
+		"name": "aspect-ratio",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "aspect-ratio.json"
+	},
+	{
+		"name": "attachment",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "attachment.json"
+	},
+	{
+		"name": "avatar",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "avatar.json"
+	},
+	{
+		"name": "badge",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "badge.json"
+	},
+	{
+		"name": "breadcrumb",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "breadcrumb.json"
+	},
+	{
+		"name": "bubble",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "bubble.json"
+	},
+	{
+		"name": "button",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "button.json"
+	},
+	{
+		"name": "button-group",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:separator"
+		],
+		"relativeUrl": "button-group.json"
+	},
+	{
+		"name": "calendar",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "calendar.json"
+	},
+	{
+		"name": "card",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "card.json"
+	},
+	{
+		"name": "carousel",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "carousel.json"
+	},
+	{
+		"name": "chart",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "chart.json"
+	},
+	{
+		"name": "checkbox",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "checkbox.json"
+	},
+	{
+		"name": "code-block",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:use-highlighted-code",
+			"local:button"
+		],
+		"relativeUrl": "code-block.json"
+	},
+	{
+		"name": "collapsible",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "collapsible.json"
+	},
+	{
+		"name": "combobox",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button",
+			"local:input-group"
+		],
+		"relativeUrl": "combobox.json"
+	},
+	{
+		"name": "command",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:dialog",
+			"local:input-group"
+		],
+		"relativeUrl": "command.json"
+	},
+	{
+		"name": "context-menu",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "context-menu.json"
+	},
+	{
+		"name": "dialog",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "dialog.json"
+	},
+	{
+		"name": "drawer",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "drawer.json"
+	},
+	{
+		"name": "dropdown-menu",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "dropdown-menu.json"
+	},
+	{
+		"name": "empty",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "empty.json"
+	},
+	{
+		"name": "field",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:label",
+			"local:separator"
+		],
+		"relativeUrl": "field.json"
+	},
+	{
+		"name": "hover-card",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "hover-card.json"
+	},
+	{
+		"name": "input",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "input.json"
+	},
+	{
+		"name": "input-group",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button",
+			"local:input",
+			"local:textarea"
+		],
+		"relativeUrl": "input-group.json"
+	},
+	{
+		"name": "input-otp",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "input-otp.json"
+	},
+	{
+		"name": "item",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:separator"
+		],
+		"relativeUrl": "item.json"
+	},
+	{
+		"name": "kbd",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "kbd.json"
+	},
+	{
+		"name": "label",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "label.json"
+	},
+	{
+		"name": "marker",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "marker.json"
+	},
+	{
+		"name": "menubar",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "menubar.json"
+	},
+	{
+		"name": "message",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "message.json"
+	},
+	{
+		"name": "message-scroller",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "message-scroller.json"
+	},
+	{
+		"name": "native-select",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "native-select.json"
+	},
+	{
+		"name": "navigation-menu",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "navigation-menu.json"
+	},
+	{
+		"name": "pagination",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "pagination.json"
+	},
+	{
+		"name": "popover",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "popover.json"
+	},
+	{
+		"name": "progress",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "progress.json"
+	},
+	{
+		"name": "questionnaire",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "questionnaire.json"
+	},
+	{
+		"name": "radio-group",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "radio-group.json"
+	},
+	{
+		"name": "range-calendar",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:calendar"
+		],
+		"relativeUrl": "range-calendar.json"
+	},
+	{
+		"name": "resizable",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "resizable.json"
+	},
+	{
+		"name": "scroll-area",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "scroll-area.json"
+	},
+	{
+		"name": "select",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "select.json"
+	},
+	{
+		"name": "separator",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "separator.json"
+	},
+	{
+		"name": "sheet",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:button"
+		],
+		"relativeUrl": "sheet.json"
+	},
+	{
+		"name": "sidebar",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:is-mobile",
+			"local:input",
+			"local:tooltip",
+			"local:skeleton",
+			"local:separator",
+			"local:button",
+			"local:sheet"
+		],
+		"relativeUrl": "sidebar.json"
+	},
+	{
+		"name": "skeleton",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "skeleton.json"
+	},
+	{
+		"name": "slider",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "slider.json"
+	},
+	{
+		"name": "sonner",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "sonner.json"
+	},
+	{
+		"name": "spinner",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "spinner.json"
+	},
+	{
+		"name": "switch",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "switch.json"
+	},
+	{
+		"name": "table",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "table.json"
+	},
+	{
+		"name": "tabs",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "tabs.json"
+	},
+	{
+		"name": "textarea",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "textarea.json"
+	},
+	{
+		"name": "toggle",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "toggle.json"
+	},
+	{
+		"name": "toggle-group",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:toggle"
+		],
+		"relativeUrl": "toggle-group.json"
+	},
+	{
+		"name": "tooltip",
+		"type": "registry:ui",
+		"registryDependencies": [],
+		"relativeUrl": "tooltip.json"
+	},
+	{
+		"name": "trace",
+		"type": "registry:ui",
+		"registryDependencies": [
+			"local:collapsible"
+		],
+		"relativeUrl": "trace.json"
+	},
+	{
+		"name": "is-mobile",
+		"type": "registry:hook",
+		"registryDependencies": [],
+		"relativeUrl": "is-mobile.json"
+	},
+	{
+		"name": "use-highlighted-code",
+		"type": "registry:hook",
+		"registryDependencies": [
+			"local:highlighter"
+		],
+		"relativeUrl": "use-highlighted-code.json"
+	},
+	{
+		"name": "highlighter",
+		"type": "registry:lib",
+		"registryDependencies": [],
+		"relativeUrl": "highlighter.json"
+	}
+]

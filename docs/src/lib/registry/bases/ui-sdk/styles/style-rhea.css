@@ -1,0 +1,13 @@
+/* Style token overrides from shadcn/ui’s UI SDK registry. */
+
+.cn-command-item-ui-sdk {
+	@apply data-highlighted:bg-muted data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground;
+}
+
+.cn-command-shortcut-ui-sdk {
+	@apply group-data-highlighted/command-item:text-foreground;
+}
+
+.cn-item-size-xs {
+	@apply gap-2 px-2.5 py-2 in-data-[slot=dropdown-menu-content]:p-0 in-data-[slot=menu-content]:p-0;
+}

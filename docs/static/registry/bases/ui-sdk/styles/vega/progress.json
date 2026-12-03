@@ -1,0 +1,41 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "progress",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"files": [
+		{
+			"content": "export { default as Progress } from \"./progress.svelte\";\nexport { default as ProgressTrack } from \"./progress-track.svelte\";\nexport { default as ProgressIndicator } from \"./progress-indicator.svelte\";\nexport { default as ProgressLabel } from \"./progress-label.svelte\";\nexport { default as ProgressValue } from \"./progress-value.svelte\";\n",
+			"type": "registry:file",
+			"target": "progress/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ProgressIndicator as Primitive } from \"@ui-sdk/svelte/progress\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} class={cn(\"bg-primary h-full transition-all\", className)} />\n",
+			"type": "registry:file",
+			"target": "progress/progress-indicator.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ProgressLabel as Primitive } from \"@ui-sdk/svelte/progress\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} class={cn(\"text-sm font-medium\", className)} />\n",
+			"type": "registry:file",
+			"target": "progress/progress-label.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ProgressTrack as Primitive } from \"@ui-sdk/svelte/progress\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{...props}\n\tclass={cn(\"bg-muted h-1.5 rounded-full relative flex w-full items-center overflow-x-hidden\", className)}\n/>\n",
+			"type": "registry:file",
+			"target": "progress/progress-track.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ProgressValue as Primitive } from \"@ui-sdk/svelte/progress\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} class={cn(\"text-muted-foreground ml-auto text-sm tabular-nums\", className)} />\n",
+			"type": "registry:file",
+			"target": "progress/progress-value.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Progress as Primitive } from \"@ui-sdk/svelte/progress\";\n\timport { cn } from \"$UTILS$.js\";\n\timport ProgressIndicator from \"./progress-indicator.svelte\";\n\timport ProgressTrack from \"./progress-track.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tchildren: content,\n\t\tclass: className,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} class={cn(\"flex flex-wrap gap-3\", className)}>\n\t{#snippet children(state)}\n\t\t{@render content?.(state)}\n\t\t<ProgressTrack><ProgressIndicator /></ProgressTrack>\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "progress/progress.svelte"
+		}
+	]
+}
