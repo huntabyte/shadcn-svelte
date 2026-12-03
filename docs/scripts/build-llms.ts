@@ -130,7 +130,6 @@ type CategorizedLinks = {
 		displayMedia: LinkData[];
 		misc: LinkData[];
 	};
-	uiSdk: LinkData[];
 	darkMode: LinkData[];
 	migration: LinkData[];
 	registry: LinkData[];
@@ -248,7 +247,6 @@ async function createLLMsIndex(files: FileMap) {
 			displayMedia: [],
 			misc: [],
 		},
-		uiSdk: [],
 		darkMode: [],
 		migration: [],
 		registry: [],
@@ -321,6 +319,8 @@ async function createLLMsIndex(files: FileMap) {
 		misc: ["collapsible", "toggle", "toggle-group", "pagination"],
 	};
 
+	const sdkComponentPages = new Map<string, LinkData>();
+
 	for (const fileName of Object.keys(files)) {
 		if (!fileName.endsWith(".html")) continue;
 
@@ -343,8 +343,10 @@ async function createLLMsIndex(files: FileMap) {
 			description: veliteItem?.description,
 		};
 
-		if (dirPath === "components/ui-sdk" || (dirPath === "components" && outputName === "ui-sdk")) {
-			categorizedLinks.uiSdk.push(linkData);
+		if (dirPath === "components/ui-sdk") {
+			sdkComponentPages.set(outputName, linkData);
+		} else if (dirPath === "components" && outputName === "ui-sdk") {
+			categorizedLinks.installation.push(linkData);
 		} else if (
 			outputName === "index" ||
 			outputName === "about" ||
@@ -400,13 +402,27 @@ async function createLLMsIndex(files: FileMap) {
 
 	categorizedLinks.overview.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.installation.sort((a, b) => a.name.localeCompare(b.name));
-	categorizedLinks.uiSdk.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.darkMode.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.migration.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.registry.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.utils.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.aiElements.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.other.sort((a, b) => a.name.localeCompare(b.name));
+
+	const listedComponents = new Set(
+		Object.values(categorizedLinks.components)
+			.flat()
+			.map((component) => component.name)
+	);
+	for (const component of sdkComponentPages.values()) {
+		if (!listedComponents.has(component.name)) categorizedLinks.components.misc.push(component);
+	}
+
+	function formatComponentLink(link: LinkData) {
+		const sdk = sdkComponentPages.get(link.name);
+		const variant = sdk && sdk.path !== link.path ? ` ([UI SDK](${sdk.path}))` : "";
+		return `- [${link.title || formatName(link.name)}](${link.path})${variant}: ${link.description}`;
+	}
 
 	categorizedLinks.components.formInput.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.components.layoutNavigation.sort((a, b) => a.name.localeCompare(b.name));
@@ -431,49 +447,31 @@ ${categorizedLinks.installation
 	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
 	.join("\n")}
 
-## UI SDK Components
-
-${categorizedLinks.uiSdk
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
-
-## Bits UI Components
+## Components
 
 ### Form & Input
 
-${categorizedLinks.components.formInput
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.formInput.map(formatComponentLink).join("\n")}
 
 ### Layout & Navigation
 
-${categorizedLinks.components.layoutNavigation
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.layoutNavigation.map(formatComponentLink).join("\n")}
 
 ### Overlays & Dialogs
 
-${categorizedLinks.components.overlaysDialogs
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.overlaysDialogs.map(formatComponentLink).join("\n")}
 
 ### Feedback & Status
 
-${categorizedLinks.components.feedbackStatus
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.feedbackStatus.map(formatComponentLink).join("\n")}
 
 ### Display & Media
 
-${categorizedLinks.components.displayMedia
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.displayMedia.map(formatComponentLink).join("\n")}
 
 ### Misc
 
-${categorizedLinks.components.misc
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.misc.map(formatComponentLink).join("\n")}
 
 ## Dark Mode
 

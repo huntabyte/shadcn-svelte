@@ -1,10 +1,9 @@
 ---
-title: UI SDK Components
+title: UI SDK Installation
 description: Install and use shadcn-svelte components built on UI SDK.
 ---
 
 <script>
-	import ComponentsList from "$lib/components/components-list.svelte";
 	import UiSdkInstall from "$lib/components/ui-sdk-install.svelte";
 </script>
 
@@ -24,6 +23,4 @@ The install targets are the same across bases. If you already installed a compon
 
 The component pages show how to compose the installed wrappers. When a UI SDK part exposes a `render` snippet, spread its `props` onto the element or component that will act as that part. This applies the required event handlers, ARIA attributes, and element bindings.
 
-## Components
-
-<ComponentsList base="ui-sdk" />
+Browse the [components index](/docs/components). On an individual component page, choose UI SDK to see its examples and installation instructions.

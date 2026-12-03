@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { base } from "$app/paths";
+	import { page } from "$app/state";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import CornerDownLeftIcon from "@lucide/svelte/icons/corner-down-left";
 	import SquareDashedIcon from "@lucide/svelte/icons/square-dashed";
@@ -10,9 +11,14 @@
 	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
 	import * as Kbd from "$lib/registry/bases/bits-ui/ui/kbd/index.js";
 	import type { ColorPalette } from "$lib/colors.js";
-	import { getUiSdkRegistryUrl, UI_SDK_DOCS_PATH } from "$lib/component-docs.js";
+	import {
+		getUiSdkRegistryUrl,
+		isComponentDocPage,
+		isUiSdkRegistryDoc,
+		UI_SDK_DOCS_PATH,
+	} from "$lib/component-docs.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
-	import { mainNavItems, sidebarNavItems } from "$lib/navigation.js";
+	import { getSidebarNavItems, mainNavItems, type SidebarNavItem } from "$lib/navigation.js";
 	import { getCommand } from "$lib/package-manager.js";
 	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
@@ -41,7 +47,6 @@
 
 	const COMMAND_MENU_GROUP_ORDER = [
 		"Components",
-		"UI SDK",
 		"AI Elements",
 		"Get Started",
 		"Changelog",
@@ -53,19 +58,20 @@
 		"Migration",
 	] as const;
 
-	const orderedSidebarGroups = COMMAND_MENU_GROUP_ORDER.map((title) =>
-		sidebarNavItems.find((group) => group.title === title)
-	)
-		.filter((group): group is (typeof sidebarNavItems)[number] => group !== undefined)
-		.map((group) => ({
-			...group,
-			items:
-				group.items.length > 0
-					? group.items
-					: group.href
-						? [{ title: group.title, href: group.href, items: [] }]
-						: [],
-		}));
+	const sidebarNavItems = $derived(getSidebarNavItems(page.url.pathname));
+	const orderedSidebarGroups = $derived(
+		COMMAND_MENU_GROUP_ORDER.map((title) => sidebarNavItems.find((group) => group.title === title))
+			.filter((group): group is SidebarNavItem => group !== undefined)
+			.map((group) => ({
+				...group,
+				items:
+					group.items.length > 0
+						? group.items
+						: group.href
+							? [{ title: group.title, href: group.href, items: [] }]
+							: [],
+			}))
+	);
 
 	type SelectedType = "color" | "page" | "component" | "block" | "search";
 
@@ -88,11 +94,11 @@
 		for (const group of orderedSidebarGroups) {
 			for (const item of group.items) {
 				const href = item.href ?? "";
-				const isComponent = href.includes("/components/") && href !== UI_SDK_DOCS_PATH;
+				const isComponent =
+					isComponentDocPage(href) &&
+					(!href.startsWith(`${UI_SDK_DOCS_PATH}/`) || isUiSdkRegistryDoc(href));
 				const name = href.split("/").at(-1) ?? "";
-				const installTarget = href.startsWith(`${UI_SDK_DOCS_PATH}/`)
-					? getUiSdkRegistryUrl(name)
-					: name;
+				const installTarget = isUiSdkRegistryDoc(href) ? getUiSdkRegistryUrl(name) : name;
 				map[pageValue(group.title, item.title)] = isComponent
 					? { type: "component", payload: addCommandPayload(pm, installTarget) }
 					: { type: "page", payload: "" };

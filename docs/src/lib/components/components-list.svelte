@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { getComponentDocs, type ComponentBase } from "$lib/component-docs.js";
+	import { getListedComponentDocs } from "$lib/component-docs.js";
 	import { PAGES_NEW } from "$lib/navigation.js";
 
-	let { variant = "all", base = "bits-ui" }: { variant?: "all" | "new"; base?: ComponentBase } =
-		$props();
+	let { variant = "all" }: { variant?: "all" | "new" } = $props();
 
 	const list = $derived(
-		getComponentDocs(base).filter(
+		getListedComponentDocs().filter(
 			(component) => variant === "all" || PAGES_NEW.includes(`/docs${component.slugFull}`)
 		)
 	);

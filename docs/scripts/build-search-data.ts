@@ -87,10 +87,9 @@ function deriveHref(filePath: string): string {
 
 function deriveCategory(filePath: string): string {
 	const rel = relativeContentPath(filePath);
-	const [firstSegment, secondSegment] = rel.split("/");
+	const [firstSegment] = rel.split("/");
 
 	if (!firstSegment) return "Getting Started";
-	if (firstSegment === "components" && secondSegment === "ui-sdk") return "UI SDK";
 
 	const categories: Record<string, string> = {
 		components: "Components",
