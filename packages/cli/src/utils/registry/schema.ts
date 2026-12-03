@@ -296,6 +296,10 @@ export const componentsJsonSchema = z.object({
 		.describe(
 			"Used to determine if Typescript is used for this project. When set to `false`, `.js` files will be installed instead. Defaults to `true`."
 		),
+	rtl: z
+		.boolean()
+		.optional()
+		.describe("Adapt installed component classes for right-to-left layouts. Defaults to false."),
 	iconLibrary: z
 		.enum(ICON_LIBRARIES)
 		.optional()

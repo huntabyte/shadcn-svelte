@@ -17,6 +17,7 @@ import {
 	transformImports,
 	transformIcons,
 	transformMenu,
+	transformRtl,
 	transformStripTypes,
 } from "./transformers/index.js";
 import type { RegistryItem } from "../schema/index.js";
@@ -207,6 +208,7 @@ export async function addRegistryItems(opts: AddRegistryItemsProps) {
 							transformIcons,
 							transformMenu,
 							transformFont,
+							transformRtl,
 							!opts.config.typescript && transformStripTypes,
 						]
 					);
