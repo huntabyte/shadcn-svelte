@@ -5,10 +5,12 @@
 	import SelectPortal from "./select-portal.svelte";
 	import SelectScrollDownButton from "./select-scroll-down-button.svelte";
 	import SelectScrollUpButton from "./select-scroll-up-button.svelte";
+	import { selectDirection } from "./select.svelte";
 	import type { ComponentProps } from "svelte";
 
 	let {
 		ref = $bindable(null),
+		dir,
 		class: className,
 		sideOffset = 4,
 		portalProps,
@@ -18,6 +20,8 @@
 	}: WithoutChild<SelectPrimitive.ContentProps> & {
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SelectPortal>>;
 	} = $props();
+
+	const direction = selectDirection.get();
 </script>
 
 <!-- parity-ignore-upstream: data-[align-trigger=true]:animate-none | Radix marks its item-aligned mode with data-align-trigger; Bits only positions the content as a popper -->
@@ -25,6 +29,7 @@
 <!-- parity-ignore-upstream: data-[position=popper]:h-(--radix-select-trigger-height) data-[position=popper]:w-full data-[position=popper]:min-w-(--radix-select-trigger-width) | Radix gates the viewport sizing behind its popper mode; Bits anchors the viewport to the trigger box unconditionally -->
 <SelectPortal {...portalProps}>
 	<SelectPrimitive.Content
+		dir={dir ?? direction?.()}
 		bind:ref
 		{sideOffset}
 		{preventScroll}

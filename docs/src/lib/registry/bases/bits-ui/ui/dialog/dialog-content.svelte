@@ -5,11 +5,13 @@
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import DialogOverlay from "./dialog-overlay.svelte";
 	import DialogPortal from "./dialog-portal.svelte";
+	import { dialogDirection } from "./dialog.svelte";
 	import type { Snippet } from "svelte";
 	import type { ComponentProps } from "svelte";
 
 	let {
 		ref = $bindable(null),
+		dir,
 		class: className,
 		portalProps,
 		children,
@@ -20,11 +22,14 @@
 		children: Snippet;
 		showCloseButton?: boolean;
 	} = $props();
+
+	const direction = dialogDirection.get();
 </script>
 
 <DialogPortal {...portalProps}>
 	<DialogOverlay />
 	<DialogPrimitive.Content
+		dir={dir ?? direction?.()}
 		bind:ref
 		data-slot="dialog-content"
 		class={cn(

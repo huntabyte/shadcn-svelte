@@ -3,10 +3,12 @@
 	import { cn, type WithoutChild, type WithoutChildrenOrChild } from "$lib/utils.js";
 	import AlertDialogOverlay from "./alert-dialog-overlay.svelte";
 	import AlertDialogPortal from "./alert-dialog-portal.svelte";
+	import { alertDialogDirection } from "./alert-dialog.svelte";
 	import type { ComponentProps } from "svelte";
 
 	let {
 		ref = $bindable(null),
+		dir,
 		class: className,
 		size = "default",
 		portalProps,
@@ -15,11 +17,14 @@
 		size?: "default" | "sm";
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof AlertDialogPortal>>;
 	} = $props();
+
+	const direction = alertDialogDirection.get();
 </script>
 
 <AlertDialogPortal {...portalProps}>
 	<AlertDialogOverlay />
 	<AlertDialogPrimitive.Content
+		dir={dir ?? direction?.()}
 		bind:ref
 		data-slot="alert-dialog-content"
 		data-size={size}

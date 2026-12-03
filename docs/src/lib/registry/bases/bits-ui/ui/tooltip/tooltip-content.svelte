@@ -3,10 +3,12 @@
 	import { cn } from "$lib/utils.js";
 	import type { WithoutChildrenOrChild } from "$lib/utils.js";
 	import TooltipPortal from "./tooltip-portal.svelte";
+	import { tooltipDirection } from "./tooltip.svelte";
 	import type { ComponentProps } from "svelte";
 
 	let {
 		ref = $bindable(null),
+		dir,
 		class: className,
 		sideOffset = 0,
 		side = "top",
@@ -18,10 +20,13 @@
 		arrowClasses?: string;
 		portalProps?: WithoutChildrenOrChild<ComponentProps<typeof TooltipPortal>>;
 	} = $props();
+
+	const direction = tooltipDirection.get();
 </script>
 
 <TooltipPortal {...portalProps}>
 	<TooltipPrimitive.Content
+		dir={dir ?? direction?.()}
 		bind:ref
 		data-slot="tooltip-content"
 		{sideOffset}

@@ -1,10 +1,15 @@
 <script lang="ts">
 	import { NavigationMenu as NavigationMenuPrimitive } from "bits-ui";
+	import {
+		useDirection,
+		type Direction,
+	} from "$lib/registry/bases/bits-ui/hooks/use-direction.svelte.js";
 	import { cn } from "$lib/utils.js";
 	import NavigationMenuViewport from "./navigation-menu-viewport.svelte";
 
 	let {
 		ref = $bindable(null),
+		dir,
 		class: className,
 		viewport = true,
 		children,
@@ -12,10 +17,16 @@
 	}: NavigationMenuPrimitive.RootProps & {
 		viewport?: boolean;
 	} = $props();
+
+	const direction = useDirection(
+		() => ref?.parentElement,
+		() => dir
+	);
 </script>
 
 <NavigationMenuPrimitive.Root
 	bind:ref
+	dir={direction() as Direction | undefined}
 	data-slot="navigation-menu"
 	data-viewport={viewport}
 	class={cn(

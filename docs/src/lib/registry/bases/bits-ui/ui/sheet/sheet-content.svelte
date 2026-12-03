@@ -1,5 +1,8 @@
 <script lang="ts" module>
+	import { sheetDirection } from "./sheet.svelte";
 	export type Side = "top" | "right" | "bottom" | "left";
+
+	const direction = sheetDirection.get();
 </script>
 
 <script lang="ts">
@@ -14,6 +17,7 @@
 
 	let {
 		ref = $bindable(null),
+		dir,
 		class: className,
 		side = "right",
 		showCloseButton = true,
@@ -31,6 +35,7 @@
 <SheetPortal {...portalProps}>
 	<SheetOverlay />
 	<SheetPrimitive.Content
+		dir={dir ?? direction?.()}
 		bind:ref
 		data-slot="sheet-content"
 		data-side={side}

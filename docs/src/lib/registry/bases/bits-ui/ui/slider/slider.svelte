@@ -1,14 +1,24 @@
 <script lang="ts">
 	import { Slider as SliderPrimitive } from "bits-ui";
+	import {
+		useDirection,
+		type Direction,
+	} from "$lib/registry/bases/bits-ui/hooks/use-direction.svelte.js";
 	import { cn, type WithoutChildrenOrChild } from "$lib/utils.js";
 
 	let {
 		ref = $bindable(null),
+		dir,
 		value = $bindable(),
 		orientation = "horizontal",
 		class: className,
 		...restProps
 	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> = $props();
+
+	const direction = useDirection(
+		() => ref?.parentElement,
+		() => dir
+	);
 </script>
 
 <!--
@@ -17,6 +27,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 -->
 <SliderPrimitive.Root
 	bind:ref
+	dir={direction() as Direction | undefined}
 	bind:value={value as never}
 	data-slot="slider"
 	{orientation}

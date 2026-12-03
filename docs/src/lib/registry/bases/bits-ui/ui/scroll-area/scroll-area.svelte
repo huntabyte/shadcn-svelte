@@ -1,10 +1,15 @@
 <script lang="ts">
 	import { ScrollArea as ScrollAreaPrimitive } from "bits-ui";
+	import {
+		useDirection,
+		type Direction,
+	} from "$lib/registry/bases/bits-ui/hooks/use-direction.svelte.js";
 	import { cn, type WithoutChild } from "$lib/utils.js";
 	import Scrollbar from "./scroll-area-scrollbar.svelte";
 
 	let {
 		ref = $bindable(null),
+		dir,
 		viewportRef = $bindable(null),
 		class: className,
 		orientation = "vertical",
@@ -18,10 +23,16 @@
 		scrollbarYClasses?: string | undefined;
 		viewportRef?: HTMLElement | null;
 	} = $props();
+
+	const direction = useDirection(
+		() => ref?.parentElement,
+		() => dir
+	);
 </script>
 
 <ScrollAreaPrimitive.Root
 	bind:ref
+	dir={direction() as Direction | undefined}
 	data-slot="scroll-area"
 	class={cn("cn-scroll-area relative", className)}
 	{...restProps}

@@ -2,6 +2,7 @@
 	import { Select as SelectPrimitive } from "bits-ui";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { cn, type WithoutChild } from "$lib/utils.js";
+	import { selectDirection } from "./select.svelte";
 
 	let {
 		ref = $bindable(null),
@@ -12,6 +13,8 @@
 	}: WithoutChild<SelectPrimitive.TriggerProps> & {
 		size?: "sm" | "default";
 	} = $props();
+
+	selectDirection.connect(() => ref);
 </script>
 
 <SelectPrimitive.Trigger
