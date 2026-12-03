@@ -173,19 +173,21 @@ export function rehypeComponentExample() {
 				if (!name) return null;
 
 				try {
-					// @ts-expect-error - this is fine
-					const component = Index[name];
-					if (!component) return;
-
-					const files = component.files;
-					if (!files) return;
-					const src = files[0]?.replace("/lib/", "/src/lib/");
+					const uiSdkExample = name.match(/^ui-sdk-([a-z0-9-]+-demo)$/);
+					let src;
+					if (uiSdkExample) {
+						src = `src/lib/registry/bases/ui-sdk/examples/${uiSdkExample[1]}.svelte`;
+					} else {
+						// @ts-expect-error - this is fine
+						src = Index[name]?.files?.[0]?.replace("/lib/", "/src/lib/");
+					}
+					if (!src) return;
 
 					let sourceCode = getComponentSourceFileContent(src);
 					if (!sourceCode || sourceCode === null) return;
 
 					sourceCode = sourceCode
-						.replaceAll("$lib/registry/bases/bits-ui/", "$lib/components/")
+						.replaceAll(/\$lib\/registry\/bases\/(bits-ui|ui-sdk)\//g, "$lib/components/")
 						.replaceAll("$lib/registry/", "$lib/components/");
 					// The formsnap, formisch and tanstack form components are docs-only (not in the registry). Show the path users will create them at.
 					sourceCode = sourceCode.replaceAll(

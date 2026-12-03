@@ -2,6 +2,7 @@
 	import { page } from "$app/state";
 	import { onMount, tick } from "svelte";
 	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
+	import { getComponentDocBase } from "$lib/component-docs.js";
 	import { PAGES_NEW, type SidebarNavItem } from "$lib/navigation.js";
 	import type { ComponentProps } from "svelte";
 
@@ -14,6 +15,7 @@
 	const SCROLL_STORAGE_KEY = "docs-sidebar-scroll";
 
 	const pathname = $derived(page.url.pathname.toString());
+	const componentBase = $derived(getComponentDocBase(pathname.replace(/\/$/, "")));
 
 	const TOP_LEVEL_SECTIONS = [
 		{ title: "Introduction", href: "/docs", items: [] },
@@ -36,7 +38,11 @@
 	]);
 	const EXCLUDED_PAGES = new Set(["/docs", "/docs/changelog"]);
 	const renderedNavItems = $derived(
-		navItems.filter((item) => !EXCLUDED_SECTIONS.has(item.title) && item.items.length > 0)
+		navItems.filter((item) => {
+			if (item.title === "Components") return componentBase === "bits-ui";
+			if (item.title === "UI SDK") return componentBase === "ui-sdk";
+			return !EXCLUDED_SECTIONS.has(item.title) && item.items.length > 0;
+		})
 	);
 
 	function normalizePath(path: string): string {
@@ -139,7 +145,7 @@
 	<Sidebar.Content
 		bind:ref={content}
 		data-docs-sidebar-content
-		class="w-(--sidebar-menu-width) scroll-fade scrollbar-none overflow-x-hidden pl-2.5"
+		class="scrollbar-none w-(--sidebar-menu-width) scroll-fade overflow-x-hidden pl-2.5"
 	>
 		<Sidebar.Group class="pt-12">
 			<Sidebar.GroupLabel class="font-medium text-muted-foreground">Sections</Sidebar.GroupLabel>

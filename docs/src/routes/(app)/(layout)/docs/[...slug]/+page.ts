@@ -1,3 +1,4 @@
+import { getComponentDocBase } from "$lib/component-docs.js";
 import { getDoc, getDocEntries } from "$lib/docs.js";
 import type { HighlightedBlock } from "../../../../api/block/[block]/+server.js";
 import type { EntryGenerator, PageLoad } from "./$types.js";
@@ -17,7 +18,11 @@ const ITEMS_TO_IGNORE = ["combobox", "data-table", "date-picker", "typography"];
 export const load: PageLoad = async ({ params, fetch }) => {
 	const doc = await getDoc(params.slug);
 	const name = doc.metadata.slug;
-	if (params.slug.includes("components/") && !ITEMS_TO_IGNORE.includes(name)) {
+	if (
+		params.slug.startsWith("components/") &&
+		getComponentDocBase(`/docs/${params.slug}`) === "bits-ui" &&
+		!ITEMS_TO_IGNORE.includes(name)
+	) {
 		const res = await fetch(`/api/block/${name}`);
 		const item: HighlightedBlock = await res.json();
 

@@ -1,14 +1,13 @@
 <script lang="ts">
-	import { components } from "$content/index.js";
+	import { getComponentDocs, type ComponentBase } from "$lib/component-docs.js";
 	import { PAGES_NEW } from "$lib/navigation.js";
 
-	let { variant = "all" }: { variant?: "all" | "new" } = $props();
+	let { variant = "all", base = "bits-ui" }: { variant?: "all" | "new"; base?: ComponentBase } =
+		$props();
 
 	const list = $derived(
-		components.filter(
-			(component) =>
-				component.title !== "Components" &&
-				(variant === "all" || PAGES_NEW.includes(`/docs${component.slugFull}`))
+		getComponentDocs(base).filter(
+			(component) => variant === "all" || PAGES_NEW.includes(`/docs${component.slugFull}`)
 		)
 	);
 </script>
@@ -18,7 +17,7 @@
 		data-not-typeset
 		class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-x-8 lg:gap-x-16 lg:gap-y-6 xl:gap-x-20"
 	>
-		{#each list as component (component.title)}
+		{#each list as component (component.path)}
 			<a
 				href="/docs{component.slugFull}"
 				class="inline-flex items-center gap-2 text-lg font-medium underline-offset-4 hover:underline md:text-base"

@@ -3,6 +3,7 @@
 	import ArrowLeftIcon from "@lucide/svelte/icons/arrow-left";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import ArrowUpRight from "@lucide/svelte/icons/arrow-up-right";
+	import ComponentBaseSwitcher from "$lib/components/component-base-switcher.svelte";
 	import ComponentCodeViewer from "$lib/components/component-code-viewer/component-code-viewer.svelte";
 	import CtaMobile from "$lib/components/cta-mobile.svelte";
 	import Cta from "$lib/components/cta.svelte";
@@ -10,6 +11,7 @@
 	import DocsToc from "$lib/components/docs-toc.svelte";
 	import Ethical from "$lib/components/ethical.svelte";
 	import Metadata from "$lib/components/metadata.svelte";
+	import { COMPONENTS_PATH } from "$lib/component-docs.js";
 	import { findNeighbors } from "$lib/navigation.js";
 	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
 	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
@@ -22,6 +24,10 @@
 	const docLink = $derived(doc.links?.doc);
 	const neighbors = $derived(findNeighbors(page.url.pathname));
 	const source = $derived(data.viewerData);
+	const pathname = $derived(page.url.pathname.replace(/\/$/, ""));
+	const isComponentsPage = $derived(
+		pathname === COMPONENTS_PATH || pathname.startsWith(`${COMPONENTS_PATH}/`)
+	);
 	const isChangelog = $derived(page.url.pathname.startsWith("/docs/changelog"));
 </script>
 
@@ -110,6 +116,9 @@ the docs container. The issue this resolves is prominent on slow connections (3G
 						</p>
 					{/if}
 				</div>
+				{#if isComponentsPage}
+					<ComponentBaseSwitcher {pathname} />
+				{/if}
 				{#if apiLink || docLink || source}
 					<div class="flex items-center space-x-2 pt-4">
 						{#if docLink}

@@ -10,6 +10,7 @@
 	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
 	import * as Kbd from "$lib/registry/bases/bits-ui/ui/kbd/index.js";
 	import type { ColorPalette } from "$lib/colors.js";
+	import { getUiSdkRegistryUrl, UI_SDK_DOCS_PATH } from "$lib/component-docs.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
 	import { mainNavItems, sidebarNavItems } from "$lib/navigation.js";
 	import { getCommand } from "$lib/package-manager.js";
@@ -40,6 +41,7 @@
 
 	const COMMAND_MENU_GROUP_ORDER = [
 		"Components",
+		"UI SDK",
 		"AI Elements",
 		"Get Started",
 		"Changelog",
@@ -85,9 +87,14 @@
 		}
 		for (const group of orderedSidebarGroups) {
 			for (const item of group.items) {
-				const isComponent = item.href?.includes("/components/") ?? false;
+				const href = item.href ?? "";
+				const isComponent = href.includes("/components/") && href !== UI_SDK_DOCS_PATH;
+				const name = href.split("/").at(-1) ?? "";
+				const installTarget = href.startsWith(`${UI_SDK_DOCS_PATH}/`)
+					? getUiSdkRegistryUrl(name)
+					: name;
 				map[pageValue(group.title, item.title)] = isComponent
-					? { type: "component", payload: addCommandPayload(pm, item.href?.split("/").pop() ?? "") }
+					? { type: "component", payload: addCommandPayload(pm, installTarget) }
 					: { type: "page", payload: "" };
 			}
 		}

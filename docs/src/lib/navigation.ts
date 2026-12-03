@@ -1,4 +1,11 @@
-import { aiElements, components, forms, installation, migration, utils } from "$content/index.js";
+import { aiElements, forms, installation, migration, utils } from "$content/index.js";
+import {
+	COMPONENTS_PATH,
+	UI_SDK_DOCS_PATH,
+	getComponentDocBase,
+	getComponentDocs,
+	type ComponentBase,
+} from "$lib/component-docs.js";
 import type { Component } from "svelte";
 
 export type NavItem = {
@@ -170,30 +177,14 @@ function generateInstallationNav(): SidebarNavItem[] {
 	});
 }
 
-function generateComponentsNav(): SidebarNavItem[] {
-	const componentsNavItems: SidebarNavItem[] = [];
-	const index = components.find((doc) => doc.title === "Components");
-	if (index) {
-		componentsNavItems.push({
-			title: index.title,
-			href: `/docs/components`,
-			items: [],
-		});
-	}
-
-	const sorted = components
-		.filter((doc) => doc.title !== "Components")
-		.sort((a, b) => a.title.localeCompare(b.title));
-
-	for (const doc of sorted) {
-		componentsNavItems.push({
+function generateComponentsNav(base: ComponentBase): SidebarNavItem[] {
+	return getComponentDocs(base)
+		.sort((a, b) => a.title.localeCompare(b.title))
+		.map((doc) => ({
 			title: doc.title,
-			href: `/docs/components/${doc.slug}`,
+			href: `/docs/${doc.path}`,
 			items: [],
-		});
-	}
-
-	return componentsNavItems;
+		}));
 }
 
 function generateDarkModeNav(): SidebarNavItem[] {
@@ -330,7 +321,14 @@ function generateMigrationNav(): SidebarNavItem[] {
 const sectionsNav = generateSectionsNav();
 const getStartedNav = generateGetStartedNav();
 const migrationNav = generateMigrationNav();
-const componentsNav = generateComponentsNav();
+const componentsNav = [
+	{ title: "Components", href: COMPONENTS_PATH, items: [] },
+	...generateComponentsNav("bits-ui"),
+];
+const uiSdkNav = [
+	{ title: "UI SDK Components", href: UI_SDK_DOCS_PATH, items: [] },
+	...generateComponentsNav("ui-sdk"),
+];
 const installationNav = generateInstallationNav();
 const darkModeNav = generateDarkModeNav();
 const registryNav = generateRegistryNav();
@@ -345,7 +343,11 @@ export const sidebarNavItems: SidebarNavItem[] = [
 	},
 	{
 		title: "Components",
-		items: componentsNav.filter((item) => item.title !== "Components"),
+		items: componentsNav.slice(1),
+	},
+	{
+		title: "UI SDK",
+		items: uiSdkNav,
 	},
 	{
 		title: "AI Elements",
@@ -433,21 +435,22 @@ export function findNeighbors(pathName: string): {
 	previous: SidebarNavItem | null;
 	next: SidebarNavItem | null;
 } {
-	const path = pathName.split("?")[0].split("#")[0];
-	const index = fullNavItems.findIndex((item) => item.href === path);
+	const path = pathName.split("?")[0].split("#")[0].replace(/\/$/, "");
+	const navItems = getComponentDocBase(path) === "ui-sdk" ? uiSdkNav : fullNavItems;
+	const index = navItems.findIndex((item) => item.href === path);
 
 	let previous: SidebarNavItem | null = null;
 	for (let i = index - 1; i >= 0; i--) {
-		if (fullNavItems[i].href !== "/llms.txt") {
-			previous = fullNavItems[i];
+		if (navItems[i].href !== "/llms.txt") {
+			previous = navItems[i];
 			break;
 		}
 	}
 
 	let next: SidebarNavItem | null = null;
-	for (let i = index + 1; i < fullNavItems.length; i++) {
-		if (fullNavItems[i].href !== "/llms.txt") {
-			next = fullNavItems[i];
+	for (let i = index + 1; i < navItems.length; i++) {
+		if (navItems[i].href !== "/llms.txt") {
+			next = navItems[i];
 			break;
 		}
 	}

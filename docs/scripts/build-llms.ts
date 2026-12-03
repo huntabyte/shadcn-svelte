@@ -130,6 +130,7 @@ type CategorizedLinks = {
 		displayMedia: LinkData[];
 		misc: LinkData[];
 	};
+	uiSdk: LinkData[];
 	darkMode: LinkData[];
 	migration: LinkData[];
 	registry: LinkData[];
@@ -247,6 +248,7 @@ async function createLLMsIndex(files: FileMap) {
 			displayMedia: [],
 			misc: [],
 		},
+		uiSdk: [],
 		darkMode: [],
 		migration: [],
 		registry: [],
@@ -341,7 +343,9 @@ async function createLLMsIndex(files: FileMap) {
 			description: veliteItem?.description,
 		};
 
-		if (
+		if (dirPath === "components/ui-sdk" || (dirPath === "components" && outputName === "ui-sdk")) {
+			categorizedLinks.uiSdk.push(linkData);
+		} else if (
 			outputName === "index" ||
 			outputName === "about" ||
 			outputName === "changelog" ||
@@ -396,6 +400,7 @@ async function createLLMsIndex(files: FileMap) {
 
 	categorizedLinks.overview.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.installation.sort((a, b) => a.name.localeCompare(b.name));
+	categorizedLinks.uiSdk.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.darkMode.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.migration.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.registry.sort((a, b) => a.name.localeCompare(b.name));
@@ -412,7 +417,7 @@ async function createLLMsIndex(files: FileMap) {
 
 	const llmsContent = `# shadcn-svelte
 
-> shadcn-svelte is a collection of beautifully-designed, accessible components for Svelte and SvelteKit. It is built with TypeScript, Tailwind CSS, and Bits UI primitives. Open Source. Open Code. AI-Ready. It also comes with a command-line tool to install and manage components and a registry system to publish and distribute code.
+> shadcn-svelte is a collection of beautifully-designed, accessible components for Svelte and SvelteKit. It is built with TypeScript, Tailwind CSS, and either Bits UI or UI SDK primitives. Open Source. Open Code. AI-Ready. It also comes with a command-line tool to install and manage components and a registry system to publish and distribute code.
 
 ## Overview
 
@@ -426,7 +431,13 @@ ${categorizedLinks.installation
 	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
 	.join("\n")}
 
-## Components
+## UI SDK Components
+
+${categorizedLinks.uiSdk
+	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
+	.join("\n")}
+
+## Bits UI Components
 
 ### Form & Input
 
