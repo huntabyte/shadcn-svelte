@@ -109,7 +109,9 @@ You can add an `InputGroup` component to the `Empty.Content` component.
 
 ## RTL
 
-Set `dir` on the container. Keep action buttons in their intended reading order and use logical spacing for custom layouts. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+Set `dir` on the container. Keep action buttons in their intended reading order and use logical spacing for custom layouts.
 
 <ComponentPreview name="ui-sdk-empty-rtl" direction="rtl" component={RtlExample}>
 

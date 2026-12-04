@@ -34,7 +34,7 @@
 	const text = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<Breadcrumb.Root aria-label={text.current}>
 		<Breadcrumb.List>
 			<Breadcrumb.Item>

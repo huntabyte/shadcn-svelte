@@ -10,13 +10,17 @@ links:
 	import ComponentPreview from "$lib/components/component-preview.svelte";
 </script>
 
+UI SDK components follow the reading direction of their surrounding HTML. Switch the sign-in preview between English, Arabic, and Hebrew.
+
+<ComponentPreview name="ui-sdk-card-rtl" direction="rtl" previewClassName="h-auto min-h-0" hideCode />
+
+## Usage
+
 <ComponentPreview name="ui-sdk-direction-demo">
 
 <div></div>
 
 </ComponentPreview>
-
-## Usage
 
 UI SDK controls read direction from the surrounding HTML. Set `dir="rtl"` on the document or an enclosing element. A nested element with `dir="ltr"` starts a local left-to-right region. Use `lang` to identify the language of each region.
 

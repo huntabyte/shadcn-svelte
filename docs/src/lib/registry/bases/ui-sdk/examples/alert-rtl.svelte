@@ -28,7 +28,7 @@
 	const text = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-md">
 	<div class="grid w-full max-w-md items-start gap-4">
 		<Alert.Root>
 			<CircleCheckIcon />

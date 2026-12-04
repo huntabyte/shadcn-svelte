@@ -151,6 +151,8 @@ Buttons use the default cursor unless you override it. Apply `cursor-pointer` to
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 <ComponentPreview name="ui-sdk-button-rtl-demo" direction="rtl" component={ButtonRtlExample}>
 
 <div></div>

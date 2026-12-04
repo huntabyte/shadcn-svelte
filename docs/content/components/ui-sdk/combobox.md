@@ -142,7 +142,9 @@ Use `value` for the stored ID and `label` for the text the combobox should match
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-combobox-rtl-demo" direction="rtl" component={ComboboxRtlExample}>
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+<ComponentPreview name="ui-sdk-combobox-rtl-demo" direction="rtl" component={ComboboxRtlExample} align="start">
 
 <div></div>
 

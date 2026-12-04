@@ -51,7 +51,7 @@
 	}
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<Dialog.Root bind:open>
 		<form onsubmit={saveProfile}>
 			<Dialog.Trigger type="button" class={buttonVariants({ variant: "outline" })}>

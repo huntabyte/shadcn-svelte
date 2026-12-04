@@ -40,7 +40,7 @@
 	let open = $state(false);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<Sheet.Root bind:open>
 		<Sheet.Trigger class={buttonVariants({ variant: "outline" })}>{t.open}</Sheet.Trigger>
 		<Sheet.Content side={locale() === "en" ? "right" : "left"}>

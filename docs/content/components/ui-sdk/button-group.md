@@ -168,7 +168,9 @@ Use with a `Popover` component.
 
 ## RTL
 
-Set the reading direction on the group or an ancestor. For customized groups, prefer logical border and spacing utilities when positioning the first and last controls. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+Set the reading direction on the group or an ancestor. For customized groups, prefer logical border and spacing utilities when positioning the first and last controls.
 
 <ComponentPreview name="ui-sdk-button-group-rtl" direction="rtl" component={RtlExample}>
 

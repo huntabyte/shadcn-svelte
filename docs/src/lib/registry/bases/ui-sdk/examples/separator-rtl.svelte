@@ -21,7 +21,7 @@
 	const t = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-sm">
 	<div class="flex max-w-sm flex-col gap-4 text-sm">
 		<div class="flex flex-col gap-1.5">
 			<div class="leading-none font-medium">shadcn/ui</div>

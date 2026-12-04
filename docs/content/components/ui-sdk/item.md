@@ -173,7 +173,9 @@ Use the `child` snippet to render the item as a link. The hover and focus states
 
 ## RTL
 
-Use logical margin and alignment utilities when you position media or actions. Keep action order meaningful for keyboard users. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+Use logical margin and alignment utilities when you position media or actions. Keep action order meaningful for keyboard users.
 
 <ComponentPreview name="ui-sdk-item-rtl" direction="rtl" component={RtlExample}>
 

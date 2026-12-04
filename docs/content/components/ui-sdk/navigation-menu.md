@@ -45,9 +45,11 @@ Pass `href` to `NavigationMenu.Link`. If your router supplies its own anchor com
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 Set `dir="rtl"` on the enclosing element so the menu’s layout and keyboard navigation follow the writing direction.
 
-<ComponentPreview name="ui-sdk-navigation-menu-rtl" direction="rtl" component={NavigationMenuRtl}>
+<ComponentPreview name="ui-sdk-navigation-menu-rtl" direction="rtl" component={NavigationMenuRtl} previewClassName="h-96">
 
 <div></div>
 

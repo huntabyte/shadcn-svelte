@@ -156,7 +156,8 @@ function rehypePreData() {
  * @returns {HastTransformer} - Unified Transformer
  */
 export function rehypeComponentExample() {
-	return (tree) => {
+	return async (tree) => {
+		const highlighter = await createHighlighter();
 		const nameRegex = /name="([^"]+)"/;
 		const titleRegex = /title="([^"]+)"/;
 		visit(tree, (node, index, parent) => {
@@ -221,8 +222,20 @@ export function rehypeComponentExample() {
 					if (node.value.startsWith("<ComponentPreview")) {
 						// Keep collapsed examples cheap to mount. The full highlighted source
 						// remains in the children snippet for View Code.
-						const excerpt = sourceCode.trimStart().split("\n", 4).join("\n");
-						const attribute = JSON.stringify({ excerpt, path: src.replace(/^\.\.\//, "") })
+						const excerpt = sourceCode.trimStart().split("\n", 3).join("\n");
+						const lines = highlighter
+							.codeToTokensWithThemes(excerpt, {
+								lang: "svelte",
+								themes: { light: "github-light-default", dark: "vesper" },
+							})
+							.map((line) =>
+								line.map((token) => ({
+									text: token.content,
+									light: token.variants.light?.color,
+									dark: token.variants.dark?.color,
+								}))
+							);
+						const attribute = JSON.stringify({ lines, path: src.replace(/^\.\.\//, "") })
 							.replaceAll("<", "\\u003c")
 							.replaceAll(">", "\\u003e");
 						node.value = node.value.replace(

@@ -85,6 +85,8 @@ Set `disabled` to prevent changes. The thumb remains visible to indicate the cur
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 A horizontal slider follows the writing direction. With `dir="rtl"`, the minimum is on the right.
 
 <ComponentPreview name="ui-sdk-slider-rtl" direction="rtl" component={SliderRtl}>

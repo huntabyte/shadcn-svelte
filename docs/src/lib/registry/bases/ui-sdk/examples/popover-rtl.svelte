@@ -38,7 +38,7 @@
 	const copy = $derived(copyByLocale[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<Popover.Root>
 		<Popover.Trigger class={buttonVariants({ variant: "outline" })}>{copy.open}</Popover.Trigger>
 		<Popover.Content class="w-80">

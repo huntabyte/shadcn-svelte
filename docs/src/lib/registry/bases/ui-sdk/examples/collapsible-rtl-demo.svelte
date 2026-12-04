@@ -43,8 +43,8 @@
 	let isOpen = $state(false);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
-	<Collapsible.Root bind:open={isOpen} class="flex w-[350px] flex-col gap-2">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-[350px]">
+	<Collapsible.Root bind:open={isOpen} class="flex w-full flex-col gap-2">
 		<div class="flex items-center justify-between gap-4 px-4">
 			<h4 class="text-sm font-semibold">{text.order}</h4>
 			<Collapsible.Trigger>

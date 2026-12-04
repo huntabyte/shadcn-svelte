@@ -79,7 +79,9 @@ Place the trigger in the root and put the title, description, cancel, and action
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-alert-dialog-rtl-demo" direction="rtl" component={AlertDialogRtlExample}>
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+<ComponentPreview name="ui-sdk-alert-dialog-rtl-demo" direction="rtl" component={AlertDialogRtlExample} previewClassName="h-56 min-h-0">
 
 <div></div>
 

@@ -29,7 +29,7 @@
 	const copy = $derived(copyByLocale[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-md">
 	<div class="flex w-full max-w-md flex-col gap-6">
 		<Item.Root variant="outline">
 			<Item.Content>

@@ -20,7 +20,7 @@
 	const copy = $derived(copyByLocale[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<ScrollArea class="h-72 w-48 rounded-md border">
 		<div class="p-4">
 			<h4 class="mb-4 text-sm leading-none font-medium">{copy.releases}</h4>

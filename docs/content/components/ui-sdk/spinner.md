@@ -108,7 +108,9 @@ Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` be
 
 ## RTL
 
-The spinner's motion is independent of reading direction. Let the surrounding button or group position it with logical spacing. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+The spinner's motion is independent of reading direction. Let the surrounding button or group position it with logical spacing.
 
 <ComponentPreview name="ui-sdk-spinner-rtl" direction="rtl" component={RtlExample}>
 

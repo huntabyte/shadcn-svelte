@@ -78,6 +78,8 @@ Add an icon to a trigger alongside its label. For an icon-only trigger, supply a
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 <ComponentPreview name="ui-sdk-tabs-rtl" direction="rtl" component={TabsRtl}>
 
 <div></div>

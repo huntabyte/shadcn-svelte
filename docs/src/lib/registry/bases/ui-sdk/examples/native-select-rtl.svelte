@@ -32,7 +32,7 @@
 	const copy = $derived(copyByLocale[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<NativeSelect.Root aria-label={copy.status}>
 		<NativeSelect.Option value="">{copy.chooseStatus}</NativeSelect.Option>
 		<NativeSelect.Option value="todo">{copy.todo}</NativeSelect.Option>

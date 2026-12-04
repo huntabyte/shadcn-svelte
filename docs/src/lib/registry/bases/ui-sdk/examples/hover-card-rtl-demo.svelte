@@ -25,7 +25,7 @@
 	);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<HoverCard.Root delay={10} closeDelay={100}>
 		<HoverCard.Trigger class={buttonVariants({ variant: "link" })}>{text.preview}</HoverCard.Trigger
 		>

@@ -6,7 +6,7 @@
 	const number = $derived(new Intl.NumberFormat(locale() === "ar" ? "ar-EG" : locale()));
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<div class="flex flex-row flex-wrap items-center gap-6 md:gap-12">
 		<Avatar.Root>
 			<Avatar.Image src="https://github.com/shadcn.png" alt="@shadcn" class="grayscale" />

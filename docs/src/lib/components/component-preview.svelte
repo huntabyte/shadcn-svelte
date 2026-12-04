@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ComponentPreviewTabs from "./component-preview-tabs.svelte";
+	import type { ComponentSourcePreview } from "./component-source-preview.js";
 	import type { PresetConfig } from "shadcn-svelte/preset";
 	import type { Component } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -20,7 +21,7 @@
 		align?: "center" | "start" | "end";
 		description?: string;
 		direction?: "rtl";
-		sourcePreview?: { excerpt: string; path: string };
+		sourcePreview?: ComponentSourcePreview;
 		hideCode?: boolean;
 		previewClassName?: string;
 		previewStyle?: PresetConfig["style"];

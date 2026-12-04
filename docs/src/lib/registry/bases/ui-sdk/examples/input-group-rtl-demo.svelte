@@ -25,8 +25,8 @@
 	);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
-	<InputGroup.Root class="max-w-xs">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+	<InputGroup.Root class="w-full">
 		<InputGroup.Input aria-label={text.searchLabel} placeholder={text.search} />
 		<InputGroup.Addon>
 			<SearchIcon />

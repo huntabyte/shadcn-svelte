@@ -91,7 +91,7 @@
 	);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-md py-6">
 	<div class="w-full max-w-md">
 		<form>
 			<Field.Group>

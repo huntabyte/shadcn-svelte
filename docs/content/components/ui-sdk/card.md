@@ -98,9 +98,11 @@ Add an image before the card header to create a card with an image.
 
 ## RTL
 
-Set the reading direction on the card or an ancestor. Use logical alignment for custom actions and content that need to follow the language. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
-<ComponentPreview name="ui-sdk-card-rtl" direction="rtl" component={RtlExample}>
+Set the reading direction on the card or an ancestor. Use logical alignment for custom actions and content that need to follow the language.
+
+<ComponentPreview name="ui-sdk-card-rtl" direction="rtl" component={RtlExample} previewClassName="h-[30rem]">
 
 <div></div>
 

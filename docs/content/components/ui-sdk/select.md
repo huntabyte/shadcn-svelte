@@ -98,7 +98,7 @@ Set `aria-invalid` on the trigger and associate the error message with the trigg
 
 ## RTL
 
-Keep the popup in the same direction as its trigger. Set the destination container’s direction when you mount popup content elsewhere. [Right-to-left layouts](/docs/rtl)
+See the [RTL configuration guide](/docs/rtl) to enable right-to-left layouts. When you provide a separate popup container, set its direction to match the trigger.
 
 <ComponentPreview name="ui-sdk-select-rtl" direction="rtl" component={SelectRtl}>
 

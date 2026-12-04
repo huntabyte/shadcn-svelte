@@ -66,7 +66,7 @@
 	const text = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<ButtonGroup.Root>
 		<ButtonGroup.Root class="hidden sm:flex">
 			<Button variant="outline" size="icon" aria-label={text.back}>

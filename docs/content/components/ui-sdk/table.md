@@ -107,9 +107,11 @@ You can also see an example of a data table in the [Tasks](/examples/tasks) demo
 
 ## RTL
 
-Set `dir` on the table container. Use `text-start` for textual columns and `text-end` for numeric columns when they should follow reading direction. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
-<ComponentPreview name="ui-sdk-table-rtl" direction="rtl" component={RtlExample}>
+Set `dir` on the table container. Use `text-start` for textual columns and `text-end` for numeric columns when they should follow reading direction.
+
+<ComponentPreview name="ui-sdk-table-rtl" direction="rtl" component={RtlExample} previewClassName="h-auto min-h-0">
 
 <div></div>
 

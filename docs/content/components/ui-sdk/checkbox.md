@@ -90,7 +90,9 @@ Set `aria-invalid` on the control and use `aria-describedby` to associate its vi
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-checkbox-rtl-demo" direction="rtl" component={CheckboxRtlExample}>
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+<ComponentPreview name="ui-sdk-checkbox-rtl-demo" direction="rtl" component={CheckboxRtlExample} previewClassName="h-80">
 
 <div></div>
 

@@ -32,7 +32,11 @@
 	const text = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div
+	dir={locale() === "en" ? "ltr" : "rtl"}
+	lang={locale()}
+	class="flex w-fit max-w-full flex-wrap gap-4"
+>
 	<AlertDialog.Root bind:open>
 		<AlertDialog.Trigger class={buttonVariants({ variant: "outline" })}>
 			{text.trigger}

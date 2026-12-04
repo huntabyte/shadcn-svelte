@@ -98,6 +98,8 @@ Use item classes to create visual previews for the available choices, and keep t
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 <ComponentPreview name="ui-sdk-toggle-group-rtl" direction="rtl" component={ToggleGroupRtl}>
 
 <div></div>

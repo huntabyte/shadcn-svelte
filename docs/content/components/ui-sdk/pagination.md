@@ -60,6 +60,8 @@ Render `Pagination.Link` with its destination `href` and drive `Pagination.Root`
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 Set `dir="rtl"` on an ancestor to mirror the previous and next controls.
 
 <ComponentPreview name="ui-sdk-pagination-rtl" direction="rtl" component={PaginationRtl}>

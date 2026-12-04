@@ -28,7 +28,7 @@
 	const text = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
 	<Field.Group class="max-w-sm">
 		<Field.Field orientation="horizontal">
 			<Checkbox id="terms-checkbox-rtl" name="terms-checkbox" />

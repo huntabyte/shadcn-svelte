@@ -62,6 +62,8 @@ Set `withHandle` to render a visible grip on a handle. Pointer and keyboard resi
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 Set `dir="rtl"` on an ancestor for horizontal layouts, so the first pane starts on the right. Vertical layouts keep their top-to-bottom order.
 
 <ComponentPreview name="ui-sdk-resizable-rtl" direction="rtl" component={ResizableRtl}>

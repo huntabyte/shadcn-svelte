@@ -53,7 +53,7 @@
 	]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-lg">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-md">
 	<Accordion.Root defaultValue={["password"]}>
 		{#each questions as question (question.id)}
 			<Accordion.Item value={question.id}>

@@ -32,7 +32,7 @@
 	const copy = $derived(copyByLocale[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-72">
 	<Menubar.Root>
 		<Menubar.Menu>
 			<Menubar.Trigger>{copy.file}</Menubar.Trigger>

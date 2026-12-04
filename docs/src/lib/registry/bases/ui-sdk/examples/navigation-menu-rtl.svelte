@@ -37,7 +37,7 @@
 	const copy = $derived(copyByLocale[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<NavigationMenu.Root>
 		<NavigationMenu.List>
 			<NavigationMenu.Item value="getting-started">

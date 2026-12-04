@@ -37,6 +37,8 @@ links:
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 <ComponentPreview name="ui-sdk-label-rtl-demo" direction="rtl" component={LabelRtlExample}>
 
 <div></div>

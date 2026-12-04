@@ -123,9 +123,11 @@ We do not ship any typography styles by default. This page is an example of how 
 
 ## RTL
 
-Use HTML direction for the passage and logical alignment where needed. For mixed text, mark an isolated name or number with `<bdi>`. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
-<ComponentPreview name="ui-sdk-typography-rtl" direction="rtl" component={RtlExample}>
+Use HTML direction for the passage and logical alignment where needed. For mixed text, mark an isolated name or number with `<bdi>`.
+
+<ComponentPreview name="ui-sdk-typography-rtl" direction="rtl" component={RtlExample} class="[&_.preview]:h-auto!" previewClassName="min-h-0">
 
 <div></div>
 

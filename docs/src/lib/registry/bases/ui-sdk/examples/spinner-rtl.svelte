@@ -21,7 +21,7 @@
 	const t = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-xs">
 	<div class="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
 		<Item.Root variant="muted">
 			<Item.Media>

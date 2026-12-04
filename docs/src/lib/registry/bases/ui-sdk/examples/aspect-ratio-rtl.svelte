@@ -17,7 +17,7 @@
 	const text = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
 	<div class="w-full max-w-sm">
 		<AspectRatio ratio={16 / 9} class="rounded-lg bg-muted">
 			<img

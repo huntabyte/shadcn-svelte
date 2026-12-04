@@ -56,9 +56,11 @@ A portrait aspect ratio component using the `ratio={9 / 16}` prop. This is usefu
 
 ## RTL
 
-The aspect ratio is independent of text direction. Set the direction on any captions or controls within the frame. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
-<ComponentPreview name="ui-sdk-aspect-ratio-rtl" direction="rtl" component={RtlExample}>
+The aspect ratio is independent of text direction. Set the direction on any captions or controls within the frame.
+
+<ComponentPreview name="ui-sdk-aspect-ratio-rtl" direction="rtl" component={RtlExample} previewClassName="h-96">
 
 <div></div>
 

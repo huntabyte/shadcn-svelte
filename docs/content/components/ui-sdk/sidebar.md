@@ -10,7 +10,8 @@ component: true
 	import Demo from "$lib/registry/bases/ui-sdk/examples/sidebar-demo.svelte";
 	import Controlled from "$lib/registry/bases/ui-sdk/examples/sidebar-controlled.svelte";
 	import MenuParts from "$lib/registry/bases/ui-sdk/examples/sidebar-menu-parts.svelte";
-	import Rtl from "$lib/registry/bases/ui-sdk/examples/sidebar-rtl.svelte";
+	import ExternalLinkIcon from "@lucide/svelte/icons/external-link";
+	import { Button } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
 </script>
 
 <ComponentPreview name="ui-sdk-sidebar-demo" component={Demo}>
@@ -139,10 +140,11 @@ Style expanded and collapsed layouts with the root's `data-state` and `data-coll
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 Set `dir="rtl"` around the layout and choose `side="right"` when the panel should appear on the right.
 
-<ComponentPreview name="ui-sdk-sidebar-rtl" direction="rtl" component={Rtl}>
-
-<div></div>
-
-</ComponentPreview>
+<Button href="/view/ui-sdk-nova/sidebar-rtl" target="_blank" rel="noreferrer" class="mt-6 no-underline!" size="sm">
+  View RTL Sidebar <ExternalLinkIcon />
+  <span class="sr-only">(opens in a new tab)</span>
+</Button>

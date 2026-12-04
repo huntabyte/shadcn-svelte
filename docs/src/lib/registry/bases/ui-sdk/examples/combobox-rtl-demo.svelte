@@ -54,7 +54,7 @@
 	let anchor = $state<HTMLDivElement | null>(null);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-xs">
 	<Combobox.Root multiple bind:value={selected}>
 		<Combobox.Chips bind:ref={anchor}>
 			{#each selected as value (value)}

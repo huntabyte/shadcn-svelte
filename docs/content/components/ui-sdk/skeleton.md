@@ -74,7 +74,9 @@ component: true
 
 ## RTL
 
-Mirror the final content's layout and direction while loading. Use logical alignment for skeleton rows and text lines. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+Mirror the final content's layout and direction while loading. Use logical alignment for skeleton rows and text lines.
 
 <ComponentPreview name="ui-sdk-skeleton-rtl" direction="rtl" component={RtlExample}>
 

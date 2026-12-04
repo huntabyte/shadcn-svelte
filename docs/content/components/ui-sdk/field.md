@@ -140,7 +140,9 @@ Use your form's validation results to set control attributes and populate `Field
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-field-rtl-demo" direction="rtl" component={FieldRtlExample}>
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+<ComponentPreview name="ui-sdk-field-rtl-demo" direction="rtl" component={FieldRtlExample} previewClassName="h-auto p-6 min-h-0">
 
 <div></div>
 

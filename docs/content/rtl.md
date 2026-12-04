@@ -12,7 +12,7 @@ Try the sign-in card in English, Arabic, or Hebrew. The preview updates its layo
 
 <figure>
 
-<ComponentPreview name="ui-sdk-card-rtl" direction="rtl" hideCode previewClassName="min-h-0" class="mb-3" />
+<ComponentPreview name="ui-sdk-card-rtl" direction="rtl" hideCode previewClassName="h-auto" class="mb-3" />
 
 <figcaption>A sign-in card with switchable reading direction.</figcaption>
 

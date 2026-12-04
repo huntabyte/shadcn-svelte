@@ -27,7 +27,7 @@
 	const copy = $derived(copyByLocale[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<RadioGroup.Root aria-label={copy.density} defaultValue="comfortable" class="w-fit">
 		<div class="flex items-center gap-3">
 			<RadioGroup.Item value="default" id="rtl-spacing-1-rtl" />

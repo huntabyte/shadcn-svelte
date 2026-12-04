@@ -79,7 +79,9 @@ Place each trigger and content panel inside its item. The wrapper renders the tr
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-accordion-rtl-demo" direction="rtl" component={AccordionRtlExample}>
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+<ComponentPreview name="ui-sdk-accordion-rtl-demo" direction="rtl" component={AccordionRtlExample} align="start">
 
 <div></div>
 

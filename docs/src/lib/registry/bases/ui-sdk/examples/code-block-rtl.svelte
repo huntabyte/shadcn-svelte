@@ -60,8 +60,8 @@ export const POST: RequestHandler = async ({ request }) => {
 	);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
-	<div class="w-full max-w-lg">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-md">
+	<div class="w-full">
 		<CodeBlock.Root>
 			<CodeBlock.Header>
 				<CodeBlock.Title>

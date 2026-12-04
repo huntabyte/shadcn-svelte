@@ -18,7 +18,7 @@
 	);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<InputOtp.Root maxLength={6} aria-label={text.code}>
 		<InputOtp.Group>
 			{#each Array.from({ length: 6 }, (_, index) => index) as index (index)}

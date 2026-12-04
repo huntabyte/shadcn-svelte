@@ -106,7 +106,9 @@ Place `Avatar.Image` and `Avatar.Fallback` inside `Avatar.Root`. Use `Avatar.Gro
 
 ## RTL
 
-<ComponentPreview name="ui-sdk-avatar-rtl-demo" direction="rtl" component={AvatarRtlExample}>
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+<ComponentPreview name="ui-sdk-avatar-rtl-demo" direction="rtl" component={AvatarRtlExample} previewClassName="h-72">
 
 <div></div>
 

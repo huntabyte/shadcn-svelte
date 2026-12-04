@@ -26,7 +26,7 @@
 	const t = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<ToggleGroup.Root variant="outline" multiple>
 		<ToggleGroup.Item value="bold" aria-label={t.bold}>
 			<BoldIcon />

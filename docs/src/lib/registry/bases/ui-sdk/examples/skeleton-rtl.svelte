@@ -17,7 +17,7 @@
 	const t = $derived(translations[locale()]);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} role="status" class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} role="status" class="w-fit max-w-full">
 	<span class="sr-only">{t.loading}</span>
 	<div class="flex items-center gap-4" aria-hidden="true">
 		<Skeleton class="size-12 rounded-full" />

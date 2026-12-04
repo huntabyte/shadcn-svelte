@@ -792,9 +792,11 @@ Check out the [Tasks](/examples/tasks) example to learn about creating reusable 
 
 ## RTL
 
-Use the containing element's `dir` for the table and use logical alignment on header and cell content. Test the keyboard order of the filters, headers, and actions. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
-<ComponentPreview name="ui-sdk-data-table-rtl" direction="rtl" component={RtlExample}>
+Use the containing element's `dir` for the table and use logical alignment on header and cell content. Test the keyboard order of the filters, headers, and actions.
+
+<ComponentPreview name="ui-sdk-data-table-rtl" direction="rtl" component={RtlExample} previewClassName="items-start h-auto px-4 md:px-8 min-h-0" hideCode>
 
 <div></div>
 

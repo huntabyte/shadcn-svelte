@@ -479,9 +479,11 @@ Describe the metric and time span in visible text. Use labels or a table alongsi
 
 ## RTL
 
-Set reading direction for labels and surrounding text. If the data axis must run in visual reading order, choose the domain or data ordering explicitly in LayerChart. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
-<ComponentPreview name="ui-sdk-chart-rtl" direction="rtl" component={RtlExample}>
+Set reading direction for labels and surrounding text. If the data axis must run in visual reading order, choose the domain or data ordering explicitly in LayerChart.
+
+<ComponentPreview name="ui-sdk-chart-rtl" direction="rtl" component={RtlExample} previewClassName="h-92">
 
 <div></div>
 

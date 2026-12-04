@@ -31,7 +31,7 @@
 	);
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
+<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<Popover.Root bind:open>
 		<Popover.Trigger>
 			{#snippet render({ props })}

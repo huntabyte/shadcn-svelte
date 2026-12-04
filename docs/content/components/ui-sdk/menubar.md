@@ -78,6 +78,8 @@ Place an icon before the item label. Keep a text label so keyboard search and as
 
 ## RTL
 
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
 <ComponentPreview name="ui-sdk-menubar-rtl" direction="rtl" component={MenubarRtl}>
 
 <div></div>

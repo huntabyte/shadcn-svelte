@@ -24,8 +24,12 @@
 	const number = $derived(new Intl.NumberFormat(locale() === "ar" ? "ar-EG" : locale()));
 </script>
 
-<div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full">
-	<Carousel.Root aria-label={text.featured} class="w-56">
+<div
+	dir={locale() === "en" ? "ltr" : "rtl"}
+	lang={locale()}
+	class="w-full max-w-[12rem] sm:max-w-xs"
+>
+	<Carousel.Root aria-label={text.featured} class="w-full">
 		<Carousel.Content>
 			{#each Array.from({ length: 3 }, (_, index) => index + 1) as slide (slide)}
 				<Carousel.Item>

@@ -115,9 +115,11 @@ To use a link just add the `href` prop to `<Breadcrumb.Link />`.
 
 ## RTL
 
-Set the direction on the navigation container. Point a custom arrow icon along the reading direction, for example by adding `rtl:rotate-180`. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
-<ComponentPreview name="ui-sdk-breadcrumb-rtl" direction="rtl" component={RtlExample}>
+Set the direction on the navigation container. Point a custom arrow icon along the reading direction, for example by adding `rtl:rotate-180`.
+
+<ComponentPreview name="ui-sdk-breadcrumb-rtl" direction="rtl" component={RtlExample} previewClassName="p-2">
 
 <div></div>
 

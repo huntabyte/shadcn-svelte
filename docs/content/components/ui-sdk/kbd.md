@@ -85,7 +85,9 @@ You can use the `Kbd.Root` component inside a `InputGroup.Addon` component to di
 
 ## RTL
 
-Set the surrounding direction for prose. Use `dir="ltr"` on a key combination when the shortcut notation should stay in left-to-right order. See [Direction](/docs/components/ui-sdk/direction).
+See the [RTL guide](/docs/rtl) for project setup and direction overrides.
+
+Set the surrounding direction for prose. Use `dir="ltr"` on a key combination when the shortcut notation should stay in left-to-right order.
 
 <ComponentPreview name="ui-sdk-kbd-rtl" direction="rtl" component={RtlExample}>
 
