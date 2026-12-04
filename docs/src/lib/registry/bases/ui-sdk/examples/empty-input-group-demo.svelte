@@ -23,7 +23,8 @@
 			</InputGroup.Addon>
 		</InputGroup.Root>
 		<Empty.Description>
-			Need help? <a href="#">Contact support</a>
+			Need help? <a href="https://github.com/huntabyte/shadcn-svelte/discussions">Contact support</a
+			>
 		</Empty.Description>
 	</Empty.Content>
 </Empty.Root>

@@ -35,7 +35,21 @@ links:
 
 ## Usage
 
-Use `ContextMenu.Trigger` around the area that owns the actions. Give menu items unique values.
+Use `ContextMenu.Trigger` for the area that owns the actions. Users can open the menu by right-clicking, touching and holding, or using Shift+F10 with the trigger focused.
+
+```svelte
+<script lang="ts">
+  import * as ContextMenu from "$lib/components/ui/context-menu/index.js";
+</script>
+
+<ContextMenu.Root>
+  <ContextMenu.Trigger>Right click here</ContextMenu.Trigger>
+  <ContextMenu.Content>
+    <ContextMenu.Item value="copy">Copy</ContextMenu.Item>
+    <ContextMenu.Item value="rename">Rename</ContextMenu.Item>
+  </ContextMenu.Content>
+</ContextMenu.Root>
+```
 
 ## Composition
 
