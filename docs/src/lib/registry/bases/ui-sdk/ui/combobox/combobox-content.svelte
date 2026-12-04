@@ -25,7 +25,7 @@
 	anchor={resolvedAnchor}
 	data-chips={Boolean(anchor)}
 	class={cn(
-		"cn-combobox-content cn-menu-target cn-menu-translucent group/combobox-content relative isolate z-50 max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width) data-open:data-starting-style:animate-none! data-open:data-starting-style:opacity-0 data-closed:fill-mode-forwards",
+		"cn-combobox-content cn-menu-target cn-menu-translucent group/combobox-content relative isolate z-50 flex max-h-[min(--spacing(72),var(--available-height,100dvh))] w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) flex-col transition-none data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:shrink-0 data-closed:fill-mode-forwards",
 		className
 	)}
 	{...props}

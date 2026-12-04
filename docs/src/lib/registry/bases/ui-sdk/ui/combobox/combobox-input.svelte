@@ -40,7 +40,9 @@
 	<ComboboxInput
 		{disabled}
 		render={render ?? control}
-		class="cn-input cn-input-group-input w-full min-w-0 flex-1 outline-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+		class={cn(
+			"cn-input cn-input-group-input w-full min-w-0 flex-1 outline-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
+		)}
 		{...props}
 		{@attach combobox?.control}
 	/>

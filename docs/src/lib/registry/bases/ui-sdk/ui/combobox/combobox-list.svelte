@@ -7,6 +7,9 @@
 </script>
 
 <Primitive
-	class={cn("cn-combobox-list overflow-y-auto overscroll-contain", className)}
+	class={cn(
+		"cn-combobox-list max-h-[calc(--spacing(72)_-_--spacing(9))] min-h-0 flex-1 overflow-y-auto overscroll-contain",
+		className
+	)}
 	{...props}
 />
