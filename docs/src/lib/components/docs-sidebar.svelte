@@ -2,7 +2,7 @@
 	import { page } from "$app/state";
 	import { onMount, tick } from "svelte";
 	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
-	import { getSidebarNavItems, PAGES_NEW, type SidebarNavItem } from "$lib/navigation.js";
+	import { getSidebarNavItems, isNewPage, type SidebarNavItem } from "$lib/navigation.js";
 	import type { ComponentProps } from "svelte";
 
 	let {
@@ -160,7 +160,7 @@
 										<span class="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent"
 										></span>
 										{item.title}
-										{#if item.href && PAGES_NEW.includes(item.href)}
+										{#if isNewPage(item.href)}
 											<span class="flex size-2 rounded-full bg-svelte-orange" title="New"></span>
 										{/if}
 									</a>
@@ -192,7 +192,7 @@
 														class="absolute inset-0 flex w-(--sidebar-menu-width) bg-transparent"
 													></span>
 													{subItem.title}
-													{#if subItem.href && PAGES_NEW.includes(subItem.href)}
+													{#if isNewPage(subItem.href)}
 														<span class="flex size-2 rounded-full bg-svelte-orange" title="New"
 														></span>
 													{/if}

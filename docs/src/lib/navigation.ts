@@ -5,6 +5,7 @@ import {
 	getComponentDocBase,
 	getListedComponentDocs,
 	isComponentDocPage,
+	UI_SDK_DOCS_PATH,
 } from "$lib/component-docs.js";
 import type { Component } from "svelte";
 
@@ -25,9 +26,18 @@ export type NavItemWithChildren = NavItem & {
 	items: NavItemWithChildren[];
 };
 
-export const PAGES_NEW = ["/docs/components/trace", "/docs/components/code-block"];
+const PAGES_NEW = ["/docs/components/trace", "/docs/components/code-block"];
 
 export const PAGES_UPDATED: string[] = [];
+
+export function isNewPage(href?: string | null) {
+	if (!href) return false;
+	const sdkPrefix = `${UI_SDK_DOCS_PATH}/`;
+	const canonicalHref = href.startsWith(sdkPrefix)
+		? `${COMPONENTS_PATH}/${href.slice(sdkPrefix.length)}`
+		: href;
+	return PAGES_NEW.includes(canonicalHref);
+}
 
 function generateSectionsNav(): SidebarNavItem[] {
 	const sectionsNavItems: SidebarNavItem[] = [

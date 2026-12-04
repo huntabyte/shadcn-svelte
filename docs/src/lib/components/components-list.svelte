@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { getListedComponentDocs } from "$lib/component-docs.js";
-	import { PAGES_NEW } from "$lib/navigation.js";
+	import { isNewPage } from "$lib/navigation.js";
 
 	let { variant = "all" }: { variant?: "all" | "new" } = $props();
 
 	const list = $derived(
 		getListedComponentDocs().filter(
-			(component) => variant === "all" || PAGES_NEW.includes(`/docs${component.slugFull}`)
+			(component) => variant === "all" || isNewPage(`/docs${component.slugFull}`)
 		)
 	);
 </script>
@@ -22,7 +22,7 @@
 				class="inline-flex items-center gap-2 text-lg font-medium underline-offset-4 hover:underline md:text-base"
 			>
 				{component.title}
-				{#if variant === "all" && PAGES_NEW.includes("/docs" + component.slugFull)}
+				{#if variant === "all" && isNewPage("/docs" + component.slugFull)}
 					<span class="sr-only">New</span>
 					<span aria-hidden="true" class="flex size-2 rounded-full bg-svelte-orange"></span>
 				{/if}

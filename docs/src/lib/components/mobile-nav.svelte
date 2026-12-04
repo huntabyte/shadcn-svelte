@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
-	import { getSidebarNavItems, mainNavItems, PAGES_NEW } from "$lib/navigation.js";
+	import { getSidebarNavItems, mainNavItems, isNewPage } from "$lib/navigation.js";
 	import { Button, type ButtonProps } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAnchorAttributes } from "svelte/elements";
@@ -33,7 +33,7 @@
 		{...props}
 	>
 		{content}
-		{#if href && PAGES_NEW.includes(href)}
+		{#if isNewPage(href)}
 			<span class="flex size-2 rounded-full bg-svelte-orange" title="New"></span>
 		{/if}
 	</a>
