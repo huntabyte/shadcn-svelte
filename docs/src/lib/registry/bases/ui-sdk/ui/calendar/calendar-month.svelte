@@ -9,17 +9,20 @@
 	import { cn } from "$lib/utils.js";
 	import CalendarDay from "./calendar-day.svelte";
 	import CalendarDropdown from "./calendar-dropdown.svelte";
+	import type { ComponentProps } from "svelte";
 
 	let {
 		offset,
 		months,
 		captionLayout,
 		shortWeekdays,
+		dayContent,
 	}: {
 		offset: number;
 		months: number;
 		captionLayout: "label" | "dropdown";
 		shortWeekdays: boolean;
+		dayContent?: ComponentProps<typeof CalendarDay>["children"];
 	} = $props();
 </script>
 
@@ -63,7 +66,7 @@
 		</CalendarWeekdays>
 		<CalendarWeeks class="[&>tr]:mt-2 [&>tr]:flex [&>tr]:w-full [&>tr>td]:flex-1">
 			{#snippet children(cell)}
-				<CalendarDay value={cell.date} />
+				<CalendarDay value={cell.date} children={dayContent} />
 			{/snippet}
 		</CalendarWeeks>
 	{/snippet}

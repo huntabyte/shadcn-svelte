@@ -7,6 +7,9 @@
 		"@ui-sdk/core@0.1.0-beta.23",
 		"tailwind-variants@^3.3.0"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "import Root from \"./toggle.svelte\";\nexport {\n\ttoggleVariants,\n\ttype ToggleSize,\n\ttype ToggleVariant,\n\ttype ToggleVariants,\n} from \"./toggle.svelte\";\n\nexport {\n\tRoot,\n\t//\n\tRoot as Toggle,\n};\n",

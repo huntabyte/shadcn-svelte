@@ -7,6 +7,9 @@
 		"@ui-sdk/core@0.1.0-beta.23",
 		"tailwind-variants@^3.3.0"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "import Content from \"./tabs-content.svelte\";\nimport Trigger from \"./tabs-trigger.svelte\";\nimport Root from \"./tabs.svelte\";\nimport List, { tabsListVariants, type TabsListVariant } from \"./tabs-list.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tList,\n\tTrigger,\n\ttabsListVariants,\n\ttype TabsListVariant,\n\t//\n\tRoot as Tabs,\n\tContent as TabsContent,\n\tList as TabsList,\n\tTrigger as TabsTrigger,\n};\n",

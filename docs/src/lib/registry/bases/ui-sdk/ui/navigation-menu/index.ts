@@ -10,7 +10,7 @@ export { default as Content } from "./navigation-menu-content.svelte";
 export { default as NavigationMenuContent } from "./navigation-menu-content.svelte";
 export { default as Link } from "./navigation-menu-link.svelte";
 export { default as NavigationMenuLink } from "./navigation-menu-link.svelte";
-export { default as Trigger } from "./navigation-menu-trigger.svelte";
+export { default as Trigger, navigationMenuTriggerStyle } from "./navigation-menu-trigger.svelte";
 export { default as NavigationMenuTrigger } from "./navigation-menu-trigger.svelte";
 export { default as Indicator } from "./navigation-menu-indicator.svelte";
 export { default as NavigationMenuIndicator } from "./navigation-menu-indicator.svelte";

@@ -9,6 +9,9 @@
 	"registryDependencies": [
 		"./button.json"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "import Content from \"./pagination-content.svelte\";\nimport Ellipsis from \"./pagination-ellipsis.svelte\";\nimport Item from \"./pagination-item.svelte\";\nimport Link from \"./pagination-link.svelte\";\nimport Next from \"./pagination-next.svelte\";\nimport Previous from \"./pagination-previous.svelte\";\nimport Root from \"./pagination.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tItem,\n\tLink,\n\tPrevious as PrevButton,\n\tNext as NextButton,\n\tEllipsis,\n\tPrevious,\n\tNext,\n\t//\n\tRoot as Pagination,\n\tContent as PaginationContent,\n\tItem as PaginationItem,\n\tLink as PaginationLink,\n\tPrevious as PaginationPrevButton,\n\tNext as PaginationNextButton,\n\tEllipsis as PaginationEllipsis,\n\tPrevious as PaginationPrevious,\n\tNext as PaginationNext,\n};\n\nexport { createPaginationController, paginationRange } from \"@ui-sdk/svelte/pagination\";\n",

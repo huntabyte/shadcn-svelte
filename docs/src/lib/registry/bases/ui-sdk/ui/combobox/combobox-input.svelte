@@ -8,6 +8,7 @@
 	} from "$lib/registry/bases/ui-sdk/ui/input-group/index.js";
 	import { cn } from "$lib/utils.js";
 	import Clear from "./combobox-clear.svelte";
+	import { useComboboxAnchor } from "./combobox-context.svelte.js";
 	import type { ComponentProps, Snippet } from "svelte";
 	import type { HTMLInputAttributes } from "svelte/elements";
 	let {
@@ -26,6 +27,7 @@
 		showTrigger?: boolean;
 		showClear?: boolean;
 	} = $props();
+	const combobox = useComboboxAnchor();
 </script>
 
 {#snippet control({
@@ -40,6 +42,7 @@
 		render={render ?? control}
 		class="cn-input cn-input-group-input w-full min-w-0 flex-1 outline-none placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50"
 		{...props}
+		{@attach combobox?.control}
 	/>
 	{#if showTrigger || showClear}
 		<InputGroupAddon align="inline-end">

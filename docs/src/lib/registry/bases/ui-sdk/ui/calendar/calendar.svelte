@@ -11,6 +11,7 @@
 	} from "$lib/registry/bases/ui-sdk/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import CalendarMonth from "./calendar-month.svelte";
+	import type CalendarDay from "./calendar-day.svelte";
 	import type { ComponentProps } from "svelte";
 
 	let {
@@ -20,6 +21,7 @@
 		captionLayout = "label",
 		buttonVariant = "ghost",
 		weekdayFormat,
+		dayContent,
 		value = $bindable(),
 		month = $bindable(),
 		children: content,
@@ -27,6 +29,7 @@
 	}: ComponentProps<typeof CalendarPrimitive> & {
 		captionLayout?: "label" | "dropdown";
 		buttonVariant?: ButtonVariant;
+		dayContent?: ComponentProps<typeof CalendarDay>["children"];
 	} = $props();
 </script>
 
@@ -85,6 +88,7 @@
 						{offset}
 						{months}
 						{captionLayout}
+						{dayContent}
 						shortWeekdays={weekdayFormat === undefined}
 					/>
 				{/each}

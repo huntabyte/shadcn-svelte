@@ -1,5 +1,5 @@
-export { Combobox as Root } from "@ui-sdk/svelte/combobox";
-export { Combobox as Combobox } from "@ui-sdk/svelte/combobox";
+export { default as Root } from "./combobox-root.svelte";
+export { default as Combobox } from "./combobox-root.svelte";
 export { ComboboxValue as Value } from "@ui-sdk/svelte/combobox";
 export { ComboboxValue as ComboboxValue } from "@ui-sdk/svelte/combobox";
 export { ComboboxItems as Items } from "@ui-sdk/svelte/combobox";

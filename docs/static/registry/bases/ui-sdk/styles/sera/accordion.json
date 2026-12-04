@@ -6,6 +6,9 @@
 		"@ui-sdk/svelte@0.1.0-beta.23",
 		"@ui-sdk/core@0.1.0-beta.23"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "<script lang=\"ts\">\n\timport { AccordionPanel } from \"@ui-sdk/svelte/accordion\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\t...props\n\t}: ComponentProps<typeof AccordionPanel> = $props();\n</script>\n\n<AccordionPanel {...props} class=\"data-open:animate-accordion-down data-closed:animate-accordion-up text-sm overflow-hidden\">\n\t{#snippet children(state)}\n\t\t<div\n\t\t\tclass={cn(\n\t\t\t\t\"pt-0 pb-4 h-(--accordion-panel-height) data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4\",\n\t\t\t\tclassName\n\t\t\t)}\n\t\t>\n\t\t\t{@render content?.(state)}\n\t\t</div>\n\t{/snippet}\n</AccordionPanel>\n",

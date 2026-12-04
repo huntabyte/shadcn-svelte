@@ -10,8 +10,9 @@
 		class: className,
 		children: content,
 		showRemove = true,
+		removeLabel = "Remove",
 		...props
-	}: ComponentProps<typeof Primitive> & { showRemove?: boolean } = $props();
+	}: ComponentProps<typeof Primitive> & { showRemove?: boolean; removeLabel?: string } = $props();
 </script>
 
 <Primitive
@@ -26,7 +27,7 @@
 	)}
 		{@render content?.(state)}
 		{#if showRemove}
-			<ComboboxChipRemove class="cn-combobox-chip-remove" aria-label="Remove">
+			<ComboboxChipRemove class="cn-combobox-chip-remove" aria-label={removeLabel}>
 				{#snippet render({
 					props: buttonProps,
 				}: Parameters<NonNullable<ComponentProps<typeof ComboboxChipRemove>["render"]>>[0])}

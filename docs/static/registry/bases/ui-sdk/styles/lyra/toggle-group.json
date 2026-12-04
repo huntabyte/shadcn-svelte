@@ -10,6 +10,9 @@
 	"registryDependencies": [
 		"./toggle.json"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "import Item from \"./toggle-group-item.svelte\";\nimport Root from \"./toggle-group.svelte\";\n\nexport {\n\tRoot,\n\tItem,\n\t//\n\tRoot as ToggleGroup,\n\tItem as ToggleGroupItem,\n};\n",

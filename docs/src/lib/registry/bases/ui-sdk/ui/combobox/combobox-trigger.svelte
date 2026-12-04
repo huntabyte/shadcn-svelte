@@ -2,6 +2,7 @@
 	import { ComboboxTrigger as Primitive } from "@ui-sdk/svelte/combobox";
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { cn } from "$lib/utils.js";
+	import { useComboboxAnchor } from "./combobox-context.svelte.js";
 	import type { ComponentProps } from "svelte";
 
 	let {
@@ -9,9 +10,10 @@
 		children: content,
 		...props
 	}: ComponentProps<typeof Primitive> = $props();
+	const combobox = useComboboxAnchor();
 </script>
 
-<Primitive class={cn("cn-combobox-trigger", className)} {...props}>
+<Primitive class={cn("cn-combobox-trigger", className)} {...props} {@attach combobox?.trigger}>
 	{#snippet children(
 		state: Parameters<NonNullable<ComponentProps<typeof Primitive>["children"]>>[0]
 	)}

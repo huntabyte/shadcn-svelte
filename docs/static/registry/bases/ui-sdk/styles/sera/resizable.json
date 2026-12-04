@@ -6,6 +6,9 @@
 		"@ui-sdk/svelte@0.1.0-beta.23",
 		"@ui-sdk/core@0.1.0-beta.23"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "import { ResizablePanel as Pane } from \"@ui-sdk/svelte/resizable\";\nimport Handle from \"./resizable-handle.svelte\";\nimport PaneGroup from \"./resizable-pane-group.svelte\";\n\nexport {\n\tPaneGroup,\n\tPane,\n\tHandle,\n\t//\n\tPaneGroup as ResizablePaneGroup,\n\tPane as ResizablePane,\n\tHandle as ResizableHandle,\n};\n",

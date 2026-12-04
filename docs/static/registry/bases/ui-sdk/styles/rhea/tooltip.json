@@ -6,6 +6,9 @@
 		"@ui-sdk/svelte@0.1.0-beta.23",
 		"@ui-sdk/core@0.1.0-beta.23"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "export { TooltipTrigger as Trigger } from \"@ui-sdk/svelte/tooltip\";\nexport { TooltipTrigger as TooltipTrigger } from \"@ui-sdk/svelte/tooltip\";\nexport { default as Root } from \"./tooltip.svelte\";\nexport { default as Tooltip } from \"./tooltip.svelte\";\nexport { default as Content } from \"./tooltip-content.svelte\";\nexport { default as TooltipContent } from \"./tooltip-content.svelte\";\n",

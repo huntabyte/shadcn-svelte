@@ -9,6 +9,9 @@
 	"registryDependencies": [
 		"./button.json"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "export { Dialog as Root } from \"@ui-sdk/svelte/dialog\";\nexport { Dialog as Sheet } from \"@ui-sdk/svelte/dialog\";\nexport { DialogTrigger as Trigger } from \"@ui-sdk/svelte/dialog\";\nexport { DialogTrigger as SheetTrigger } from \"@ui-sdk/svelte/dialog\";\nexport { DialogClose as Close } from \"@ui-sdk/svelte/dialog\";\nexport { DialogClose as SheetClose } from \"@ui-sdk/svelte/dialog\";\nexport { default as Overlay } from \"./sheet-overlay.svelte\";\nexport { default as SheetOverlay } from \"./sheet-overlay.svelte\";\nexport { default as Title } from \"./sheet-title.svelte\";\nexport { default as SheetTitle } from \"./sheet-title.svelte\";\nexport { default as Description } from \"./sheet-description.svelte\";\nexport { default as SheetDescription } from \"./sheet-description.svelte\";\nexport { default as Header } from \"./sheet-header.svelte\";\nexport { default as SheetHeader } from \"./sheet-header.svelte\";\nexport { default as Footer } from \"./sheet-footer.svelte\";\nexport { default as SheetFooter } from \"./sheet-footer.svelte\";\nexport { default as Content } from \"./sheet-content.svelte\";\nexport { default as SheetContent } from \"./sheet-content.svelte\";\n",

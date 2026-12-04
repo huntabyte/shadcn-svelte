@@ -9,6 +9,9 @@
 	"registryDependencies": [
 		"./button.json"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "<script lang=\"ts\">\n\timport { CarouselContent, CarouselViewport } from \"@ui-sdk/svelte/carousel\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof CarouselContent> = $props();\n</script>\n\n<CarouselViewport class=\"overflow-hidden outline-none\">\n\t<CarouselContent\n\t\tdata-slot=\"carousel-content\"\n\t\tclass={cn(\n\t\t\t\"flex group-data-horizontal/carousel:-ms-4 group-data-vertical/carousel:-mt-4 group-data-vertical/carousel:flex-col\",\n\t\t\tclassName\n\t\t)}\n\t\t{...props}\n\t/>\n</CarouselViewport>\n",

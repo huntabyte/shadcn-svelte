@@ -6,6 +6,9 @@
 		"@ui-sdk/svelte@0.1.0-beta.23",
 		"@ui-sdk/core@0.1.0-beta.23"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "<script lang=\"ts\">\n\timport { MenuCheckboxItem as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { MenuItemIndicator } from \"@ui-sdk/svelte/menu\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tinset,\n\t\tchecked = $bindable(),\n\t\tvalue,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { inset?: boolean; value?: string } = $props();\n\tconst generatedId = $props.id();\n</script>\n\n<Primitive\n\tdata-inset={inset ? \"\" : undefined}\n\tvalue={value ?? generatedId}\n\tclass={cn(\n\t\t\"focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground gap-1.5 rounded-md py-1 pe-8 ps-1.5 text-sm data-inset:ps-7 [&_svg:not([class*='size-'])]:size-4 relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n\tbind:checked\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t<span class=\"absolute end-2 flex items-center justify-center pointer-events-none\"\n\t\t\t><MenuItemIndicator\n\t\t\t\t><IconPlaceholder\n\t\t\t\t\tlucide=\"CheckIcon\"\n\t\t\t\t\ttabler=\"IconCheck\"\n\t\t\t\t\thugeicons=\"Tick02Icon\"\n\t\t\t\t\tphosphor=\"CheckIcon\"\n\t\t\t\t\tremixicon=\"RiCheckLine\"\n\t\t\t\t/></MenuItemIndicator\n\t\t\t></span\n\t\t>\n\t\t{@render content?.(state)}\n\t{/snippet}\n</Primitive>\n",

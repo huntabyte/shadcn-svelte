@@ -6,6 +6,9 @@
 		"@ui-sdk/svelte@0.1.0-beta.23",
 		"@ui-sdk/core@0.1.0-beta.23"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "export { Select as Root } from \"@ui-sdk/svelte/select\";\nexport { Select as Select } from \"@ui-sdk/svelte/select\";\nexport { SelectList as List } from \"@ui-sdk/svelte/select\";\nexport { SelectList as SelectList } from \"@ui-sdk/svelte/select\";\nexport { SelectItems as Items } from \"@ui-sdk/svelte/select\";\nexport { SelectItems as SelectItems } from \"@ui-sdk/svelte/select\";\nexport { default as Group } from \"./select-group.svelte\";\nexport { default as SelectGroup } from \"./select-group.svelte\";\nexport { default as Value } from \"./select-value.svelte\";\nexport { default as SelectValue } from \"./select-value.svelte\";\nexport { default as Label } from \"./select-label.svelte\";\nexport { default as SelectLabel } from \"./select-label.svelte\";\nexport { default as Separator } from \"./select-separator.svelte\";\nexport { default as SelectSeparator } from \"./select-separator.svelte\";\nexport { default as Content } from \"./select-content.svelte\";\nexport { default as SelectContent } from \"./select-content.svelte\";\nexport { default as Trigger } from \"./select-trigger.svelte\";\nexport { default as SelectTrigger } from \"./select-trigger.svelte\";\nexport { default as Item } from \"./select-item.svelte\";\nexport { default as SelectItem } from \"./select-item.svelte\";\nexport { default as GroupHeading } from \"./select-label.svelte\";\nexport { default as SelectGroupHeading } from \"./select-label.svelte\";\n",

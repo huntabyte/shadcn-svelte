@@ -33,7 +33,7 @@ export async function buildRegistry(
 
 	return (
 		await Promise.all([
-			crawlUI(paths.ui),
+			crawlUI(paths.ui, base),
 			fs.existsSync(paths.examples) ? crawlExamples(paths.examples) : [],
 			fs.existsSync(paths.blocks) ? crawlBlocks(paths.blocks) : [],
 			fs.existsSync(paths.hooks) ? crawlHooks(paths.hooks) : [],
@@ -43,17 +43,21 @@ export async function buildRegistry(
 	).flat();
 }
 
-async function crawlUI(rootPath: string): Promise<RegistryItems> {
-	const dir = fs.readdirSync(rootPath, { recursive: true, withFileTypes: true });
+async function crawlUI(rootPath: string, base: RegistryBase): Promise<RegistryItems> {
+	const dir = fs.readdirSync(rootPath, {
+		recursive: true,
+		withFileTypes: true,
+	});
 	const dirs = dir.filter((dirent) => dirent.isDirectory());
 	return Promise.all(
-		dirs.map((dirent) => buildUIRegistry(path.resolve(rootPath, dirent.name), dirent.name))
+		dirs.map((dirent) => buildUIRegistry(path.resolve(rootPath, dirent.name), dirent.name, base))
 	);
 }
 
 async function buildUIRegistry(
 	componentPath: string,
-	componentName: string
+	componentName: string,
+	base: RegistryBase
 ): Promise<RegistryItems[number]> {
 	const dir = fs.readdirSync(componentPath, {
 		withFileTypes: true,
@@ -63,6 +67,7 @@ async function buildUIRegistry(
 	const registryDependencies = new Set<string>();
 
 	let meta: Partial<RegistryItems[number]> = {};
+	let usesUiSdk = false;
 	const files: RegistryItemFiles = [];
 
 	await Promise.all(
@@ -79,6 +84,7 @@ async function buildUIRegistry(
 			}
 
 			files.push({ path: relativePath, type: "registry:file" });
+			usesUiSdk ||= source.includes('"@ui-sdk/svelte');
 
 			const deps = await getFileDependencies(filepath, source);
 			if (!deps) return;
@@ -88,6 +94,7 @@ async function buildUIRegistry(
 
 	return {
 		...meta,
+		...(base === "ui-sdk" && usesUiSdk ? { css: { "@layer ui-sdk": {}, ...meta.css } } : {}),
 		type: "registry:ui",
 		files,
 		name: componentName,
@@ -119,7 +126,10 @@ async function buildBlockRegistry(
 	blockPath: string,
 	blockName: string
 ): Promise<RegistryItems[number]> {
-	const dir = fs.readdirSync(blockPath, { withFileTypes: true, recursive: true });
+	const dir = fs.readdirSync(blockPath, {
+		withFileTypes: true,
+		recursive: true,
+	});
 	const registryDependencies = new Set<string>();
 
 	const pagesNames = ["+page.svelte"];
@@ -249,7 +259,10 @@ async function getFileDependencies(
 			moduleAst = result.module;
 		}
 	} else {
-		ast = tsParser.parse(content, { ecmaVersion: "latest", sourceType: "module" });
+		ast = tsParser.parse(content, {
+			ecmaVersion: "latest",
+			sourceType: "module",
+		});
 	}
 
 	const registryDependencies = new Set<string>();

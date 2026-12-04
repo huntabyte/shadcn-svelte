@@ -9,6 +9,9 @@
 	"registryDependencies": [
 		"./button.json"
 	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
 	"files": [
 		{
 			"content": "<script lang=\"ts\">\n\timport { Button } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...props\n\t}: ComponentProps<typeof Button> = $props();\n</script>\n\n<Button\n\tbind:ref\n\tdata-slot=\"alert-dialog-action\"\n\tclass={cn(className)}\n\t{...props}\n/>\n",
