@@ -36,6 +36,7 @@
 			<Table.Head class="w-8">
 				<Checkbox
 					id="select-all-checkbox"
+					aria-label="Select all rows"
 					name="select-all-checkbox"
 					checked={selectAll}
 					onCheckedChange={(checked) => handleSelectAll(checked === true)}
@@ -52,6 +53,7 @@
 				<Table.Cell>
 					<Checkbox
 						id="row-{row.id}-checkbox"
+						aria-label={`Select ${row.name}`}
 						name="row-{row.id}-checkbox"
 						checked={selectedRows.has(row.id)}
 						onCheckedChange={(checked) => handleSelectRow(row.id, checked === true)}

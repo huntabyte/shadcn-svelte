@@ -1,18 +1,50 @@
 <script lang="ts">
 	import * as Combobox from "$lib/registry/bases/ui-sdk/ui/combobox/index.js";
-	const items = ["Apple", "Banana", "Orange"];
+	import { Button } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
+
+	const countries = [
+		{ label: "Argentina" },
+		{ label: "Australia" },
+		{ label: "Brazil" },
+		{ label: "Canada" },
+		{ label: "China" },
+		{ label: "Colombia" },
+		{ label: "Egypt" },
+		{ label: "France" },
+		{ label: "Germany" },
+		{ label: "Italy" },
+		{ label: "Japan" },
+		{ label: "Kenya" },
+		{ label: "Mexico" },
+		{ label: "New Zealand" },
+		{ label: "Nigeria" },
+		{ label: "South Africa" },
+		{ label: "South Korea" },
+		{ label: "United Kingdom" },
+		{ label: "United States" },
+	];
 </script>
 
 <Combobox.Root>
-	<Combobox.Trigger aria-label="Fruit" class="rounded-md border px-3 py-2"
-		><Combobox.Value /></Combobox.Trigger
-	>
+	<Combobox.Trigger>
+		{#snippet render({ props, state, children })}
+			<Button {...props} variant="outline" class="w-64 justify-between font-normal">
+				{@render children?.(state)}
+			</Button>
+		{/snippet}
+		<Combobox.Value>
+			{#snippet children({ label })}
+				{label || "Select country"}
+			{/snippet}
+		</Combobox.Value>
+	</Combobox.Trigger>
 	<Combobox.Content>
-		<Combobox.Input aria-label="Find a fruit" showTrigger={false} />
-		<Combobox.Empty>No fruit found.</Combobox.Empty>
+		<Combobox.Input aria-label="Search countries" showTrigger={false} placeholder="Search" />
+		<Combobox.Empty>No items found.</Combobox.Empty>
 		<Combobox.List>
-			{#each items as item (item)}
-				<Combobox.Item value={item} label={item}>{item}</Combobox.Item>
+			<Combobox.Item value="" label="Select country">Select country</Combobox.Item>
+			{#each countries as { label } (label)}
+				<Combobox.Item value={label}>{label}</Combobox.Item>
 			{/each}
 		</Combobox.List>
 	</Combobox.Content>

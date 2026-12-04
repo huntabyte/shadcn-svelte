@@ -19,7 +19,7 @@ links:
 	import AlertDialogRtlExample from "$lib/registry/bases/ui-sdk/examples/alert-dialog-rtl-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-alert-dialog-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-alert-dialog-demo" component={Demo} previewClassName="h-56 min-h-0">
 
 <div></div>
 
@@ -39,7 +39,7 @@ Place the trigger in the root and put the title, description, cancel, and action
 
 ## Basic
 
-<ComponentPreview name="ui-sdk-alert-dialog-basic-demo" component={AlertDialogBasicExample}>
+<ComponentPreview name="ui-sdk-alert-dialog-basic-demo" component={AlertDialogBasicExample} previewClassName="h-56 min-h-0">
 
 <div></div>
 
@@ -47,7 +47,7 @@ Place the trigger in the root and put the title, description, cancel, and action
 
 ## Small
 
-<ComponentPreview name="ui-sdk-alert-dialog-small-demo" component={AlertDialogSmallExample}>
+<ComponentPreview name="ui-sdk-alert-dialog-small-demo" component={AlertDialogSmallExample} previewClassName="h-56 min-h-0">
 
 <div></div>
 
@@ -55,7 +55,7 @@ Place the trigger in the root and put the title, description, cancel, and action
 
 ## Media
 
-<ComponentPreview name="ui-sdk-alert-dialog-media-demo" component={AlertDialogMediaExample}>
+<ComponentPreview name="ui-sdk-alert-dialog-media-demo" component={AlertDialogMediaExample} previewClassName="h-56 min-h-0">
 
 <div></div>
 
@@ -63,7 +63,7 @@ Place the trigger in the root and put the title, description, cancel, and action
 
 ## Small with Media
 
-<ComponentPreview name="ui-sdk-alert-dialog-small-media-demo" component={AlertDialogSmallMediaExample}>
+<ComponentPreview name="ui-sdk-alert-dialog-small-media-demo" component={AlertDialogSmallMediaExample} previewClassName="h-56 min-h-0">
 
 <div></div>
 
@@ -71,7 +71,7 @@ Place the trigger in the root and put the title, description, cancel, and action
 
 ## Destructive
 
-<ComponentPreview name="ui-sdk-alert-dialog-destructive-demo" component={AlertDialogDestructiveExample}>
+<ComponentPreview name="ui-sdk-alert-dialog-destructive-demo" component={AlertDialogDestructiveExample} previewClassName="h-56 min-h-0">
 
 <div></div>
 

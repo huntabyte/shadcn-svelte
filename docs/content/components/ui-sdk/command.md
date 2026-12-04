@@ -18,7 +18,7 @@ links:
 	import CommandRtlExample from "$lib/registry/bases/ui-sdk/examples/command-rtl-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-command-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-command-demo" component={Demo} align="start" previewClassName="h-[24.5rem]">
 
 <div></div>
 
@@ -30,7 +30,27 @@ links:
 
 ## Usage
 
-Give each item a unique value. Use `Command.Empty` to describe an empty search and `Command.Dialog` for a modal command palette.
+Give each item a unique value. Use `Command.Empty` to describe an empty search. For a modal command palette, put `Command.Root` inside `Command.Dialog`.
+
+```svelte
+<script lang="ts">
+  import * as Command from "$lib/components/ui/command/index.js";
+</script>
+
+<Command.Root class="max-w-sm rounded-lg border">
+  <Command.Input
+    aria-label="Search commands"
+    placeholder="Type a command or search..."
+  />
+  <Command.List>
+    <Command.Empty>No results found.</Command.Empty>
+    <Command.Group heading="Suggestions">
+      <Command.Item value="calendar">Calendar</Command.Item>
+      <Command.Item value="emoji">Search Emoji</Command.Item>
+    </Command.Group>
+  </Command.List>
+</Command.Root>
+```
 
 ## About
 
@@ -39,6 +59,18 @@ Command uses UI SDK to filter actions and move through the results with the keyb
 ## Composition
 
 Place an input and a list inside the root, with grouped or ungrouped items and an empty state.
+
+```text
+Command.Root
+├── Command.Input
+└── Command.List
+    ├── Command.Empty
+    ├── Command.Group
+    │   └── Command.Item
+    ├── Command.Separator
+    └── Command.Group
+        └── Command.Item
+```
 
 ## Basic
 

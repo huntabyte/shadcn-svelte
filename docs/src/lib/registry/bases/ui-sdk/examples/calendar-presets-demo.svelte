@@ -1,28 +1,43 @@
 <script lang="ts">
+	import { getLocalTimeZone, today } from "@internationalized/date";
+	import * as Card from "$lib/registry/bases/ui-sdk/ui/card/index.js";
 	import { Button } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
 	import { Calendar } from "$lib/registry/bases/ui-sdk/ui/calendar/index.js";
-	let value = $state<string | null>("2026-12-03");
-	let month = $state("2026-12");
+
+	const currentDate = today(getLocalTimeZone());
+	const presets = [
+		{ label: "Today", days: 0 },
+		{ label: "Tomorrow", days: 1 },
+		{ label: "In 3 days", days: 3 },
+		{ label: "In a week", days: 7 },
+		{ label: "In 2 weeks", days: 14 },
+	];
+
+	let value = $state<string | null>(currentDate.set({ month: 2, day: 12 }).toString());
+	let month = $state(currentDate.toString().slice(0, 7));
+
+	function selectPreset(days: number) {
+		const date = today(getLocalTimeZone()).add({ days });
+		value = date.toString();
+		month = value.slice(0, 7);
+	}
 </script>
 
-<div class="grid gap-3">
-	<Calendar bind:value bind:month aria-label="Appointment date" class="rounded-lg border" />
-	<div class="flex flex-wrap gap-2">
-		<Button
-			size="sm"
-			variant="outline"
-			onclick={() => {
-				value = "2026-12-03";
-				month = "2026-12";
-			}}>December 3</Button
-		>
-		<Button
-			size="sm"
-			variant="outline"
-			onclick={() => {
-				value = "2027-01-12";
-				month = "2027-01";
-			}}>January 12</Button
-		>
-	</div>
-</div>
+<Card.Root size="sm" class="mx-auto w-fit max-w-[300px]">
+	<Card.Content>
+		<Calendar
+			bind:value
+			bind:month
+			fixedWeeks
+			aria-label="Appointment date"
+			class="p-0 [--cell-size:--spacing(9.5)]"
+		/>
+	</Card.Content>
+	<Card.Footer class="flex flex-wrap gap-2 border-t">
+		{#each presets as preset (preset.days)}
+			<Button variant="outline" size="sm" class="flex-1" onclick={() => selectPreset(preset.days)}>
+				{preset.label}
+			</Button>
+		{/each}
+	</Card.Footer>
+</Card.Root>

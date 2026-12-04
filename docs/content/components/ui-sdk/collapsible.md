@@ -17,7 +17,7 @@ links:
 	import CollapsibleRtlExample from "$lib/registry/bases/ui-sdk/examples/collapsible-rtl-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-collapsible-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-collapsible-demo" component={Demo} align="start">
 
 <div></div>
 
@@ -41,7 +41,7 @@ Bind the root's `open` prop to a state variable. Set `defaultOpen` if you only n
 
 ## Basic
 
-<ComponentPreview name="ui-sdk-collapsible-basic-demo" component={CollapsibleBasicExample}>
+<ComponentPreview name="ui-sdk-collapsible-basic-demo" component={CollapsibleBasicExample} align="start">
 
 <div></div>
 
@@ -57,7 +57,7 @@ Bind the root's `open` prop to a state variable. Set `defaultOpen` if you only n
 
 ## File Tree
 
-<ComponentPreview name="ui-sdk-collapsible-file-tree-demo" component={CollapsibleFileTreeExample}>
+<ComponentPreview name="ui-sdk-collapsible-file-tree-demo" component={CollapsibleFileTreeExample} previewClassName="h-[36rem]">
 
 <div></div>
 

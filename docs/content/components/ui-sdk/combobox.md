@@ -24,7 +24,7 @@ links:
 	import ComboboxCustom from "$lib/registry/bases/ui-sdk/examples/combobox-custom-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-combobox-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-combobox-demo" component={Demo} description="A combobox with a list of frameworks.">
 
 <div></div>
 
@@ -36,29 +36,143 @@ links:
 
 ## Usage
 
-Render a `Combobox.Item` with a value and label for each option inside `Combobox.List`. The combobox filters the declared items as the user types. Keep the input visibly labeled or provide an accessible name.
+Render a `Combobox.Item` for each option in `Combobox.List`. UI SDK filters the declared items as the user types. Give the input a visible label or an accessible name.
+
+```svelte
+<script lang="ts">
+  import * as Combobox from "$lib/components/ui/combobox/index.js";
+
+  const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
+</script>
+
+<Combobox.Root>
+  <Combobox.Input aria-label="Framework" placeholder="Select a framework" />
+  <Combobox.Content>
+    <Combobox.Empty>No items found.</Combobox.Empty>
+    <Combobox.List>
+      {#each frameworks as framework (framework)}
+        <Combobox.Item value={framework}>{framework}</Combobox.Item>
+      {/each}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox.Root>
+```
 
 ## Composition
 
-Compose the input, popup content, list, and items under `Combobox.Root`. Use `Combobox.Empty` to communicate an empty filter result.
-
 ### Simple
 
-Use a labeled text input and one item per option.
+Use an input and a flat list. See [Basic](#basic).
+
+```text
+Combobox.Root
+├── Combobox.Input
+└── Combobox.Content
+    ├── Combobox.Empty
+    └── Combobox.List
+        ├── Combobox.Item
+        └── Combobox.Item
+```
 
 ### With chips
 
-Use `Combobox.Chips`, `Combobox.Chip`, and `Combobox.ChipsInput` for a removable display of selected values.
+Use `multiple` with removable chips and a chips input. See [Multiple](#multiple).
 
-### With groups and collection
+```text
+Combobox.Root
+├── Combobox.Chips
+│   ├── Combobox.Chip
+│   └── Combobox.ChipsInput
+└── Combobox.Content
+    ├── Combobox.Empty
+    └── Combobox.List
+        ├── Combobox.Item
+        └── Combobox.Item
+```
 
-Use `Combobox.Group` and `Combobox.Label` to break a visible list into sections.
+### With groups
+
+Render each group with its label and items. Add separators between sections. See [Groups](#groups).
+
+```text
+Combobox.Root
+├── Combobox.Input
+└── Combobox.Content
+    ├── Combobox.Empty
+    └── Combobox.List
+        ├── Combobox.Group
+        │   ├── Combobox.Label
+        │   ├── Combobox.Item
+        │   └── Combobox.Separator
+        └── Combobox.Group
+            ├── Combobox.Label
+            └── Combobox.Item
+```
+
+## Rendering Object Data
+
+Pass the stored ID as an item's `value` and its display and filter text as the `label`. You can render custom content inside the item.
+
+```svelte
+<script lang="ts">
+  import * as Combobox from "$lib/components/ui/combobox/index.js";
+
+  const frameworks = [
+    { label: "Next.js", value: "next" },
+    { label: "SvelteKit", value: "sveltekit" },
+    { label: "Nuxt", value: "nuxt" },
+  ];
+</script>
+
+<Combobox.Root>
+  <Combobox.Input aria-label="Framework" placeholder="Select a framework" />
+  <Combobox.Content>
+    <Combobox.Empty>No items found.</Combobox.Empty>
+    <Combobox.List>
+      {#each frameworks as framework (framework.value)}
+        <Combobox.Item value={framework.value} label={framework.label}>
+          {framework.label}
+        </Combobox.Item>
+      {/each}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox.Root>
+```
 
 ## Multiple Selection
 
-Set `multiple` on the root. Its selected value is an array in multiple mode.
+Set `multiple` on the root and bind `value` to an array. Render one chip per selected item. Bind the chips container to the popup’s `anchor` to match its width.
+
+```svelte
+<script lang="ts">
+  import * as Combobox from "$lib/components/ui/combobox/index.js";
+
+  const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
+  let value = $state<string[]>([]);
+  let anchor = $state<HTMLDivElement | null>(null);
+</script>
+
+<Combobox.Root multiple bind:value>
+  <Combobox.Chips bind:ref={anchor}>
+    {#each value as framework (framework)}
+      <Combobox.Chip value={framework}>{framework}</Combobox.Chip>
+    {/each}
+    <Combobox.ChipsInput aria-label="Frameworks" placeholder="Add framework" />
+  </Combobox.Chips>
+  <Combobox.Content {anchor}>
+    <Combobox.Empty>No items found.</Combobox.Empty>
+    <Combobox.List>
+      {#each frameworks as framework (framework)}
+        <Combobox.Item value={framework}>{framework}</Combobox.Item>
+      {/each}
+    </Combobox.List>
+  </Combobox.Content>
+</Combobox.Root>
+```
 
 ## Basic
+
+A combobox with a list of frameworks.
 
 <ComponentPreview name="ui-sdk-combobox-basic-demo" component={PreviewComboboxBasic}>
 
@@ -68,6 +182,8 @@ Set `multiple` on the root. Its selected value is an array in multiple mode.
 
 ## Multiple
 
+Use `multiple` and `Combobox.Chips` to select more than one framework.
+
 <ComponentPreview name="ui-sdk-combobox-multiple-demo" component={PreviewComboboxMultiple}>
 
 <div></div>
@@ -75,6 +191,8 @@ Set `multiple` on the root. Its selected value is an array in multiple mode.
 </ComponentPreview>
 
 ## Clear Button
+
+Use `showClear` on the input to show a button that clears the selection.
 
 <ComponentPreview name="ui-sdk-combobox-clear-demo" component={PreviewComboboxClear}>
 
@@ -84,6 +202,8 @@ Set `multiple` on the root. Its selected value is an array in multiple mode.
 
 ## Groups
 
+Use `Combobox.Group`, `Combobox.Label`, and `Combobox.Separator` to organize the list.
+
 <ComponentPreview name="ui-sdk-combobox-groups-demo" component={PreviewComboboxGroups}>
 
 <div></div>
@@ -92,7 +212,7 @@ Set `multiple` on the root. Its selected value is an array in multiple mode.
 
 ## Custom Items
 
-Use `value` for the stored ID and `label` for the text the combobox should match. The item can display additional context alongside that label.
+Render an `Item.Root` inside `Combobox.Item` to show the country name, continent, and code.
 
 <ComponentPreview name="ui-sdk-combobox-custom-demo" component={ComboboxCustom}>
 
@@ -102,6 +222,8 @@ Use `value` for the stored ID and `label` for the text the combobox should match
 
 ## Invalid
 
+Set `aria-invalid` on the input to indicate an invalid value.
+
 <ComponentPreview name="ui-sdk-combobox-invalid-demo" component={PreviewComboboxInvalid}>
 
 <div></div>
@@ -109,6 +231,8 @@ Use `value` for the stored ID and `label` for the text the combobox should match
 </ComponentPreview>
 
 ## Disabled
+
+Set `disabled` on `Combobox.Input` or `Combobox.Root` to disable it.
 
 <ComponentPreview name="ui-sdk-combobox-disabled-demo" component={PreviewComboboxDisabled}>
 
@@ -118,6 +242,8 @@ Use `value` for the stored ID and `label` for the text the combobox should match
 
 ## Auto Highlight
 
+Use `autoHighlight` on the root to highlight the first matching item as the user types.
+
 <ComponentPreview name="ui-sdk-combobox-auto-highlight-demo" component={PreviewComboboxAutoHighlight}>
 
 <div></div>
@@ -126,6 +252,8 @@ Use `value` for the stored ID and `label` for the text the combobox should match
 
 ## Popup
 
+Render `Combobox.Trigger` through a button snippet and move the search input inside `Combobox.Content`.
+
 <ComponentPreview name="ui-sdk-combobox-popup-demo" component={PreviewComboboxPopup}>
 
 <div></div>
@@ -133,6 +261,8 @@ Use `value` for the stored ID and `label` for the text the combobox should match
 </ComponentPreview>
 
 ## Input Group
+
+Render an `InputGroupAddon` inside `Combobox.Input` to add a leading icon.
 
 <ComponentPreview name="ui-sdk-combobox-input-group-demo" component={PreviewComboboxInputGroup}>
 

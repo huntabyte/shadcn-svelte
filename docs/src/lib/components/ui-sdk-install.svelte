@@ -37,6 +37,7 @@
 				<Step>Copy the following files into your configured UI directory.</Step>
 				<ComponentSource {item} allowSidebar />
 				<Step>Update the import paths to match your project aliases.</Step>
+				<Step>Add <code>@layer ui-sdk;</code> before the imports in your global stylesheet.</Step>
 			</Steps>
 		{/snippet}
 	</InstallTabs>

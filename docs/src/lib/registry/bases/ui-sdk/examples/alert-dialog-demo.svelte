@@ -1,11 +1,9 @@
 <script lang="ts">
 	import * as AlertDialog from "$lib/registry/bases/ui-sdk/ui/alert-dialog/index.js";
 	import { buttonVariants } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
-
-	let open = $state(false);
 </script>
 
-<AlertDialog.Root bind:open>
+<AlertDialog.Root>
 	<AlertDialog.Trigger class={buttonVariants({ variant: "outline" })}>
 		Show Dialog
 	</AlertDialog.Trigger>
@@ -18,7 +16,7 @@
 		</AlertDialog.Header>
 		<AlertDialog.Footer>
 			<AlertDialog.Cancel>Cancel</AlertDialog.Cancel>
-			<AlertDialog.Action onclick={() => (open = false)}>Continue</AlertDialog.Action>
+			<AlertDialog.Action>Continue</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>

@@ -121,7 +121,7 @@ These components handle a lot of the common chart scaffolding for you, while all
 <ComponentSource item={viewerData} data-llm-ignore/>
 {/if}
 
-<ComponentPreview name="ui-sdk-chart-bar-demo" class="[&_.preview]:p-4">
+<ComponentPreview name="ui-sdk-chart-bar-demo" class="[&_.preview]:p-4" previewClassName="h-80">
 
 <div></div>
 
@@ -129,11 +129,21 @@ These components handle a lot of the common chart scaffolding for you, while all
 
 </Steps>
 
-We now have a group-stacked bar chart with an x axis and a grid.
+The bars show the desktop and mobile series side by side.
 
-### Adjusting the Axis Ticks
+### Add a Grid
 
-Our bar chart is currently displaying the full month name for each tick on the x axis. Let's shorten it to just the first three letters.
+Set `grid={{ y: true }}` to draw horizontal guide lines. Leave the axes hidden until you add the month labels.
+
+<ComponentPreview name="ui-sdk-chart-bar-grid-demo" class="[&_.preview]:p-4" previewClassName="h-80">
+
+<div></div>
+
+</ComponentPreview>
+
+### Add an Axis
+
+Set `axis="x"` to show the months. Format the ticks with the first three letters of each month.
 
 <Steps>
 
@@ -171,7 +181,7 @@ The `props` prop is how you can pass custom props to the various components that
 </Chart.Container>
 ```
 
-<ComponentPreview name="ui-sdk-chart-bar-axis-tick-demo" class="[&_.preview]:p-4">
+<ComponentPreview name="ui-sdk-chart-bar-axis-tick-demo" class="[&_.preview]:p-4" previewClassName="h-80">
 
 <div></div>
 
@@ -224,7 +234,7 @@ We'll replace the `tooltipContext={false}` prop with the `tooltip` snippet where
 </Chart.Container>
 ```
 
-<ComponentPreview name="ui-sdk-chart-bar-tooltip-demo" class="[&_.preview]:p-4">
+<ComponentPreview name="ui-sdk-chart-bar-tooltip-demo" class="[&_.preview]:p-4" previewClassName="h-80">
 
 <div></div>
 
@@ -274,7 +284,7 @@ The `legend` prop is used to show a legend for the chart. We are working with La
 </Chart.Container>
 ```
 
-<ComponentPreview name="ui-sdk-chart-bar-legend-demo" class="[&_.preview]:p-4">
+<ComponentPreview name="ui-sdk-chart-bar-legend-demo" class="[&_.preview]:p-4" previewClassName="h-80">
 
 <div></div>
 

@@ -30,7 +30,7 @@
 						<Badge variant="secondary">github.com</Badge>
 					</Trace.CollapsibleContent>
 				</Trace.Collapsible>
-				<a href="#steps">
+				<a href="#chain-of-thought">
 					<Trace.Line>
 						<Trace.Icon>
 							<FileTextIcon />

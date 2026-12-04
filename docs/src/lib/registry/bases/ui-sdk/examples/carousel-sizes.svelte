@@ -1,13 +1,23 @@
 <script lang="ts">
+	import * as Card from "$lib/registry/bases/ui-sdk/ui/card/index.js";
 	import * as Carousel from "$lib/registry/bases/ui-sdk/ui/carousel/index.js";
 </script>
 
-<Carousel.Root aria-label="Featured projects" slidesPerPage="auto" class="w-full max-w-sm">
-	<Carousel.Content class="-ms-4">
+<Carousel.Root
+	aria-label="Featured cards"
+	align="start"
+	slidesPerPage="auto"
+	class="w-full max-w-[12rem] sm:max-w-xs md:max-w-sm"
+>
+	<Carousel.Content>
 		{#each [1, 2, 3, 4, 5] as slide (slide)}
-			<Carousel.Item class="basis-1/2 ps-4 md:basis-1/3">
-				<div class="flex aspect-square items-center justify-center rounded-lg border text-2xl">
-					{slide}
+			<Carousel.Item class="basis-1/2 lg:basis-1/3">
+				<div class="p-1">
+					<Card.Root>
+						<Card.Content class="flex aspect-square items-center justify-center p-6">
+							<span class="text-3xl font-semibold">{slide}</span>
+						</Card.Content>
+					</Card.Root>
 				</div>
 			</Carousel.Item>
 		{/each}

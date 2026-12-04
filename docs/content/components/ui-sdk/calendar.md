@@ -24,7 +24,7 @@ links:
 	import CalendarWeekNumbersExample from "$lib/registry/bases/ui-sdk/examples/calendar-week-numbers-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-calendar-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-calendar-demo" component={Demo} previewClassName="h-96">
 
 <div></div>
 
@@ -58,7 +58,7 @@ Place Calendar in a [Popover](/docs/components/ui-sdk/popover) to choose a date 
 
 The installed component displays an ISO/Gregorian month grid. The `locale` prop localizes labels and week starts. Applications that need a Persian or Hijri month grid need a calendar implementation with that calendar system.
 
-<ComponentPreview name="ui-sdk-calendar-localized-demo" component={CalendarLocalizedExample}>
+<ComponentPreview name="ui-sdk-calendar-localized-demo" component={CalendarLocalizedExample} previewClassName="h-[400px]">
 
 <div></div>
 
@@ -70,7 +70,7 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 ## Basic
 
-<ComponentPreview name="ui-sdk-calendar-basic-demo" component={CalendarBasicExample}>
+<ComponentPreview name="ui-sdk-calendar-basic-demo" component={CalendarBasicExample} previewClassName="h-96">
 
 <div></div>
 
@@ -78,7 +78,7 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 ## Range Calendar
 
-<ComponentPreview name="ui-sdk-calendar-range-demo" component={CalendarRangeExample}>
+<ComponentPreview name="ui-sdk-calendar-range-demo" component={CalendarRangeExample} previewClassName="h-[36rem] md:h-96">
 
 <div></div>
 
@@ -86,7 +86,7 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 ## Month and Year Selector
 
-<ComponentPreview name="ui-sdk-calendar-caption-demo" component={CalendarCaptionExample}>
+<ComponentPreview name="ui-sdk-calendar-caption-demo" component={CalendarCaptionExample} previewClassName="h-96">
 
 <div></div>
 
@@ -94,7 +94,7 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 ## Presets
 
-<ComponentPreview name="ui-sdk-calendar-presets-demo" component={CalendarPresetsExample}>
+<ComponentPreview name="ui-sdk-calendar-presets-demo" component={CalendarPresetsExample} previewClassName="h-[650px]">
 
 <div></div>
 
@@ -102,7 +102,7 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 ## Date and Time Picker
 
-<ComponentPreview name="ui-sdk-calendar-time-demo" component={CalendarTimeExample}>
+<ComponentPreview name="ui-sdk-calendar-time-demo" component={CalendarTimeExample} previewClassName="h-[600px]">
 
 <div></div>
 
@@ -110,13 +110,15 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 ## Booked dates
 
-<ComponentPreview name="ui-sdk-calendar-booked-dates-demo" component={CalendarBookedDatesExample}>
+<ComponentPreview name="ui-sdk-calendar-booked-dates-demo" component={CalendarBookedDatesExample} previewClassName="h-96">
 
 <div></div>
 
 </ComponentPreview>
 
 ## Custom Cell Size
+
+Set `--cell-size` to resize the day cells. Use the `dayContent` snippet to display additional information alongside the date, such as weekday and weekend rates.
 
 <ComponentPreview name="ui-sdk-calendar-custom-days-demo" component={CalendarCustomDaysExample}>
 
@@ -128,7 +130,7 @@ Calendar returns an ISO date string such as `"2026-12-03"`. The `timeZone` prop 
 
 Use a custom `CalendarGrid` to add a week number column. This example uses ISO week numbers, with Monday as the first day and the week containing January 4 as week one.
 
-<ComponentPreview name="ui-sdk-calendar-week-numbers-demo" component={CalendarWeekNumbersExample}>
+<ComponentPreview name="ui-sdk-calendar-week-numbers-demo" component={CalendarWeekNumbersExample} previewClassName="h-96">
 
 <div></div>
 

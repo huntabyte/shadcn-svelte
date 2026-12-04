@@ -10,7 +10,7 @@ component: true
 	import RtlExample from "$lib/registry/bases/ui-sdk/examples/breadcrumb-rtl.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-breadcrumb-demo">
+<ComponentPreview name="ui-sdk-breadcrumb-demo" previewClassName="p-2">
 
 <div></div>
 
@@ -97,7 +97,7 @@ You can compose `<Breadcrumb.Item />` with a `<DropdownMenu />` to create a drop
 
 We provide a `<Breadcrumb.Ellipsis />` component to show a collapsed state when the breadcrumb is too long.
 
-<ComponentPreview name="ui-sdk-breadcrumb-ellipsis">
+<ComponentPreview name="ui-sdk-breadcrumb-ellipsis" previewClassName="p-2">
 
 <div></div>
 

@@ -14,7 +14,7 @@ links:
 	import RtlExample from "$lib/registry/bases/ui-sdk/examples/carousel-rtl.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-carousel-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-carousel-demo" component={Demo} previewClassName="h-80 sm:h-[32rem]">
 
 <div></div>
 
@@ -71,11 +71,17 @@ Each slide is full width by default. Set its flex basis to show multiple slides.
 
 Space horizontal slides with start padding on each `Carousel.Item` and a matching negative start margin on `Carousel.Content`. For vertical slides, use top padding and a negative top margin.
 
+<ComponentPreview name="ui-sdk-carousel-spacing">
+
+<div></div>
+
+</ComponentPreview>
+
 ## Orientation
 
 Use `orientation="vertical"` and give the viewport a height. The arrow keys follow the orientation.
 
-<ComponentPreview name="ui-sdk-carousel-vertical">
+<ComponentPreview name="ui-sdk-carousel-vertical" previewClassName="h-[32rem]">
 
 <div></div>
 
@@ -99,7 +105,7 @@ Bind `page` to read or control the visible page. Pages start at 1. For controls 
 
 Use `onPageChange` to respond as the page changes. Use `onPageChangeComplete` to run work after the carousel settles.
 
-<ComponentPreview name="ui-sdk-carousel-events">
+<ComponentPreview name="ui-sdk-carousel-events" previewClassName="sm:h-[32rem]">
 
 <div></div>
 
@@ -108,6 +114,12 @@ Use `onPageChange` to respond as the page changes. Use `onPageChangeComplete` to
 ## Autoplay
 
 Add `defaultPlaying` to start rotation or bind `playing` to provide a play and pause control. UI SDK respects reduced-motion preferences when starting uncontrolled rotation.
+
+<ComponentPreview name="ui-sdk-carousel-autoplay" previewClassName="sm:h-[32rem]">
+
+<div></div>
+
+</ComponentPreview>
 
 ## RTL
 

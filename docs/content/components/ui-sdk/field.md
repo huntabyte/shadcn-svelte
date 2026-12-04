@@ -52,7 +52,9 @@ Use `Field.Legend` to name a related group of fields.
 
 ## Anatomy
 
-A field typically includes a label, a control, a description, and an error when validation fails.
+Use `Field.Label` with a matching control ID. Use `Field.Title` for text inside a grouped label and `Field.Content` to lay out the title and description together. Use `Field.Separator` to divide groups, with optional text inside the divider.
+
+Associate the description and error message with the control using `aria-describedby`. Pass an `errors` array of objects with a `message` to `Field.Error` or provide its content directly. Duplicate messages are announced once.
 
 ## Form
 

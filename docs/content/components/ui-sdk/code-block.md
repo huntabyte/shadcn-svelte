@@ -464,6 +464,12 @@ The `code` component gets `incomplete`, which is `true` until the closing fence 
 
 When placing a code block inside article prose, let [Typeset](/docs/typeset) style the surrounding content. Use `not-typeset` around the code block if you need its standalone spacing and typography to take precedence.
 
+<ComponentPreview name="ui-sdk-code-block-typeset" previewStyle="rhea" previewClassName="h-auto min-h-0">
+
+<div></div>
+
+</ComponentPreview>
+
 ## RTL
 
 See the [RTL guide](/docs/rtl) for project setup and direction overrides.

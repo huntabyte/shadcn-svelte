@@ -20,7 +20,7 @@ links:
 	import CheckboxRtlExample from "$lib/registry/bases/ui-sdk/examples/checkbox-rtl-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-checkbox-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-checkbox-demo" component={Demo} previewClassName="h-80">
 
 <div></div>
 
@@ -82,7 +82,7 @@ Set `aria-invalid` on the control and use `aria-describedby` to associate its vi
 
 ## Table
 
-<ComponentPreview name="ui-sdk-checkbox-table-demo" component={CheckboxTableExample}>
+<ComponentPreview name="ui-sdk-checkbox-table-demo" component={CheckboxTableExample} previewClassName="p-4 md:p-8">
 
 <div></div>
 

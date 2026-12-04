@@ -1,20 +1,16 @@
 <script lang="ts">
 	import * as Combobox from "$lib/registry/bases/ui-sdk/ui/combobox/index.js";
 
-	const items = [
-		{ value: "apple", label: "Apple" },
-		{ value: "banana", label: "Banana" },
-		{ value: "orange", label: "Orange" },
-	];
+	const frameworks = ["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"];
 </script>
 
 <Combobox.Root>
-	<Combobox.Input aria-label="Fruit" placeholder="Find a fruit" />
+	<Combobox.Input aria-label="Framework" placeholder="Select a framework" />
 	<Combobox.Content>
-		<Combobox.Empty>No fruit found.</Combobox.Empty>
+		<Combobox.Empty>No items found.</Combobox.Empty>
 		<Combobox.List>
-			{#each items as item (item.value)}
-				<Combobox.Item value={item.value} label={item.label}>{item.label}</Combobox.Item>
+			{#each frameworks as framework (framework)}
+				<Combobox.Item value={framework}>{framework}</Combobox.Item>
 			{/each}
 		</Combobox.List>
 	</Combobox.Content>

@@ -48,7 +48,7 @@ A square aspect ratio component using the `ratio={1 / 1}` prop. This is useful f
 
 A portrait aspect ratio component using the `ratio={9 / 16}` prop. This is useful for displaying images in a portrait format.
 
-<ComponentPreview name="ui-sdk-aspect-ratio-portrait">
+<ComponentPreview name="ui-sdk-aspect-ratio-portrait" previewClassName="h-96">
 
 <div></div>
 

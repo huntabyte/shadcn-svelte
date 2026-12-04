@@ -39,7 +39,12 @@
 			</Field.Group>
 			<Collapsible.Trigger>
 				{#snippet render({ props })}
-					<Button {...props} variant="outline" size="icon">
+					<Button
+						{...props}
+						variant="outline"
+						size="icon"
+						aria-label="Toggle additional corner radii"
+					>
 						{#if isOpen}
 							<MinimizeIcon />
 						{:else}

@@ -22,7 +22,7 @@ links:
 	import AvatarRtlExample from "$lib/registry/bases/ui-sdk/examples/avatar-rtl-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-avatar-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-avatar-demo" component={Demo} previewClassName="h-72">
 
 <div></div>
 

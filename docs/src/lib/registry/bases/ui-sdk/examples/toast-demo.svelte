@@ -8,17 +8,12 @@
 	onDestroy(() => toast.dismiss());
 
 	function addEvent() {
-		toast.success("Event created", {
-			description: "Friday at 10:00 AM",
-			action: {
-				label: "Undo",
-				onAction: () => {
-					toast("Event removed");
-				},
-			},
+		toast("Event created", {
+			description: "Sunday, December 3 at 9:00 AM",
+			action: { label: "Undo" },
 		});
 	}
 </script>
 
-<Button variant="outline" onclick={addEvent}>Create event</Button>
+<Button variant="outline" onclick={addEvent}>Show Toast</Button>
 <Toaster toaster={toast} />

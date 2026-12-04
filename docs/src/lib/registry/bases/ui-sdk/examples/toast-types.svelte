@@ -7,15 +7,21 @@
 	onDestroy(() => toast.dismiss());
 
 	const types = [
-		{ label: "Message", show: () => toast("Event created") },
-		{ label: "Success", show: () => toast.success("Changes saved") },
-		{ label: "Info", show: () => toast.info("An update is available") },
-		{ label: "Warning", show: () => toast.warning("Your session is about to expire") },
-		{ label: "Error", show: () => toast.error("Changes could not be saved") },
+		{ label: "Default", show: () => toast({ description: "Event has been created." }) },
+		{ label: "Success", show: () => toast.success({ description: "Event has been created." }) },
+		{
+			label: "Info",
+			show: () => toast.info({ description: "Arrive 10 minutes before the event." }),
+		},
+		{
+			label: "Warning",
+			show: () => toast.warning({ description: "The event cannot start before 8:00 AM." }),
+		},
+		{ label: "Error", show: () => toast.error({ description: "The event could not be created." }) },
 	];
 </script>
 
-<div class="flex flex-wrap items-center justify-center gap-2">
+<div class="flex flex-wrap gap-2">
 	{#each types as type (type.label)}
 		<Button variant="outline" onclick={type.show}>{type.label}</Button>
 	{/each}

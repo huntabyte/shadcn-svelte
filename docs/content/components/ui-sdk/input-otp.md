@@ -48,6 +48,8 @@ Create one `InputOTP.Slot` per index and place the slots in `InputOTP.Group`. Ad
 
 ## Pattern
 
+Use the SDK’s built-in `digits`, `letters`, and `alphanumeric` patterns or pass a regular expression. The component exports `REGEXP_ONLY_DIGITS`, `REGEXP_ONLY_CHARS`, and `REGEXP_ONLY_DIGITS_AND_CHARS` for shared validation.
+
 <ComponentPreview name="ui-sdk-input-otp-pattern-demo" component={InputOtpPatternExample}>
 
 <div></div>

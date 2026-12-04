@@ -20,9 +20,9 @@ component: true
 
 ## Installation
 
-Install Button, Calendar, and Popover from the UI SDK registry.
+Install Button, Calendar, Field, and Popover from the UI SDK registry.
 
-<PMAddComp name={["button", "calendar", "popover"].map(getUiSdkRegistryUrl).join(" ")} />
+<PMAddComp name={["button", "calendar", "field", "popover"].map(getUiSdkRegistryUrl).join(" ")} />
 
 ## Composition
 
@@ -40,7 +40,13 @@ Compose a calendar with a trigger and a popover. Use a date field when a form ne
 
 ## Basic
 
-Bind the selected date as an ISO date string and use it as the trigger label. When the selection changes, close the popover so focus returns to the trigger. The example formats the stored date for display with `Intl.DateTimeFormat`.
+Bind the selected date as an ISO date string and use it as the trigger label. Set the calendar’s starting month from that date so reopening shows the selection.
+
+<ComponentPreview name="ui-sdk-date-picker-basic">
+
+<div></div>
+
+</ComponentPreview>
 
 ## Range Picker
 
@@ -64,7 +70,7 @@ Use `captionLayout="dropdown"` with an appropriate year range for dates far from
 
 ## Input
 
-A native date input lets users type a date as well as choose one with the browser's picker. Bind its ISO value to the same state as your calendar if the form exposes both controls.
+Pair a text input with a calendar button so users can type a date or select one. Keep the input and calendar in sync and use Arrow Down to open the calendar from the input.
 
 <ComponentPreview name="ui-sdk-date-picker-input">
 
@@ -84,7 +90,7 @@ A calendar value represents a day. Use a separate time input and keep the date a
 
 ## Natural Language Picker
 
-Parse natural language on field commit, show the resolved date, and keep the calendar available for corrections. This example uses Chrono.
+Parse natural language as users type, show the resolved date, and keep the calendar available for corrections. This example uses Chrono.
 
 <PMInstall command="chrono-node" />
 

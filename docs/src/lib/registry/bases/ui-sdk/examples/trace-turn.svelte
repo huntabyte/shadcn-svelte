@@ -68,7 +68,7 @@
 			</Trace.Root>
 			<p>Node is installed and pnpm is not. Reading the docs config.</p>
 			<Trace.Root>
-				<a href="#turn">
+				<a href="#whole-turn">
 					<Trace.Line>
 						<Trace.Icon>
 							<FileTextIcon />

@@ -29,7 +29,8 @@
 		data={chartData}
 		xScale={scaleBand().padding(0.25)}
 		x="month"
-		axis="x"
+		axis={false}
+		grid={false}
 		seriesLayout="group"
 		tooltipContext={false}
 		series={[

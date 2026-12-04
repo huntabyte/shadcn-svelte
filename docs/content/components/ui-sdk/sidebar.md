@@ -26,6 +26,34 @@ component: true
 
 ## Usage
 
+```svelte
+<script lang="ts">
+  import * as Sidebar from "$lib/components/ui/sidebar/index.js";
+</script>
+
+<Sidebar.Provider>
+  <Sidebar.Root collapsible="icon">
+    <Sidebar.Header>Workspace</Sidebar.Header>
+    <Sidebar.Content>
+      <Sidebar.Group>
+        <Sidebar.GroupLabel>Projects</Sidebar.GroupLabel>
+        <Sidebar.Menu>
+          <Sidebar.MenuItem>
+            <Sidebar.MenuButton tooltipContent="Overview"
+              >Overview</Sidebar.MenuButton
+            >
+          </Sidebar.MenuItem>
+        </Sidebar.Menu>
+      </Sidebar.Group>
+    </Sidebar.Content>
+    <Sidebar.Rail />
+  </Sidebar.Root>
+  <Sidebar.Inset>
+    <Sidebar.Trigger />
+  </Sidebar.Inset>
+</Sidebar.Provider>
+```
+
 ## Composition
 
 Place a `Sidebar.Provider` around the sidebar and the content it affects. Use `Sidebar.Root` for the navigation and `Sidebar.Inset` for the page beside it. The provider supplies state to the sidebar controls.
@@ -50,6 +78,13 @@ The header and footer stay outside the scrollable group list. Put workspace and 
 
 Use `bind:open` for the desktop open state, or use `onOpenChange` to observe changes. The provider maintains the mobile sheet state separately.
 
+### Props
+
+| Prop           | Type                      | Description                                                          |
+| -------------- | ------------------------- | -------------------------------------------------------------------- |
+| `open`         | `boolean`                 | Starts open by default. Bind this prop to control the desktop state. |
+| `onOpenChange` | `(open: boolean) => void` | Called when a desktop sidebar control changes the state.             |
+
 ### Width
 
 Set `--sidebar-width` and `--sidebar-width-icon` in the provider's `style` prop. The sidebar source also defines `SIDEBAR_WIDTH_MOBILE` for the mobile sheet.
@@ -60,7 +95,13 @@ Press Command+B on macOS or Control+B on other platforms to toggle the sidebar. 
 
 ## Sidebar
 
-Set `side` to `left` or `right`, and set `variant` to `sidebar`, `floating`, or `inset`. Set `collapsible` to `offcanvas` to hide the panel, `icon` to retain a collapsed icon rail, or `none` for a permanent sidebar.
+### Props
+
+| Prop          | Values                         | Description                                                                 |
+| ------------- | ------------------------------ | --------------------------------------------------------------------------- |
+| `side`        | `left`, `right`                | The screen edge that holds the sidebar. Defaults to `left`.                 |
+| `variant`     | `sidebar`, `floating`, `inset` | The sidebar layout. Pair `inset` with `Sidebar.Inset` for the main content. |
+| `collapsible` | `offcanvas`, `icon`, `none`    | Hide the collapsed panel, retain an icon rail, or keep the panel visible.   |
 
 ## useSidebar
 

@@ -19,7 +19,7 @@ links:
 	import AccordionRtlExample from "$lib/registry/bases/ui-sdk/examples/accordion-rtl-demo.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-accordion-demo" component={Demo}>
+<ComponentPreview name="ui-sdk-accordion-demo" component={Demo} align="start" previewClassName="h-[300px] *:data-[slot=accordion]:max-w-sm min-h-0">
 
 <div></div>
 
@@ -39,7 +39,7 @@ Place each trigger and content panel inside its item. The wrapper renders the tr
 
 ## Basic
 
-<ComponentPreview name="ui-sdk-accordion-basic-demo" component={AccordionBasicExample}>
+<ComponentPreview name="ui-sdk-accordion-basic-demo" component={AccordionBasicExample} align="start" previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px] min-h-0">
 
 <div></div>
 
@@ -47,7 +47,7 @@ Place each trigger and content panel inside its item. The wrapper renders the tr
 
 ## Multiple
 
-<ComponentPreview name="ui-sdk-accordion-multiple-demo" component={AccordionMultipleExample}>
+<ComponentPreview name="ui-sdk-accordion-multiple-demo" component={AccordionMultipleExample} align="start" previewClassName="*:data-[slot=accordion]:max-w-sm h-[450px]">
 
 <div></div>
 
@@ -55,7 +55,7 @@ Place each trigger and content panel inside its item. The wrapper renders the tr
 
 ## Disabled
 
-<ComponentPreview name="ui-sdk-accordion-disabled-demo" component={AccordionDisabledExample}>
+<ComponentPreview name="ui-sdk-accordion-disabled-demo" component={AccordionDisabledExample} align="start" previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px] min-h-0">
 
 <div></div>
 
@@ -63,7 +63,7 @@ Place each trigger and content panel inside its item. The wrapper renders the tr
 
 ## Borders
 
-<ComponentPreview name="ui-sdk-accordion-borders-demo" component={AccordionBordersExample}>
+<ComponentPreview name="ui-sdk-accordion-borders-demo" component={AccordionBordersExample} align="start" previewClassName="*:data-[slot=accordion]:max-w-sm h-[300px] min-h-0">
 
 <div></div>
 
@@ -71,7 +71,7 @@ Place each trigger and content panel inside its item. The wrapper renders the tr
 
 ## Card
 
-<ComponentPreview name="ui-sdk-accordion-card-demo" component={AccordionCardExample}>
+<ComponentPreview name="ui-sdk-accordion-card-demo" component={AccordionCardExample} align="start" previewClassName="*:data-[slot=accordion]:max-w-sm h-[435px]">
 
 <div></div>
 

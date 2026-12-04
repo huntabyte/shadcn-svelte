@@ -10,7 +10,7 @@ component: true
 	import RtlExample from "$lib/registry/bases/ui-sdk/examples/alert-rtl.svelte";
 </script>
 
-<ComponentPreview name="ui-sdk-alert-demo">
+<ComponentPreview name="ui-sdk-alert-demo" previewClassName="h-auto p-6 sm:h-72 min-h-0">
 
 <div></div>
 
@@ -57,7 +57,7 @@ Alert
 
 A basic alert with an icon, title and description.
 
-<ComponentPreview name="ui-sdk-alert-basic">
+<ComponentPreview name="ui-sdk-alert-basic" previewClassName="h-auto sm:h-72 p-6 min-h-0">
 
 <div></div>
 
@@ -67,7 +67,7 @@ A basic alert with an icon, title and description.
 
 Use `variant="destructive"` to create a destructive alert.
 
-<ComponentPreview name="ui-sdk-alert-destructive">
+<ComponentPreview name="ui-sdk-alert-destructive" previewClassName="h-auto sm:h-72 p-6 min-h-0">
 
 <div></div>
 
@@ -77,7 +77,7 @@ Use `variant="destructive"` to create a destructive alert.
 
 Use `Alert.Action` to add a button or other action element to the alert.
 
-<ComponentPreview name="ui-sdk-alert-action">
+<ComponentPreview name="ui-sdk-alert-action" previewClassName="h-auto sm:h-72 p-6 min-h-0">
 
 <div></div>
 
@@ -87,7 +87,7 @@ Use `Alert.Action` to add a button or other action element to the alert.
 
 You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the `Alert.Root` component.
 
-<ComponentPreview name="ui-sdk-alert-colors">
+<ComponentPreview name="ui-sdk-alert-colors" previewClassName="h-auto sm:h-72 p-6 min-h-0">
 
 <div></div>
 
