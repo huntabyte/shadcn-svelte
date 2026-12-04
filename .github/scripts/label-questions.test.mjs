@@ -86,8 +86,11 @@ test("the repository slop question excludes formatting alone and requires curren
   assert.match(criteria.true, /Require direct evidence that AI wrote the current description/);
   assert.match(criteria.true, /Markdown formatting is neutral evidence/);
   assert.match(criteria.true, /individually or in combination/);
+  assert.match(criteria.true, /If the attribution is unclear, do not apply/);
+  assert.equal(label.threshold, 0.9);
   assert.match(criteria.false, /Markdown or writing style is the only signal/);
   assert.deepEqual(instructions.illustrative_examples, label.examples);
   assert.match(instructions.illustrative_examples[0], /^Do not apply:.*headings/);
   assert.match(instructions.illustrative_examples[2], /^Apply:.*AI wrote the current/);
+  assert.match(instructions.illustrative_examples[3], /^Do not apply: another commenter/);
 });

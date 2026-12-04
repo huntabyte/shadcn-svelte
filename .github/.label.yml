@@ -248,7 +248,9 @@ labels:
       AI authorship, individually or in combination. Do not use polished prose,
       punctuation, length, or logs as substitutes for direct evidence. Distinguish
       authorship of the current description from AI-assisted code, tests,
-      investigation, quoted text, or an older description.
+      investigation, or an older description. Do not treat quotations, template
+      boilerplate, or another commenter’s style-based accusation as a disclosure
+      by the submitter. If the attribution is unclear, do not apply the label.
     remove_when: >-
       There is no direct evidence about AI authorship of the current description,
       including when Markdown or writing style is the only signal. A clarification
@@ -259,3 +261,4 @@ labels:
       - "Do not apply: a report uses headings, a table, and fenced code, but has no authorship evidence."
       - "Do not apply: the PR says AI wrote a patch, not its description."
       - "Apply: the submitter says an AI wrote the current PR description."
+      - "Do not apply: another commenter guesses AI wrote it because it uses a template."
