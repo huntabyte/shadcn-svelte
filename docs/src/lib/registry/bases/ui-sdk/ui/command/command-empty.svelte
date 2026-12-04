@@ -6,4 +6,4 @@
 	let { class: className, ...props }: ComponentProps<typeof Primitive> = $props();
 </script>
 
-<Primitive class={cn("cn-command-empty", className)} {...props} />
+<Primitive class={cn("cn-command-empty not-data-empty:py-0", className)} {...props} />

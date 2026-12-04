@@ -6,4 +6,7 @@
 	let { class: className, ...props }: ComponentProps<typeof Primitive> = $props();
 </script>
 
-<Primitive class={cn("cn-command-list overflow-x-hidden overflow-y-auto", className)} {...props} />
+<Primitive
+	class={cn("cn-command-list min-h-0 overflow-x-hidden overflow-y-auto", className)}
+	{...props}
+/>

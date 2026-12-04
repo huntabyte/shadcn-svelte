@@ -27,7 +27,10 @@
 
 <Root bind:open {...props}>
 	<Content
-		class={cn("cn-command-dialog top-1/3 translate-y-0 overflow-hidden p-0", className)}
+		class={cn(
+			"cn-command-dialog top-1/3 flex max-h-[calc(100dvh*2/3_-_1rem)] translate-y-0 flex-col overflow-hidden p-0",
+			className
+		)}
 		{showCloseButton}
 	>
 		<Header class="sr-only">

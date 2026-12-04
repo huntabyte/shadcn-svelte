@@ -12,7 +12,7 @@
 	}: ComponentProps<typeof CommandInput> = $props();
 </script>
 
-<div data-slot="command-input-wrapper" class="cn-command-input-wrapper">
+<div data-slot="command-input-wrapper" class="cn-command-input-wrapper shrink-0">
 	<InputGroup class="cn-command-input-group">
 		<CommandInput
 			{id}

@@ -15,12 +15,12 @@
 	},
 	"files": [
 		{
-			"content": "<script lang=\"ts\">\n\timport {\n\t\tRoot,\n\t\tContent,\n\t\tHeader,\n\t\tTitle,\n\t\tDescription,\n\t} from \"$UI$/dialog/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\topen = $bindable(),\n\t\ttitle = \"Command Palette\",\n\t\tdescription = \"Search for a command to run...\",\n\t\tchildren,\n\t\tclass: className,\n\t\tshowCloseButton = false,\n\t\t...props\n\t}: ComponentProps<typeof Root> & {\n\t\ttitle?: string;\n\t\tdescription?: string;\n\t\tclass?: string;\n\t\tshowCloseButton?: boolean;\n\t} = $props();\n</script>\n\n<Root bind:open {...props}>\n\t<Content\n\t\tclass={cn(\"p-0 top-1/3 translate-y-0 overflow-hidden p-0\", className)}\n\t\t{showCloseButton}\n\t>\n\t\t<Header class=\"sr-only\">\n\t\t\t<Title>{title}</Title>\n\t\t\t<Description>{description}</Description>\n\t\t</Header>\n\t\t{@render children?.()}\n\t</Content>\n</Root>\n",
+			"content": "<script lang=\"ts\">\n\timport {\n\t\tRoot,\n\t\tContent,\n\t\tHeader,\n\t\tTitle,\n\t\tDescription,\n\t} from \"$UI$/dialog/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\topen = $bindable(),\n\t\ttitle = \"Command Palette\",\n\t\tdescription = \"Search for a command to run...\",\n\t\tchildren,\n\t\tclass: className,\n\t\tshowCloseButton = false,\n\t\t...props\n\t}: ComponentProps<typeof Root> & {\n\t\ttitle?: string;\n\t\tdescription?: string;\n\t\tclass?: string;\n\t\tshowCloseButton?: boolean;\n\t} = $props();\n</script>\n\n<Root bind:open {...props}>\n\t<Content\n\t\tclass={cn(\n\t\t\t\"p-0 top-1/3 flex max-h-[calc(100dvh_*_2_/_3_-_1rem)] translate-y-0 flex-col overflow-hidden p-0\",\n\t\t\tclassName\n\t\t)}\n\t\t{showCloseButton}\n\t>\n\t\t<Header class=\"sr-only\">\n\t\t\t<Title>{title}</Title>\n\t\t\t<Description>{description}</Description>\n\t\t</Header>\n\t\t{@render children?.()}\n\t</Content>\n</Root>\n",
 			"type": "registry:file",
 			"target": "command/command-dialog.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { CommandEmpty as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"py-6 text-center text-sm\", className)} {...props} />\n",
+			"content": "<script lang=\"ts\">\n\timport { CommandEmpty as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"py-6 text-center text-sm not-data-empty:py-0\", className)} {...props} />\n",
 			"type": "registry:file",
 			"target": "command/command-empty.svelte"
 		},
@@ -30,7 +30,7 @@
 			"target": "command/command-group.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { CommandInput } from \"@ui-sdk/svelte/command\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { InputGroup, InputGroupAddon } from \"$UI$/input-group/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\tlet {\n\t\tclass: className,\n\t\tid,\n\t\tplaceholder,\n\t\t...props\n\t}: ComponentProps<typeof CommandInput> = $props();\n</script>\n\n<div data-slot=\"command-input-wrapper\" class=\"p-1\">\n\t<InputGroup class=\"bg-transparent border-transparent border-b-input px-3\">\n\t\t<CommandInput\n\t\t\t{id}\n\t\t\t{placeholder}\n\t\t\taria-label={placeholder || \"Search\"}\n\t\t\tclass={cn(\n\t\t\t\t\"w-full text-sm px-2 outline-hidden disabled:cursor-not-allowed disabled:opacity-50\",\n\t\t\t\tclassName\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t\t<InputGroupAddon>\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"SearchIcon\"\n\t\t\t\ttabler=\"IconSearch\"\n\t\t\t\thugeicons=\"SearchIcon\"\n\t\t\t\tphosphor=\"MagnifyingGlassIcon\"\n\t\t\t\tremixicon=\"RiSearchLine\"\n\t\t\t\tclass=\"size-3.5 shrink-0 opacity-50\"\n\t\t\t/>\n\t\t</InputGroupAddon>\n\t</InputGroup>\n</div>\n",
+			"content": "<script lang=\"ts\">\n\timport { CommandInput } from \"@ui-sdk/svelte/command\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { InputGroup, InputGroupAddon } from \"$UI$/input-group/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\tlet {\n\t\tclass: className,\n\t\tid,\n\t\tplaceholder,\n\t\t...props\n\t}: ComponentProps<typeof CommandInput> = $props();\n</script>\n\n<div data-slot=\"command-input-wrapper\" class=\"p-1 shrink-0\">\n\t<InputGroup class=\"bg-transparent border-transparent border-b-input px-3\">\n\t\t<CommandInput\n\t\t\t{id}\n\t\t\t{placeholder}\n\t\t\taria-label={placeholder || \"Search\"}\n\t\t\tclass={cn(\n\t\t\t\t\"w-full text-sm px-2 outline-hidden disabled:cursor-not-allowed disabled:opacity-50\",\n\t\t\t\tclassName\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t\t<InputGroupAddon>\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"SearchIcon\"\n\t\t\t\ttabler=\"IconSearch\"\n\t\t\t\thugeicons=\"SearchIcon\"\n\t\t\t\tphosphor=\"MagnifyingGlassIcon\"\n\t\t\t\tremixicon=\"RiSearchLine\"\n\t\t\t\tclass=\"size-3.5 shrink-0 opacity-50\"\n\t\t\t/>\n\t\t</InputGroupAddon>\n\t</InputGroup>\n</div>\n",
 			"type": "registry:file",
 			"target": "command/command-input.svelte"
 		},
@@ -40,7 +40,7 @@
 			"target": "command/command-item.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { CommandList as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"no-scrollbar max-h-72 scroll-py-1 outline-none overflow-x-hidden overflow-y-auto\", className)} {...props} />\n",
+			"content": "<script lang=\"ts\">\n\timport { CommandList as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\"no-scrollbar max-h-72 scroll-py-1 outline-none min-h-0 overflow-x-hidden overflow-y-auto\", className)}\n\t{...props}\n/>\n",
 			"type": "registry:file",
 			"target": "command/command-list.svelte"
 		},
@@ -55,7 +55,7 @@
 			"target": "command/command-shortcut.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { Command as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tvalue = $bindable(),\n\t\tquery = $bindable(),\n\t\tpages = $bindable(),\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\"bg-popover text-popover-foreground flex size-full flex-col overflow-hidden\", className)}\n\t{...props}\n\tbind:value\n\tbind:query\n\tbind:pages\n/>\n",
+			"content": "<script lang=\"ts\">\n\timport { Command as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tvalue = $bindable(),\n\t\tquery = $bindable(),\n\t\tpages = $bindable(),\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\"bg-popover text-popover-foreground flex size-full min-h-0 flex-col overflow-hidden\", className)}\n\t{...props}\n\tbind:value\n\tbind:query\n\tbind:pages\n/>\n",
 			"type": "registry:file",
 			"target": "command/command.svelte"
 		},

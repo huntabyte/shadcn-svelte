@@ -13,7 +13,7 @@
 </script>
 
 <Primitive
-	class={cn("cn-command flex size-full flex-col overflow-hidden", className)}
+	class={cn("cn-command flex size-full min-h-0 flex-col overflow-hidden", className)}
 	{...props}
 	bind:value
 	bind:query
