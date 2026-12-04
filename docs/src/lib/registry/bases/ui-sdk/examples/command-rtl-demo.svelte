@@ -54,14 +54,14 @@
 <div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-full max-w-sm">
 	<Command.Root class="rounded-lg border shadow">
 		<Command.Input aria-label={text.search} placeholder={text.placeholder} />
+		<Command.Empty>{text.empty}</Command.Empty>
 		<Command.List>
-			<Command.Empty>{text.empty}</Command.Empty>
 			<Command.Group heading={text.suggestions}>
 				<Command.Item value="calendar" label={text.calendar}
 					><CalendarIcon /> {text.calendar}</Command.Item
 				>
 				<Command.Item value="emoji" label={text.emoji}><SmileIcon /> {text.emoji}</Command.Item>
-				<Command.Item value="calculator" label={text.calculator}
+				<Command.Item value="calculator" label={text.calculator} disabled
 					><CalculatorIcon /> {text.calculator}</Command.Item
 				>
 			</Command.Group>

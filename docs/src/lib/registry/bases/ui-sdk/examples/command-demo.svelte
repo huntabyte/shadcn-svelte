@@ -10,8 +10,8 @@
 
 <Command.Root class="max-w-sm rounded-lg border">
 	<Command.Input aria-label="Search commands" placeholder="Type a command or search..." />
+	<Command.Empty>No results found.</Command.Empty>
 	<Command.List>
-		<Command.Empty>No results found.</Command.Empty>
 		<Command.Group heading="Suggestions">
 			<Command.Item>
 				<CalendarIcon />

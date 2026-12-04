@@ -30,7 +30,7 @@ links:
 
 ## Usage
 
-Give each item a unique value. Use `Command.Empty` to describe an empty search. For a modal command palette, put `Command.Root` inside `Command.Dialog`.
+Give each item a unique value. Place `Command.Empty` before the list to announce an empty search. For a modal command palette, put `Command.Root` inside `Command.Dialog`.
 
 ```svelte
 <script lang="ts">
@@ -42,8 +42,8 @@ Give each item a unique value. Use `Command.Empty` to describe an empty search. 
     aria-label="Search commands"
     placeholder="Type a command or search..."
   />
+  <Command.Empty>No results found.</Command.Empty>
   <Command.List>
-    <Command.Empty>No results found.</Command.Empty>
     <Command.Group heading="Suggestions">
       <Command.Item value="calendar">Calendar</Command.Item>
       <Command.Item value="emoji">Search Emoji</Command.Item>
@@ -63,8 +63,8 @@ Place an input and a list inside the root, with grouped or ungrouped items and a
 ```text
 Command.Root
 ├── Command.Input
+├── Command.Empty
 └── Command.List
-    ├── Command.Empty
     ├── Command.Group
     │   └── Command.Item
     ├── Command.Separator
@@ -81,6 +81,8 @@ Command.Root
 </ComponentPreview>
 
 ## Shortcuts
+
+Set `shortcut` on the item to run its action while the palette is open. An empty `Command.Shortcut` displays that binding for the current platform.
 
 <ComponentPreview name="ui-sdk-command-shortcuts-demo" component={CommandShortcutsExample}>
 

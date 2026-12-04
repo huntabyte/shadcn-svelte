@@ -6,6 +6,12 @@
 	import { Button } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
 
 	let open = $state(false);
+	let selected = $state("");
+
+	function selectCommand(label: string) {
+		selected = label;
+		open = false;
+	}
 </script>
 
 <div class="flex flex-col gap-4">
@@ -13,26 +19,29 @@
 	<Command.Dialog bind:open>
 		<Command.Root>
 			<Command.Input aria-label="Search commands" placeholder="Type a command or search..." />
+			<Command.Empty>No results found.</Command.Empty>
 			<Command.List>
-				<Command.Empty>No results found.</Command.Empty>
 				<Command.Group heading="Settings">
-					<Command.Item>
+					<Command.Item shortcut="mod+p" onSelect={() => selectCommand("Profile")}>
 						<UserIcon />
 						<span>Profile</span>
-						<Command.Shortcut>⌘P</Command.Shortcut>
+						<Command.Shortcut />
 					</Command.Item>
-					<Command.Item>
+					<Command.Item shortcut="mod+b" onSelect={() => selectCommand("Billing")}>
 						<CreditCardIcon />
 						<span>Billing</span>
-						<Command.Shortcut>⌘B</Command.Shortcut>
+						<Command.Shortcut />
 					</Command.Item>
-					<Command.Item>
+					<Command.Item shortcut="mod+s" onSelect={() => selectCommand("Settings")}>
 						<SettingsIcon />
 						<span>Settings</span>
-						<Command.Shortcut>⌘S</Command.Shortcut>
+						<Command.Shortcut />
 					</Command.Item>
 				</Command.Group>
 			</Command.List>
 		</Command.Root>
 	</Command.Dialog>
+	<p role="status" class="text-sm text-muted-foreground">
+		{selected ? `Selected ${selected}` : ""}
+	</p>
 </div>
