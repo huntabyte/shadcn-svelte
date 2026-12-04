@@ -68,3 +68,26 @@ test("malformed targets and unknown label questions fail before inference", () =
     assert.throws(() => buildLabelRequest(request));
   }
 });
+
+test("the repository slop question excludes formatting alone and requires current-description evidence", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { parse } = await import("yaml");
+  const policy = parse(await readFile(new URL("../.label.yml", import.meta.url), "utf8"));
+  const label = { name: "slop", ...policy.labels.slop };
+  const request = buildLabelRequest({
+    state: {
+      prompt: policy.prompt,
+      items: [{ title: "Defect", body: "## Steps\n- Repro\n\n```css\ncolor: red;\n```" }],
+      labels: [label],
+    },
+    questions: { item_0_label_0: { type: "noul" } },
+  });
+  const { criteria, instructions } = request.questions.item_0_label_0;
+  assert.match(criteria.true, /Require direct evidence that AI wrote the current description/);
+  assert.match(criteria.true, /Markdown formatting is neutral evidence/);
+  assert.match(criteria.true, /individually or in combination/);
+  assert.match(criteria.false, /Markdown or writing style is the only signal/);
+  assert.deepEqual(instructions.illustrative_examples, label.examples);
+  assert.match(instructions.illustrative_examples[0], /^Do not apply:.*headings/);
+  assert.match(instructions.illustrative_examples[2], /^Apply:.*AI wrote the current/);
+});
