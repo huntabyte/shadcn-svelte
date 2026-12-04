@@ -262,26 +262,27 @@
 				openCommandMenu();
 			}
 		}
+	}
 
-		if (open && e.key === "c" && (e.metaKey || e.ctrlKey)) {
-			runCommand(() => {
-				if (selectedType === "color") {
-					clipboard.copy(copyPayload);
-				}
+	function copySelection() {
+		if (!copyPayload) return;
+		void clipboard.copy(copyPayload);
+		open = false;
+	}
 
-				if (selectedType === "block") {
-					clipboard.copy(copyPayload);
-				}
-
-				if (selectedType === "page" || selectedType === "component") {
-					clipboard.copy(copyPayload);
-				}
-			});
+	function handleCopyShortcut(e: KeyboardEvent) {
+		if (!open || !copyPayload || e.key.toLowerCase() !== "c" || !(e.metaKey || e.ctrlKey)) {
+			return;
 		}
+		const target = e.target;
+		if (target instanceof HTMLInputElement && target.selectionStart !== target.selectionEnd) return;
+
+		e.preventDefault();
+		copySelection();
 	}
 </script>
 
-<svelte:document onkeydown={handleKeydown} />
+<svelte:document onkeydown={handleKeydown} onkeydowncapture={handleCopyShortcut} />
 
 <Dialog.Root bind:open>
 	<Dialog.Trigger>
@@ -443,7 +444,7 @@
 		<div
 			class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium text-muted-foreground dark:border-t-neutral-700 dark:bg-neutral-800"
 		>
-			<div class="flex items-center gap-2">
+			<div class="flex shrink-0 items-center gap-2 whitespace-nowrap">
 				<Kbd.Root class="border bg-background"><CornerDownLeftIcon /></Kbd.Root>
 				{#if selectedType === "page" || selectedType === "component" || selectedType === "search"}
 					Go to Page
@@ -457,12 +458,19 @@
 					orientation="vertical"
 					class="!h-4 !self-center bg-neutral-200 dark:bg-neutral-700"
 				/>
-				<div class="flex items-center gap-1">
-					<Kbd.Group
-						><Kbd.Root class="border bg-background">⌘</Kbd.Root>
-						<Kbd.Root class="border bg-background">C</Kbd.Root>
-					</Kbd.Group>
-					{copyPayload}
+				<div class="flex min-w-0 flex-1 items-center gap-1">
+					<button
+						type="button"
+						class="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+						aria-label={selectedType === "color" ? "Copy class name" : "Copy install command"}
+						onclick={copySelection}
+					>
+						<Kbd.Group>
+							<Kbd.Root class="border bg-background">⌘</Kbd.Root>
+							<Kbd.Root class="border bg-background">C</Kbd.Root>
+						</Kbd.Group>
+					</button>
+					<span class="truncate" title={copyPayload}>{copyPayload}</span>
 				</div>
 			{/if}
 		</div>

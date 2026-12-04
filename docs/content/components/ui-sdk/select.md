@@ -39,9 +39,9 @@ Put a `Select.Value` inside `Select.Trigger`, and render options inside `Select.
 
 ## Align Item With Trigger
 
-By default, the popup aligns the selected item with the trigger when there
-is room and opens without an animation. Pass `alignItemWithTrigger={false}`
-to place the popup beside the trigger and use the style’s opening and closing animations. Use the switch below to compare both settings with the same selected option.
+`alignItemWithTrigger` defaults to `true`. The popup overlaps the trigger when a selected option fits. For touch, a placeholder, or a menu that cannot fit over the trigger, UI SDK places it next to the trigger. Both placements skip the animation while item alignment is enabled.
+
+Set `alignItemWithTrigger={false}` to always position the popup by the trigger’s edge and enable the style’s opening and closing animation. Use the switch below to compare the two modes with the same selection.
 
 <ComponentPreview name="ui-sdk-select-align-item" component={SelectAlignItem}>
 
