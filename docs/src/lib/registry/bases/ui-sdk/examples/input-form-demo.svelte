@@ -30,9 +30,9 @@
 				<Input id="form-phone" type="tel" placeholder="+1 (555) 123-4567" />
 			</Field.Field>
 			<Field.Field>
-				<Field.Label for="form-country">Country</Field.Label>
+				<Field.Label id="form-country-label" for="form-country">Country</Field.Label>
 				<Select.Root items={countries} bind:value={country}>
-					<Select.Trigger id="form-country">
+					<Select.Trigger id="form-country" aria-labelledby="form-country-label">
 						<Select.Value />
 					</Select.Trigger>
 					<Select.Content>

@@ -14,7 +14,7 @@
 
 <div class="grid w-full max-w-sm gap-6">
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="https://x.com/shadcn" readonly />
+		<InputGroup.Input aria-label="Profile URL" placeholder="https://x.com/shadcn" readonly />
 		<InputGroup.Addon align="inline-end">
 			<InputGroup.Button
 				aria-label="Copy"
@@ -35,21 +35,33 @@
 			<Popover.Trigger>
 				{#snippet render({ props })}
 					<InputGroup.Addon>
-						<InputGroup.Button {...props} variant="secondary" size="icon-xs">
+						<InputGroup.Button
+							{...props}
+							variant="secondary"
+							size="icon-xs"
+							aria-label="Connection details"
+						>
 							<IconInfoCircle />
 						</InputGroup.Button>
 					</InputGroup.Addon>
 				{/snippet}
 			</Popover.Trigger>
 			<Popover.Content align="start" class="flex flex-col gap-1 rounded-xl text-sm">
-				<p class="font-medium">Your connection is not secure.</p>
-				<p>You should not enter any sensitive information on this site.</p>
+				<Popover.Title class="font-medium">Your connection is not secure.</Popover.Title>
+				<Popover.Description
+					>You should not enter any sensitive information on this site.</Popover.Description
+				>
 			</Popover.Content>
 		</Popover.Root>
 		<InputGroup.Addon class="ps-1.5 text-muted-foreground">https://</InputGroup.Addon>
-		<InputGroup.Input id="input-secure-19" />
+		<InputGroup.Input id="input-secure-19" aria-label="Website address" />
 		<InputGroup.Addon align="inline-end">
-			<InputGroup.Button onclick={() => (isFavorite = !isFavorite)} size="icon-xs">
+			<InputGroup.Button
+				aria-label="Favorite website"
+				aria-pressed={isFavorite}
+				onclick={() => (isFavorite = !isFavorite)}
+				size="icon-xs"
+			>
 				<IconStar
 					data-favorite={isFavorite}
 					class="data-[favorite=true]:fill-blue-600 data-[favorite=true]:stroke-blue-600"
@@ -58,7 +70,7 @@
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Type to search..." />
+		<InputGroup.Input aria-label="Search" placeholder="Type to search..." />
 		<InputGroup.Addon align="inline-end">
 			<InputGroup.Button variant="secondary">Search</InputGroup.Button>
 		</InputGroup.Addon>

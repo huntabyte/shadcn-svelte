@@ -3,7 +3,7 @@
 	import * as RadioGroup from "$lib/registry/bases/ui-sdk/ui/radio-group/index.js";
 </script>
 
-<RadioGroup.Root defaultValue="plus" class="max-w-sm">
+<RadioGroup.Root aria-label="Subscription plan" defaultValue="plus" class="max-w-sm">
 	<Field.Label for="plus-plan">
 		<Field.Field orientation="horizontal">
 			<Field.Content>

@@ -10,19 +10,19 @@
 
 <div class="grid w-full max-w-sm gap-6">
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Search..." />
+		<InputGroup.Input aria-label="Search" placeholder="Search..." />
 		<InputGroup.Addon>
 			<SearchIcon />
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input type="email" placeholder="Enter your email" />
+		<InputGroup.Input type="email" aria-label="Email" placeholder="Enter your email" />
 		<InputGroup.Addon>
 			<MailIcon />
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Card number" />
+		<InputGroup.Input aria-label="Card number" placeholder="Card number" />
 		<InputGroup.Addon>
 			<CreditCardIcon />
 		</InputGroup.Addon>
@@ -31,7 +31,7 @@
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Card number" />
+		<InputGroup.Input aria-label="Card number" placeholder="Card number" />
 		<InputGroup.Addon align="inline-end">
 			<StarIcon />
 			<InfoIcon />

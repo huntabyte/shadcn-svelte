@@ -34,7 +34,7 @@
 </script>
 
 <Tabs.Root defaultValue="overview" class="w-[400px] max-w-full">
-	<Tabs.List>
+	<Tabs.List aria-label="Dashboard">
 		{#each tabs as tab (tab.value)}
 			<Tabs.Trigger value={tab.value}>{tab.label}</Tabs.Trigger>
 		{/each}

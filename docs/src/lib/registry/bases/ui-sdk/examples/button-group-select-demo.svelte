@@ -32,7 +32,7 @@
 				if (typeof value === "string") currency = value;
 			}}
 		>
-			<Select.Trigger class="font-mono">
+			<Select.Trigger aria-label="Currency" class="font-mono">
 				{currency}
 			</Select.Trigger>
 			<Select.Content align="start">

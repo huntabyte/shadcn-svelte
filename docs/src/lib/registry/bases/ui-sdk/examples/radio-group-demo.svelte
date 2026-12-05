@@ -3,7 +3,7 @@
 	import { Label } from "$lib/registry/bases/ui-sdk/ui/label/index.js";
 </script>
 
-<RadioGroup.Root defaultValue="comfortable" class="w-fit">
+<RadioGroup.Root aria-label="Density" defaultValue="comfortable" class="w-fit">
 	<div class="flex items-center gap-3">
 		<RadioGroup.Item value="default" id="r1" />
 		<Label for="r1">Default</Label>

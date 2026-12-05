@@ -60,6 +60,7 @@
 					{/snippet}
 				</Popover.Trigger>
 				<Popover.Content
+					aria-label="Choose a subscription date"
 					align="end"
 					alignOffset={-8}
 					sideOffset={10}

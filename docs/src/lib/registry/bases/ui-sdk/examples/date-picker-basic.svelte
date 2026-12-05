@@ -19,7 +19,7 @@
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
-		<Popover.Content align="start" class="w-auto p-0">
+		<Popover.Content aria-label="Choose a date" align="start" class="w-auto p-0">
 			<Calendar mode="single" bind:value defaultMonth={value?.slice(0, 7)} />
 		</Popover.Content>
 	</Popover.Root>

@@ -6,26 +6,26 @@
 
 <div class="grid w-full max-w-sm gap-4">
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Searching..." />
+		<InputGroup.Input aria-label="Search" placeholder="Searching..." />
 		<InputGroup.Addon align="inline-end">
 			<Spinner />
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Processing..." />
+		<InputGroup.Input aria-label="Process input" placeholder="Processing..." />
 		<InputGroup.Addon>
 			<Spinner />
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Saving changes..." />
+		<InputGroup.Input aria-label="Changes" placeholder="Saving changes..." />
 		<InputGroup.Addon align="inline-end">
 			<InputGroup.Text>Saving...</InputGroup.Text>
 			<Spinner />
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Refreshing data..." />
+		<InputGroup.Input aria-label="Data" placeholder="Refreshing data..." />
 		<InputGroup.Addon>
 			<LoaderIcon class="animate-spin" />
 		</InputGroup.Addon>

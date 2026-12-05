@@ -22,7 +22,7 @@
 			</Button>
 		{/snippet}
 	</Popover.Trigger>
-	<Popover.Content align="start" class="w-auto p-0">
+	<Popover.Content aria-label="Choose a date range" align="start" class="w-auto p-0">
 		<RangeCalendar
 			{value}
 			onValueChange={(next) => {

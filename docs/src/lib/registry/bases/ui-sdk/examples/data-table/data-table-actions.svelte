@@ -10,7 +10,7 @@
 	<DropdownMenu.Trigger>
 		{#snippet render({ props })}
 			<Button {...props} variant="ghost" size="icon-xs">
-				<span class="sr-only">Open menu</span>
+				<span class="sr-only">Open actions for payment {id}</span>
 				<EllipsisIcon />
 			</Button>
 		{/snippet}

@@ -17,7 +17,7 @@
 	<DropdownMenu.Root>
 		<DropdownMenu.Trigger>
 			{#snippet render({ props })}
-				<Button {...props} variant="outline" class="pl-2!">
+				<Button {...props} variant="outline" class="pl-2!" aria-label="Conversation actions">
 					<ChevronDown />
 				</Button>
 			{/snippet}

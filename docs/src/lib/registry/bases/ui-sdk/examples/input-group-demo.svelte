@@ -4,7 +4,7 @@
 </script>
 
 <InputGroup.Root class="max-w-xs">
-	<InputGroup.Input placeholder="Search..." />
+	<InputGroup.Input aria-label="Search" placeholder="Search..." />
 	<InputGroup.Addon>
 		<SearchIcon />
 	</InputGroup.Addon>

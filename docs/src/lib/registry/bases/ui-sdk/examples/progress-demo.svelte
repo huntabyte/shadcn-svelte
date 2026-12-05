@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import { Progress } from "$lib/registry/bases/ui-sdk/ui/progress/index.js";
+	import { Progress, ProgressLabel } from "$lib/registry/bases/ui-sdk/ui/progress/index.js";
 
 	let value = $state(13);
 
@@ -10,4 +10,6 @@
 	});
 </script>
 
-<Progress {value} max={100} class="w-[60%]" />
+<Progress {value} max={100} class="w-[60%]">
+	<ProgressLabel class="sr-only">Progress</ProgressLabel>
+</Progress>

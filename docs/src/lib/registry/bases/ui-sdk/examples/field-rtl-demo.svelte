@@ -118,9 +118,14 @@
 						</Field.Field>
 						<div class="grid grid-cols-3 gap-4">
 							<Field.Field>
-								<Field.Label for="checkout-exp-month-ts6-rtl">{text.month}</Field.Label>
+								<Field.Label id="checkout-exp-month-ts6-rtl-label" for="checkout-exp-month-ts6-rtl"
+									>{text.month}</Field.Label
+								>
 								<Select.Root items={months} placeholder={text.monthPlaceholder}>
-									<Select.Trigger id="checkout-exp-month-ts6-rtl">
+									<Select.Trigger
+										id="checkout-exp-month-ts6-rtl"
+										aria-labelledby="checkout-exp-month-ts6-rtl-label"
+									>
 										<Select.Value />
 									</Select.Trigger>
 									<Select.Content>
@@ -135,9 +140,15 @@
 								</Select.Root>
 							</Field.Field>
 							<Field.Field>
-								<Field.Label for="checkout-7j9-exp-year-f59-rtl">{text.year}</Field.Label>
+								<Field.Label
+									id="checkout-7j9-exp-year-f59-rtl-label"
+									for="checkout-7j9-exp-year-f59-rtl">{text.year}</Field.Label
+								>
 								<Select.Root items={years} placeholder={text.yearPlaceholder}>
-									<Select.Trigger id="checkout-7j9-exp-year-f59-rtl">
+									<Select.Trigger
+										id="checkout-7j9-exp-year-f59-rtl"
+										aria-labelledby="checkout-7j9-exp-year-f59-rtl-label"
+									>
 										<Select.Value />
 									</Select.Trigger>
 									<Select.Content>

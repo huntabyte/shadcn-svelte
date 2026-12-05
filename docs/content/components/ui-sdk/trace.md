@@ -342,6 +342,8 @@ See [Tool](/docs/ai-elements/tool) for more examples.
 
 ## API Reference
 
+The status styles and decorative icons are visual cues. Include the status in the line’s title or description when readers need that information.
+
 ### Trace.Root
 
 A list of rows. It also styles any trigger or link that wraps a `Trace.Line`.

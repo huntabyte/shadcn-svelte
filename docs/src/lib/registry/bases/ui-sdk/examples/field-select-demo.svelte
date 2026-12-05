@@ -17,9 +17,9 @@
 </script>
 
 <Field.Field class="w-full max-w-xs">
-	<Field.Label for="department">Department</Field.Label>
+	<Field.Label id="department-label" for="department">Department</Field.Label>
 	<Select.Root {items} bind:value>
-		<Select.Trigger id="department">
+		<Select.Trigger id="department" aria-labelledby="department-label">
 			<Select.Value placeholder="Choose department" />
 		</Select.Trigger>
 		<Select.Content>

@@ -6,9 +6,15 @@
 <Tooltip.Root>
 	<Tooltip.Trigger>
 		{#snippet render({ props })}
-			<span {...props} class="inline-block w-fit">
-				<Button variant="outline" disabled>Disabled</Button>
-			</span>
+			<Button
+				{...props}
+				variant="outline"
+				aria-disabled="true"
+				class="inline-block w-fit cursor-not-allowed opacity-50"
+				onclick={(event) => event.preventDefault()}
+			>
+				Disabled
+			</Button>
 		{/snippet}
 	</Tooltip.Trigger>
 	<Tooltip.Content>

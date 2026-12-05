@@ -98,13 +98,13 @@
 							? "indeterminate"
 							: false,
 					onCheckedChange: (value) => table.toggleAllPageRowsSelected(value === true),
-					"aria-label": "Select all",
+					"aria-label": "Select all rows on this page",
 				}),
 			cell: ({ row }) =>
 				renderComponent(DataTableCheckbox, {
 					checked: row.getIsSelected(),
 					onCheckedChange: (value) => row.toggleSelected(value === true),
-					"aria-label": "Select row",
+					"aria-label": `Select row: ${row.original.email}`,
 				}),
 			enableSorting: false,
 			enableHiding: false,
@@ -198,6 +198,7 @@
 <div class="w-full">
 	<div class="flex items-center py-4">
 		<Input
+			aria-label="Filter emails"
 			placeholder="Filter emails..."
 			value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
 			oninput={(e) => table.getColumn("email")?.setFilterValue(e.currentTarget.value)}
@@ -230,12 +231,20 @@
 		</DropdownMenu.Root>
 	</div>
 	<div class="overflow-hidden rounded-md border">
-		<Table.Root>
+		<Table.Root aria-label="Payments">
 			<Table.Header>
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row>
 						{#each headerGroup.headers as header (header.id)}
-							<Table.Head>
+							{@const sortDirection = header.column.getIsSorted()}
+							<Table.Head
+								scope="col"
+								aria-sort={sortDirection === "asc"
+									? "ascending"
+									: sortDirection === "desc"
+										? "descending"
+										: undefined}
+							>
 								{#if !header.isPlaceholder}
 									<FlexRender {header} />
 								{/if}
@@ -262,7 +271,7 @@
 		</Table.Root>
 	</div>
 	<div class="flex items-center justify-end space-x-2 py-4">
-		<div class="flex-1 text-sm text-muted-foreground">
+		<div class="flex-1 text-sm text-muted-foreground" role="status">
 			{table.getFilteredSelectedRowModel().rows.length} of
 			{table.getFilteredRowModel().rows.length} row(s) selected.
 		</div>

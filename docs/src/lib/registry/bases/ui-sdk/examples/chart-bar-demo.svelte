@@ -46,4 +46,9 @@
 			},
 		]}
 	/>
+	<Chart.DataTable
+		caption="Monthly visitors by device"
+		headings={["Month", chartConfig.desktop.label, chartConfig.mobile.label]}
+		rows={chartData.map(({ month, desktop, mobile }) => [month, desktop, mobile])}
+	/>
 </Chart.Container>

@@ -57,7 +57,7 @@ Use `Kbd` in the tooltip to display a shortcut. Register the shortcut with your 
 
 ## Disabled Button
 
-A disabled native button cannot receive focus. Attach the tooltip to a wrapper if a pointer user should be able to hover for details, and include essential information in adjacent text.
+Use `aria-disabled="true"` when a disabled action needs a focusable tooltip trigger. Block activation in the handler, and include essential information in adjacent text.
 
 <ComponentPreview name="ui-sdk-tooltip-disabled" component={TooltipDisabled}>
 

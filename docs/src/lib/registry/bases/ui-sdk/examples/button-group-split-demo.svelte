@@ -7,7 +7,7 @@
 <ButtonGroup.Root>
 	<Button variant="secondary">Button</Button>
 	<ButtonGroup.Separator />
-	<Button variant="secondary" size="icon">
+	<Button variant="secondary" size="icon" aria-label="Add">
 		<Plus />
 	</Button>
 </ButtonGroup.Root>

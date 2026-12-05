@@ -20,7 +20,11 @@
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
-		<Popover.Content align="start" class="w-auto overflow-hidden p-0">
+		<Popover.Content
+			aria-label="Choose a date of birth"
+			align="start"
+			class="w-auto overflow-hidden p-0"
+		>
 			<Calendar
 				{value}
 				defaultMonth={value?.slice(0, 7) ?? "2000-01"}

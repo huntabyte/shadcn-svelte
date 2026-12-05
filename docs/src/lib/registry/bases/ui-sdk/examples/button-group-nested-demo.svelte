@@ -9,17 +9,17 @@
 
 <ButtonGroup.Root>
 	<ButtonGroup.Root>
-		<Button variant="outline" size="icon">
+		<Button variant="outline" size="icon" aria-label="Add attachment">
 			<PlusIcon />
 		</Button>
 	</ButtonGroup.Root>
 	<ButtonGroup.Root>
 		<InputGroup.Root>
-			<InputGroup.Input placeholder="Send a message..." />
+			<InputGroup.Input aria-label="Message" placeholder="Send a message..." />
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					{#snippet render({ props })}
-						<InputGroup.Addon {...props} align="inline-end">
+						<InputGroup.Addon {...props} align="inline-end" tabindex={0} aria-label="Voice mode">
 							<AudioLinesIcon />
 						</InputGroup.Addon>
 					{/snippet}

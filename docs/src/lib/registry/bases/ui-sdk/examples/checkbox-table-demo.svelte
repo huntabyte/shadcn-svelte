@@ -11,7 +11,9 @@
 	];
 
 	const selectedRows = new SvelteSet<string>(["1"]);
-	const selectAll = $derived(selectedRows.size === tableData.length);
+	const selectAll = $derived(
+		selectedRows.size === tableData.length ? true : selectedRows.size > 0 ? "indeterminate" : false
+	);
 
 	function handleSelectAll(checked: boolean) {
 		if (checked) {

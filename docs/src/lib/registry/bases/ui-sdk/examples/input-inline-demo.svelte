@@ -5,6 +5,6 @@
 </script>
 
 <Field.Field orientation="horizontal">
-	<Input type="search" placeholder="Search..." />
+	<Input type="search" aria-label="Search" placeholder="Search..." />
 	<Button>Search</Button>
 </Field.Field>

@@ -49,9 +49,14 @@
 					</Field.Field>
 					<div class="grid grid-cols-3 gap-4">
 						<Field.Field>
-							<Field.Label for="checkout-exp-month-ts6">Month</Field.Label>
+							<Field.Label id="checkout-exp-month-ts6-label" for="checkout-exp-month-ts6"
+								>Month</Field.Label
+							>
 							<Select.Root items={months} placeholder="MM">
-								<Select.Trigger id="checkout-exp-month-ts6">
+								<Select.Trigger
+									id="checkout-exp-month-ts6"
+									aria-labelledby="checkout-exp-month-ts6-label"
+								>
 									<Select.Value />
 								</Select.Trigger>
 								<Select.Content>
@@ -66,9 +71,14 @@
 							</Select.Root>
 						</Field.Field>
 						<Field.Field>
-							<Field.Label for="checkout-7j9-exp-year-f59">Year</Field.Label>
+							<Field.Label id="checkout-7j9-exp-year-f59-label" for="checkout-7j9-exp-year-f59"
+								>Year</Field.Label
+							>
 							<Select.Root items={years} placeholder="YYYY">
-								<Select.Trigger id="checkout-7j9-exp-year-f59">
+								<Select.Trigger
+									id="checkout-7j9-exp-year-f59"
+									aria-labelledby="checkout-7j9-exp-year-f59-label"
+								>
 									<Select.Value />
 								</Select.Trigger>
 								<Select.Content>

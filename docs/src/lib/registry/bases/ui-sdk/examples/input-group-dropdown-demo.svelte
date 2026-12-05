@@ -7,7 +7,7 @@
 
 <div class="grid w-full max-w-sm gap-4">
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Enter file name" />
+		<InputGroup.Input aria-label="File name" placeholder="Enter file name" />
 		<InputGroup.Addon align="inline-end">
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger>
@@ -28,7 +28,7 @@
 		</InputGroup.Addon>
 	</InputGroup.Root>
 	<InputGroup.Root>
-		<InputGroup.Input placeholder="Enter search query" />
+		<InputGroup.Input aria-label="Search query" placeholder="Enter search query" />
 		<InputGroup.Addon align="inline-end">
 			<DropdownMenu.Root>
 				<DropdownMenu.Trigger>

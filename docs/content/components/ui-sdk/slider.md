@@ -97,4 +97,6 @@ A horizontal slider follows the writing direction. With `dir="rtl"`, the minimum
 
 ## API Reference
 
+Name a single slider with `aria-label` or `aria-labelledby`. For a multi-thumb slider, these name the group. Pass `thumbLabels` with a name for each thumb in order.
+
 The [UI SDK API reference](https://ui-sdk.dev/docs/svelte/components/slider#api-reference) lists the primitive options, callbacks, and state available to these components.

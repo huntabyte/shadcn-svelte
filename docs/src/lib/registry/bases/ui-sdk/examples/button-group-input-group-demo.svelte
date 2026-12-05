@@ -11,13 +11,14 @@
 
 <ButtonGroup.Root class="[--radius:9999rem]">
 	<ButtonGroup.Root>
-		<Button variant="outline" size="icon">
+		<Button variant="outline" size="icon" aria-label="Add attachment">
 			<Plus />
 		</Button>
 	</ButtonGroup.Root>
 	<ButtonGroup.Root>
 		<InputGroup.Root>
 			<InputGroup.Input
+				aria-label="Message"
 				placeholder={voiceEnabled ? "Record and send audio..." : "Send a message..."}
 				disabled={voiceEnabled}
 			/>
@@ -32,6 +33,7 @@
 								data-active={voiceEnabled}
 								class="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
 								aria-pressed={voiceEnabled}
+								aria-label="Voice mode"
 							>
 								<AudioLines />
 							</InputGroup.Button>

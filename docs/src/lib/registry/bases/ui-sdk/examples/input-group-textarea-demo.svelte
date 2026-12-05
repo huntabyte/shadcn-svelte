@@ -10,6 +10,7 @@
 	<InputGroup.Root>
 		<InputGroup.Textarea
 			id="textarea-code-32"
+			aria-label="JavaScript source code"
 			placeholder="console.log('Hello, world!');"
 			class="min-h-[200px]"
 		/>
@@ -24,10 +25,10 @@
 				<IconBrandJavascript />
 				script.js
 			</InputGroup.Text>
-			<InputGroup.Button class="ms-auto" size="icon-xs">
+			<InputGroup.Button class="ms-auto" size="icon-xs" aria-label="Reset code">
 				<IconRefresh />
 			</InputGroup.Button>
-			<InputGroup.Button variant="ghost" size="icon-xs">
+			<InputGroup.Button variant="ghost" size="icon-xs" aria-label="Copy code">
 				<IconCopy />
 			</InputGroup.Button>
 		</InputGroup.Addon>

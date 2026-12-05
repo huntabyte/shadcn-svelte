@@ -4,9 +4,15 @@
 </script>
 
 <Field.Set class="w-full max-w-xs">
-	<Field.Legend variant="label">Subscription Plan</Field.Legend>
-	<Field.Description>Yearly and lifetime plans offer significant savings.</Field.Description>
-	<RadioGroup.Root defaultValue="monthly">
+	<Field.Legend id="subscription-plan-label" variant="label">Subscription Plan</Field.Legend>
+	<Field.Description id="subscription-plan-description"
+		>Yearly and lifetime plans offer significant savings.</Field.Description
+	>
+	<RadioGroup.Root
+		aria-labelledby="subscription-plan-label"
+		aria-describedby="subscription-plan-description"
+		defaultValue="monthly"
+	>
 		<Field.Field orientation="horizontal">
 			<RadioGroup.Item value="monthly" id="plan-monthly" />
 			<Field.Label for="plan-monthly" class="font-normal">Monthly ($9.99/month)</Field.Label>

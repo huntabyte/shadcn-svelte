@@ -5,7 +5,7 @@
 
 <div class="flex gap-2">
 	<Button class="rounded-full">Get Started</Button>
-	<Button variant="outline" size="icon" class="rounded-full">
+	<Button variant="outline" size="icon" class="rounded-full" aria-label="Move up">
 		<ArrowUpIcon />
 	</Button>
 </div>

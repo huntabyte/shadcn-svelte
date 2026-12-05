@@ -105,7 +105,8 @@
 		mobile: { label: "Mobile", color: "var(--chart-1)" },
 	} satisfies Chart.ChartConfig;
 
-	let activeChart = $state<keyof typeof chartConfig>("desktop");
+	const devices = ["desktop", "mobile"] as const;
+	let activeChart = $state<(typeof devices)[number]>("desktop");
 
 	const total = $derived({
 		desktop: chartData.reduce((acc, curr) => acc + curr.desktop, 0),
@@ -128,9 +129,9 @@
 			<Card.Description>Showing total visitors for the last 3 months</Card.Description>
 		</div>
 		<div class="flex">
-			{#each ["desktop", "mobile"] as key (key)}
-				{@const chart = key as keyof typeof chartConfig}
+			{#each devices as chart (chart)}
 				<button
+					aria-pressed={activeChart === chart}
 					data-active={activeChart === chart}
 					class="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-start even:border-s data-[active=true]:bg-muted/50 sm:border-s sm:border-t-0 sm:px-8 sm:py-6"
 					onclick={() => (activeChart = chart)}
@@ -139,7 +140,7 @@
 						{chartConfig[chart].label}
 					</span>
 					<span class="text-lg leading-none font-bold sm:text-3xl">
-						{total[key as keyof typeof total].toLocaleString()}
+						{total[chart].toLocaleString()}
 					</span>
 				</button>
 			{/each}
@@ -186,6 +187,14 @@
 					/>
 				{/snippet}
 			</BarChart>
+			<Chart.DataTable
+				caption="Daily visitors"
+				headings={["Date", chartConfig[activeChart].label]}
+				rows={chartData.map(({ date, ...counts }) => [
+					date.toISOString().slice(0, 10),
+					counts[activeChart],
+				])}
+			/>
 		</Chart.Container>
 	</Card.Content>
 </Card.Root>

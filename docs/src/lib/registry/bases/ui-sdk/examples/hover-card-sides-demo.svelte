@@ -9,7 +9,10 @@
 <div class="flex flex-wrap justify-center gap-2">
 	{#each HOVER_CARD_SIDES as side (side)}
 		<HoverCard.Root delay={100} closeDelay={100}>
-			<HoverCard.Trigger class={cn(buttonVariants({ variant: "outline" }), "capitalize")}>
+			<HoverCard.Trigger
+				href="/docs/components/ui-sdk/hover-card#sides"
+				class={cn(buttonVariants({ variant: "outline" }), "capitalize")}
+			>
 				{side}
 			</HoverCard.Trigger>
 			<HoverCard.Content {side}>

@@ -2,4 +2,4 @@
 	import { Input } from "$lib/registry/bases/ui-sdk/ui/input/index.js";
 </script>
 
-<Input placeholder="Enter text" />
+<Input aria-label="Text" placeholder="Enter text" />

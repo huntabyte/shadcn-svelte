@@ -12,7 +12,7 @@
 
 <div class="flex items-center justify-between gap-4">
 	<Field.Field orientation="horizontal" class="w-fit">
-		<Field.Label for={id}>Rows per page</Field.Label>
+		<Field.Label id={`${id}-label`} for={id}>Rows per page</Field.Label>
 		<Select.Root
 			value={rowsPerPage}
 			onValueChange={(value) => {
@@ -22,7 +22,9 @@
 				}
 			}}
 		>
-			<Select.Trigger {id} class="w-20"><Select.Value /></Select.Trigger>
+			<Select.Trigger {id} aria-labelledby={`${id}-label`} class="w-20"
+				><Select.Value /></Select.Trigger
+			>
 			<Select.Content align="start">
 				<Select.Group aria-label="Rows per page">
 					{#each pageOptions as option (option)}

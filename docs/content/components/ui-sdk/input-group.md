@@ -35,6 +35,8 @@ component: true
 
 ## Usage
 
+Give the input or textarea its own label. When a button shows only an icon, give it an accessible name that describes its action.
+
 ## Composition
 
 Use `InputGroup.Root` with one input or textarea and any addons. Addons can contain icons, text, and controls.

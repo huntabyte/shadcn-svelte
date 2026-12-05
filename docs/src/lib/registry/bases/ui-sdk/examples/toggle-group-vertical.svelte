@@ -5,7 +5,13 @@
 	import * as ToggleGroup from "$lib/registry/bases/ui-sdk/ui/toggle-group/index.js";
 </script>
 
-<ToggleGroup.Root multiple orientation="vertical" spacing={1} defaultValue={["bold", "italic"]}>
+<ToggleGroup.Root
+	aria-label="Text formatting"
+	multiple
+	orientation="vertical"
+	spacing={1}
+	defaultValue={["bold", "italic"]}
+>
 	<ToggleGroup.Item value="bold" aria-label="Toggle bold">
 		<BoldIcon />
 	</ToggleGroup.Item>

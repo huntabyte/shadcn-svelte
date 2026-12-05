@@ -5,7 +5,7 @@
 	import * as ToggleGroup from "$lib/registry/bases/ui-sdk/ui/toggle-group/index.js";
 </script>
 
-<ToggleGroup.Root variant="outline" multiple>
+<ToggleGroup.Root aria-label="Text formatting" variant="outline" multiple>
 	<ToggleGroup.Item value="bold" aria-label="Toggle bold">
 		<BoldIcon />
 	</ToggleGroup.Item>

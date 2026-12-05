@@ -5,7 +5,7 @@
 	import * as ToggleGroup from "$lib/registry/bases/ui-sdk/ui/toggle-group/index.js";
 </script>
 
-<ToggleGroup.Root disabled>
+<ToggleGroup.Root aria-label="Text formatting" disabled>
 	<ToggleGroup.Item value="bold" aria-label="Toggle bold">
 		<BoldIcon />
 	</ToggleGroup.Item>

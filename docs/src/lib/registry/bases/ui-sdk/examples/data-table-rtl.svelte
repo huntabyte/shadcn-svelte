@@ -36,6 +36,7 @@
 			en: {
 				selectAll: "Select all rows on this page",
 				selectRow: "Select row",
+				payments: "Payments",
 				status: "Status",
 				email: "Email",
 				amount: "Amount",
@@ -57,6 +58,7 @@
 			ar: {
 				selectAll: "تحديد كل الصفوف في هذه الصفحة",
 				selectRow: "تحديد صف",
+				payments: "المدفوعات",
 				status: "الحالة",
 				email: "البريد الإلكتروني",
 				amount: "المبلغ",
@@ -78,6 +80,7 @@
 			he: {
 				selectAll: "בחירת כל השורות בדף זה",
 				selectRow: "בחירת שורה",
+				payments: "תשלומים",
 				status: "סטטוס",
 				email: "דוא״ל",
 				amount: "סכום",
@@ -173,7 +176,7 @@
 				renderComponent(DataTableCheckbox, {
 					checked: row.getIsSelected(),
 					onCheckedChange: (value) => row.toggleSelected(value === true),
-					"aria-label": text.selectRow,
+					"aria-label": `${text.selectRow}: ${row.original.email}`,
 				}),
 			enableSorting: false,
 			enableHiding: false,
@@ -313,12 +316,20 @@
 			</DropdownMenu.Root>
 		</div>
 		<div class="overflow-hidden rounded-md border">
-			<Table.Root>
+			<Table.Root aria-label={text.payments}>
 				<Table.Header>
 					{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 						<Table.Row>
 							{#each headerGroup.headers as header (header.id)}
-								<Table.Head>
+								{@const sortDirection = header.column.getIsSorted()}
+								<Table.Head
+									scope="col"
+									aria-sort={sortDirection === "asc"
+										? "ascending"
+										: sortDirection === "desc"
+											? "descending"
+											: undefined}
+								>
 									{#if !header.isPlaceholder}
 										<FlexRender {header} />
 									{/if}
@@ -346,7 +357,7 @@
 			</Table.Root>
 		</div>
 		<div class="flex items-center justify-end space-x-2 py-4">
-			<div class="flex-1 text-sm text-muted-foreground">
+			<div class="flex-1 text-sm text-muted-foreground" role="status">
 				{selectionSummary(
 					table.getFilteredSelectedRowModel().rows.length,
 					table.getFilteredRowModel().rows.length

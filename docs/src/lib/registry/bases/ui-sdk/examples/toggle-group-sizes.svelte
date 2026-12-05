@@ -5,7 +5,7 @@
 </script>
 
 <div class="flex flex-col gap-4">
-	<ToggleGroup.Root size="sm" defaultValue={["top"]} variant="outline">
+	<ToggleGroup.Root aria-label="Position" size="sm" defaultValue={["top"]} variant="outline">
 		{#each sides as side (side)}
 			<ToggleGroup.Item value={side} aria-label="Toggle {side}" class="capitalize">
 				{side}

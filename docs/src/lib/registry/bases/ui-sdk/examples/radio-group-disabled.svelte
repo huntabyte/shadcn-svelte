@@ -3,7 +3,7 @@
 	import * as RadioGroup from "$lib/registry/bases/ui-sdk/ui/radio-group/index.js";
 </script>
 
-<RadioGroup.Root defaultValue="option2" class="w-fit">
+<RadioGroup.Root aria-label="Subscription plan" defaultValue="option2" class="w-fit">
 	<Field.Field orientation="horizontal" data-disabled>
 		<RadioGroup.Item value="option1" id="disabled-1" disabled />
 		<Field.Label for="disabled-1" class="font-normal">Disabled</Field.Label>

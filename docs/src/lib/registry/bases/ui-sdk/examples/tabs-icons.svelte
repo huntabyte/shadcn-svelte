@@ -5,7 +5,7 @@
 </script>
 
 <Tabs.Root defaultValue="preview">
-	<Tabs.List>
+	<Tabs.List aria-label="Preview modes">
 		<Tabs.Trigger value="preview">
 			<AppWindowIcon />
 			Preview

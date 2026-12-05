@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Progress } from "$lib/registry/bases/ui-sdk/ui/progress/index.js";
+	import { Progress, ProgressLabel } from "$lib/registry/bases/ui-sdk/ui/progress/index.js";
 	import { useRtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
 
 	const value = 56;
@@ -27,10 +27,7 @@
 		<span>{copy.upload}</span>
 		<span>{format.format(value / 100)}</span>
 	</div>
-	<Progress
-		{value}
-		max={100}
-		aria-label={copy.upload}
-		aria-valuetext={format.format(value / 100)}
-	/>
+	<Progress {value} max={100} aria-valuetext={format.format(value / 100)}>
+		<ProgressLabel class="sr-only">{copy.upload}</ProgressLabel>
+	</Progress>
 </div>

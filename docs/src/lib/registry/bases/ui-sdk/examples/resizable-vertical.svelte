@@ -3,13 +3,13 @@
 </script>
 
 <Resizable.PaneGroup orientation="vertical" class="min-h-[200px] max-w-sm rounded-lg border">
-	<Resizable.Pane id="pane-25" defaultSize={25}>
+	<Resizable.Pane defaultSize={25}>
 		<div class="flex h-full items-center justify-center p-6">
 			<span class="font-semibold">Header</span>
 		</div>
 	</Resizable.Pane>
-	<Resizable.Handle />
-	<Resizable.Pane id="pane-75" defaultSize={75}>
+	<Resizable.Handle aria-label="Header" />
+	<Resizable.Pane defaultSize={75}>
 		<div class="flex h-full items-center justify-center p-6">
 			<span class="font-semibold">Content</span>
 		</div>

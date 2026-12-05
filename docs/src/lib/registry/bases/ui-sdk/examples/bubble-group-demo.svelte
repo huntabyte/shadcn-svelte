@@ -15,7 +15,7 @@
 		</Bubble.Root>
 		<Bubble.Root align="end">
 			<Bubble.Content>Find the bug and fix it.</Bubble.Content>
-			<Bubble.Reactions aria-label="Reactions: eyes" align="start">
+			<Bubble.Reactions role="img" aria-label="Reactions: eyes" align="start">
 				<span>👀</span>
 			</Bubble.Reactions>
 		</Bubble.Root>

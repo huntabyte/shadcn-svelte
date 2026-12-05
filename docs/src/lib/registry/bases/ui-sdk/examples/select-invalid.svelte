@@ -12,10 +12,11 @@
 </script>
 
 <Field.Field data-invalid class="w-full max-w-48">
-	<Field.Label for="select-invalid-trigger">Fruit</Field.Label>
+	<Field.Label id="select-invalid-trigger-label" for="select-invalid-trigger">Fruit</Field.Label>
 	<Select.Root items={fruits} bind:value>
 		<Select.Trigger
 			id="select-invalid-trigger"
+			aria-labelledby="select-invalid-trigger-label"
 			aria-invalid
 			aria-describedby="select-invalid-error"
 		>

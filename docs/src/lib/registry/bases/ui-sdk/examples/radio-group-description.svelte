@@ -3,7 +3,7 @@
 	import * as RadioGroup from "$lib/registry/bases/ui-sdk/ui/radio-group/index.js";
 </script>
 
-<RadioGroup.Root defaultValue="comfortable" class="w-fit">
+<RadioGroup.Root aria-label="Density" defaultValue="comfortable" class="w-fit">
 	<Field.Field orientation="horizontal">
 		<RadioGroup.Item value="default" id="desc-r1" aria-describedby="desc-r1-description" />
 		<Field.Content>

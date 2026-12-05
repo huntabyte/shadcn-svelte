@@ -15,7 +15,7 @@
 			<Tooltip.Root>
 				<Tooltip.Trigger>
 					{#snippet render({ props })}
-						<Button variant="ghost" size="icon-xs" {...props}>
+						<Button variant="ghost" size="icon-xs" {...props} aria-label="Read receipt">
 							<CheckIcon />
 						</Button>
 					{/snippet}

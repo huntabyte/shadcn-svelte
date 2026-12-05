@@ -21,7 +21,10 @@
 </script>
 
 <div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
-	<ScrollArea class="h-72 w-48 rounded-md border">
+	<ScrollArea
+		viewportProps={{ tabindex: 0, role: "region", "aria-label": copy.releases }}
+		class="h-72 w-48 rounded-md border"
+	>
 		<div class="p-4">
 			<h4 class="mb-4 text-sm leading-none font-medium">{copy.releases}</h4>
 			{#each tags as tag (tag)}

@@ -3,7 +3,7 @@
 </script>
 
 <Tabs.Root defaultValue="account" orientation="vertical">
-	<Tabs.List>
+	<Tabs.List aria-label="Settings">
 		<Tabs.Trigger value="account">Account</Tabs.Trigger>
 		<Tabs.Trigger value="password">Password</Tabs.Trigger>
 		<Tabs.Trigger value="notifications">Notifications</Tabs.Trigger>

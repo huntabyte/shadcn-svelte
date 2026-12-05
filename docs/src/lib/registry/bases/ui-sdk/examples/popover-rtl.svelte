@@ -44,8 +44,10 @@
 		<Popover.Content class="w-80">
 			<div class="grid gap-4">
 				<div class="space-y-2">
-					<h4 class="leading-none font-medium">{copy.dimensions}</h4>
-					<p class="text-sm text-muted-foreground">{copy.instructions}</p>
+					<Popover.Title class="leading-none font-medium">{copy.dimensions}</Popover.Title>
+					<Popover.Description class="text-sm text-muted-foreground"
+						>{copy.instructions}</Popover.Description
+					>
 				</div>
 				<div class="grid gap-2">
 					<div class="grid grid-cols-3 items-center gap-4">

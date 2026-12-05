@@ -5,7 +5,10 @@
 	const tags = Array.from({ length: 50 }).map((_, i, a) => `v1.2.0-beta.${a.length - i}`);
 </script>
 
-<ScrollArea class="h-72 w-48 rounded-md border">
+<ScrollArea
+	viewportProps={{ tabindex: 0, role: "region", "aria-label": "Tags" }}
+	class="h-72 w-48 rounded-md border"
+>
 	<div class="p-4">
 		<h4 class="mb-4 text-sm leading-none font-medium">Tags</h4>
 		{#each tags as tag (tag)}

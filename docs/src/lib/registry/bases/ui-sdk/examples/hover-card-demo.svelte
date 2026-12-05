@@ -4,7 +4,9 @@
 </script>
 
 <HoverCard.Root delay={10} closeDelay={100}>
-	<HoverCard.Trigger class={buttonVariants({ variant: "link" })}>Hover Here</HoverCard.Trigger>
+	<HoverCard.Trigger href="https://svelte.dev" class={buttonVariants({ variant: "link" })}
+		>Hover Here</HoverCard.Trigger
+	>
 	<HoverCard.Content class="flex w-64 flex-col gap-0.5">
 		<div class="font-semibold">@sveltejs</div>
 		<div>A web development framework that compiles your components into JavaScript.</div>

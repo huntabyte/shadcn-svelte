@@ -53,4 +53,6 @@ See the [RTL guide](/docs/rtl) for project setup and direction overrides.
 
 ## API Reference
 
+For a scroll area with no focusable content, pass `viewportProps={{ tabindex: 0, role: "region", "aria-label": "Tags" }}` so keyboard users can focus the scroller.
+
 The [UI SDK API reference](https://ui-sdk.dev/docs/svelte/components/scroll-area#api-reference) lists the primitive options, callbacks, and state available to these components.

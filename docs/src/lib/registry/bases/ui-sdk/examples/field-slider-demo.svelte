@@ -18,6 +18,7 @@
 		min={0}
 		step={10}
 		class="mt-2 w-full"
-		aria-label="Price Range"
+		aria-label="Price range"
+		thumbLabels={["Minimum price", "Maximum price"]}
 	/>
 </Field.Field>

@@ -29,7 +29,7 @@
 <div class="flex w-full max-w-xl flex-col gap-6">
 	<Item.Group class="grid grid-cols-3 gap-4">
 		{#each models as model (model.name)}
-			<Item.Root variant="outline">
+			<Item.Root role="listitem" variant="outline">
 				<Item.Header>
 					<img
 						src={model.image}

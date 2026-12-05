@@ -27,7 +27,8 @@
 
 <div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
 	<HoverCard.Root delay={10} closeDelay={100}>
-		<HoverCard.Trigger class={buttonVariants({ variant: "link" })}>{text.preview}</HoverCard.Trigger
+		<HoverCard.Trigger href="https://svelte.dev" class={buttonVariants({ variant: "link" })}
+			>{text.preview}</HoverCard.Trigger
 		>
 		<HoverCard.Content class="flex w-64 flex-col gap-0.5">
 			<div class="font-semibold">@sveltejs</div>

@@ -9,14 +9,20 @@
 		ar: {
 			desktop: "الحاسوب",
 			mobile: "الهاتف",
+			month: "الشهر",
+			caption: "الزوار شهريًا حسب الجهاز",
 		},
 		en: {
 			desktop: "Desktop",
 			mobile: "Mobile",
+			month: "Month",
+			caption: "Monthly visitors by device",
 		},
 		he: {
 			desktop: "מחשב",
 			mobile: "נייד",
+			month: "חודש",
+			caption: "מבקרים חודשיים לפי מכשיר",
 		},
 	};
 	const text = $derived(translations[locale()]);
@@ -72,6 +78,11 @@
 					color: chartConfig.mobile.color,
 				},
 			]}
+		/>
+		<Chart.DataTable
+			caption={text.caption}
+			headings={[text.month, text.desktop, text.mobile]}
+			rows={chartData.map(({ month, desktop, mobile }) => [month, desktop, mobile])}
 		/>
 	</Chart.Container>
 </div>

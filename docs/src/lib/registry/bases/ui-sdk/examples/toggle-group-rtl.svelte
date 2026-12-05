@@ -8,16 +8,19 @@
 	const locale = useRtlPreviewLocale();
 	const translations = {
 		en: {
+			group: "Text formatting",
 			bold: "Bold",
 			italic: "Italic",
 			strikethrough: "Strikethrough",
 		},
 		ar: {
+			group: "تنسيق النص",
 			bold: "خط عريض",
 			italic: "خط مائل",
 			strikethrough: "خط يتوسط النص",
 		},
 		he: {
+			group: "עיצוב טקסט",
 			bold: "מודגש",
 			italic: "נטוי",
 			strikethrough: "קו חוצה",
@@ -27,7 +30,7 @@
 </script>
 
 <div dir={locale() === "en" ? "ltr" : "rtl"} lang={locale()} class="w-fit max-w-full">
-	<ToggleGroup.Root variant="outline" multiple>
+	<ToggleGroup.Root aria-label={t.group} variant="outline" multiple>
 		<ToggleGroup.Item value="bold" aria-label={t.bold}>
 			<BoldIcon />
 		</ToggleGroup.Item>

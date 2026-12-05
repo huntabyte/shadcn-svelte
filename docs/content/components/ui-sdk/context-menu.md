@@ -43,8 +43,10 @@ Use `ContextMenu.Trigger` for the area that owns the actions. Users can open the
 </script>
 
 <ContextMenu.Root>
-  <ContextMenu.Trigger>Right click here</ContextMenu.Trigger>
-  <ContextMenu.Content>
+  <ContextMenu.Trigger role="group" tabindex={0} aria-label="File actions">
+    Right-click or press Shift+F10
+  </ContextMenu.Trigger>
+  <ContextMenu.Content aria-label="File actions">
     <ContextMenu.Item value="copy">Copy</ContextMenu.Item>
     <ContextMenu.Item value="rename">Rename</ContextMenu.Item>
   </ContextMenu.Content>
@@ -53,7 +55,7 @@ Use `ContextMenu.Trigger` for the area that owns the actions. Users can open the
 
 ## Composition
 
-Put the menu trigger beside its content within the root. Give each actionable item a stable value. Use a submenu root, trigger, and content for nested actions.
+Put the menu trigger beside its content within the root. When the trigger wraps an otherwise unfocusable area, add `tabindex={0}` so keyboard users can focus it and open the menu with Shift+F10 or their keyboard’s Context Menu key. Give the menu an accessible name. Give each actionable item a stable value. Use a submenu root, trigger, and content for nested actions.
 
 ## Basic
 

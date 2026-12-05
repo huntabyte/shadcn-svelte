@@ -10,5 +10,12 @@
 		<Label id="slider-demo-temperature-label">Temperature</Label>
 		<span class="text-sm text-muted-foreground">{value.join(", ")}</span>
 	</div>
-	<Slider aria-labelledby="slider-demo-temperature-label" bind:value min={0} max={1} step={0.1} />
+	<Slider
+		aria-labelledby="slider-demo-temperature-label"
+		thumbLabels={["Minimum temperature", "Maximum temperature"]}
+		bind:value
+		min={0}
+		max={1}
+		step={0.1}
+	/>
 </div>

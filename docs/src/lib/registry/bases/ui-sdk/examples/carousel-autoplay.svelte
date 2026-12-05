@@ -1,6 +1,8 @@
 <script lang="ts">
+	import { CarouselPlayToggle } from "@ui-sdk/svelte/carousel";
 	import * as Card from "$lib/registry/bases/ui-sdk/ui/card/index.js";
 	import * as Carousel from "$lib/registry/bases/ui-sdk/ui/carousel/index.js";
+	import { buttonVariants } from "$lib/registry/bases/ui-sdk/ui/button/index.js";
 </script>
 
 <Carousel.Root
@@ -8,8 +10,15 @@
 	defaultPlaying
 	interval={2000}
 	loop
-	class="w-full max-w-40 sm:max-w-xs"
+	class="mt-10 w-full max-w-40 sm:max-w-xs"
 >
+	<CarouselPlayToggle
+		class={buttonVariants({ variant: "outline", size: "sm", class: "absolute start-0 -top-10" })}
+	>
+		{#snippet children({ playing })}
+			{playing ? "Pause slides" : "Play slides"}
+		{/snippet}
+	</CarouselPlayToggle>
 	<Carousel.Content>
 		{#each [1, 2, 3, 4, 5] as slide (slide)}
 			<Carousel.Item>

@@ -29,6 +29,8 @@ links:
 
 ## Usage
 
+Use `Popover.Title` and `Popover.Description` to name and describe the popup. For a popup without a visible title, give `Popover.Content` an `aria-label` if its trigger text does not identify the content.
+
 Place the trigger and panel in the same popover root. Use `side` and `align` on the content to set its preferred placement.
 
 ## Composition

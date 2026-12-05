@@ -6,10 +6,10 @@
 </script>
 
 <ButtonGroup.Root orientation="vertical" aria-label="Media controls" class="h-fit">
-	<Button variant="outline" size="icon">
+	<Button variant="outline" size="icon" aria-label="Increase volume">
 		<Plus />
 	</Button>
-	<Button variant="outline" size="icon">
+	<Button variant="outline" size="icon" aria-label="Decrease volume">
 		<Minus />
 	</Button>
 </ButtonGroup.Root>

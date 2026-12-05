@@ -41,7 +41,7 @@
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
-		<Popover.Content align="start" class="w-auto p-0">
+		<Popover.Content aria-label={text.choose} align="start" class="w-auto p-0">
 			<Calendar
 				locale={calendarLocale}
 				aria-label={text.choose}

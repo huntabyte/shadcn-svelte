@@ -5,6 +5,11 @@
 
 <Field.Field data-invalid>
 	<Field.Label for="textarea-invalid">Message</Field.Label>
-	<Textarea id="textarea-invalid" placeholder="Type your message here." aria-invalid />
-	<Field.Description>Please enter a valid message.</Field.Description>
+	<Textarea
+		id="textarea-invalid"
+		aria-describedby="textarea-invalid-help"
+		placeholder="Type your message here."
+		aria-invalid
+	/>
+	<Field.Description id="textarea-invalid-help">Please enter a valid message.</Field.Description>
 </Field.Field>

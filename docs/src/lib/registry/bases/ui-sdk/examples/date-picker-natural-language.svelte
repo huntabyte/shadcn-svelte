@@ -58,7 +58,12 @@
 						</InputGroup.Button>
 					{/snippet}
 				</Popover.Trigger>
-				<Popover.Content align="end" sideOffset={8} class="w-auto overflow-hidden p-0">
+				<Popover.Content
+					aria-label="Choose a date"
+					align="end"
+					sideOffset={8}
+					class="w-auto overflow-hidden p-0"
+				>
 					<Calendar
 						{value}
 						defaultMonth={value?.slice(0, 7)}
