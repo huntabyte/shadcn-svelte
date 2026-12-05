@@ -1,0 +1,67 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "alert-dialog",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"registryDependencies": [
+		"./button.json"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { Button } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\t...props\n\t}: ComponentProps<typeof Button> = $props();\n</script>\n\n<Button\n\tbind:ref\n\tdata-slot=\"alert-dialog-action\"\n\tclass={cn(className)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-action.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { AlertDialogClose as Primitive } from \"@ui-sdk/svelte/alert-dialog\";\n\timport { Button } from \"$UI$/button/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\tvariant = \"outline\",\n\t\tsize = \"default\",\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & {\n\t\tvariant?: ComponentProps<typeof Button>[\"variant\"];\n\t\tsize?: ComponentProps<typeof Button>[\"size\"];\n\t} = $props();\n</script>\n\n<Primitive class={cn(className)} {...props}>\n\t{#snippet render({\n\t\tprops: buttonProps,\n\t\tstate,\n\t}: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"render\"]>>[0])}\n\t\t<Button {...buttonProps} {variant} {size}>{@render content?.(state)}</Button>\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-cancel.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { AlertDialogContent as Primitive } from \"@ui-sdk/svelte/alert-dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport Overlay from \"./alert-dialog-overlay.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tsize = \"default\",\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { size?: \"default\" | \"sm\" } = $props();\n</script>\n\n<Overlay />\n<Primitive\n\tdata-size={size}\n\tclass={cn(\n\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 bg-popover text-popover-foreground ring-foreground/10 gap-6 rounded-none p-6 shadow-md ring-1 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { AlertDialogDescription as Primitive } from \"@ui-sdk/svelte/alert-dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-muted-foreground *:[a]:hover:text-foreground text-sm text-balance md:text-pretty *:[a]:underline *:[a]:underline-offset-3 leading-relaxed mt-0.5\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-description.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"alert-dialog-footer\"\n\tclass={cn(\n\t\t\"flex flex-col-reverse gap-2 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-footer.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"alert-dialog-header\"\n\tclass={cn(\"grid grid-rows-[auto_1fr] place-items-center gap-2 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-start sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-header.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"alert-dialog-media\"\n\tclass={cn(\"bg-muted mb-2 inline-flex size-16 items-center justify-center rounded-none sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-8\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-media.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { AlertDialogBackdrop as Primitive } from \"@ui-sdk/svelte/alert-dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\n\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-black/20 duration-100 supports-backdrop-filter:backdrop-blur-sm fixed inset-0 isolate z-50 data-closed:fill-mode-forwards\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-overlay.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { AlertDialogTitle as Primitive } from \"@ui-sdk/svelte/alert-dialog\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-lg font-semibold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2 uppercase tracking-wider cn-font-heading\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "alert-dialog/alert-dialog-title.svelte"
+		},
+		{
+			"content": "export { AlertDialog as Root } from \"@ui-sdk/svelte/alert-dialog\";\nexport { AlertDialog as AlertDialog } from \"@ui-sdk/svelte/alert-dialog\";\nexport { AlertDialogTrigger as Trigger } from \"@ui-sdk/svelte/alert-dialog\";\nexport { AlertDialogTrigger as AlertDialogTrigger } from \"@ui-sdk/svelte/alert-dialog\";\nexport { default as Overlay } from \"./alert-dialog-overlay.svelte\";\nexport { default as AlertDialogOverlay } from \"./alert-dialog-overlay.svelte\";\nexport { default as Title } from \"./alert-dialog-title.svelte\";\nexport { default as AlertDialogTitle } from \"./alert-dialog-title.svelte\";\nexport { default as Description } from \"./alert-dialog-description.svelte\";\nexport { default as AlertDialogDescription } from \"./alert-dialog-description.svelte\";\nexport { default as Header } from \"./alert-dialog-header.svelte\";\nexport { default as AlertDialogHeader } from \"./alert-dialog-header.svelte\";\nexport { default as Footer } from \"./alert-dialog-footer.svelte\";\nexport { default as AlertDialogFooter } from \"./alert-dialog-footer.svelte\";\nexport { default as Content } from \"./alert-dialog-content.svelte\";\nexport { default as AlertDialogContent } from \"./alert-dialog-content.svelte\";\nexport { default as Media } from \"./alert-dialog-media.svelte\";\nexport { default as AlertDialogMedia } from \"./alert-dialog-media.svelte\";\nexport { default as Action } from \"./alert-dialog-action.svelte\";\nexport { default as AlertDialogAction } from \"./alert-dialog-action.svelte\";\nexport { default as Cancel } from \"./alert-dialog-cancel.svelte\";\nexport { default as AlertDialogCancel } from \"./alert-dialog-cancel.svelte\";\n",
+			"type": "registry:file",
+			"target": "alert-dialog/index.ts"
+		}
+	]
+}

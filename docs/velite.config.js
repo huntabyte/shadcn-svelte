@@ -1,5 +1,6 @@
 // @ts-check
 import { defineCollection, defineConfig, s } from "velite";
+import { getDocSlug } from "./src/lib/doc-paths.js";
 
 const dateSchema = s.union([s.string(), s.date()]).transform((date) => {
 	/** @param {Date} value */
@@ -44,10 +45,12 @@ const docSchema = s
 		toc: s.toc(),
 	})
 	.transform((data) => {
+		const path = getDocSlug(data.path);
 		return {
 			...data,
-			slug: data.path.split("/").slice(1).join("/"),
-			slugFull: `/${data.path}`,
+			path,
+			slug: path.split("/").slice(1).join("/"),
+			slugFull: `/${path}`,
 		};
 	});
 

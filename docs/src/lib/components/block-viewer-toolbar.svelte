@@ -6,12 +6,12 @@
 	import SmartphoneIcon from "@lucide/svelte/icons/smartphone";
 	import TabletIcon from "@lucide/svelte/icons/tablet";
 	import TerminalIcon from "@lucide/svelte/icons/terminal";
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
-	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
+	import * as Tabs from "$lib/registry/bases/bits-ui/ui/tabs/index.js";
+	import * as ToggleGroup from "$lib/registry/bases/bits-ui/ui/toggle-group/index.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
 	import { getCommand } from "$lib/package-manager.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
 	import { UserConfigContext } from "$lib/user-config.svelte.js";
 	import { BlockViewerContext } from "./block-viewer.svelte";
 

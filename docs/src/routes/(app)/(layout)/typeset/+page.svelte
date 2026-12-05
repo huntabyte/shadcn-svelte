@@ -8,8 +8,8 @@
 	import { HugeiconsIcon } from "@hugeicons/svelte";
 	import { mode, setMode } from "mode-watcher";
 	import { onDestroy, onMount } from "svelte";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import * as Card from "$lib/registry/bases/bits-ui/ui/card/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
 	import CtaMobile from "$lib/components/cta-mobile.svelte";
 	import Cta from "$lib/components/cta.svelte";
 	import Metadata from "$lib/components/metadata.svelte";
@@ -17,7 +17,7 @@
 	import DocsPanel from "$lib/features/typeset/docs-panel.svelte";
 	import GetCodeDrawer from "$lib/features/typeset/get-code-drawer.svelte";
 	import MainMenu from "$lib/features/typeset/main-menu.svelte";
-	import Separator from "$lib/registry/ui/separator/separator.svelte";
+	import Separator from "$lib/registry/bases/bits-ui/ui/separator/separator.svelte";
 	import {
 		provideTypesetPreviewOverride,
 		TypesetPreviewOverrideState,
@@ -33,7 +33,7 @@
 		findFont,
 		serializeTypesetParams,
 	} from "$lib/features/typeset/typeset.svelte.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	const typeset = new TypesetState();
 	const previewOverride = new TypesetPreviewOverrideState();

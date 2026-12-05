@@ -84,6 +84,41 @@ describe("addRegistryItems", () => {
 		vi.clearAllMocks();
 	});
 
+	it.each([undefined, false, true])(
+		"transforms installed RTL styles only when enabled (%s)",
+		async (rtl) => {
+			const content = '<div class="ml-2 text-left" />';
+			const item = {
+				name: "example",
+				type: "registry:ui",
+				files: [{ target: "example.svelte", type: "registry:ui", content }],
+			} satisfies ResolvedRegistryItem;
+			vi.mocked(existsSync).mockReturnValue(false);
+			vi.mocked(registry.resolveRegistryItems).mockResolvedValue([item]);
+			vi.mocked(registry.fetchRegistryItems).mockResolvedValue([item]);
+			vi.mocked(registry.getItemAliasDir).mockReturnValue("/test/ui");
+			vi.mocked(registry.resolveItemFilePath).mockReturnValue("/test/ui/example.svelte");
+			vi.mocked(p.tasks).mockImplementation(async (tasks) => {
+				for (const task of tasks) {
+					await task.task(() => {});
+				}
+			});
+
+			await addRegistryItems({
+				selectedItems: ["example"],
+				config: { ...mockConfig, rtl },
+				overwrite: true,
+				deps: false,
+			});
+
+			expect(fs.writeFile).toHaveBeenCalledWith(
+				"/test/ui/example.svelte",
+				rtl ? '<div class="ms-2 text-start" />' : content,
+				"utf8"
+			);
+		}
+	);
+
 	it("should prompt for selective overwrite of registry dependencies from custom URL", async () => {
 		const customComponent = {
 			name: "data-grid",

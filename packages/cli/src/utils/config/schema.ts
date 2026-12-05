@@ -93,6 +93,7 @@ export const newConfigSchema = baseConfigSchema.extend({
 	registry: z.string().default(DEFAULT_CONFIG.registry),
 	// design system
 	style: z.string().optional(),
+	rtl: z.boolean().optional(),
 	iconLibrary: z.enum(ICON_LIBRARIES).optional(),
 	menuColor: z.enum(MENU_COLORS).optional(),
 	menuAccent: z.enum(MENU_ACCENTS).optional(),

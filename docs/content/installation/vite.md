@@ -4,7 +4,7 @@ description: How to setup shadcn-svelte in a Vite project.
 ---
 
 <script>
-	import * as Alert from "$lib/registry/ui/alert/index.js";
+	import * as Alert from "$lib/registry/bases/bits-ui/ui/alert/index.js";
 	import Steps from "$lib/components/steps.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";

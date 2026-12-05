@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FieldLabel } from "$lib/registry/ui/field/index.js";
+	import { FieldLabel } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import { FormControlState } from "./context.svelte.js";
 	import type { ComponentProps } from "svelte";
 

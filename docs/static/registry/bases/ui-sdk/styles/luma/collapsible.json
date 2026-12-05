@@ -1,0 +1,34 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "collapsible",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { CollapsiblePanel as Primitive } from \"@ui-sdk/svelte/collapsible\";\n\timport type { ComponentProps } from \"svelte\";\n\tlet { ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} />\n",
+			"type": "registry:file",
+			"target": "collapsible/collapsible-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CollapsibleTrigger as Primitive } from \"@ui-sdk/svelte/collapsible\";\n\timport type { ComponentProps } from \"svelte\";\n\tlet { ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} />\n",
+			"type": "registry:file",
+			"target": "collapsible/collapsible-trigger.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Collapsible as Primitive } from \"@ui-sdk/svelte/collapsible\";\n\timport type { ComponentProps } from \"svelte\";\n\tlet { open = $bindable(), ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} bind:open />\n",
+			"type": "registry:file",
+			"target": "collapsible/collapsible.svelte"
+		},
+		{
+			"content": "import Content from \"./collapsible-content.svelte\";\nimport Trigger from \"./collapsible-trigger.svelte\";\nimport Root from \"./collapsible.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tTrigger,\n\t//\n\tRoot as Collapsible,\n\tContent as CollapsibleContent,\n\tTrigger as CollapsibleTrigger,\n};\n",
+			"type": "registry:file",
+			"target": "collapsible/index.ts"
+		}
+	]
+}
