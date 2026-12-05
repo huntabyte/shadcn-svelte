@@ -19,7 +19,7 @@
 			"target": "pagination/index.ts"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLUListElement>> = $props();\n</script>\n\n<ul\n\tbind:this={ref}\n\tdata-slot=\"pagination-content\"\n\tclass={cn(\"gap-0.5 flex items-center\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</ul>\n",
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...restProps\n\t}: WithElementRef<HTMLAttributes<HTMLUListElement>> = $props();\n</script>\n\n<ul\n\trole=\"list\"\n\tbind:this={ref}\n\tdata-slot=\"pagination-content\"\n\tclass={cn(\"gap-0.5 flex items-center\", className)}\n\t{...restProps}\n>\n\t{@render children?.()}\n</ul>\n",
 			"type": "registry:file",
 			"target": "pagination/pagination-content.svelte"
 		},

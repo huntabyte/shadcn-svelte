@@ -12,6 +12,11 @@
 			"target": "chart/chart-container.svelte"
 		},
 		{
+			"content": "<script lang=\"ts\">\n\tlet {\n\t\tcaption,\n\t\theadings,\n\t\trows,\n\t}: {\n\t\tcaption: string;\n\t\theadings: readonly string[];\n\t\trows: readonly (readonly (string | number)[])[];\n\t} = $props();\n</script>\n\n<table class=\"sr-only\">\n\t<caption>{caption}</caption>\n\t<thead>\n\t\t<tr>\n\t\t\t{#each headings as heading, index (index)}\n\t\t\t\t<th scope=\"col\">{heading}</th>\n\t\t\t{/each}\n\t\t</tr>\n\t</thead>\n\t<tbody>\n\t\t{#each rows as [label, ...values], index (index)}\n\t\t\t<tr>\n\t\t\t\t<th scope=\"row\">{label}</th>\n\t\t\t\t{#each values as value, index (index)}\n\t\t\t\t\t<td>{value}</td>\n\t\t\t\t{/each}\n\t\t\t</tr>\n\t\t{/each}\n\t</tbody>\n</table>\n",
+			"type": "registry:file",
+			"target": "chart/chart-data-table.svelte"
+		},
+		{
 			"content": "<script lang=\"ts\">\n\timport { THEMES, type ChartConfig } from \"./chart-utils.js\";\n\n\tlet { id, config }: { id: string; config: ChartConfig } = $props();\n\n\tconst colorConfig = $derived(\n\t\tconfig ? Object.entries(config).filter(([, config]) => config.theme || config.color) : null\n\t);\n\n\tconst themeContents = $derived.by(() => {\n\t\tif (!colorConfig || !colorConfig.length) return;\n\n\t\tconst themeContents = [];\n\t\tfor (const [_theme, prefix] of Object.entries(THEMES)) {\n\t\t\tlet content = `${prefix} [data-chart=${id}] {\\n`;\n\t\t\tconst color = colorConfig.map(([key, itemConfig]) => {\n\t\t\t\tconst theme = _theme as keyof typeof itemConfig.theme;\n\t\t\t\tconst color = itemConfig.theme?.[theme] || itemConfig.color;\n\t\t\t\treturn color ? `\\t--color-${key}: ${color};` : null;\n\t\t\t});\n\n\t\t\tcontent += color.join(\"\\n\") +\"\\n}\";\n\n\t\t\tthemeContents.push(content);\n\t\t}\n\n\t\treturn themeContents.join(\"\\n\");\n\t});\n</script>\n\n{#if themeContents}\n\t{#key id}\n\t\t<svelte:element this={\"style\"}>\n\t\t\t{themeContents}\n\t\t</svelte:element>\n\t{/key}\n{/if}\n",
 			"type": "registry:file",
 			"target": "chart/chart-style.svelte"
@@ -27,7 +32,7 @@
 			"target": "chart/chart-utils.ts"
 		},
 		{
-			"content": "import ChartContainer from \"./chart-container.svelte\";\nimport ChartTooltip from \"./chart-tooltip.svelte\";\n\nexport { getPayloadConfigFromPayload, type ChartConfig } from \"./chart-utils.js\";\n\nexport { ChartContainer, ChartTooltip, ChartContainer as Container, ChartTooltip as Tooltip };\n",
+			"content": "import ChartContainer from \"./chart-container.svelte\";\nimport ChartDataTable from \"./chart-data-table.svelte\";\nimport ChartTooltip from \"./chart-tooltip.svelte\";\n\nexport { getPayloadConfigFromPayload, type ChartConfig } from \"./chart-utils.js\";\n\nexport {\n\tChartContainer,\n\tChartDataTable,\n\tChartTooltip,\n\tChartContainer as Container,\n\tChartDataTable as DataTable,\n\tChartTooltip as Tooltip,\n};\n",
 			"type": "registry:file",
 			"target": "chart/index.ts"
 		}

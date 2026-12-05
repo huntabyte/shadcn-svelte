@@ -36,7 +36,7 @@
 			"target": "navigation-menu/navigation-menu-link.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { NavigationMenuList as Primitive } from \"@ui-sdk/svelte/navigation-menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\n\t\t\"gap-0 group flex flex-1 list-none items-center justify-center\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"content": "<script lang=\"ts\">\n\timport { NavigationMenuList as Primitive } from \"@ui-sdk/svelte/navigation-menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\trole=\"list\"\n\tclass={cn(\n\t\t\"gap-0 group flex flex-1 list-none items-center justify-center\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
 			"type": "registry:file",
 			"target": "navigation-menu/navigation-menu-list.svelte"
 		},

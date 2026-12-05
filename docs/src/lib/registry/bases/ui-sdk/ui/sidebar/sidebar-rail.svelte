@@ -18,6 +18,7 @@
 	data-sidebar="rail"
 	data-slot="sidebar-rail"
 	aria-label="Toggle Sidebar"
+	aria-expanded={sidebar.isMobile ? sidebar.openMobile : sidebar.open}
 	tabindex={-1}
 	onclick={sidebar.toggle}
 	title="Toggle Sidebar"

@@ -56,7 +56,7 @@
 			"target": "context-menu/context-menu-sub-trigger.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { MenuContextTrigger as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"select-none\", className)} {...props} />\n",
+			"content": "<script lang=\"ts\">\n\timport { MenuContextTrigger as Primitive } from \"@ui-sdk/svelte/menu\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tdisabled,\n\t\tonkeydown,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\"select-none\", className)}\n\t{...props}\n\t{disabled}\n\tonkeydown={(event) => {\n\t\tonkeydown?.(event);\n\t\tif (\n\t\t\tevent.defaultPrevented ||\n\t\t\tdisabled ||\n\t\t\t!(event.key === \"ContextMenu\" || (event.shiftKey && event.key === \"F10\"))\n\t\t) {\n\t\t\treturn;\n\t\t}\n\n\t\t// Some browsers do not generate a contextmenu event from the keyboard shortcut.\n\t\tevent.preventDefault();\n\t\tevent.currentTarget.dispatchEvent(new MouseEvent(\"contextmenu\", { cancelable: true }));\n\t}}\n/>\n",
 			"type": "registry:file",
 			"target": "context-menu/context-menu-trigger.svelte"
 		},
