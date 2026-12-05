@@ -34,6 +34,13 @@ function normalizeImportParams(params: string = ""): string {
 	return trimmed;
 }
 
+function isLayerPrelude(node: Root["nodes"][number]) {
+	return (
+		node.type === "comment" ||
+		(node.type === "atrule" && (node.name === "charset" || (node.name === "layer" && !node.nodes)))
+	);
+}
+
 export function updateCss(root: Root, css: CssSchema): void {
 	for (const [selector, properties] of Object.entries(css)) {
 		if (selector.startsWith("@")) {
@@ -73,9 +80,10 @@ export function updateCss(root: Root, css: CssSchema): void {
 						importRule.raws.before = "\n";
 						root.insertAfter(lastImport, importRule);
 					} else {
-						// No imports exist, insert at the very beginning.
-						importRule.raws.before = "";
-						root.prepend(importRule);
+						// Keep layer ordering statements and @charset ahead of the imports.
+						const firstRule = root.nodes.find((node) => !isLayerPrelude(node));
+						if (firstRule) root.insertBefore(firstRule, importRule);
+						else root.append(importRule);
 					}
 				}
 				continue;
@@ -144,6 +152,25 @@ export function updateCss(root: Root, css: CssSchema): void {
 						// Add a break comment after the plugin for spacing from other content
 						root.insertAfter(pluginRule, postcss.comment({ text: "---break---" }));
 					}
+				}
+				continue;
+			}
+
+			// The first declaration of a cascade layer determines its priority.
+			if (name === "layer" && typeof properties === "object" && !Object.keys(properties).length) {
+				const existing = root.nodes.find(
+					(node) =>
+						node.type === "atrule" && node.name === name && node.params === params && !node.nodes
+				);
+				const statement = existing ?? postcss.atRule({ name, params });
+				const firstRule = root.nodes.find(
+					(node) => node.type !== "comment" && (node.type !== "atrule" || node.name !== "charset")
+				);
+				if (firstRule && (!existing || root.index(statement) > root.index(firstRule))) {
+					statement.raws.before = undefined;
+					root.insertBefore(firstRule, statement);
+				} else if (!existing) {
+					root.append(statement);
 				}
 				continue;
 			}

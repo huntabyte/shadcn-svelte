@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FieldDescription } from "$lib/registry/ui/field/index.js";
+	import { FieldDescription } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import { FormDescriptionState } from "./context.svelte.js";
 	import type { ComponentProps } from "svelte";
 

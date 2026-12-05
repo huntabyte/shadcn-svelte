@@ -151,6 +151,18 @@ You can also specify a path to your own custom Typescript config file if it has 
 }
 ```
 
+## rtl
+
+Set `rtl` to `true` to convert supported directional utilities when the CLI installs or updates components. The default is `false`.
+
+```json title="components.json"
+{
+  "rtl": true
+}
+```
+
+Set `dir` on your HTML document or a local container to apply the reading direction. [Right-to-left layouts](/docs/rtl)
+
 ## Registry
 
 The registry URL tells the CLI where to fetch the shadcn-svelte components/registry from. You can pin this to a specific preview release or your own fork of the registry.

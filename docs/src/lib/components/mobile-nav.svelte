@@ -1,7 +1,8 @@
 <script lang="ts">
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { mainNavItems, PAGES_NEW, sidebarNavItems } from "$lib/navigation.js";
-	import { Button, type ButtonProps } from "$lib/registry/ui/button/index.js";
+	import { page } from "$app/state";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { getSidebarNavItems, mainNavItems, isNewPage } from "$lib/navigation.js";
+	import { Button, type ButtonProps } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAnchorAttributes } from "svelte/elements";
 
@@ -12,6 +13,7 @@
 	let { class: className, ...restProps }: ButtonProps = $props();
 
 	let open = $state(false);
+	const sidebarNavItems = $derived(getSidebarNavItems(page.url.pathname));
 
 	// Expose a function to close the mobile menu
 	let closeMenu = () => {
@@ -31,7 +33,7 @@
 		{...props}
 	>
 		{content}
-		{#if href && PAGES_NEW.includes(href)}
+		{#if isNewPage(href)}
 			<span class="flex size-2 rounded-full bg-svelte-orange" title="New"></span>
 		{/if}
 	</a>

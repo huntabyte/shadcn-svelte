@@ -87,6 +87,10 @@
 				}
 			]
 		},
+		"rtl": {
+			"description": "Adapt installed component classes for right-to-left layouts. Defaults to false.",
+			"type": "boolean"
+		},
 		"iconLibrary": {
 			"description": "The icon library to use for your components.",
 			"type": "string",

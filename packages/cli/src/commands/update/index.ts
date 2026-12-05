@@ -25,6 +25,7 @@ import {
 	transformImports,
 	transformIcons,
 	transformMenu,
+	transformRtl,
 	transformStripTypes,
 } from "../../utils/transformers/index.js";
 
@@ -210,6 +211,7 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 							transformIcons,
 							transformMenu,
 							transformFont,
+							transformRtl,
 							!config.typescript && transformStripTypes,
 						]
 					);

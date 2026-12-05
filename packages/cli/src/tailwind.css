@@ -18,6 +18,20 @@
 	}
 }
 
+@layer base {
+	:where([dir="rtl"]) {
+		--shadcn-rtl-rotation: 180deg;
+	}
+
+	:where([dir="ltr"]) {
+		--shadcn-rtl-rotation: 0deg;
+	}
+}
+
+@utility cn-rtl-flip {
+	rotate: var(--shadcn-rtl-rotation, 0deg);
+}
+
 /* Custom variants */
 @custom-variant data-open {
 	&:where([data-state="open"]),

@@ -18,6 +18,7 @@ import {
 	utils,
 	aiElements,
 } from "../.velite";
+import { getPreviewSource } from "../mdsx.config.js";
 import type { Root, Link, Node, Paragraph, Text } from "mdast";
 import type { Plugin } from "unified";
 
@@ -167,6 +168,23 @@ async function toMarkdown(rawHtml: string) {
 		}
 	}
 	const targetElement = document.getElementById("main-content");
+	for (const excerpt of targetElement?.querySelectorAll("pre[data-example-source]") ?? []) {
+		const sourcePath = excerpt.getAttribute("data-example-source") ?? "";
+		if (
+			!/^src\/lib\/registry\/bases\/(?:bits-ui|ui-sdk)\/(?:examples|blocks)\/[a-zA-Z0-9_/-]+\.svelte$/.test(
+				sourcePath
+			)
+		) {
+			continue;
+		}
+		const source = getPreviewSource(sourcePath);
+		if (!source) continue;
+		const code = document.createElement("code");
+		code.className = "language-svelte";
+		code.textContent = source;
+		excerpt.replaceChildren(code);
+		excerpt.removeAttribute("aria-hidden");
+	}
 
 	const elementsToRemove = Array.from(
 		document.querySelectorAll<HTMLElement>("[data-llm-ignore], [aria-hidden='true']")
@@ -319,6 +337,8 @@ async function createLLMsIndex(files: FileMap) {
 		misc: ["collapsible", "toggle", "toggle-group", "pagination"],
 	};
 
+	const sdkComponentPages = new Map<string, LinkData>();
+
 	for (const fileName of Object.keys(files)) {
 		if (!fileName.endsWith(".html")) continue;
 
@@ -341,7 +361,11 @@ async function createLLMsIndex(files: FileMap) {
 			description: veliteItem?.description,
 		};
 
-		if (
+		if (dirPath === "components/ui-sdk") {
+			sdkComponentPages.set(outputName, linkData);
+		} else if (dirPath === "components" && outputName === "ui-sdk") {
+			categorizedLinks.installation.push(linkData);
+		} else if (
 			outputName === "index" ||
 			outputName === "about" ||
 			outputName === "changelog" ||
@@ -403,6 +427,21 @@ async function createLLMsIndex(files: FileMap) {
 	categorizedLinks.aiElements.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.other.sort((a, b) => a.name.localeCompare(b.name));
 
+	const listedComponents = new Set(
+		Object.values(categorizedLinks.components)
+			.flat()
+			.map((component) => component.name)
+	);
+	for (const component of sdkComponentPages.values()) {
+		if (!listedComponents.has(component.name)) categorizedLinks.components.misc.push(component);
+	}
+
+	function formatComponentLink(link: LinkData) {
+		const sdk = sdkComponentPages.get(link.name);
+		const variant = sdk && sdk.path !== link.path ? ` ([UI SDK](${sdk.path}))` : "";
+		return `- [${link.title || formatName(link.name)}](${link.path})${variant}: ${link.description}`;
+	}
+
 	categorizedLinks.components.formInput.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.components.layoutNavigation.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.components.overlaysDialogs.sort((a, b) => a.name.localeCompare(b.name));
@@ -412,7 +451,7 @@ async function createLLMsIndex(files: FileMap) {
 
 	const llmsContent = `# shadcn-svelte
 
-> shadcn-svelte is a collection of beautifully-designed, accessible components for Svelte and SvelteKit. It is built with TypeScript, Tailwind CSS, and Bits UI primitives. Open Source. Open Code. AI-Ready. It also comes with a command-line tool to install and manage components and a registry system to publish and distribute code.
+> shadcn-svelte is a collection of beautifully-designed, accessible components for Svelte and SvelteKit. It is built with TypeScript, Tailwind CSS, and either Bits UI or UI SDK primitives. Open Source. Open Code. AI-Ready. It also comes with a command-line tool to install and manage components and a registry system to publish and distribute code.
 
 ## Overview
 
@@ -430,39 +469,27 @@ ${categorizedLinks.installation
 
 ### Form & Input
 
-${categorizedLinks.components.formInput
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.formInput.map(formatComponentLink).join("\n")}
 
 ### Layout & Navigation
 
-${categorizedLinks.components.layoutNavigation
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.layoutNavigation.map(formatComponentLink).join("\n")}
 
 ### Overlays & Dialogs
 
-${categorizedLinks.components.overlaysDialogs
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.overlaysDialogs.map(formatComponentLink).join("\n")}
 
 ### Feedback & Status
 
-${categorizedLinks.components.feedbackStatus
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.feedbackStatus.map(formatComponentLink).join("\n")}
 
 ### Display & Media
 
-${categorizedLinks.components.displayMedia
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.displayMedia.map(formatComponentLink).join("\n")}
 
 ### Misc
 
-${categorizedLinks.components.misc
-	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
-	.join("\n")}
+${categorizedLinks.components.misc.map(formatComponentLink).join("\n")}
 
 ## Dark Mode
 

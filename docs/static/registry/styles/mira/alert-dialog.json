@@ -7,7 +7,8 @@
 		"@internationalized/date@^3.12.0"
 	],
 	"registryDependencies": [
-		"button"
+		"button",
+		"use-direction"
 	],
 	"files": [
 		{
@@ -21,7 +22,7 @@
 			"target": "alert-dialog/alert-dialog-cancel.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { AlertDialog as AlertDialogPrimitive } from \"bits-ui\";\n\timport { cn, type WithoutChild, type WithoutChildrenOrChild } from \"$UTILS$.js\";\n\timport AlertDialogOverlay from \"./alert-dialog-overlay.svelte\";\n\timport AlertDialogPortal from \"./alert-dialog-portal.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tsize = \"default\",\n\t\tportalProps,\n\t\t...restProps\n\t}: WithoutChild<AlertDialogPrimitive.ContentProps> & {\n\t\tsize?: \"default\" | \"sm\";\n\t\tportalProps?: WithoutChildrenOrChild<ComponentProps<typeof AlertDialogPortal>>;\n\t} = $props();\n</script>\n\n<AlertDialogPortal {...portalProps}>\n\t<AlertDialogOverlay />\n\t<AlertDialogPrimitive.Content\n\t\tbind:ref\n\t\tdata-slot=\"alert-dialog-content\"\n\t\tdata-size={size}\n\t\tclass={cn(\n\t\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 bg-popover text-popover-foreground ring-foreground/10 gap-3 rounded-xl p-4 ring-1 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-64 data-[size=default]:sm:max-w-sm group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none\",\n\t\t\tclassName\n\t\t)}\n\t\t{...restProps}\n\t/>\n</AlertDialogPortal>\n",
+			"content": "<script lang=\"ts\">\n\timport { AlertDialog as AlertDialogPrimitive } from \"bits-ui\";\n\timport { cn, type WithoutChild, type WithoutChildrenOrChild } from \"$UTILS$.js\";\n\timport AlertDialogOverlay from \"./alert-dialog-overlay.svelte\";\n\timport AlertDialogPortal from \"./alert-dialog-portal.svelte\";\n\timport { alertDialogDirection } from \"./alert-dialog.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tdir,\n\t\tclass: className,\n\t\tsize = \"default\",\n\t\tportalProps,\n\t\t...restProps\n\t}: WithoutChild<AlertDialogPrimitive.ContentProps> & {\n\t\tsize?: \"default\" | \"sm\";\n\t\tportalProps?: WithoutChildrenOrChild<ComponentProps<typeof AlertDialogPortal>>;\n\t} = $props();\n\n\tconst direction = alertDialogDirection.get();\n</script>\n\n<AlertDialogPortal {...portalProps}>\n\t<AlertDialogOverlay />\n\t<AlertDialogPrimitive.Content\n\t\tdir={dir ?? direction?.()}\n\t\tbind:ref\n\t\tdata-slot=\"alert-dialog-content\"\n\t\tdata-size={size}\n\t\tclass={cn(\n\t\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 bg-popover text-popover-foreground ring-foreground/10 gap-3 rounded-xl p-4 ring-1 duration-100 data-[size=default]:max-w-xs data-[size=sm]:max-w-64 data-[size=default]:sm:max-w-sm group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none\",\n\t\t\tclassName\n\t\t)}\n\t\t{...restProps}\n\t/>\n</AlertDialogPortal>\n",
 			"type": "registry:file",
 			"target": "alert-dialog/alert-dialog-content.svelte"
 		},
@@ -61,12 +62,12 @@
 			"target": "alert-dialog/alert-dialog-title.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { AlertDialog as AlertDialogPrimitive } from \"bits-ui\";\n\n\tlet { ref = $bindable(null), ...restProps }: AlertDialogPrimitive.TriggerProps = $props();\n</script>\n\n<AlertDialogPrimitive.Trigger bind:ref data-slot=\"alert-dialog-trigger\" {...restProps} />\n",
+			"content": "<script lang=\"ts\">\n\timport { AlertDialog as AlertDialogPrimitive } from \"bits-ui\";\n\timport { alertDialogDirection } from \"./alert-dialog.svelte\";\n\n\tlet { ref = $bindable(null), ...restProps }: AlertDialogPrimitive.TriggerProps = $props();\n\n\talertDialogDirection.connect(() => ref);\n</script>\n\n<AlertDialogPrimitive.Trigger bind:ref data-slot=\"alert-dialog-trigger\" {...restProps} />\n",
 			"type": "registry:file",
 			"target": "alert-dialog/alert-dialog-trigger.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { AlertDialog as AlertDialogPrimitive } from \"bits-ui\";\n\n\tlet { open = $bindable(false), ...restProps }: AlertDialogPrimitive.RootProps = $props();\n</script>\n\n<AlertDialogPrimitive.Root bind:open {...restProps} />\n",
+			"content": "<script lang=\"ts\" module>\n\timport { createDirectionContext } from \"$HOOKS$/use-direction.svelte.js\";\n\n\texport const alertDialogDirection = createDirectionContext();\n</script>\n\n<script lang=\"ts\">\n\timport { AlertDialog as AlertDialogPrimitive } from \"bits-ui\";\n\n\tlet { open = $bindable(false), ...restProps }: AlertDialogPrimitive.RootProps = $props();\n\talertDialogDirection.provide();\n</script>\n\n<AlertDialogPrimitive.Root bind:open {...restProps} />\n",
 			"type": "registry:file",
 			"target": "alert-dialog/alert-dialog.svelte"
 		},

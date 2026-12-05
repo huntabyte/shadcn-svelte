@@ -12,6 +12,12 @@ description: How to install dependencies and structure your app.
 
 <InstallCards />
 
+To install components built on UI SDK, follow the [UI SDK installation guide](/docs/components/ui-sdk).
+
+## Right-to-left layouts
+
+Set `lang` and `dir` on the HTML document for the initial locale. UI SDK components use the surrounding direction. Bits UI components with an explicit `dir` prop may also need it for keyboard and pointer behavior. [Right-to-left layouts](/docs/rtl)
+
 ## Imports
 
 Unlike the original [shadcn/ui](https://ui.shadcn.com) for React, where the full components can exist in a single file, components in this port are split into multiple files. This is because Svelte doesn't support defining multiple components in a single file, so utilizing the CLI to add components will be the optimal approach.

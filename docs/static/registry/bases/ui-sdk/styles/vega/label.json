@@ -1,0 +1,24 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "label",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "export { default as Label } from \"./label.svelte\";\n",
+			"type": "registry:file",
+			"target": "label/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Label as Primitive } from \"@ui-sdk/svelte/label\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{...props}\n\tclass={cn(\n\t\t\"gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed\",\n\t\tclassName\n\t)}\n/>\n",
+			"type": "registry:file",
+			"target": "label/label.svelte"
+		}
+	]
+}

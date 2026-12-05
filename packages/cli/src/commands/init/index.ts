@@ -27,6 +27,7 @@ const initOptionsSchema = z.object({
 	cwd: z.string(),
 	baseColor: z.string().optional(),
 	preset: z.string().optional(),
+	rtl: z.boolean().optional(),
 	css: z.string().optional(),
 	componentsAlias: z.string().optional(),
 	utilsAlias: z.string().optional(),
@@ -47,6 +48,8 @@ export const init = new Command()
 	.command("init")
 	.description("initialize your project and install dependencies")
 	.option("--preset <preset>", "the preset to use")
+	.option("--rtl", "adapt installed components to right-to-left layouts")
+	.option("--no-rtl", "disable RTL transforms for installed components")
 	.option("-c, --cwd <path>", "the working directory", process.cwd())
 	.addOption(new Option("-o, --overwrite", "deprecated: use --reinstall").default(false).hideHelp())
 	.addOption(new Option("--no-deps", "disable adding & installing dependencies").hideHelp())
@@ -233,6 +236,7 @@ async function promptForConfig({
 			ui: uiAlias,
 		},
 		style: decidedPresets.style,
+		rtl: options.rtl ?? config.rtl,
 		iconLibrary: decidedPresets.iconLibrary,
 		menuColor: decidedPresets.menuColor,
 		menuAccent: decidedPresets.menuAccent,
@@ -242,6 +246,7 @@ async function promptForConfig({
 	if (existingConfig) {
 		styleChanged =
 			existingConfig.style !== decidedPresets.style ||
+			Boolean(existingConfig.rtl) !== Boolean(rawConfig.rtl) ||
 			existingConfig.menuColor !== decidedPresets.menuColor ||
 			existingConfig.menuAccent !== decidedPresets.menuAccent;
 	} else {
@@ -331,7 +336,7 @@ export async function runInit({
 
 		if (selectedItems.length > 0 && !overwrite) {
 			p.log.warn(
-				`The registry style has changed to ${color.bold(color.yellow(decidedPresets.style))}.`
+				`Component settings have changed for ${color.bold(color.yellow(decidedPresets.style))}.`
 			);
 
 			const choice = await p.confirm({
