@@ -8,7 +8,7 @@
 	let { class: className, ...props }: ComponentProps<typeof Primitive> = $props();
 </script>
 
-<Primitive class={cn("cn-combobox-clear", className)} {...props}>
+<Primitive class={cn("cn-combobox-clear", className)} aria-label="Clear selection" {...props}>
 	{#snippet render({
 		props: buttonProps,
 	}: Parameters<NonNullable<ComponentProps<typeof Primitive>["render"]>>[0])}

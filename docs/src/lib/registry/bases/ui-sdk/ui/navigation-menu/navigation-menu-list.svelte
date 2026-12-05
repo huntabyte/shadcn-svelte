@@ -7,6 +7,7 @@
 </script>
 
 <Primitive
+	role="list"
 	class={cn(
 		"cn-navigation-menu-list group flex flex-1 list-none items-center justify-center",
 		className

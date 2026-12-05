@@ -11,6 +11,7 @@
 </script>
 
 <ul
+	role="list"
 	bind:this={ref}
 	data-slot="pagination-content"
 	class={cn("cn-pagination-content flex items-center", className)}

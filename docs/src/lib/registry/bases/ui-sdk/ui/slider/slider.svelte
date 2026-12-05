@@ -10,8 +10,14 @@
 		max = 100,
 		value = $bindable(),
 		class: className,
+		thumbLabels,
+		"aria-label": ariaLabel,
+		"aria-labelledby": ariaLabelledBy,
+		"aria-describedby": ariaDescribedBy,
 		...props
-	}: ComponentProps<typeof Primitive> = $props();
+	}: ComponentProps<typeof Primitive> & {
+		thumbLabels?: readonly string[];
+	} = $props();
 	const thumbCount = $derived(
 		Array.isArray(value) ? value.length : Array.isArray(defaultValue) ? defaultValue.length : 1
 	);
@@ -22,6 +28,9 @@
 	{defaultValue}
 	{min}
 	{max}
+	aria-label={thumbCount > 1 ? ariaLabel : undefined}
+	aria-labelledby={thumbCount > 1 ? ariaLabelledBy : undefined}
+	aria-describedby={thumbCount > 1 ? ariaDescribedBy : undefined}
 	class={cn("data-horizontal:w-full data-vertical:h-full", className)}
 	bind:value
 >
@@ -35,6 +44,10 @@
 		</SliderTrack>
 		{#each Array(thumbCount) as _, index (index)}
 			<SliderThumb
+				{index}
+				aria-label={thumbLabels?.[index] ?? (thumbCount === 1 ? ariaLabel : undefined)}
+				aria-labelledby={thumbCount === 1 ? ariaLabelledBy : undefined}
+				aria-describedby={thumbCount === 1 ? ariaDescribedBy : undefined}
 				class="cn-slider-thumb block shrink-0 select-none disabled:pointer-events-none disabled:opacity-50"
 			/>
 		{/each}

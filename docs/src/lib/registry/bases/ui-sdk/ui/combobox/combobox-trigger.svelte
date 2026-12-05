@@ -13,7 +13,12 @@
 	const combobox = useComboboxAnchor();
 </script>
 
-<Primitive class={cn("cn-combobox-trigger", className)} {...props} {@attach combobox?.trigger}>
+<Primitive
+	class={cn("cn-combobox-trigger", className)}
+	aria-label={content || props.render ? undefined : "Toggle options"}
+	{...props}
+	{@attach combobox?.trigger}
+>
 	{#snippet children(
 		state: Parameters<NonNullable<ComponentProps<typeof Primitive>["children"]>>[0]
 	)}
