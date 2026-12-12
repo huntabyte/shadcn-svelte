@@ -24,6 +24,9 @@ export function automaticPolicy(policy, history) {
         name,
         {
           ...entry,
+          ...(last?.event === "unlabeled" && last.actor?.type === "User"
+            ? { can_apply: false }
+            : {}),
           can_remove:
             !history.omitted &&
             last?.event === "labeled" &&

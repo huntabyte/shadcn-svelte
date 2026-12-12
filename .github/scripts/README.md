@@ -4,7 +4,7 @@ The workflow uses the pinned `@ieedan/label` CLI with the repository rules in `.
 
 The request adapter places each label's rules directly in its question and shares item evidence once. The response guard checks every expected probability before labels can be written and logs provider-reported input-token usage. Failed context collection or missing model answers stop the pass.
 
-Automatic removal is allowed only when complete history shows this action most recently applied the label. Human applications and other bots' labels are preserved. The CLI's conservative removal buffer still applies.
+Automatic removal is allowed only when complete history shows this action most recently applied the label. Human applications and other bots' labels are preserved. If the latest event for a label is a human removal, the CLI may suggest it but cannot reapply it. Bot removals leave it eligible on future runs. The CLI's conservative removal buffer still applies.
 
 Run the local checks without GitHub or TypeSafe credentials:
 

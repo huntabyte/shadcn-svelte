@@ -57,6 +57,26 @@ test("later human application, removal, unknown actor and incomplete history pre
   ])
     assert.equal(automaticPolicy(policy, history).labels.duplicate.can_remove, false);
 });
+test("a human removal vetoes only that label until another label event supersedes it", () => {
+  const removed = event("Duplicate", "User", "maintainer", 2, "unlabeled");
+  const labels = (rows) =>
+    automaticPolicy(
+      { labels: { ...policy.labels, triage: { can_apply: false } } },
+      { rows, omitted: false }
+    ).labels;
+  const result = labels([removed, event("duplicate")]);
+  assert.equal(result.duplicate.can_apply, false);
+  assert.equal(result.duplicate.can_remove, false);
+  assert.notEqual(result.feature.can_apply, false);
+  assert.equal(result.triage.can_apply, false);
+
+  const restored = labels([event("duplicate", "User", "maintainer", 3), removed]);
+  assert.notEqual(restored.duplicate.can_apply, false);
+  assert.equal(restored.duplicate.can_remove, false);
+  const botRemoval = event("duplicate", "Bot", "github-actions[bot]", 3, "unlabeled");
+  assert.notEqual(labels([removed, botRemoval]).duplicate.can_apply, false);
+});
+
 test("orchestrates unmodified CLI arguments without shell evaluation, uses one batched invocation and cleans temp policies", async () => {
   let active = 0,
     max = 0;

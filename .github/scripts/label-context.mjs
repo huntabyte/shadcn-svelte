@@ -215,7 +215,7 @@ export async function buildLabelContext({
     const priority = (path) =>
       path.startsWith(".changeset/")
         ? 0
-        : path.endsWith("package.json")
+        : path.endsWith("package.json") || path.startsWith("docs/src/lib/registry/ui/")
           ? 1
           : path.includes("/static/registry/") || path.endsWith("lock.yaml")
             ? 3

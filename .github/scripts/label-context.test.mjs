@@ -358,3 +358,20 @@ test("preserves full-budget untruncated text and ambiguous prose issue reference
   assert.equal(ctx.related[0].title, "t".repeat(200));
   assert.equal(ctx.related[0].comments[0].body, "c".repeat(600));
 });
+
+test("keeps public component changes visible when example patches fill the budget", async () => {
+  const files = Array.from({ length: 10 }, (_, n) => ({
+    filename: `examples/${n}.svelte`,
+    patch: "x".repeat(500),
+  }));
+  files.push({
+    filename: "docs/src/lib/registry/ui/menu/menu.svelte",
+    patch: "+ let { portalProps } = $props();",
+  });
+  const ctx = parse(await run(fixture({ files })));
+  assert.match(ctx.files[0].patch, /portalProps/);
+  assert.equal(
+    ctx.files.reduce((n, file) => n + (file.patch?.length ?? 0), 0),
+    4000
+  );
+});
