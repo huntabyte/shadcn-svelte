@@ -36,16 +36,18 @@
 		<span class="font-mono text-muted-foreground">{userConfig.current.colorFormat}</span>
 	</Select.Trigger>
 	<Select.Content align="end" class="rounded-xl">
-		{#each Object.entries(formats) as [format, value] (format)}
-			<Select.Item
-				value={format}
-				class="gap-2 rounded-lg [&>span]:flex [&>span]:items-center [&>span]:gap-2"
-			>
-				<span class="font-medium">{format}</span>
-				<span class="font-mono text-xs text-muted-foreground">
-					{value}
-				</span>
-			</Select.Item>
-		{/each}
+		<Select.Group>
+			{#each Object.entries(formats) as [format, value] (format)}
+				<Select.Item
+					value={format}
+					class="gap-2 rounded-lg [&>span]:flex [&>span]:items-center [&>span]:gap-2"
+				>
+					<span class="font-medium">{format}</span>
+					<span class="font-mono text-xs text-muted-foreground">
+						{value}
+					</span>
+				</Select.Item>
+			{/each}
+		</Select.Group>
 	</Select.Content>
 </Select.Root>
