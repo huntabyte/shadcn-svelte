@@ -4,7 +4,7 @@
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import CornerDownLeftIcon from "@lucide/svelte/icons/corner-down-left";
 	import SquareDashedIcon from "@lucide/svelte/icons/square-dashed";
-	import { onMount } from "svelte";
+	import { flushSync, onMount } from "svelte";
 	import { SvelteSet } from "svelte/reactivity";
 	import * as Command from "$lib/registry/ui/command/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
@@ -114,6 +114,7 @@
 	// Bound to the input. Reset on open rather than close so the dialog never remounts items
 	// it is about to tear down.
 	let search = $state("");
+	let searchInput = $state<HTMLInputElement | null>(null);
 
 	$effect(() => {
 		if (!open) {
@@ -221,17 +222,13 @@
 	}
 
 	function openCommandMenu() {
-		search = "";
-		// Close mobile menu first if callback is provided
-		if (closeMobileMenu) {
-			closeMobileMenu();
-			// Wait for the mobile menu animation to start closing (100ms matches the transition duration)
-			setTimeout(() => {
-				open = true;
-			}, 0);
-		} else {
+		// iPad Safari needs the input focused during the opening gesture.
+		flushSync(() => {
+			closeMobileMenu?.();
+			search = "";
 			open = true;
-		}
+		});
+		searchInput?.focus({ preventScroll: true });
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
@@ -282,7 +279,7 @@
 				class={cn(
 					"relative h-8 w-full justify-start rounded-lg border-none bg-muted pl-3 text-foreground shadow-none transition-colors hover:bg-muted/50 md:w-48 lg:w-40 xl:w-64 dark:bg-card"
 				)}
-				onclick={() => openCommandMenu()}
+				onclick={openCommandMenu}
 			>
 				<span class="hidden xl:inline-flex">Search documentation...</span>
 				<span class="inline-flex xl:hidden">Search...</span>
@@ -298,7 +295,11 @@
 			<Dialog.Description>Search for a command to run...</Dialog.Description>
 		</Dialog.Header>
 		<Command.Root class="rounded-none bg-transparent" bind:value shouldFilter={false}>
-			<Command.Input bind:value={search} placeholder="Search documentation..." />
+			<Command.Input
+				bind:ref={searchInput}
+				bind:value={search}
+				placeholder="Search documentation..."
+			/>
 			<Command.List tabindex={-1} class="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
 				{#if !hasResults}
 					<div class="py-12 text-center text-sm text-muted-foreground">No results found.</div>
