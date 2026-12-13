@@ -3,9 +3,8 @@
 	import MailIcon from "@tabler/icons-svelte/icons/mail";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import { Button } from "$lib/registry/ui/button/index.js";
-	import type { Icon } from "@tabler/icons-svelte";
 
-	let { items }: { items: { title: string; url: string; icon?: Icon }[] } = $props();
+	let { items }: { items: { title: string; url: string; icon?: typeof MailIcon }[] } = $props();
 </script>
 
 <Sidebar.Group>
