@@ -54,7 +54,7 @@
 				<Select.Group>
 					{#each months as month (month)}
 						{@const config = chartConfig[month as keyof typeof chartConfig]}
-	
+
 						{#if config}
 							<Select.Item value={month} label={config.label} class="rounded-lg [&_span]:flex">
 								<div class="flex items-center gap-2 text-xs">
