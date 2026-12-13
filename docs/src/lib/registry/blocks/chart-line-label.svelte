@@ -1,8 +1,8 @@
 <script lang="ts">
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import { scaleUtc } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveNatural } from "d3-shape";
-	import { LineChart, Spline, RectClipPath, type ChartProps, Points } from "layerchart";
+	import { LineChart, type ChartProps, Points } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -35,7 +35,11 @@
 				data={chartData}
 				x="date"
 				axis="x"
-				xScale={scaleUtc()}
+				padding={{ left: 12, right: 12, top: 20, bottom: 30 }}
+				yDomain={[0, 320]}
+				yNice={false}
+				grid={{ yTicks: Chart.gridTicks }}
+				xScale={scalePoint()}
 				series={[
 					{
 						key: "desktop",
@@ -44,6 +48,7 @@
 					},
 				]}
 				props={{
+					spline: { draw: Chart.lineDraw(), curve: curveNatural, strokeWidth: 2 },
 					highlight: {
 						points: {
 							motion: "none",
@@ -51,17 +56,11 @@
 						},
 					},
 					xAxis: {
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
 					},
 				}}
 			>
-				{#snippet marks({ context })}
-					<RectClipPath width={context.width * reveal.current} height={context.height}>
-						{#each context.series.visibleSeries as s (s.key)}
-							<Spline seriesKey={s.key} curve={curveNatural} strokeWidth={2} {...s.props} />
-						{/each}
-					</RectClipPath>
-				{/snippet}
 				{#snippet points({ context })}
 					{#each context.series.visibleSeries as s (s.key)}
 						<Points seriesKey={s.key} r={3} fill={s.color} stroke={s.color} strokeWidth={2} />

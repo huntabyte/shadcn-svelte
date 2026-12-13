@@ -39,23 +39,24 @@
 				radial
 				x="month"
 				xScale={scaleBand()}
-				padding={12}
-				yPadding={[0, 8]}
+				padding={29}
 				props={{
 					spline: {
 						curve: curveLinearClosed,
 						fill: "var(--color-desktop)",
 						fillOpacity: 0.5,
-						stroke: "0",
+						stroke: "none",
 						motion: Chart.defaultMotion,
 					},
 					xAxis: {
-						tickLength: 0,
+						tickLength: 7,
+						tickLabelProps: { style: "fill: #666" },
 					},
 					yAxis: {
 						format: () => "",
 					},
 					grid: {
+						yTicks: Chart.gridTicks,
 						radialY: "linear",
 						class: "fill-(--color-desktop)",
 						classes: {

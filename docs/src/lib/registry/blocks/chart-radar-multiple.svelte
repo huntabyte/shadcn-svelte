@@ -52,22 +52,21 @@
 				radial
 				x="month"
 				xScale={scaleBand()}
-				padding={12}
+				padding={29}
 				props={{
 					spline: {
 						curve: curveLinearClosed,
-						stroke: "0",
+						stroke: "none",
 						motion: Chart.defaultMotion,
 					},
 					xAxis: {
-						tickLength: 0,
+						tickLength: 7,
+						tickLabelProps: { style: "fill: #666" },
 					},
 					yAxis: {
 						format: () => "",
 					},
-					grid: {
-						radialY: "linear",
-					},
+					grid: { yTicks: Chart.gridTicks, radialY: "linear" },
 					tooltip: {
 						context: {
 							mode: "voronoi",

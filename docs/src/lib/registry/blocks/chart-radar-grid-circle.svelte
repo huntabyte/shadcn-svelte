@@ -43,17 +43,16 @@
 				x="month"
 				y="desktop"
 				xScale={scaleBand()}
-				padding={12}
+				padding={29}
 				props={{
 					xAxis: {
-						tickLength: 0,
+						tickLength: 7,
+						tickLabelProps: { style: "fill: #666" },
 					},
 					yAxis: {
 						format: () => "",
 					},
-					grid: {
-						radialY: "circle",
-					},
+					grid: { yTicks: Chart.gridTicks, radialY: "circle" },
 					tooltip: {
 						context: {
 							mode: "voronoi",

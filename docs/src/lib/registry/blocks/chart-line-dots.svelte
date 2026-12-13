@@ -1,8 +1,8 @@
 <script lang="ts">
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import { scaleUtc } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveNatural } from "d3-shape";
-	import { LineChart, Spline, Points } from "layerchart";
+	import { LineChart, Points } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -30,7 +30,11 @@
 			<LineChart
 				data={chartData}
 				x="date"
-				xScale={scaleUtc()}
+				padding={{ left: 12, right: 12, bottom: 30 }}
+				yDomain={[0, 320]}
+				yNice={false}
+				grid={{ yTicks: Chart.gridTicks }}
+				xScale={scalePoint()}
 				axis="x"
 				series={[
 					{
@@ -40,6 +44,7 @@
 					},
 				]}
 				props={{
+					spline: { draw: Chart.lineDraw(), curve: curveNatural, strokeWidth: 2 },
 					highlight: {
 						points: {
 							motion: "none",
@@ -47,21 +52,11 @@
 						},
 					},
 					xAxis: {
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
 					},
 				}}
 			>
-				{#snippet marks({ context })}
-					{#each context.series.visibleSeries as s (s.key)}
-						<Spline
-							draw={Chart.lineDraw()}
-							seriesKey={s.key}
-							curve={curveNatural}
-							strokeWidth={2}
-							{...s.props}
-						/>
-					{/each}
-				{/snippet}
 				{#snippet points({ context })}
 					{#each context.series.visibleSeries as s (s.key)}
 						<Points seriesKey={s.key} r={3} fill={s.color} stroke={s.color} strokeWidth={2} />

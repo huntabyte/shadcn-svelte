@@ -33,12 +33,13 @@
 			<BarChart
 				data={chartData}
 				orientation="horizontal"
-				yScale={scaleBand().padding(0.25)}
+				yScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				y="browser"
 				x="visitors"
 				cRange={chartData.map((c) => c.color)}
 				c="color"
-				padding={{ left: 48 }}
+				padding={{ left: 60 }}
+				xDomain={[0, 280]}
 				grid={false}
 				rule={false}
 				axis="y"
@@ -52,11 +53,7 @@
 					highlight: { area: { fill: "none" } },
 					yAxis: {
 						format: (d) => chartConfig[d as keyof typeof chartConfig].label,
-						tickLabelProps: {
-							svgProps: {
-								x: -16,
-							},
-						},
+						tickLength: 16,
 					},
 				}}
 			>

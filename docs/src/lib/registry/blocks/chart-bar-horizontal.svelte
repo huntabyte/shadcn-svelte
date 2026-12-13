@@ -29,10 +29,11 @@
 			<BarChart
 				data={chartData}
 				orientation="horizontal"
-				yScale={scaleBand().padding(0.25)}
+				yScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				y="month"
 				series={[{ key: "desktop", label: "Desktop", color: chartConfig.desktop.color }]}
-				padding={{ left: 20 }}
+				padding={{ left: 40 }}
+				xDomain={[0, 320]}
 				grid={false}
 				rule={false}
 				axis="y"
@@ -40,14 +41,11 @@
 					bars: {
 						stroke: "none",
 						radius: 5,
-						insets: {
-							left: 24,
-						},
 						rounded: "all",
 						motion: Chart.defaultBarMotion,
 					},
 					highlight: { area: { fill: "none" } },
-					yAxis: { format: (d) => d.slice(0, 3) },
+					yAxis: { tickLength: 16, format: (d) => d.slice(0, 3) },
 				}}
 			>
 				{#snippet tooltip()}

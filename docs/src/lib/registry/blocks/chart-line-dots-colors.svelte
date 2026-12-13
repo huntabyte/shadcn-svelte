@@ -1,8 +1,8 @@
 <script lang="ts">
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import { scaleBand } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveNatural } from "d3-shape";
-	import { LineChart, Spline, Points, Circle } from "layerchart";
+	import { LineChart, Points, Circle } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -34,28 +34,23 @@
 			<LineChart
 				data={chartData}
 				y="visitors"
-				yPadding={[25, 0]}
-				padding={{ left: 24, right: 24 }}
 				highlight={{ points: { r: 6 } }}
 				x="browser"
 				axis={false}
-				xScale={scaleBand()}
+				padding={{ left: 24, right: 24, top: 24, bottom: 0 }}
+				yDomain={[0, 300]}
+				yNice={false}
+				grid={{ yTicks: Chart.gridTicks }}
+				xScale={scalePoint()}
 				props={{
 					spline: {
+						draw: Chart.lineDraw(),
 						curve: curveNatural,
 						strokeWidth: 2,
 						stroke: "var(--color-visitors)",
 					},
 				}}
 			>
-				{#snippet marks()}
-					<Spline
-						draw={Chart.lineDraw()}
-						curve={curveNatural}
-						strokeWidth={2}
-						stroke="var(--color-visitors)"
-					/>
-				{/snippet}
 				{#snippet points()}
 					<Points>
 						{#snippet children({ points })}

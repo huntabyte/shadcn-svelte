@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { scaleUtc } from "d3-scale";
+	import { scaleBand } from "d3-scale";
 	import { BarChart, Highlight } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
@@ -147,11 +147,15 @@
 	<Card.Content class="px-2 sm:p-6">
 		<Chart.Container config={chartConfig} class="aspect-auto h-[250px] w-full">
 			<BarChart
+				padding={{ left: 12, right: 12, bottom: 30 }}
+				grid={{ yTicks: Chart.gridTicks }}
+				yNice={false}
+				yDomain={[0, 600]}
 				data={chartData}
 				x="date"
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				axis="x"
 				series={activeSeries}
-				padding={{ left: 8, right: 8 }}
 				props={{
 					bars: {
 						stroke: "none",
@@ -160,13 +164,18 @@
 					},
 					highlight: { area: { fill: "none" } },
 					xAxis: {
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (d: Date) => {
 							return d.toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
+								timeZone: "UTC",
 							});
 						},
-						ticks: (scale) => scaleUtc(scale.domain(), scale.range()).ticks(),
+						ticks: (scale) => {
+							const step = Math.max(1, Math.ceil(60 / ((scale.bandwidth?.() ?? 0) / 0.8)));
+							return chartData.filter((_, i) => i % step === 0).map((d) => d.date);
+						},
 					},
 				}}
 			>
@@ -175,11 +184,13 @@
 				{/snippet}
 				{#snippet tooltip()}
 					<Chart.Tooltip
+						class="w-[150px]"
 						nameKey="views"
 						labelFormatter={(v: Date) => {
 							return v.toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
+								timeZone: "UTC",
 								year: "numeric",
 							});
 						}}

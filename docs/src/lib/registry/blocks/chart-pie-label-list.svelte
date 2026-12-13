@@ -41,7 +41,7 @@
 				props={{
 					arc: { stroke: "transparent", strokeWidth: 1 },
 					pie: {
-						startAngle: Math.PI / 2,
+						startAngle: pieAngle.startAngle,
 						sort: null,
 						endAngle: pieAngle.current,
 						motion: "none",
@@ -55,7 +55,7 @@
 					{@const browser = visibleData[index].browser}
 					<Arc {...props}>
 						{#snippet children({ centroid })}
-							{#if pieAngle.current === (-3 * Math.PI) / 2}
+							{#if pieAngle.complete}
 								<Text
 									value={chartConfig[browser as keyof typeof chartConfig].label}
 									x={centroid[0]}

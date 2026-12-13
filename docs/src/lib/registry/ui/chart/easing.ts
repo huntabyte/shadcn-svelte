@@ -46,64 +46,46 @@ function createCubicBezier(x1: number, y1: number, x2: number, y2: number): (t: 
  */
 export const ease = createCubicBezier(0.25, 0.1, 0.25, 1.0);
 
-/** Default motion config for splines, pies, arcs (1500ms) */
-export const defaultMotion = {
-	type: "tween",
-	duration: () => (prefersReducedMotion.current ? 0 : 1500),
-	easing: ease,
-} as const;
-
-/** Default motion config for bar charts (400ms per property) */
-export const defaultBarMotion = {
-	x: { type: "tween", duration: () => (prefersReducedMotion.current ? 0 : 400), easing: ease },
-	width: { type: "tween", duration: () => (prefersReducedMotion.current ? 0 : 400), easing: ease },
-	y: { type: "tween", duration: () => (prefersReducedMotion.current ? 0 : 400), easing: ease },
-	height: { type: "tween", duration: () => (prefersReducedMotion.current ? 0 : 400), easing: ease },
-} as const;
-
-/** Default motion config for ChartClipPath width animation */
-export const defaultClipMotion = {
-	width: { type: "tween", duration: () => (prefersReducedMotion.current ? 0 : 1500), easing: ease },
-} as const;
-
-/** Draw a line along its length, with the same timing as an area reveal. */
-export function lineDraw() {
-	return { duration: prefersReducedMotion.current ? 0 : 1500, easing: ease };
+function tween(duration: number) {
+	return {
+		type: "tween",
+		duration: () => (prefersReducedMotion.current ? 0 : duration),
+		easing: ease,
+	} as const;
 }
 
-/** Default tweened options for radar chart scale animation */
-export const defaultRadarScale = {
-	duration: () => (prefersReducedMotion.current ? 0 : 1500),
-	easing: ease,
-} as const;
+export const defaultMotion = tween(1500);
+const bar = tween(400);
+export const defaultBarMotion = { x: bar, width: bar, y: bar, height: bar };
+export const defaultClipMotion = { width: defaultMotion };
 
-/**
- * Recharts waits 400ms, then sweeps each pie from its configured start angle.
- * Drive `endAngle` explicitly: LayerChart's built-in pie motion always starts at zero.
- */
-export function createPieAnimation(
-	startAngle = Math.PI / 2,
-	endAngle = (-3 * Math.PI) / 2,
-	delay = 400
-) {
+export function lineDraw() {
+	return { duration: defaultMotion.duration(), easing: ease };
+}
+
+/** LayerChart starts its own sweep at zero. Animate from the pie's right edge instead. */
+export function createPieAnimation() {
+	const startAngle = Math.PI / 2;
+	const endAngle = startAngle - 2 * Math.PI;
 	const angle = new Tween(startAngle, {
-		duration: () => (prefersReducedMotion.current ? 0 : 1500),
-		delay: prefersReducedMotion.current ? 0 : delay,
-		easing: ease,
+		...defaultMotion,
+		delay: prefersReducedMotion.current ? 0 : 400,
 	});
 	onMount(() => {
 		angle.target = endAngle;
 	});
-	return angle;
+	return {
+		startAngle,
+		get current() {
+			return angle.current;
+		},
+		get complete() {
+			return angle.current === endAngle;
+		},
+	};
 }
 
-/** Shared progress for chart reveals and synchronized mark animations. */
-export function createRevealAnimation(ready?: () => boolean) {
-	if (ready) return Tween.of(() => (ready() ? 1 : 0), defaultRadarScale);
-
-	const progress = new Tween(0, defaultRadarScale);
-	onMount(() => {
-		progress.target = 1;
-	});
-	return progress;
+/** Start once the chart has a size so labels and points follow the marks. */
+export function createRevealAnimation(ready: () => boolean) {
+	return Tween.of(() => (ready() ? 1 : 0), defaultMotion);
 }

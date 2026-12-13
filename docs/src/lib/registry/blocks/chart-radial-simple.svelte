@@ -32,11 +32,11 @@
 			<ArcChart
 				label="browser"
 				value="visitors"
-				outerRadius={-17}
-				innerRadius={-12.5}
-				padding={20}
+				outerRadius={-16}
+				innerRadius={-12.8}
+				padding={16.6}
 				range={[90, -270]}
-				maxValue={300}
+				maxValue={Math.max(...chartData.map((d) => d.visitors))}
 				series={chartData.map((d) => ({
 					key: d.browser,
 					color: d.color,

@@ -19,15 +19,6 @@
 		desktop: { label: "Desktop", color: "var(--chart-1)" },
 	} satisfies Chart.ChartConfig;
 
-	const maxValue = Math.max(...chartData.map((d) => d.desktop));
-
-	const gridAngles = Array.from({ length: 6 }, (_, i) => Math.PI / 3 + (i * Math.PI * 2) / 6);
-	const gridRadius = 113;
-	const gridTicks = [65, 130, 195, 260];
-	const gridPolygons = gridTicks.map((tick) => {
-		const r = (tick / maxValue) * gridRadius;
-		return gridAngles.map((a) => `${r * Math.sin(a)},${-r * Math.cos(a)}`).join(" ");
-	});
 	let context = $state<ChartProps<(typeof chartData)[number]>["context"]>();
 	const radarScale = Chart.createRevealAnimation(() => context?.isMeasured === true);
 </script>
@@ -52,17 +43,16 @@
 				radial
 				x="month"
 				xScale={scaleBand()}
-				padding={12}
+				padding={29}
 				props={{
 					xAxis: {
-						tickLength: 0,
+						tickLength: 7,
+						tickLabelProps: { style: "fill: #666" },
 					},
 					yAxis: {
 						format: () => "",
 					},
-					grid: {
-						y: false,
-					},
+					grid: { yTicks: Chart.gridTicks, radialY: "linear" },
 					tooltip: {
 						context: {
 							mode: "voronoi",
@@ -75,11 +65,6 @@
 					},
 				}}
 			>
-				{#snippet belowMarks()}
-					{#each gridPolygons as points (points)}
-						<polygon {points} class="fill-none stroke-muted-foreground/20" stroke-width="1" />
-					{/each}
-				{/snippet}
 				{#snippet marks({ context })}
 					{#each context.series.visibleSeries as series (series.key)}
 						<g transform={`scale(${radarScale.current})`}>

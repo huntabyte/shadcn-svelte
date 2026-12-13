@@ -1,6 +1,6 @@
 <script lang="ts">
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import { scaleUtc } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveNatural } from "d3-shape";
 	import { Area, AreaChart, ChartClipPath, LinearGradient } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
@@ -29,10 +29,14 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<AreaChart
+				axis="x"
 				data={chartData}
 				x="date"
-				xScale={scaleUtc()}
-				yPadding={[0, 25]}
+				padding={{ left: 12, right: 12, bottom: 30 }}
+				yDomain={[0, 600]}
+				yNice={false}
+				grid={{ yTicks: Chart.gridTicks }}
+				xScale={scalePoint()}
 				series={[
 					{
 						key: "mobile",
@@ -48,9 +52,9 @@
 				seriesLayout="stack"
 				props={{
 					xAxis: {
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
 					},
-					yAxis: { format: () => "" },
 				}}
 			>
 				{#snippet tooltip()}

@@ -80,7 +80,7 @@
 				props={{
 					arc: { stroke: "transparent", strokeWidth: 5 },
 					pie: {
-						startAngle: Math.PI / 2,
+						startAngle: pieAngle.startAngle,
 						endAngle: pieAngle.current,
 						sort: (a, b) => {
 							const monthOrder = ["january", "february", "march", "april", "may"];

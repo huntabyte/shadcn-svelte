@@ -33,9 +33,9 @@
 			<ArcChart
 				label="browser"
 				value="visitors"
-				outerRadius={-17}
-				innerRadius={-12.5}
-				padding={20}
+				outerRadius={-16}
+				innerRadius={-12.8}
+				padding={16.6}
 				range={[180, -290]}
 				maxValue={maxVisitors}
 				series={chartData.map((d) => ({

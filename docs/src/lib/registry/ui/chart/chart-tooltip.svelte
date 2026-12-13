@@ -1,5 +1,6 @@
 <script lang="ts">
-	import { getChartContext, Tooltip as TooltipPrimitive } from "layerchart";
+	import { dataCoords, getChartContext, Tooltip as TooltipPrimitive } from "layerchart";
+	import { untrack } from "svelte";
 	import { cn, type WithElementRef, type WithoutChildren } from "$lib/utils.js";
 	import { getPayloadConfigFromPayload, useChart, type TooltipPayload } from "./chart-utils.js";
 	import type { Snippet } from "svelte";
@@ -13,6 +14,7 @@
 	let {
 		ref = $bindable(null),
 		class: className,
+		defaultIndex,
 		hideLabel = false,
 		indicator = "dot",
 		hideIndicator = false,
@@ -25,6 +27,7 @@
 		color,
 		...restProps
 	}: WithoutChildren<WithElementRef<HTMLAttributes<HTMLDivElement>>> & {
+		defaultIndex?: number;
 		hideLabel?: boolean;
 		label?: string;
 		indicator?: "line" | "dot" | "dashed";
@@ -49,6 +52,22 @@
 
 	const chart = useChart();
 	const chartCtx = getChartContext();
+
+	// Anchor the initial tooltip at the category center, halfway down the chart.
+	$effect(() => {
+		if (defaultIndex === undefined || !chartCtx.isMeasured) return;
+		const data = chartCtx.flatData[defaultIndex];
+		if (data == null) return;
+		untrack(() => {
+			chartCtx.tooltip.show({
+				data,
+				point: {
+					...dataCoords(chartCtx, data),
+					y: (chartCtx.padding.top + chartCtx.containerHeight) / 2,
+				},
+			});
+		});
+	});
 
 	// Filter to series with defined values (important for item-based charts like Pie/Arc
 	// where only the hovered item has a value)

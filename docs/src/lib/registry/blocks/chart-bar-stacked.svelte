@@ -28,8 +28,12 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<BarChart
+				padding={{ top: 5, right: 5, bottom: 63, left: 5 }}
+				yNice={false}
+				yDomain={[0, 600]}
+				grid={{ yTicks: Chart.gridTicks }}
 				data={chartData}
-				xScale={scaleBand().padding(0.25)}
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				x="month"
 				axis="x"
 				rule={false}
@@ -53,7 +57,10 @@
 						motion: Chart.defaultBarMotion,
 					},
 					highlight: { area: false },
-					xAxis: { format: (d) => d.slice(0, 3) },
+					xAxis: {
+						tickLabelProps: { dy: 17.5, style: "fill: #666" },
+						format: (d) => d.slice(0, 3),
+					},
 				}}
 				legend
 			>
@@ -62,7 +69,7 @@
 				{/snippet}
 
 				{#snippet tooltip()}
-					<Chart.Tooltip />
+					<Chart.Tooltip hideLabel />
 				{/snippet}
 			</BarChart>
 		</Chart.Container>

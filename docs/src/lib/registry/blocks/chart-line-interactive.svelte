@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { scaleUtc } from "d3-scale";
-	import { curveNatural } from "d3-shape";
-	import { LineChart, Spline } from "layerchart";
+	import { curveMonotoneX } from "d3-shape";
+	import { LineChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -150,35 +150,39 @@
 			<LineChart
 				data={chartData}
 				x="date"
+				padding={{ left: 12, right: 12, bottom: 30 }}
+				grid={{ yTicks: Chart.gridTicks }}
+				yDomain={[0, 600]}
 				xScale={scaleUtc()}
 				axis="x"
 				series={activeSeries}
-				yPadding={[0, 25]}
 				props={{
+					spline: { draw: Chart.lineDraw(), curve: curveMonotoneX, strokeWidth: 2 },
 					xAxis: {
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (v: Date) => {
 							return v.toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
+								timeZone: "UTC",
 							});
 						},
 					},
 					highlight: { points: { r: 4 } },
 				}}
 			>
-				{#snippet marks({ context })}
-					{#each context.series.visibleSeries as s (s.key)}
-						<Spline
-							draw={Chart.lineDraw()}
-							seriesKey={s.key}
-							curve={curveNatural}
-							strokeWidth={2}
-							{...s.props}
-						/>
-					{/each}
-				{/snippet}
 				{#snippet tooltip()}
-					<Chart.Tooltip hideLabel />
+					<Chart.Tooltip
+						class="w-[150px]"
+						nameKey="views"
+						labelFormatter={(v: Date) =>
+							v.toLocaleDateString("en-US", {
+								month: "short",
+								day: "numeric",
+								year: "numeric",
+								timeZone: "UTC",
+							})}
+					/>
 				{/snippet}
 			</LineChart>
 		</Chart.Container>

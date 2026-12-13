@@ -32,16 +32,18 @@
 				labels={{ offset: 12 }}
 				data={chartData}
 				orientation="horizontal"
-				yScale={scaleBand().padding(0.25)}
+				yScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				y="month"
 				axis="y"
 				rule={false}
 				series={[{ key: "desktop", label: "Desktop", color: chartConfig.desktop.color }]}
 				padding={{ right: 16 }}
+				xDomain={[0, 320]}
+				grid={{ xTicks: Chart.gridTicks }}
 				props={{
 					bars: {
 						stroke: "none",
-						radius: 5,
+						radius: 4,
 						rounded: "all",
 						motion: Chart.defaultBarMotion,
 					},
@@ -49,7 +51,7 @@
 					yAxis: {
 						tickLabelProps: {
 							textAnchor: "start",
-							dx: 6,
+							dx: 8,
 							class: "stroke-none fill-background!",
 						},
 						tickLength: 0,
@@ -57,7 +59,7 @@
 				}}
 			>
 				{#snippet tooltip()}
-					<Chart.Tooltip hideLabel />
+					<Chart.Tooltip indicator="line" />
 				{/snippet}
 			</BarChart>
 		</Chart.Container>

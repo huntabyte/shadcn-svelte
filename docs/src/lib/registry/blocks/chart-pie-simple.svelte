@@ -41,7 +41,7 @@
 				props={{
 					arc: { stroke: "transparent", strokeWidth: 1 },
 					pie: {
-						startAngle: Math.PI / 2,
+						startAngle: pieAngle.startAngle,
 						sort: null,
 						endAngle: pieAngle.current,
 						motion: "none",

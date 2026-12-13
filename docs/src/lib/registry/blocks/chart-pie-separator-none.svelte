@@ -40,7 +40,7 @@
 				c="color"
 				props={{
 					pie: {
-						startAngle: Math.PI / 2,
+						startAngle: pieAngle.startAngle,
 						sort: null,
 						endAngle: pieAngle.current,
 						motion: "none",

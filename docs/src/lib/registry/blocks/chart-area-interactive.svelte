@@ -126,7 +126,7 @@
 				daysToSubtract = 7;
 			}
 
-			referenceDate.setDate(referenceDate.getDate() - daysToSubtract);
+			referenceDate.setUTCDate(referenceDate.getUTCDate() - daysToSubtract);
 			return item.date >= referenceDate;
 		})
 	);
@@ -162,9 +162,12 @@
 	<Card.Content class="px-2 pt-4 sm:px-6 sm:pt-6">
 		<Chart.Container config={chartConfig} class="aspect-auto h-[250px] w-full">
 			<AreaChart
+				axis="x"
 				legend
 				data={filteredData}
 				x="date"
+				padding={{ left: 5, right: 5, top: 5, bottom: 63 }}
+				grid={{ yTicks: Chart.gridTicks }}
 				xScale={scaleUtc()}
 				series={[
 					{
@@ -181,21 +184,22 @@
 				seriesLayout="stack"
 				props={{
 					xAxis: {
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						ticks: timeRange === "7d" ? 7 : undefined,
 						format: (v) => {
 							return v.toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
+								timeZone: "UTC",
 							});
 						},
 					},
-					yAxis: { format: () => "" },
 				}}
 			>
 				{#snippet marks({ context })}
 					<defs>
 						<linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={1.0} />
+							<stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={0.8} />
 							<stop offset="95%" stop-color="var(--color-desktop)" stop-opacity={0.1} />
 						</linearGradient>
 						<linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
@@ -208,7 +212,7 @@
 							<Area
 								seriesKey={s.key}
 								curve={curveNatural}
-								fillOpacity={0.4}
+								fillOpacity={0.6}
 								line={{ class: "stroke-1" }}
 								{...s.props}
 								fill={s.key === "desktop" ? "url(#fillDesktop)" : "url(#fillMobile)"}
@@ -220,10 +224,12 @@
 					<Chart.Tooltip
 						labelFormatter={(v: Date) => {
 							return v.toLocaleDateString("en-US", {
-								month: "long",
+								month: "short",
+								day: "numeric",
+								timeZone: "UTC",
 							});
 						}}
-						indicator="line"
+						indicator="dot"
 					/>
 				{/snippet}
 			</AreaChart>

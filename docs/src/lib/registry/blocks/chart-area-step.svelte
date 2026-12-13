@@ -1,7 +1,7 @@
 <script lang="ts">
 	import ActivityIcon from "@lucide/svelte/icons/activity";
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import { scaleUtc } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveStep } from "d3-shape";
 	import { AreaChart, Area, ChartClipPath } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
@@ -29,9 +29,14 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<AreaChart
+				axis="x"
 				data={chartData}
 				x="date"
-				xScale={scaleUtc()}
+				padding={{ left: 12, right: 12, bottom: 30 }}
+				yDomain={[0, 320]}
+				yNice={false}
+				grid={{ yTicks: Chart.gridTicks }}
+				xScale={scalePoint()}
 				series={[
 					{
 						key: "desktop",
@@ -41,15 +46,10 @@
 				]}
 				seriesLayout="stack"
 				props={{
-					area: {
-						curve: curveStep,
-						fillOpacity: 0.4,
-						line: { class: "stroke-1" },
-					},
 					xAxis: {
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
 					},
-					yAxis: { format: () => "" },
 				}}
 			>
 				{#snippet marks({ context })}

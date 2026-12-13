@@ -4,7 +4,7 @@
 	"type": "registry:block",
 	"devDependencies": [
 		"@lucide/svelte@^1.27.0",
-		"layerchart@2.9.2"
+		"layerchart@2.16.0"
 	],
 	"registryDependencies": [
 		"card",

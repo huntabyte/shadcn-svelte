@@ -27,9 +27,13 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<BarChart
+				padding={{ top: 20, bottom: 30 }}
+				yNice={false}
+				yDomain={[0, 320]}
+				grid={{ yTicks: Chart.gridTicks }}
 				labels={{ offset: 12 }}
 				data={chartData}
-				xScale={scaleBand().padding(0.25)}
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				x="month"
 				series={[{ key: "desktop", label: "Desktop", color: chartConfig.desktop.color }]}
 				axis="x"
@@ -42,7 +46,10 @@
 						motion: Chart.defaultBarMotion,
 					},
 					highlight: { area: { fill: "none" } },
-					xAxis: { format: (d) => d.slice(0, 3) },
+					xAxis: {
+						tickLabelProps: { dy: 17.5, style: "fill: #666" },
+						format: (d) => d.slice(0, 3),
+					},
 				}}
 			>
 				{#snippet tooltip()}

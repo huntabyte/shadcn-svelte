@@ -42,18 +42,16 @@
 				radial
 				x="month"
 				xScale={scaleBand()}
-				padding={12}
+				padding={29}
 				props={{
 					xAxis: {
-						tickLength: 0,
+						tickLength: 7,
+						tickLabelProps: { style: "fill: #666" },
 					},
 					yAxis: {
 						format: () => "",
 					},
-					grid: {
-						radialY: "circle",
-						x: false,
-					},
+					grid: { yTicks: Chart.gridTicks, radialY: "circle", x: false },
 					tooltip: {
 						context: {
 							mode: "voronoi",

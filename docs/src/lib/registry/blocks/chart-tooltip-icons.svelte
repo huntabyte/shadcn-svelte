@@ -2,11 +2,9 @@
 	import FootprintsIcon from "@lucide/svelte/icons/footprints";
 	import WavesIcon from "@lucide/svelte/icons/waves";
 	import { scaleBand } from "d3-scale";
-	import { BarChart, dataCoords } from "layerchart";
-	import { untrack } from "svelte";
+	import { BarChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
-	import type { ChartState } from "layerchart";
 
 	const chartData = [
 		{ date: "2024-07-15", running: 450, swimming: 300 },
@@ -21,25 +19,6 @@
 		running: { label: "Running", color: "var(--chart-1)", icon: FootprintsIcon },
 		swimming: { label: "Swimming", color: "var(--chart-2)", icon: WavesIcon },
 	} satisfies Chart.ChartConfig;
-
-	let context = $state<ChartState>();
-
-	$effect(() => {
-		const chart = context;
-		if (!chart || chart.width <= 0 || chart.height <= 0) return;
-
-		// Match shadcn's defaultIndex={1} once the chart has measured its container.
-		// Resolve the payload through LayerChart and anchor halfway down the chart, as Recharts does.
-		untrack(() =>
-			chart.tooltip.show({
-				data: chartData[1],
-				point: {
-					...dataCoords(chart, chartData[1]),
-					y: (chart.padding.top + chart.containerHeight) / 2,
-				},
-			})
-		);
-	});
 </script>
 
 <Card.Root>
@@ -50,9 +29,10 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<BarChart
-				bind:context
+				padding={{ top: 5, right: 5, bottom: 35, left: 5 }}
+				yDomain={[0, 1000]}
 				data={chartData}
-				xScale={scaleBand().padding(0.25)}
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				x="date"
 				axis="x"
 				rule={false}
@@ -82,16 +62,12 @@
 							new Date(d).toLocaleDateString("en-US", {
 								weekday: "short",
 							}),
-						tickLabelProps: {
-							svgProps: {
-								y: 13,
-							},
-						},
+						tickLabelProps: { dy: 17.5, style: "fill: #666" },
 					},
 				}}
 			>
 				{#snippet tooltip()}
-					<Chart.Tooltip hideLabel />
+					<Chart.Tooltip defaultIndex={1} hideLabel />
 				{/snippet}
 			</BarChart>
 		</Chart.Container>

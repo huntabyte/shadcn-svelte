@@ -21,16 +21,15 @@
 		other: { label: "Other", color: "var(--chart-5)" },
 	} satisfies Chart.ChartConfig;
 
-	// With outerRadius={-17}, innerRadius={-12.5}, padding={20}, and a 250px container:
-	// usable radius ≈ (250/2) - 20 = 105
-	// outermost arc outer edge ≈ 105 - 17 = 88
-	// each band is 12.5 wide, so 5 bands span radii from ~26 to ~88
-	// grid circles at each band's outer edge (skip center hole at ~26)
-	const gridRadii = [31, 48, 65, 82, 99];
-	// 12 evenly spaced spokes (every 30°) from center to outer radius
-	const spokeAngles = Array.from({ length: 14 }, (_, i) => (i * 24.5 * Math.PI) / 180);
-	const innerR = 23;
-	const outerR = 108;
+	const innerR = 30;
+	const outerR = 100;
+	const band = (outerR - innerR) / chartData.length;
+	const gridRadii = chartData.map((_, i) => innerR + (i + 0.5) * band);
+	const maxVisitors = Math.max(...chartData.map((d) => d.visitors));
+	const spokeAngles = Array.from(
+		{ length: Math.ceil(maxVisitors / 20) },
+		(_, i) => (i * 20 * 2 * Math.PI) / maxVisitors
+	);
 </script>
 
 <Card.Root class="flex flex-col">
@@ -43,18 +42,18 @@
 			<ArcChart
 				label="browser"
 				value="visitors"
-				outerRadius={-17}
-				innerRadius={-12.5}
-				padding={20}
+				outerRadius={-14}
+				innerRadius={-11.2}
+				padding={26.4}
 				range={[90, -270]}
-				maxValue={300}
+				maxValue={maxVisitors}
 				series={chartData.map((d) => ({
 					key: d.browser,
 					color: d.color,
 					data: [d],
 				}))}
 				props={{
-					arc: { track: { fill: "transparent" }, motion: Chart.defaultMotion },
+					arc: { track: false, motion: Chart.defaultMotion },
 					tooltip: { context: { hideDelay: 350 } },
 				}}
 			>

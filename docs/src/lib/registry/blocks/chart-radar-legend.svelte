@@ -57,7 +57,7 @@
 				props={{
 					spline: {
 						curve: curveLinearClosed,
-						stroke: "0",
+						stroke: "none",
 						motion: Chart.defaultMotion,
 					},
 					xAxis: {
@@ -66,9 +66,7 @@
 					yAxis: {
 						format: () => "",
 					},
-					grid: {
-						radialY: "linear",
-					},
+					grid: { yTicks: Chart.gridTicks, radialY: "linear" },
 					tooltip: {
 						context: {
 							mode: "voronoi",

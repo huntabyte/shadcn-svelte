@@ -39,17 +39,18 @@
 				radial
 				x="month"
 				xScale={scaleBand()}
-				padding={12}
+				padding={29}
 				props={{
 					spline: {
 						curve: curveLinearClosed,
 						fill: "var(--color-desktop)",
 						fillOpacity: 0.6,
-						stroke: "0",
+						stroke: "none",
 						motion: Chart.defaultMotion,
 					},
 					xAxis: {
-						tickLength: 0,
+						tickLength: 7,
+						tickLabelProps: { style: "fill: #666" },
 					},
 					yAxis: {
 						format: () => "",
@@ -66,7 +67,11 @@
 				}}
 			>
 				{#snippet grid()}
-					<Grid y radialY="linear" yTicks={[Math.max(...chartData.map((m) => m.desktop))]} />
+					<Grid
+						y
+						radialY="linear"
+						yTicks={[(90 / 96) * Math.max(...chartData.map((m) => m.desktop))]}
+					/>
 				{/snippet}
 				{#snippet tooltip()}
 					<Chart.Tooltip />

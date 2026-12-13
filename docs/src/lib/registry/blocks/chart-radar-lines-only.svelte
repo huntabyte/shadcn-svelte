@@ -33,7 +33,7 @@
 				data={chartData}
 				x="month"
 				xScale={scaleBand()}
-				padding={12}
+				padding={29}
 				series={[
 					{
 						key: "desktop",
@@ -50,7 +50,7 @@
 				]}
 				props={{
 					spline: { curve: curveLinearClosed, motion: Chart.defaultMotion },
-					grid: { radialY: "linear", x: false },
+					grid: { yTicks: Chart.gridTicks, radialY: "linear", x: false },
 					yAxis: { format: () => "" },
 					tooltip: { context: { mode: "voronoi", radius: 250 } },
 				}}

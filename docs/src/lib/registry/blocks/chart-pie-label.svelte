@@ -41,7 +41,7 @@
 				props={{
 					arc: { stroke: "transparent", strokeWidth: 1 },
 					pie: {
-						startAngle: Math.PI / 2,
+						startAngle: pieAngle.startAngle,
 						sort: null,
 						endAngle: pieAngle.current,
 						motion: "none",
@@ -57,7 +57,7 @@
 							{@const angle = (startAngle + endAngle) / 2}
 							{@const labelX = (outerRadius + 20) * Math.sin(angle)}
 							{@const labelY = -(outerRadius + 20) * Math.cos(angle)}
-							{#if pieAngle.current === (-3 * Math.PI) / 2}
+							{#if pieAngle.complete}
 								<polyline
 									points={`${outerRadius * Math.sin(angle)},${-outerRadius * Math.cos(angle)} ${labelX},${labelY}`}
 									fill="none"
