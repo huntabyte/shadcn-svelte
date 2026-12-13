@@ -3,7 +3,7 @@
 	import { BarChart } from "layerchart";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
-	const chartData = [
+	const chartData: Chart.ChartData<"month", "desktop" | "mobile"> = [
 		{ month: "January", desktop: 186, mobile: 80 },
 		{ month: "February", desktop: 305, mobile: 200 },
 		{ month: "March", desktop: 237, mobile: 120 },

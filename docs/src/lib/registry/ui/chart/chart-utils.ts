@@ -72,3 +72,8 @@ export function gridTicks(scale: { domain(): number[] }) {
 	const [min, max] = scale.domain();
 	return Array.from({ length: 5 }, (_, i) => min + ((max - min) * i) / 4);
 }
+
+/** Reuse the same row type across charts with the same categories and numeric series. */
+export type ChartData<Category extends string, Series extends string> = Array<
+	Record<Category, string> & Record<Series, number>
+>;

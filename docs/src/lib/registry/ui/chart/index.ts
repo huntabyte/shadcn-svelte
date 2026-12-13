@@ -1,7 +1,12 @@
 import ChartContainer from "./chart-container.svelte";
 import ChartTooltip from "./chart-tooltip.svelte";
 
-export { gridTicks, getPayloadConfigFromPayload, type ChartConfig } from "./chart-utils.js";
+export {
+	gridTicks,
+	getPayloadConfigFromPayload,
+	type ChartData,
+	type ChartConfig,
+} from "./chart-utils.js";
 export {
 	ease,
 	createPieAnimation,
