@@ -2,7 +2,7 @@
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scalePoint } from "d3-scale";
 	import { curveNatural } from "d3-shape";
-	import { LineChart, Points, Labels, type ChartProps } from "layerchart";
+	import { LineChart, Labels, type ChartProps } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -34,6 +34,12 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<LineChart
+				points={{
+					r: 3,
+					fill: "var(--color-visitors)",
+					stroke: "var(--color-visitors)",
+					strokeWidth: 2,
+				}}
 				bind:context
 				data={chartData}
 				y="visitors"
@@ -54,14 +60,6 @@
 					},
 				}}
 			>
-				{#snippet points()}
-					<Points
-						r={3}
-						fill="var(--color-visitors)"
-						stroke="var(--color-visitors)"
-						strokeWidth={2}
-					/>
-				{/snippet}
 				{#snippet labels()}
 					{#if reveal.current === 1}
 						<Labels

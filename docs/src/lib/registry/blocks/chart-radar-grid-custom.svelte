@@ -2,7 +2,7 @@
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scaleBand } from "d3-scale";
 	import { curveLinearClosed } from "d3-shape";
-	import { Grid, LineChart } from "layerchart";
+	import { LineChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -28,6 +28,7 @@
 	<Card.Content class="pb-0">
 		<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-[250px]">
 			<LineChart
+				axis="x"
 				data={chartData}
 				series={[
 					{
@@ -40,6 +41,11 @@
 				x="month"
 				xScale={scaleBand()}
 				padding={29}
+				grid={{
+					x: false,
+					radialY: "linear",
+					yTicks: [(90 / 96) * Math.max(...chartData.map((m) => m.desktop))],
+				}}
 				props={{
 					spline: {
 						curve: curveLinearClosed,
@@ -52,9 +58,6 @@
 						tickLength: 7,
 						tickLabelProps: { style: "fill: #666" },
 					},
-					yAxis: {
-						format: () => "",
-					},
 					tooltip: {
 						context: {
 							mode: "voronoi",
@@ -66,13 +69,6 @@
 					},
 				}}
 			>
-				{#snippet grid()}
-					<Grid
-						y
-						radialY="linear"
-						yTicks={[(90 / 96) * Math.max(...chartData.map((m) => m.desktop))]}
-					/>
-				{/snippet}
 				{#snippet tooltip()}
 					<Chart.Tooltip />
 				{/snippet}

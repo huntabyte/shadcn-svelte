@@ -59,13 +59,6 @@
 						stroke: "none",
 						motion: Chart.defaultMotion,
 					},
-					xAxis: {
-						tickLength: 7,
-						tickLabelProps: { style: "fill: #666" },
-					},
-					yAxis: {
-						format: () => "",
-					},
 					grid: { yTicks: Chart.gridTicks, radialY: "linear" },
 					tooltip: {
 						context: {
@@ -82,19 +75,12 @@
 				{#snippet axis()}
 					<Axis placement="angle" tickLength={0}>
 						{#snippet tickLabel({ props, index })}
-							{@const y = props.y
-								? typeof props.y === "number"
-									? props.y
-									: typeof props.y === "string"
-										? Number.parseInt(props.y)
-										: 0
-								: 0}
+							{@const y = Number(props.y ?? 0)}
 							{@const data = chartData[index]}
 							<Text {...props} {y} value="{data.desktop} / {data.mobile}" class="fill-foreground" />
 							<Text {...props} y={y + 14} />
 						{/snippet}
 					</Axis>
-					<Axis placement="radius" format={() => ""} />
 				{/snippet}
 				{#snippet tooltip()}
 					<Chart.Tooltip />

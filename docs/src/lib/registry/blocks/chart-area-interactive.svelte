@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { scaleUtc } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveNatural } from "d3-shape";
 	import { Area, AreaChart, ChartClipPath } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
@@ -168,7 +168,7 @@
 				x="date"
 				padding={{ left: 5, right: 5, top: 5, bottom: 63 }}
 				grid={{ yTicks: Chart.gridTicks }}
-				xScale={scaleUtc()}
+				xScale={scalePoint()}
 				series={[
 					{
 						key: "mobile",
@@ -184,8 +184,10 @@
 				seriesLayout="stack"
 				props={{
 					xAxis: {
+						tickSpacing: null,
+						tickOcclusion: { padding: 32, priority: "start-end" },
 						tickLabelProps: { dy: 15.5, style: "fill: #666" },
-						ticks: timeRange === "7d" ? 7 : undefined,
+
 						format: (v) => {
 							return v.toLocaleDateString("en-US", {
 								month: "short",

@@ -8,12 +8,12 @@
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
-		{ date: new Date("2024-01-01"), desktop: 186, mobile: 80 },
-		{ date: new Date("2024-02-01"), desktop: 305, mobile: 200 },
-		{ date: new Date("2024-03-01"), desktop: 237, mobile: 120 },
-		{ date: new Date("2024-04-01"), desktop: 73, mobile: 190 },
-		{ date: new Date("2024-05-01"), desktop: 209, mobile: 130 },
-		{ date: new Date("2024-06-01"), desktop: 214, mobile: 140 },
+		{ month: "January", desktop: 186, mobile: 80 },
+		{ month: "February", desktop: 305, mobile: 200 },
+		{ month: "March", desktop: 237, mobile: 120 },
+		{ month: "April", desktop: 73, mobile: 190 },
+		{ month: "May", desktop: 209, mobile: 130 },
+		{ month: "June", desktop: 214, mobile: 140 },
 	];
 
 	const chartConfig = {
@@ -33,7 +33,7 @@
 				axis="x"
 				legend
 				data={chartData}
-				x="date"
+				x="month"
 				padding={{ left: 12, right: 12, bottom: 58 }}
 				yDomain={[0, 600]}
 				yNice={false}
@@ -55,7 +55,7 @@
 				props={{
 					xAxis: {
 						tickLabelProps: { dy: 15.5, style: "fill: #666" },
-						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
+						format: (month) => month.slice(0, 3),
 					},
 				}}
 			>
@@ -73,15 +73,7 @@
 					</ChartClipPath>
 				{/snippet}
 				{#snippet tooltip()}
-					<Chart.Tooltip
-						indicator="line"
-						labelFormatter={(v: Date) => {
-							return v.toLocaleDateString("en-US", {
-								month: "long",
-								timeZone: "UTC",
-							});
-						}}
-					/>
+					<Chart.Tooltip indicator="line" />
 				{/snippet}
 			</AreaChart>
 		</Chart.Container>

@@ -8,12 +8,12 @@
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
-		{ date: new Date("2024-01-01"), desktop: 186 },
-		{ date: new Date("2024-02-01"), desktop: 305 },
-		{ date: new Date("2024-03-01"), desktop: 237 },
-		{ date: new Date("2024-04-01"), desktop: 73 },
-		{ date: new Date("2024-05-01"), desktop: 209 },
-		{ date: new Date("2024-06-01"), desktop: 214 },
+		{ month: "January", desktop: 186 },
+		{ month: "February", desktop: 305 },
+		{ month: "March", desktop: 237 },
+		{ month: "April", desktop: 73 },
+		{ month: "May", desktop: 209 },
+		{ month: "June", desktop: 214 },
 	];
 
 	const chartConfig = {
@@ -30,7 +30,7 @@
 		<Chart.Container config={chartConfig}>
 			<LineChart
 				data={chartData}
-				x="date"
+				x="month"
 				padding={{ left: 12, right: 12, bottom: 30 }}
 				yDomain={[0, 320]}
 				yNice={false}
@@ -54,7 +54,7 @@
 					},
 					xAxis: {
 						tickLabelProps: { dy: 15.5, style: "fill: #666" },
-						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
+						format: (month) => month.slice(0, 3),
 					},
 				}}
 			>

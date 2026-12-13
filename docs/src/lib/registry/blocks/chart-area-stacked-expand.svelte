@@ -7,12 +7,12 @@
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
-		{ date: new Date("2024-01-01"), desktop: 186, mobile: 80, other: 45 },
-		{ date: new Date("2024-02-01"), desktop: 305, mobile: 200, other: 100 },
-		{ date: new Date("2024-03-01"), desktop: 237, mobile: 120, other: 150 },
-		{ date: new Date("2024-04-01"), desktop: 73, mobile: 190, other: 50 },
-		{ date: new Date("2024-05-01"), desktop: 209, mobile: 130, other: 100 },
-		{ date: new Date("2024-06-01"), desktop: 214, mobile: 140, other: 160 },
+		{ month: "January", desktop: 186, mobile: 80, other: 45 },
+		{ month: "February", desktop: 305, mobile: 200, other: 100 },
+		{ month: "March", desktop: 237, mobile: 120, other: 150 },
+		{ month: "April", desktop: 73, mobile: 190, other: 50 },
+		{ month: "May", desktop: 209, mobile: 130, other: 100 },
+		{ month: "June", desktop: 214, mobile: 140, other: 160 },
 	];
 
 	const chartConfig = {
@@ -31,7 +31,7 @@
 		<Chart.Container config={chartConfig}>
 			<AreaChart
 				data={chartData}
-				x="date"
+				x="month"
 				padding={{ left: 12, right: 12, top: 12, bottom: 30 }}
 				yDomain={[0, 1]}
 				yNice={false}
@@ -59,7 +59,7 @@
 				props={{
 					xAxis: {
 						tickLabelProps: { dy: 15.5, style: "fill: #666" },
-						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
+						format: (month) => month.slice(0, 3),
 					},
 				}}
 			>
@@ -77,15 +77,7 @@
 					</ChartClipPath>
 				{/snippet}
 				{#snippet tooltip()}
-					<Chart.Tooltip
-						labelFormatter={(v: Date) => {
-							return v.toLocaleDateString("en-US", {
-								month: "long",
-								timeZone: "UTC",
-							});
-						}}
-						indicator="line"
-					/>
+					<Chart.Tooltip indicator="line" />
 				{/snippet}
 			</AreaChart>
 		</Chart.Container>

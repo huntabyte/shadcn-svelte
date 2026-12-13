@@ -28,6 +28,7 @@
 	<Card.Content class="pb-0">
 		<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-[250px]">
 			<LineChart
+				axis="x"
 				data={chartData}
 				series={[
 					{
@@ -51,9 +52,6 @@
 					xAxis: {
 						tickLength: 7,
 						tickLabelProps: { style: "fill: #666" },
-					},
-					yAxis: {
-						format: () => "",
 					},
 					grid: {
 						yTicks: Chart.gridTicks,

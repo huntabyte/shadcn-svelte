@@ -37,10 +37,6 @@
 		{ date: "2024-04-30", desktop: 454, mobile: 380 },
 	];
 
-	const dateLabels = new Map(
-		chartData.slice(1).map(({ date }, index) => [date, chartData[index]!.date])
-	);
-
 	const chartConfig = {
 		views: { label: "Page Views" },
 		desktop: { label: "Desktop", color: "var(--chart-2)" },
@@ -111,8 +107,10 @@
 					},
 					highlight: { area: { fill: "none" } },
 					xAxis: {
+						tickSpacing: null,
+						tickOcclusion: { padding: 32, priority: "start-end" },
 						format: (d: string) => {
-							return new Date(dateLabels.get(d) ?? d).toLocaleDateString("en-US", {
+							return new Date(d).toLocaleDateString("en-US", {
 								timeZone: "UTC",
 								month: "short",
 								day: "numeric",
@@ -120,14 +118,6 @@
 						},
 						tickMarks: false,
 						tickLabelProps: { dy: 15.5, textAnchor: "middle", style: "fill: #666" },
-						// Keep the first label one band inside the plot, as in the reference.
-						ticks: (scale) => {
-							const bandWidth = scale.bandwidth?.() ?? 0;
-							const step = Math.max(1, Math.ceil(60 / (bandWidth / 0.8)));
-							return chartData
-								.filter((_, index) => index > 0 && (index - 1) % step === 0)
-								.map(({ date }) => date);
-						},
 					},
 				}}
 			>

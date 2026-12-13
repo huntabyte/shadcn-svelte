@@ -2,7 +2,7 @@
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scaleBand } from "d3-scale";
 	import { curveLinearClosed } from "d3-shape";
-	import { Circle, LineChart, Points, Spline, type ChartProps } from "layerchart";
+	import { LineChart, Points, Spline, type ChartProps } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -30,6 +30,7 @@
 	<Card.Content class="pb-0">
 		<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-[250px]">
 			<LineChart
+				axis="x"
 				bind:context
 				data={chartData}
 				series={[
@@ -47,9 +48,6 @@
 					xAxis: {
 						tickLength: 7,
 						tickLabelProps: { style: "fill: #666" },
-					},
-					yAxis: {
-						format: () => "",
 					},
 					grid: { yTicks: Chart.gridTicks, radialY: "circle", x: false },
 					tooltip: {
@@ -74,20 +72,15 @@
 								fillOpacity={0.6}
 								stroke="none"
 							/>
+							{#if radarScale.current > 0}
+								<Points
+									seriesKey={series.key}
+									r={4 / radarScale.current}
+									fill={series.color}
+									stroke="none"
+								/>
+							{/if}
 						</g>
-						<Points seriesKey={series.key}>
-							{#snippet children({ points })}
-								{#each points as point, i (i)}
-									<Circle
-										cx={point.x * radarScale.current}
-										cy={point.y * radarScale.current}
-										r={4}
-										fill={series.color}
-										class="lc-point"
-									/>
-								{/each}
-							{/snippet}
-						</Points>
 					{/each}
 				{/snippet}
 				{#snippet tooltip()}

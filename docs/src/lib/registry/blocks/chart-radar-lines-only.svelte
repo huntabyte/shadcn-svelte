@@ -29,6 +29,7 @@
 	<Card.Content class="pb-0">
 		<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-[250px]">
 			<LineChart
+				axis="x"
 				radial
 				data={chartData}
 				x="month"
@@ -51,7 +52,6 @@
 				props={{
 					spline: { curve: curveLinearClosed, motion: Chart.defaultMotion },
 					grid: { yTicks: Chart.gridTicks, radialY: "linear", x: false },
-					yAxis: { format: () => "" },
 					tooltip: { context: { mode: "voronoi", radius: 250 } },
 				}}
 			>

@@ -82,10 +82,7 @@
 					pie: {
 						startAngle: pieAngle.startAngle,
 						endAngle: pieAngle.current,
-						sort: (a, b) => {
-							const monthOrder = ["january", "february", "march", "april", "may"];
-							return monthOrder.indexOf(a.month) - monthOrder.indexOf(b.month);
-						},
+						sort: null,
 						motion: "none",
 					},
 				}}
@@ -111,15 +108,9 @@
 				{#snippet arc({ props, index, context })}
 					{@const outerRadius = (Math.min(context.width, context.height) / 2) * 0.8}
 					{@const isActive = index === activeIndex}
-					{@const arcProps = isActive ? { ...props, outerRadius: outerRadius + 10 } : props}
-
+					<Arc {...props} outerRadius={outerRadius + (isActive ? 10 : 0)} />
 					{#if isActive}
-						<g>
-							<Arc {...arcProps} />
-							<Arc {...props} outerRadius={outerRadius + 25} innerRadius={outerRadius + 12} />
-						</g>
-					{:else}
-						<Arc {...arcProps} />
+						<Arc {...props} outerRadius={outerRadius + 25} innerRadius={outerRadius + 12} />
 					{/if}
 				{/snippet}
 				{#snippet tooltip()}

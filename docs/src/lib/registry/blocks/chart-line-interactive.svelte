@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { scaleUtc } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveMonotoneX } from "d3-shape";
 	import { LineChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
@@ -153,12 +153,14 @@
 				padding={{ left: 12, right: 12, bottom: 30 }}
 				grid={{ yTicks: Chart.gridTicks }}
 				yDomain={[0, 600]}
-				xScale={scaleUtc()}
+				xScale={scalePoint()}
 				axis="x"
 				series={activeSeries}
 				props={{
 					spline: { draw: Chart.lineDraw(), curve: curveMonotoneX, strokeWidth: 2 },
 					xAxis: {
+						tickSpacing: null,
+						tickOcclusion: { padding: 32, priority: "start-end" },
 						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (v: Date) => {
 							return v.toLocaleDateString("en-US", {

@@ -164,6 +164,8 @@
 					},
 					highlight: { area: { fill: "none" } },
 					xAxis: {
+						tickSpacing: null,
+						tickOcclusion: { padding: 32, priority: "start-end" },
 						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (d: Date) => {
 							return d.toLocaleDateString("en-US", {
@@ -171,10 +173,6 @@
 								day: "numeric",
 								timeZone: "UTC",
 							});
-						},
-						ticks: (scale) => {
-							const step = Math.max(1, Math.ceil(60 / ((scale.bandwidth?.() ?? 0) / 0.8)));
-							return chartData.filter((_, i) => i % step === 0).map((d) => d.date);
 						},
 					},
 				}}
