@@ -6,7 +6,7 @@
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
-	const chartData: Chart.ChartData<"month", "desktop" | "mobile"> = [
+	const chartData = [
 		{ month: "January", desktop: 186, mobile: 160 },
 		{ month: "February", desktop: 185, mobile: 170 },
 		{ month: "March", desktop: 207, mobile: 180 },
