@@ -1,0 +1,25 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "button",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23",
+		"tailwind-variants@^3.3.0"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\" module>\n\timport { Button as Primitive } from \"@ui-sdk/svelte/button\";\n\timport { type VariantProps, tv } from \"tailwind-variants\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\texport const buttonVariants = tv({\n\t\tbase: \"focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-4xl border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-[3px] aria-invalid:ring-[3px] active:not-aria-[haspopup]:translate-y-px [&_svg:not([class*='size-'])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tvariants: {\n\t\t\tvariant: {\n\t\t\t\tdefault: \"bg-primary text-primary-foreground hover:bg-primary/80\",\n\t\t\t\toutline: \"border-border bg-input/30 hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground\",\n\t\t\t\tsecondary: \"bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground\",\n\t\t\t\tghost: \"hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground\",\n\t\t\t\tdestructive: \"bg-destructive/10 hover:bg-destructive/20 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/20 text-destructive focus-visible:border-destructive/40 dark:hover:bg-destructive/30\",\n\t\t\t\tlink: \"text-primary underline-offset-4 hover:underline\",\n\t\t\t},\n\t\t\tsize: {\n\t\t\t\tdefault: \"h-9 gap-1.5 px-3 has-data-[icon=inline-end]:pe-2.5 has-data-[icon=inline-start]:ps-2.5\",\n\t\t\t\txs: \"h-6 gap-1 px-2.5 text-xs has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 [&_svg:not([class*='size-'])]:size-3\",\n\t\t\t\tsm: \"h-8 gap-1 px-3 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2\",\n\t\t\t\tlg: \"h-10 gap-1.5 px-4 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3\",\n\t\t\t\ticon: \"size-9\",\n\t\t\t\t\"icon-xs\": \"size-6 [&_svg:not([class*='size-'])]:size-3\",\n\t\t\t\t\"icon-sm\": \"size-8\",\n\t\t\t\t\"icon-lg\": \"size-10\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: {\n\t\t\tvariant: \"default\",\n\t\t\tsize: \"default\",\n\t\t},\n\t});\n\n\texport type ButtonVariant = VariantProps<typeof buttonVariants>[\"variant\"];\n\texport type ButtonSize = VariantProps<typeof buttonVariants>[\"size\"];\n\n\texport type ButtonProps = ComponentProps<typeof Primitive> & {\n\t\tvariant?: ButtonVariant;\n\t\tsize?: ButtonSize;\n\t\thref?: string;\n\t\t\"data-slot\"?: string;\n\t\tref?: HTMLElement | null;\n\t};\n</script>\n\n<script lang=\"ts\">\n\tlet {\n\t\tclass: className,\n\t\tvariant = \"default\",\n\t\tsize = \"default\",\n\t\thref,\n\t\t\"data-slot\": slot,\n\t\tref = $bindable(null),\n\t\trender,\n\t\t...props\n\t}: ButtonProps = $props();\n</script>\n\n{#snippet link({\n\tprops: attributes,\n\tchildren,\n\tstate,\n}: Parameters<NonNullable<ButtonProps[\"render\"]>>[0])}\n\t<a\n\t\t{...attributes}\n\t\tdata-slot={slot ?? attributes[\"data-slot\"]}\n\t\thref={state.disabled ? undefined : href}\n\t\trole={state.disabled ? \"link\" : undefined}\n\t>\n\t\t{@render children?.(state)}\n\t</a>\n{/snippet}\n\n{#snippet button({\n\tprops: attributes,\n\tchildren,\n\tstate,\n}: Parameters<NonNullable<ButtonProps[\"render\"]>>[0])}\n\t<button {...attributes} data-slot={slot}>\n\t\t{@render children?.(state)}\n\t</button>\n{/snippet}\n\n<Primitive\n\t{...props}\n\trender={render ?? (href ? link : slot ? button : undefined)}\n\tclass={cn(buttonVariants({ variant, size }), className)}\n\t{@attach (element) => {\n\t\tref = element;\n\t\treturn () => {\n\t\t\tif (ref === element) ref = null;\n\t\t};\n\t}}\n/>\n",
+			"type": "registry:file",
+			"target": "button/button.svelte"
+		},
+		{
+			"content": "import Root, {\n\ttype ButtonProps,\n\ttype ButtonSize,\n\ttype ButtonVariant,\n\tbuttonVariants,\n} from \"./button.svelte\";\n\nexport {\n\tRoot,\n\ttype ButtonProps as Props,\n\t//\n\tRoot as Button,\n\tbuttonVariants,\n\ttype ButtonProps,\n\ttype ButtonSize,\n\ttype ButtonVariant,\n};\n",
+			"type": "registry:file",
+			"target": "button/index.ts"
+		}
+	]
+}

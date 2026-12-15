@@ -14,10 +14,10 @@
 		type SvelteTable,
 	} from "@tanstack/svelte-table";
 	import { createRawSnippet } from "svelte";
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import * as Table from "$lib/registry/ui/table/index.js";
-	import Checkbox from "$lib/registry/ui/checkbox/checkbox.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
+	import * as Table from "$lib/registry/bases/bits-ui/ui/table/index.js";
+	import Checkbox from "$lib/registry/bases/bits-ui/ui/checkbox/checkbox.svelte";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import ColumnHeader from "./data-table-column-header.svelte";
 	import PriorityCell from "./data-table-priority-cell.svelte";
 	import RowActions from "./data-table-row-actions.svelte";

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import LucideSquareIcon from "@lucide/svelte/icons/square";
 	import * as Picker from "$lib/components/picker/index.js";
-	import * as Item from "$lib/registry/ui/item/index.js";
+	import * as Item from "$lib/registry/bases/bits-ui/ui/item/index.js";
 	import HugeiconsIcon from "$lib/components/icon-placeholder/hugeicons-icon.svelte";
 	import LucideIcon from "$lib/components/icon-placeholder/lucide-icon.svelte";
 	import PhosphorIcon from "$lib/components/icon-placeholder/phosphor-icon.svelte";
@@ -13,8 +13,8 @@
 	import RemixiconLogo from "$lib/registry/icons/logos/remixicon.svelte";
 	import TablerLogo from "$lib/registry/icons/logos/tabler.svelte";
 	import { useDesignSystem } from "$lib/features/design-system/index.js";
+	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
 	import { iconLibraries, type IconLibraryName } from "$lib/registry/config.js";
-	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
 	import type { HugeIconsIconName } from "$lib/registry/icons/__hugeicons__/index.js";
 	import type { LucideIconName } from "$lib/registry/icons/__lucide__/index.js";
 	import type { PhosphorIconName } from "$lib/registry/icons/__phosphor__/index.js";

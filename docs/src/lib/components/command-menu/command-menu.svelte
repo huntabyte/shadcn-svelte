@@ -1,20 +1,27 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { base } from "$app/paths";
+	import { page } from "$app/state";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import CornerDownLeftIcon from "@lucide/svelte/icons/corner-down-left";
 	import SquareDashedIcon from "@lucide/svelte/icons/square-dashed";
 	import { flushSync, onMount } from "svelte";
 	import { SvelteSet } from "svelte/reactivity";
-	import * as Command from "$lib/registry/ui/command/index.js";
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
-	import * as Kbd from "$lib/registry/ui/kbd/index.js";
+	import * as Command from "$lib/registry/bases/bits-ui/ui/command/index.js";
+	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
+	import * as Kbd from "$lib/registry/bases/bits-ui/ui/kbd/index.js";
 	import type { ColorPalette } from "$lib/colors.js";
+	import {
+		getUiSdkRegistryUrl,
+		isComponentDocPage,
+		isUiSdkRegistryDoc,
+		UI_SDK_DOCS_PATH,
+	} from "$lib/component-docs.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
-	import { mainNavItems, sidebarNavItems } from "$lib/navigation.js";
+	import { getSidebarNavItems, mainNavItems, type SidebarNavItem } from "$lib/navigation.js";
 	import { getCommand } from "$lib/package-manager.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
 	import { UserConfigContext, type PackageManager } from "$lib/user-config.svelte.js";
 	import { cn } from "$lib/utils.js";
 	import { createContentIndex, searchContentIndex } from "$lib/utils/search.js";
@@ -51,19 +58,20 @@
 		"Migration",
 	] as const;
 
-	const orderedSidebarGroups = COMMAND_MENU_GROUP_ORDER.map((title) =>
-		sidebarNavItems.find((group) => group.title === title)
-	)
-		.filter((group): group is (typeof sidebarNavItems)[number] => group !== undefined)
-		.map((group) => ({
-			...group,
-			items:
-				group.items.length > 0
-					? group.items
-					: group.href
-						? [{ title: group.title, href: group.href, items: [] }]
-						: [],
-		}));
+	const sidebarNavItems = $derived(getSidebarNavItems(page.url.pathname));
+	const orderedSidebarGroups = $derived(
+		COMMAND_MENU_GROUP_ORDER.map((title) => sidebarNavItems.find((group) => group.title === title))
+			.filter((group): group is SidebarNavItem => group !== undefined)
+			.map((group) => ({
+				...group,
+				items:
+					group.items.length > 0
+						? group.items
+						: group.href
+							? [{ title: group.title, href: group.href, items: [] }]
+							: [],
+			}))
+	);
 
 	type SelectedType = "color" | "page" | "component" | "block" | "search";
 
@@ -85,9 +93,14 @@
 		}
 		for (const group of orderedSidebarGroups) {
 			for (const item of group.items) {
-				const isComponent = item.href?.includes("/components/") ?? false;
+				const href = item.href ?? "";
+				const isComponent =
+					isComponentDocPage(href) &&
+					(!href.startsWith(`${UI_SDK_DOCS_PATH}/`) || isUiSdkRegistryDoc(href));
+				const name = href.split("/").at(-1) ?? "";
+				const installTarget = isUiSdkRegistryDoc(href) ? getUiSdkRegistryUrl(name) : name;
 				map[pageValue(group.title, item.title)] = isComponent
-					? { type: "component", payload: addCommandPayload(pm, item.href?.split("/").pop() ?? "") }
+					? { type: "component", payload: addCommandPayload(pm, installTarget) }
 					: { type: "page", payload: "" };
 			}
 		}
@@ -249,26 +262,27 @@
 				openCommandMenu();
 			}
 		}
+	}
 
-		if (open && e.key === "c" && (e.metaKey || e.ctrlKey)) {
-			runCommand(() => {
-				if (selectedType === "color") {
-					clipboard.copy(copyPayload);
-				}
+	function copySelection() {
+		if (!copyPayload) return;
+		void clipboard.copy(copyPayload);
+		open = false;
+	}
 
-				if (selectedType === "block") {
-					clipboard.copy(copyPayload);
-				}
-
-				if (selectedType === "page" || selectedType === "component") {
-					clipboard.copy(copyPayload);
-				}
-			});
+	function handleCopyShortcut(e: KeyboardEvent) {
+		if (!open || !copyPayload || e.key.toLowerCase() !== "c" || !(e.metaKey || e.ctrlKey)) {
+			return;
 		}
+		const target = e.target;
+		if (target instanceof HTMLInputElement && target.selectionStart !== target.selectionEnd) return;
+
+		e.preventDefault();
+		copySelection();
 	}
 </script>
 
-<svelte:document onkeydown={handleKeydown} />
+<svelte:document onkeydown={handleKeydown} onkeydowncapture={handleCopyShortcut} />
 
 <Dialog.Root bind:open>
 	<Dialog.Trigger>
@@ -430,7 +444,7 @@
 		<div
 			class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium text-muted-foreground dark:border-t-neutral-700 dark:bg-neutral-800"
 		>
-			<div class="flex items-center gap-2">
+			<div class="flex shrink-0 items-center gap-2 whitespace-nowrap">
 				<Kbd.Root class="border bg-background"><CornerDownLeftIcon /></Kbd.Root>
 				{#if selectedType === "page" || selectedType === "component" || selectedType === "search"}
 					Go to Page
@@ -444,12 +458,19 @@
 					orientation="vertical"
 					class="!h-4 !self-center bg-neutral-200 dark:bg-neutral-700"
 				/>
-				<div class="flex items-center gap-1">
-					<Kbd.Group
-						><Kbd.Root class="border bg-background">⌘</Kbd.Root>
-						<Kbd.Root class="border bg-background">C</Kbd.Root>
-					</Kbd.Group>
-					{copyPayload}
+				<div class="flex min-w-0 flex-1 items-center gap-1">
+					<button
+						type="button"
+						class="inline-flex shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+						aria-label={selectedType === "color" ? "Copy class name" : "Copy install command"}
+						onclick={copySelection}
+					>
+						<Kbd.Group>
+							<Kbd.Root class="border bg-background">⌘</Kbd.Root>
+							<Kbd.Root class="border bg-background">C</Kbd.Root>
+						</Kbd.Group>
+					</button>
+					<span class="truncate" title={copyPayload}>{copyPayload}</span>
 				</div>
 			{/if}
 		</div>

@@ -41,6 +41,7 @@ Options:
   --skip-preflight           ignore preflight checks and continue (default: false)
   --reinstall                reinstall existing components when style changes
   --no-reinstall             skip reinstalling existing components when style changes
+  -b, --base <name>          the component base to use (choices: "bits-ui", "ui-sdk")
   --base-color <name>        the base color for the components (choices: "neutral", "stone", "zinc", "mauve", "olive", "mist", "taupe")
   --css <path>               path to the global CSS file
   --components-alias <path>  import alias for components
@@ -60,6 +61,10 @@ Use the `add` command to add components and dependencies to your project.
 
 <PMExecute command="shadcn-svelte@latest add [component]" />
 
+Use `--base` to select a component base for this command. The default comes from [components.json](/docs/components-json#base).
+
+<PMExecute command="shadcn-svelte@latest add select --base ui-sdk" />
+
 **Options**
 
 ```bash
@@ -77,6 +82,7 @@ Options:
   -a, --all         install all components to your project (default: false)
   -y, --yes         skip confirmation prompt (default: false)
   -o, --overwrite   overwrite existing files (default: false)
+  -b, --base <name>  the component base for this run (choices: "bits-ui", "ui-sdk")
   --proxy <proxy>   fetch components from registry using a proxy
   -h, --help        display help for command
 ```

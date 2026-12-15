@@ -156,7 +156,8 @@ function rehypePreData() {
  * @returns {HastTransformer} - Unified Transformer
  */
 export function rehypeComponentExample() {
-	return (tree) => {
+	return async (tree) => {
+		const highlighter = await createHighlighter();
 		const nameRegex = /name="([^"]+)"/;
 		const titleRegex = /title="([^"]+)"/;
 		visit(tree, (node, index, parent) => {
@@ -170,26 +171,21 @@ export function rehypeComponentExample() {
 				const titleMatch = node.value.match(titleRegex);
 				const title = titleMatch ? titleMatch[1] : null;
 
-				if (!name) return null;
+				if (!name || /\bhideCode\b/.test(node.value)) return null;
 
 				try {
-					// @ts-expect-error - this is fine
-					const component = Index[name];
-					if (!component) return;
+					const uiSdkExample = name.match(/^ui-sdk-([a-z0-9-]+)$/);
+					let src;
+					if (uiSdkExample) {
+						src = `src/lib/registry/bases/ui-sdk/examples/${uiSdkExample[1]}.svelte`;
+					} else {
+						// @ts-expect-error - this is fine
+						src = Index[name]?.files?.[0]?.replace("/lib/", "/src/lib/");
+					}
+					if (!src) return;
 
-					const files = component.files;
-					if (!files) return;
-					const src = files[0]?.replace("/lib/", "/src/lib/");
-
-					let sourceCode = getComponentSourceFileContent(src);
-					if (!sourceCode || sourceCode === null) return;
-
-					sourceCode = sourceCode.replaceAll("$lib/registry/", "$lib/components/");
-					// The formsnap, formisch and tanstack form components are docs-only (not in the registry). Show the path users will create them at.
-					sourceCode = sourceCode.replaceAll(
-						/\$lib\/components\/forms\/(formsnap|formisch|tanstack)\//g,
-						"$lib/components/ui/form/"
-					);
+					const sourceCode = getPreviewSource(src);
+					if (!sourceCode) return;
 
 					const meta = title
 						? {
@@ -223,6 +219,30 @@ export function rehypeComponentExample() {
 						],
 					});
 					if (!index) return;
+					if (node.value.startsWith("<ComponentPreview")) {
+						// Keep collapsed examples cheap to mount. The full highlighted source
+						// remains in the children snippet for View Code.
+						const excerpt = sourceCode.trimStart().split("\n", 3).join("\n");
+						const lines = highlighter
+							.codeToTokensWithThemes(excerpt, {
+								lang: "svelte",
+								themes: { light: "github-light-default", dark: "vesper" },
+							})
+							.map((line) =>
+								line.map((token) => ({
+									text: token.content,
+									light: token.variants.light?.color,
+									dark: token.variants.dark?.color,
+								}))
+							);
+						const attribute = JSON.stringify({ lines, path: src.replace(/^\.\.\//, "") })
+							.replaceAll("<", "\\u003c")
+							.replaceAll(">", "\\u003e");
+						node.value = node.value.replace(
+							"<ComponentPreview",
+							`<ComponentPreview sourcePreview={${attribute}}`
+						);
+					}
 					// @ts-expect-error - this is fine
 					parent?.children.splice(index + 1, 0, sourceCodeNode);
 				} catch (e) {
@@ -265,6 +285,27 @@ function rehypeHandleMetadata() {
 			}
 		});
 	};
+}
+
+/** @param {string} src */
+export function getPreviewSource(src) {
+	const sourceCode = getComponentSourceFileContent(src);
+	if (!sourceCode) return null;
+	return sourceCode
+		.replace(
+			/^\s*import \{ useRtlPreviewLocale \} from "\$lib\/registry\/rtl-preview-locale\.js";\n/m,
+			"\n"
+		)
+		.replace(
+			"const locale = useRtlPreviewLocale();",
+			'const locale = (): "en" | "ar" | "he" => "ar";'
+		)
+		.replaceAll(/\$lib\/registry\/bases\/(bits-ui|ui-sdk)\//g, "$lib/components/")
+		.replaceAll("$lib/registry/", "$lib/components/")
+		.replaceAll(
+			/\$lib\/components\/forms\/(formsnap|formisch|tanstack)\//g,
+			"$lib/components/ui/form/"
+		);
 }
 
 function getComponentSourceFileContent(src = "") {

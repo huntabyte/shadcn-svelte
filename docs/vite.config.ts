@@ -2,12 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
-import { injectStyleClasses, parseStyleCss } from "@shadcn-svelte/parity/inject-style-classes";
+import { injectStyleClasses } from "@shadcn-svelte/parity/inject-style-classes";
 import { enhancedImages } from "@sveltejs/enhanced-img";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig, type Plugin } from "vite";
 import packageJson from "./package.json" with { type: "json" };
+import { getRegistryStyleMap } from "./scripts/registry-styles.js";
 
 // NOTE: the registry (`static/registry`, `src/__registry__`) is intentionally NOT built here.
 // Building it during config load costs ~15s on every server (re)start, and importing the
@@ -23,7 +24,7 @@ export const ogDirPath = path.join(__dirname, "src/routes/og");
 
 /**
  * Serve docs examples and blocks with *flattened* UI components, with the `cn-*` classes already
- * replaced by the docs style's utilities, instead of the raw `src/lib/registry/ui` source.
+ * replaced by the docs style's utilities, instead of the raw `src/lib/registry/bases/bits-ui/ui` source.
  *
  * The raw components lean on the stylesheet (loaded in the `base` layer, e.g. `cn-*` classes) to finish their
  * styling. A stylesheet rule can never beat a tailwind utility that the component sets itself (e.g.
@@ -50,15 +51,19 @@ function flattenedRegistry(): Plugin {
 	// Keep in sync with the style loaded by `app.css` and set on `<body>` in `app.html`.
 	const DEFAULT_STYLE = "nova";
 	const QUERY = "flattened";
-	const rawUiDir = path.join(__dirname, "src/lib/registry/ui");
-	const stylesDir = path.join(__dirname, "src/lib/registry/styles");
+	const registryDir = path.join(__dirname, "src/lib/registry");
+	const basesDir = path.join(registryDir, "bases");
+	const stylesDir = path.join(registryDir, "styles");
+	const bases = ["bits-ui", "ui-sdk"];
+	const sourceDirs = (section: string) => bases.map((base) => path.join(basesDir, base, section));
+	const rawUiDirs = sourceDirs("ui");
 	const flattenedImporters = [
-		path.join(__dirname, "src/lib/registry/examples"),
-		path.join(__dirname, "src/lib/registry/blocks"),
+		...sourceDirs("examples"),
+		...sourceDirs("blocks"),
 		path.join(__dirname, "src/lib/components/forms"),
 		path.join(__dirname, "content"),
 	];
-	const rawImporters = [path.join(__dirname, "src/lib/registry/examples/create")];
+	const rawImporters = [path.join(basesDir, "bits-ui", "examples", "create")];
 	const TEXT_EXTENSIONS = new Set([".svelte", ".ts", ".js"]);
 
 	const within = (file: string, dirs: string[]) =>
@@ -82,11 +87,12 @@ function flattenedRegistry(): Plugin {
 	};
 
 	const styleMaps = new Map<string, Record<string, string>>();
-	const getStyleMap = (style: string) => {
-		let map = styleMaps.get(style);
+	const getStyleMap = (base: string, style: string) => {
+		const key = `${base}/${style}`;
+		let map = styleMaps.get(key);
 		if (!map) {
-			map = parseStyleCss(fs.readFileSync(path.join(stylesDir, `style-${style}.css`), "utf8"));
-			styleMaps.set(style, map);
+			map = getRegistryStyleMap(registryDir, base, style);
+			styleMaps.set(key, map);
 		}
 		return map;
 	};
@@ -119,7 +125,7 @@ function flattenedRegistry(): Plugin {
 			);
 			if (!resolved || resolved.external || isFlattened(resolved.id)) return resolved;
 			const file = splitId(resolved.id).file;
-			const isUi = within(file, [rawUiDir]);
+			const isUi = within(file, rawUiDirs);
 			// Local helpers imported by an already-styled module need the same query, or
 			// their UI imports resolve to a different flattened instance (split context).
 			// `fileURLToPath` of the config directory keeps a trailing slash, so resolve it.
@@ -138,12 +144,21 @@ function flattenedRegistry(): Plugin {
 			const content = fs.readFileSync(file, "utf8");
 			// The query also marks example and helper modules so their UI imports share
 			// one style. Only registry UI source has `cn-*` tokens to inline.
-			if (!within(file, [rawUiDir]) || !TEXT_EXTENSIONS.has(path.extname(file))) return content;
-			return injectStyleClasses(content, getStyleMap(params.get(QUERY) ?? DEFAULT_STYLE));
+			if (!within(file, rawUiDirs) || !TEXT_EXTENSIONS.has(path.extname(file))) return content;
+			const base = path.relative(basesDir, file).split(path.sep)[0]!;
+			// Fixed-style docs previews use the default opaque menu. Raw create/view
+			// components keep the markers so the live palette can change their colors.
+			// A translucent marker would disable the first frame of the enter animation
+			// before the palette observer could remove it.
+			return injectStyleClasses(
+				content,
+				getStyleMap(base, params.get(QUERY) ?? DEFAULT_STYLE)
+			).replace(/\bcn-menu-(?:target|translucent(?:-aria)?)\b */g, "");
 		},
 		hotUpdate({ file }) {
 			const normalized = path.normalize(file);
-			if (!normalized.startsWith(stylesDir + path.sep) || !normalized.endsWith(".css")) return;
+			const isStyle = within(normalized, [stylesDir, ...sourceDirs("styles")]);
+			if (!isStyle || !normalized.endsWith(".css")) return;
 			styleMaps.clear();
 			for (const mod of this.environment.moduleGraph.idToModuleMap.values()) {
 				if (mod.id && isFlattened(mod.id)) this.environment.moduleGraph.invalidateModule(mod);

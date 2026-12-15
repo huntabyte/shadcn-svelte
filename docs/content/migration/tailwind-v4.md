@@ -4,7 +4,7 @@ description: How to use shadcn-svelte with Tailwind v4 and Svelte 5.
 ---
 
 <script>
-	import { Button }from "$lib/registry/ui/button/index.js";
+	import { Button }from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import InstallCards from "$lib/components/install-cards.svelte";
 	import Callout from "$lib/components/callout.svelte";
 	import PMExecute from "$lib/components/pm-execute.svelte";

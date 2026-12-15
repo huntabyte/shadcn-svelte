@@ -1,9 +1,9 @@
 <script lang="ts">
 	import GithubIcon from "$lib/components/github.svelte";
 	import SpinnerIcon from "$lib/components/spinner.svelte";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 

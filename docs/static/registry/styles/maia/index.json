@@ -15,7 +15,8 @@
 		"name": "alert-dialog",
 		"type": "registry:ui",
 		"registryDependencies": [
-			"button"
+			"button",
+			"use-direction"
 		],
 		"relativeUrl": "alert-dialog.json"
 	},
@@ -132,14 +133,17 @@
 	{
 		"name": "context-menu",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "context-menu.json"
 	},
 	{
 		"name": "dialog",
 		"type": "registry:ui",
 		"registryDependencies": [
-			"button"
+			"button",
+			"use-direction"
 		],
 		"relativeUrl": "dialog.json"
 	},
@@ -152,7 +156,9 @@
 	{
 		"name": "dropdown-menu",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "dropdown-menu.json"
 	},
 	{
@@ -173,7 +179,9 @@
 	{
 		"name": "hover-card",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "hover-card.json"
 	},
 	{
@@ -227,7 +235,9 @@
 	{
 		"name": "menubar",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "menubar.json"
 	},
 	{
@@ -253,7 +263,9 @@
 	{
 		"name": "navigation-menu",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "navigation-menu.json"
 	},
 	{
@@ -267,7 +279,9 @@
 	{
 		"name": "popover",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "popover.json"
 	},
 	{
@@ -307,14 +321,17 @@
 	{
 		"name": "scroll-area",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "scroll-area.json"
 	},
 	{
 		"name": "select",
 		"type": "registry:ui",
 		"registryDependencies": [
-			"separator"
+			"separator",
+			"use-direction"
 		],
 		"relativeUrl": "select.json"
 	},
@@ -328,7 +345,8 @@
 		"name": "sheet",
 		"type": "registry:ui",
 		"registryDependencies": [
-			"button"
+			"button",
+			"use-direction"
 		],
 		"relativeUrl": "sheet.json"
 	},
@@ -355,7 +373,9 @@
 	{
 		"name": "slider",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "slider.json"
 	},
 	{
@@ -411,7 +431,9 @@
 	{
 		"name": "tooltip",
 		"type": "registry:ui",
-		"registryDependencies": [],
+		"registryDependencies": [
+			"use-direction"
+		],
 		"relativeUrl": "tooltip.json"
 	},
 	{
@@ -1892,6 +1914,12 @@
 		"type": "registry:hook",
 		"registryDependencies": [],
 		"relativeUrl": "is-mobile.json"
+	},
+	{
+		"name": "use-direction",
+		"type": "registry:hook",
+		"registryDependencies": [],
+		"relativeUrl": "use-direction.json"
 	},
 	{
 		"name": "use-highlighted-code",

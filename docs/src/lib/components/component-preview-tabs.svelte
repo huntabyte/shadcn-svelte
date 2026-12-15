@@ -1,6 +1,9 @@
 <script lang="ts">
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { setRtlPreviewLocale, type RtlPreviewLocale } from "$lib/registry/rtl-preview-locale.js";
 	import { cn } from "$lib/utils.js";
+	import RtlPreviewToolbar from "./rtl-preview-toolbar.svelte";
+	import type { ComponentSourcePreview } from "./component-source-preview.js";
 	import type { PresetConfig } from "shadcn-svelte/preset";
 	import type { Component, Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
@@ -16,9 +19,13 @@
 		hideCode = false,
 		chromeLessOnMobile = false,
 		previewStyle,
+		direction,
+		sourcePreview,
 		...restProps
 	}: HTMLAttributes<HTMLElement> & {
 		previewClassName?: string;
+		direction?: "rtl";
+		sourcePreview?: ComponentSourcePreview;
 		align?: "center" | "start" | "end";
 		hideCode?: boolean;
 		chromeLessOnMobile?: boolean;
@@ -27,6 +34,10 @@
 		component?: Component;
 		name: string;
 	} = $props();
+
+	let locale = $state<RtlPreviewLocale>("ar");
+	setRtlPreviewLocale(() => locale);
+	const rtlPreview = $derived(direction === "rtl");
 
 	let codeVisible = $state(false);
 </script>
@@ -55,12 +66,22 @@
 	)}
 	{...restProps}
 >
-	<div data-slot="preview" data-llm-ignore>
+	{#if rtlPreview}
+		<RtlPreviewToolbar bind:locale />
+	{/if}
+	<div
+		data-slot="preview"
+		data-llm-ignore
+		lang={rtlPreview ? locale : undefined}
+		data-lang={rtlPreview && locale !== "en" ? locale : undefined}
+		dir={rtlPreview && locale !== "en" ? "rtl" : "ltr"}
+	>
 		<div
 			data-align={align}
 			data-chromeless={chromeLessOnMobile}
 			class={cn(
-				"preview relative flex min-h-72 w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless=true]:h-auto data-[chromeless=true]:p-0 sm:data-[align=end]:items-end",
+				"preview relative flex w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless=true]:h-auto data-[chromeless=true]:p-0 sm:data-[align=end]:items-end",
+				rtlPreview ? "h-72" : "min-h-72",
 				previewStyle && `style-${previewStyle}`,
 				previewClassName
 			)}
@@ -75,10 +96,40 @@
 	{#if !hideCode}
 		<div
 			data-slot="code"
+			dir="ltr"
 			data-code-visible={codeVisible}
 			class="relative overflow-hidden **:data-rehype-pretty-code-figure:m-0! **:data-rehype-pretty-code-figure:rounded-t-none **:data-rehype-pretty-code-figure:border-t data-[code-visible=false]:**:data-rehype-pretty-code-figure:max-h-28 data-[code-visible=false]:**:data-rehype-pretty-code-figure:overflow-hidden **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[code-visible=true]:**:data-[slot=copy-button]:flex data-[code-visible=true]:[&_pre]:max-h-72"
 		>
-			{@render children?.()}
+			{#if rtlPreview && codeVisible}
+				<div
+					data-slot="rtl-source-note"
+					class="relative z-10 no-scrollbar overflow-x-auto border-t bg-code p-6 font-mono text-sm whitespace-nowrap text-muted-foreground"
+				>
+					<pre
+						class="m-0 border-0 bg-transparent p-0 font-mono text-inherit">{`// This example sets dir and lang for the preview.
+// The docs page uses LTR by default.
+// Set the direction on your app’s root to apply it site-wide.`}</pre>
+					<span>
+						// See the <a href="/docs/rtl" class="underline underline-offset-4">RTL guide</a> for details.
+					</span>
+				</div>
+			{/if}
+			{#if codeVisible || sourcePreview === undefined}
+				{@render children?.()}
+			{:else}
+				<pre
+					aria-hidden="true"
+					data-example-source={sourcePreview.path}
+					class="m-0 h-[6.75rem] overflow-hidden border-t bg-code py-4 font-mono text-sm leading-5 text-code-foreground"><code
+						data-line-numbers
+						>{#each sourcePreview.lines as line, index (index)}<span data-line
+								>{#each line as token, column (column)}<span
+										style:--shiki-light={token.light}
+										style:--shiki-dark={token.dark}>{token.text}</span
+									>{/each}</span
+							>{/each}</code
+					></pre>
+			{/if}
 			{#if !codeVisible}
 				<div class="absolute inset-0 flex items-center justify-center pb-4">
 					<div

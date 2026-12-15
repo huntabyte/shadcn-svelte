@@ -7,8 +7,8 @@
 	import PageHeaderDescription from "$lib/components/page-header/page-header-description.svelte";
 	import PageHeaderHeading from "$lib/components/page-header/page-header-heading.svelte";
 	import PageHeader from "$lib/components/page-header/page-header.svelte";
-	import Button from "$lib/registry/ui/button/button.svelte";
-	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
+	import Button from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
+	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
 	import CardsDemo from "./cards/cards-demo.svelte";
 
 	const title = "The Foundation for your Design System";

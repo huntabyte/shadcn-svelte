@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Drawer from "$lib/registry/ui/drawer/index.js";
-	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
-	import { buttonVariants } from "$lib/registry/ui/button/button.svelte";
+	import * as Drawer from "$lib/registry/bases/bits-ui/ui/drawer/index.js";
+	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
+	import { buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
 	import { cn } from "$lib/utils.js";
 	import DocsPanel from "./docs-panel.svelte";
 	import type { TypesetState } from "./typeset.svelte.js";

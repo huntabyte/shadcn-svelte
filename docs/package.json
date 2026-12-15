@@ -92,6 +92,8 @@
 		"@types/lodash.template": "^4.5.3",
 		"@types/mdast": "^4.0.4",
 		"@types/qrcode": "^1.5.6",
+		"@ui-sdk/core": "0.1.0-beta.23",
+		"@ui-sdk/svelte": "0.1.0-beta.23",
 		"acorn": "^8.16.0",
 		"ai": "^7.0.141",
 		"bits-ui": "^2.20.0",

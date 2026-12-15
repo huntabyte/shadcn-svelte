@@ -35,6 +35,18 @@ You can see the JSON Schema for `components.json` [here](https://shadcn-svelte.c
 }
 ```
 
+## base
+
+Choose the default component base for this project. `"bits-ui"` is the default when the field is omitted. Set `"ui-sdk"` to use UI SDK in a project with Svelte 5.33 or later and Tailwind CSS v4.
+
+```json title="components.json"
+{
+  "base": "ui-sdk"
+}
+```
+
+Changing the base applies to future installs. To install one component from another base, pass `--base` to `add`. [Bits UI to UI SDK migration](/docs/migration/ui-sdk)
+
 ## tailwind
 
 Configuration to help the CLI understand how Tailwind CSS is set up in your project.
@@ -150,6 +162,18 @@ You can also specify a path to your own custom Typescript config file if it has 
   }
 }
 ```
+
+## rtl
+
+Set `rtl` to `true` to convert supported directional utilities when the CLI installs or updates components. The default is `false`.
+
+```json title="components.json"
+{
+  "rtl": true
+}
+```
+
+Set `dir` on your HTML document or a local container to apply the reading direction. [Right-to-left layouts](/docs/rtl)
 
 ## Registry
 

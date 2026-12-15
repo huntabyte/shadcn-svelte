@@ -5,6 +5,8 @@ import {
 	transformIcons,
 	transformImports,
 	transformMenu,
+	transformRtl,
+	transformRtlClasses,
 	transformStripTypes,
 } from "../../src/utils/transformers/index.js";
 import type { ResolvedConfig } from "../../src/utils/config/index.js";
@@ -1499,5 +1501,57 @@ describe("updateCss", () => {
 		});
 
 		expect(result).toMatchInlineSnapshot(`"@import 'tailwindcss';"`);
+	});
+});
+
+describe("install-time RTL", () => {
+	it("mirrors directional utilities while preserving explicitly physical placements", () => {
+		const original =
+			"-ml-3 mr-[var(--gap)] inset-r-2 border-l! rounded-br-md [&>[data-slot=row]]:text-left -space-x-2 divide-x -translate-x-1/2 origin-top-left slide-in-from-right-2 hover:cursor-e-resize data-[side=left]:-right-1 data-[side=left]:slide-in-from-right-2 data-[swipe-direction=right]:translate-x-4 cn-rtl-flip rtl:pr-3 content-['text-left'] bottom-3";
+		const expected =
+			"-ms-3 me-[var(--gap)] end-2 border-s! rounded-ee-md [&>[data-slot=row]]:text-start -space-x-2 rtl:space-x-reverse divide-x rtl:divide-x-reverse -translate-x-1/2 rtl:translate-x-1/2 origin-top-left rtl:origin-top-right slide-in-from-end-2 hover:cursor-e-resize rtl:hover:cursor-w-resize data-[side=left]:-right-1 data-[side=left]:slide-in-from-right-2 data-[swipe-direction=right]:translate-x-4 cn-rtl-flip rtl:pr-3 content-['text-left'] bottom-3";
+
+		expect(transformRtlClasses(original)).toBe(expected);
+		expect(transformRtlClasses(expected)).toBe(expected);
+	});
+
+	it("rewrites nested Svelte markup, expressions, script variants, and marked icons", async () => {
+		const content = [
+			'<script lang="ts" module>',
+			'  const variants = tv({ variants: { side: { "left": "left-1", "right": "right-2" } }, defaultVariants: { side: "left" } });',
+			"</script>",
+			'<script lang="ts">',
+			'  const value = "text-left";',
+			'  const attrs = mergeProps({ class: "ml-2", name: "text-left" });',
+			"</script>",
+			"{#if condition}",
+			'  <span class="pl-2 {value} mr-3" aria-label="text-left" />',
+			"{:else}",
+			'  <span class={["text-right", value === "text-left" ? "pr-4" : "pl-4"]} />',
+			"{/if}",
+			'<Button class={cn(`ml-3 ${value} mr-3`, "cn-rtl-flip")} side="right" />',
+		].join("\n");
+
+		const { content: transformed } = await transform(
+			{ content, filePath: "component.svelte", config: { ...mockConfig, rtl: true } },
+			[transformRtl]
+		);
+
+		expect(transformed).toContain('side: { "left": "start-1", "right": "end-2" }');
+		expect(transformed).toContain('defaultVariants: { side: "left" }');
+		expect(transformed).toContain('const value = "text-left"');
+		expect(transformed).toContain('class: "ms-2", name: "text-left"');
+		expect(transformed).toContain('class="ps-2 {value} me-3" aria-label="text-left"');
+		expect(transformed).toContain('["text-end", value === "text-left" ? "pe-4" : "ps-4"]');
+		expect(transformed).toContain('`ms-3 ${value} me-3`, "cn-rtl-flip"');
+		expect(transformed).toContain('side="right"');
+
+		expect(
+			(
+				await transform({ content, filePath: "component.svelte", config: mockConfig }, [
+					transformRtl,
+				])
+			).content
+		).toBe(content);
 	});
 });

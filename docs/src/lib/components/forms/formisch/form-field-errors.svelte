@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FieldError } from "$lib/registry/ui/field/index.js";
+	import { FieldError } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import { FormFieldState } from "./context.svelte.js";
 	import type { ComponentProps } from "svelte";
 

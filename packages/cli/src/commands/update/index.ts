@@ -9,6 +9,7 @@ import { z } from "zod";
 import * as cliConfig from "../../utils/config/index.js";
 import * as project from "../../utils/project.js";
 import * as registry from "../../utils/registry/index.js";
+import { COMPONENT_BASES } from "../../constants.js";
 import { highlight } from "../../utils/colors.js";
 import { shadcnSvelteTailwindCssImport } from "../../utils/css.js";
 import { error } from "../../utils/errors.js";
@@ -25,10 +26,12 @@ import {
 	transformImports,
 	transformIcons,
 	transformMenu,
+	transformRtl,
 	transformStripTypes,
 } from "../../utils/transformers/index.js";
 
 const updateOptionsSchema = z.object({
+	base: z.enum(COMPONENT_BASES).optional(),
 	all: z.boolean(),
 	components: z.string().array().optional(),
 	cwd: z.string(),
@@ -46,6 +49,9 @@ export const update = new Command()
 	.description("update components in your project")
 	.argument("[components...]", "name of components")
 	.option("-c, --cwd <path>", "the working directory", process.cwd())
+	.addOption(
+		new Option("-b, --base <name>", "component base for this run").choices(COMPONENT_BASES)
+	)
 	.option("--skip-preflight", "ignore preflight checks and continue", false)
 	.addOption(new Option("--no-deps", "skips adding & installing package dependencies").hideHelp())
 	.option("--no-deps-install", "add dependencies to package.json without running install")
@@ -76,10 +82,11 @@ export const update = new Command()
 
 			const updatedConfig = checkPreconditions({
 				config,
+				base: options.base,
 				cwd,
 				skipPreflight: options.skipPreflight,
 			});
-			await runUpdate(cwd, updatedConfig, options);
+			await runUpdate(cwd, { ...updatedConfig, base: options.base ?? updatedConfig.base }, options);
 
 			p.outro(`${color.green("Success!")} Component update completed.`);
 		} catch (e) {
@@ -96,7 +103,7 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 	const components = options.components;
 
 	const registryUrl = registry.getRegistryUrl(config);
-	const registryIndex = await registry.getRegistryIndex(registryUrl);
+	const registryIndex = await registry.getRegistryIndexForConfig(config);
 
 	// Retrieve existing items in the user's project
 	const existingComponents = await project.getComponents({ registryIndex, config });
@@ -210,6 +217,7 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 							transformIcons,
 							transformMenu,
 							transformFont,
+							transformRtl,
 							!config.typescript && transformStripTypes,
 						]
 					);

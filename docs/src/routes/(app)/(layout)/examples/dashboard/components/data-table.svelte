@@ -19,13 +19,13 @@
 		renderComponent,
 		type Row,
 	} from "@tanstack/svelte-table";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import * as Table from "$lib/registry/ui/table/index.js";
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
+	import * as Table from "$lib/registry/bases/bits-ui/ui/table/index.js";
+	import * as Tabs from "$lib/registry/bases/bits-ui/ui/tabs/index.js";
+	import { Badge } from "$lib/registry/bases/bits-ui/ui/badge/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 	import DataTableActions from "./data-table-actions.svelte";
 	import DataTableCellViewer from "./data-table-cell-viewer.svelte";
 	import DataTableCheckbox from "./data-table-checkbox.svelte";

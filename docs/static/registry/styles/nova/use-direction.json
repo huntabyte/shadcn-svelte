@@ -1,0 +1,12 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "use-direction",
+	"type": "registry:hook",
+	"files": [
+		{
+			"content": "import { getContext, setContext } from \"svelte\";\n\nexport type Direction = \"ltr\" | \"rtl\";\n\n/** Resolve direction from an element's DOM scope and update when that scope changes. */\nexport function useDirection(\n\tgetAnchor: () => HTMLElement | null | undefined,\n\tgetExplicitDirection: () => Direction | undefined = () => undefined\n) {\n\tlet inherited = $state<Direction>();\n\n\t$effect(() => {\n\t\tif (getExplicitDirection()) return;\n\t\tconst anchor = getAnchor() ?? document.body;\n\n\t\tfunction update() {\n\t\t\tinherited = getComputedStyle(anchor).direction === \"rtl\" ? \"rtl\" : \"ltr\";\n\t\t}\n\n\t\tupdate();\n\n\t\tconst observer = new MutationObserver(update);\n\t\tfor (let scope: HTMLElement | null = anchor; scope; scope = scope.parentElement) {\n\t\t\tobserver.observe(scope, { attributes: true, attributeFilter: [\"dir\"] });\n\t\t}\n\t\treturn () => observer.disconnect();\n\t});\n\n\treturn () => getExplicitDirection() ?? inherited;\n}\n\n/** Share a trigger's direction with a popup whose content may render elsewhere. */\nexport function createDirectionContext() {\n\ttype Scope = {\n\t\treadDirection: ReturnType<typeof useDirection>;\n\t\tlink: (element: HTMLElement) => () => void;\n\t};\n\tconst key = Symbol(\"direction\");\n\n\treturn {\n\t\tprovide(getExplicitDirection?: () => Direction | undefined) {\n\t\t\tlet anchor = $state<HTMLElement | null>(null);\n\t\t\tconst readDirection = useDirection(() => anchor, getExplicitDirection);\n\t\t\tsetContext<Scope>(key, {\n\t\t\t\treadDirection,\n\t\t\t\tlink(element) {\n\t\t\t\t\tanchor = element;\n\t\t\t\t\treturn () => {\n\t\t\t\t\t\tif (anchor === element) anchor = null;\n\t\t\t\t\t};\n\t\t\t\t},\n\t\t\t});\n\t\t\treturn readDirection;\n\t\t},\n\t\tconnect(getTrigger: () => HTMLElement | null) {\n\t\t\tconst scope = getContext<Scope | undefined>(key);\n\t\t\t$effect(() => {\n\t\t\t\tconst trigger = getTrigger();\n\t\t\t\tif (trigger) return scope?.link(trigger);\n\t\t\t});\n\t\t},\n\t\tget() {\n\t\t\treturn getContext<Scope | undefined>(key)?.readDirection;\n\t\t},\n\t};\n}\n",
+			"type": "registry:hook",
+			"target": "use-direction.svelte.ts"
+		}
+	]
+}
