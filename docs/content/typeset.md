@@ -4,7 +4,7 @@ description: A styling system for HTML and rendered markdown, from blog posts to
 ---
 
 <script>
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 </script>
 
 You render markdown and get back plain unstyled HTML: headings, paragraphs, lists, and tables. So you style the elements one by one: font sizes, line heights, spacing.

@@ -7,17 +7,16 @@ import { walk, type Node } from "estree-walker";
 import { registryItemSchema, type Registry } from "shadcn-svelte/schema";
 import { fonts } from "../src/lib/registry/fonts.js";
 
-const REGISTRY_DEPENDENCY = "$lib/";
-const UTILS_PATH = "$lib/utils.js";
-const REGISTRY_LIB_PATH = "$lib/registry/lib/";
+export const DEFAULT_REGISTRY_BASE = "bits-ui";
+const REGISTRY_BASE_IMPORT = "$lib/registry/bases/";
 
 const tsParser = acorn.Parser.extend(tsPlugin());
 
 type RegistryItems = Registry["items"];
 type RegistryItemFiles = Registry["items"][number]["files"];
 
-export async function buildRegistry(): Promise<RegistryItems> {
-	const registryRootPath = path.resolve("src", "lib", "registry");
+export async function buildRegistry(base = DEFAULT_REGISTRY_BASE): Promise<RegistryItems> {
+	const registryRootPath = path.resolve("src", "lib", "registry", "bases", base);
 
 	const paths = {
 		ui: path.resolve(registryRootPath, "ui"),
@@ -25,7 +24,6 @@ export async function buildRegistry(): Promise<RegistryItems> {
 		blocks: path.resolve(registryRootPath, "blocks"),
 		hooks: path.resolve(registryRootPath, "hooks"),
 		lib: path.resolve(registryRootPath, "lib"),
-		fonts: path.resolve(registryRootPath, "fonts.ts"),
 	};
 
 	return (
@@ -255,17 +253,14 @@ async function getFileDependencies(
 		if (node.type === "ImportDeclaration") {
 			const source = node.source.value as string;
 
-			if (source.startsWith(REGISTRY_DEPENDENCY) && source !== UTILS_PATH) {
-				if (source.startsWith(REGISTRY_LIB_PATH)) {
-					const lib = source.split("/").at(-1)!.split(".")[0];
-					registryDependencies.add(lib);
-				} else if (source.includes("ui")) {
-					const component = source.split("/").at(-2)!;
-					registryDependencies.add(component);
-				} else if (source.includes("hook")) {
-					const hook = source.split("/").at(-1)!.split(".")[0];
-					registryDependencies.add(hook);
-				}
+			if (!source.startsWith(REGISTRY_BASE_IMPORT)) return;
+			const [, group, entry] = source.slice(REGISTRY_BASE_IMPORT.length).split("/");
+			if (!entry) return;
+
+			if (group === "ui") {
+				registryDependencies.add(entry);
+			} else if (group === "lib" || group === "hooks") {
+				registryDependencies.add(entry.split(".")[0]);
 			}
 		}
 	};

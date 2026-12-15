@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Card } from "$lib/registry/ui/card/index.js";
+	import { Card } from "$lib/registry/bases/bits-ui/ui/card/index.js";
 	import {
 		Sidebar,
 		SidebarContent,
@@ -8,7 +8,7 @@
 		SidebarGroupLabel,
 		SidebarMenu,
 		SidebarProvider,
-	} from "$lib/registry/ui/sidebar/index.js";
+	} from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 

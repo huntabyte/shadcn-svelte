@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Legend as FormsnapLegend, type LegendProps } from "formsnap";
-	import { FieldLegend } from "$lib/registry/ui/field/index.js";
+	import { FieldLegend } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import type { WithoutChild } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

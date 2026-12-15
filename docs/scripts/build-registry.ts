@@ -13,7 +13,7 @@ import {
 	type RegistryItemType,
 } from "shadcn-svelte/schema";
 import { toJSONSchema } from "zod";
-import { buildRegistry } from "./registry.js";
+import { buildRegistry, DEFAULT_REGISTRY_BASE } from "./registry.js";
 import { getColorsData } from "../src/lib/components/colors/colors.js";
 import { THEMES } from "../src/lib/registry/themes.js";
 
@@ -116,7 +116,7 @@ export const blocks = [
 export const Index = {`;
 
 	// TODO: fix later - we should either add these calendar examples to
-	// the `lib/registry/examples` dir, or... do something else?
+	// the `lib/registry/bases/bits-ui/examples` dir, or... do something else?
 	const CALENDAR_EXAMPLES = ["02", "13", "22", "24", "29"].map((n) => `calendar-${n}`);
 
 	for (const item of registry as BuildRegistryItem[]) {
@@ -281,10 +281,10 @@ async function buildRegistryJson(
 			name: `shadcn-svelte/${style}`,
 			homepage: "https://shadcn-svelte.com",
 			aliases: {
-				lib: "$lib/registry/lib",
-				ui: "$lib/registry/ui",
+				lib: `$lib/registry/bases/${DEFAULT_REGISTRY_BASE}/lib`,
+				ui: `$lib/registry/bases/${DEFAULT_REGISTRY_BASE}/ui`,
 				components: "./components",
-				hooks: "$lib/registry/hooks",
+				hooks: `$lib/registry/bases/${DEFAULT_REGISTRY_BASE}/hooks`,
 				utils: "$lib/utils",
 			},
 			// TODO: remove when moving from `next` to `latest`
@@ -387,7 +387,7 @@ async function watchAndBuild() {
 		if (!filename) return;
 		const normalized = filename.split(path.sep).join("/");
 		if (normalized.startsWith("icons/__")) return;
-		if (normalized.startsWith("examples/")) return;
+		if (/^bases\/[^/]+\/examples\//.test(normalized)) return;
 		schedule();
 	});
 }
