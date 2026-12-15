@@ -9,6 +9,7 @@ import { preflightInit } from "./preflight.js";
 import * as cliConfig from "../../utils/config/index.js";
 import * as project from "../../utils/project.js";
 import * as registry from "../../utils/registry/index.js";
+import { COMPONENT_BASES } from "../../constants.js";
 import { type PresetConfig, encodePreset } from "../../preset/index.js";
 import { invalidPresetMessage, promptForPreset, resolvePreset } from "../../preset/presets.js";
 import { addRegistryItems } from "../../utils/add-registry-items.js";
@@ -24,9 +25,11 @@ import type { TsConfigResult } from "get-tsconfig";
 const baseColors = registry.getBaseColors();
 
 const initOptionsSchema = z.object({
+	base: z.enum(COMPONENT_BASES).optional(),
 	cwd: z.string(),
 	baseColor: z.string().optional(),
 	preset: z.string().optional(),
+	rtl: z.boolean().optional(),
 	css: z.string().optional(),
 	componentsAlias: z.string().optional(),
 	utilsAlias: z.string().optional(),
@@ -46,7 +49,10 @@ type InitOptions = z.infer<typeof initOptionsSchema>;
 export const init = new Command()
 	.command("init")
 	.description("initialize your project and install dependencies")
+	.addOption(new Option("-b, --base <name>", "the component base to use").choices(COMPONENT_BASES))
 	.option("--preset <preset>", "the preset to use")
+	.option("--rtl", "adapt installed components to right-to-left layouts")
+	.option("--no-rtl", "disable RTL transforms for installed components")
 	.option("-c, --cwd <path>", "the working directory", process.cwd())
 	.addOption(new Option("-o, --overwrite", "deprecated: use --reinstall").default(false).hideHelp())
 	.addOption(new Option("--no-deps", "disable adding & installing dependencies").hideHelp())
@@ -87,11 +93,12 @@ export const init = new Command()
 
 			preflightInit(cwd, { skipPreflight: options.skipPreflight });
 
-			let existingConfig = cliConfig.loadConfig(cwd);
-			if (existingConfig) {
-				existingConfig = checkPreconditions({
+			const existingConfig = cliConfig.loadConfig(cwd);
+			if (existingConfig || options.base === "ui-sdk") {
+				checkPreconditions({
 					cwd,
-					config: existingConfig,
+					config: existingConfig ?? structuredClone(cliConfig.DEFAULT_CONFIG),
+					base: options.base,
 					skipPreflight: options.skipPreflight,
 				});
 			}
@@ -232,7 +239,9 @@ async function promptForConfig({
 			hooks: hooksAlias,
 			ui: uiAlias,
 		},
+		base: options.base ?? config.base,
 		style: decidedPresets.style,
+		rtl: options.rtl ?? config.rtl,
 		iconLibrary: decidedPresets.iconLibrary,
 		menuColor: decidedPresets.menuColor,
 		menuAccent: decidedPresets.menuAccent,
@@ -242,6 +251,9 @@ async function promptForConfig({
 	if (existingConfig) {
 		styleChanged =
 			existingConfig.style !== decidedPresets.style ||
+			(existingConfig.base ?? cliConfig.DEFAULT_CONFIG.base) !==
+				(rawConfig.base ?? cliConfig.DEFAULT_CONFIG.base) ||
+			Boolean(existingConfig.rtl) !== Boolean(rawConfig.rtl) ||
 			existingConfig.menuColor !== decidedPresets.menuColor ||
 			existingConfig.menuAccent !== decidedPresets.menuAccent;
 	} else {
@@ -274,14 +286,6 @@ export async function runInit({
 	}
 
 	const tasks: p.Task[] = [];
-
-	tasks.push({
-		title: "Creating config file",
-		async task() {
-			cliConfig.writeConfig(cwd, config);
-			return `Config file ${highlight("components.json")} created`;
-		},
-	});
 
 	tasks.push({
 		title: "Validating alias paths",
@@ -319,7 +323,7 @@ export async function runInit({
 	// if the style has changed then we want to ask the user if they want to reinstall existing components to update their styles
 	// unless of course they user has explicitly disabled it
 	if (styleChanged && options.reinstall !== false) {
-		const registryIndex = await registry.getRegistryIndex(registryUrl);
+		const registryIndex = await registry.getRegistryIndexForConfig(config);
 		const existingComponents = await project.getComponents({
 			registryIndex,
 			config,
@@ -331,7 +335,7 @@ export async function runInit({
 
 		if (selectedItems.length > 0 && !overwrite) {
 			p.log.warn(
-				`The registry style has changed to ${color.bold(color.yellow(decidedPresets.style))}.`
+				`Component settings have changed for ${color.bold(color.yellow(decidedPresets.style))}.`
 			);
 
 			const choice = await p.confirm({
@@ -364,4 +368,7 @@ export async function runInit({
 			`shadcn-svelte has been initialized ${color.bold(color.red("without"))} the following ${highlight("dependencies")}:\n${color.gray(prettyList)}`
 		);
 	}
+
+	cliConfig.writeConfig(cwd, config);
+	p.log.step(`Config file ${highlight("components.json")} created`);
 }

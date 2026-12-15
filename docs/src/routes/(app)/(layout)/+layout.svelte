@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
 	import SiteFooter from "$lib/components/site-footer.svelte";
 	import SiteHeader from "$lib/components/site-header.svelte";
 	import { syncMenuColor } from "$lib/features/design-system/index.js";

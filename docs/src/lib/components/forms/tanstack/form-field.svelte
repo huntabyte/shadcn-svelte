@@ -1,6 +1,6 @@
 <script lang="ts" generics="TFormData, TName extends DeepKeys<TFormData>">
 	import { createField, type DeepKeys } from "@tanstack/svelte-form";
-	import { Field } from "$lib/registry/ui/field/index.js";
+	import { Field } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import type { WithoutChildren } from "$lib/utils.js";
 	import {
 		FormFieldState,

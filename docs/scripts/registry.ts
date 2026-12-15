@@ -7,17 +7,21 @@ import { walk, type Node } from "estree-walker";
 import { registryItemSchema, type Registry } from "shadcn-svelte/schema";
 import { fonts } from "../src/lib/registry/fonts.js";
 
-const REGISTRY_DEPENDENCY = "$lib/";
-const UTILS_PATH = "$lib/utils.js";
-const REGISTRY_LIB_PATH = "$lib/registry/lib/";
+export const DEFAULT_REGISTRY_BASE = "bits-ui";
+export const REGISTRY_BASES = [DEFAULT_REGISTRY_BASE, "ui-sdk"] as const;
+
+export type RegistryBase = (typeof REGISTRY_BASES)[number];
+const REGISTRY_BASE_IMPORT = "$lib/registry/bases/";
 
 const tsParser = acorn.Parser.extend(tsPlugin());
 
 type RegistryItems = Registry["items"];
 type RegistryItemFiles = Registry["items"][number]["files"];
 
-export async function buildRegistry(): Promise<RegistryItems> {
-	const registryRootPath = path.resolve("src", "lib", "registry");
+export async function buildRegistry(
+	base: RegistryBase = DEFAULT_REGISTRY_BASE
+): Promise<RegistryItems> {
+	const registryRootPath = path.resolve("src", "lib", "registry", "bases", base);
 
 	const paths = {
 		ui: path.resolve(registryRootPath, "ui"),
@@ -25,32 +29,35 @@ export async function buildRegistry(): Promise<RegistryItems> {
 		blocks: path.resolve(registryRootPath, "blocks"),
 		hooks: path.resolve(registryRootPath, "hooks"),
 		lib: path.resolve(registryRootPath, "lib"),
-		fonts: path.resolve(registryRootPath, "fonts.ts"),
 	};
 
 	return (
 		await Promise.all([
-			crawlUI(paths.ui),
-			crawlExamples(paths.examples),
-			crawlBlocks(paths.blocks),
-			crawlHooks(paths.hooks),
-			crawlLib(paths.lib),
-			assembleFonts(),
+			crawlUI(paths.ui, base),
+			fs.existsSync(paths.examples) ? crawlExamples(paths.examples) : [],
+			fs.existsSync(paths.blocks) ? crawlBlocks(paths.blocks) : [],
+			fs.existsSync(paths.hooks) ? crawlHooks(paths.hooks) : [],
+			fs.existsSync(paths.lib) ? crawlLib(paths.lib) : [],
+			base === DEFAULT_REGISTRY_BASE ? assembleFonts() : [],
 		])
 	).flat();
 }
 
-async function crawlUI(rootPath: string): Promise<RegistryItems> {
-	const dir = fs.readdirSync(rootPath, { recursive: true, withFileTypes: true });
+async function crawlUI(rootPath: string, base: RegistryBase): Promise<RegistryItems> {
+	const dir = fs.readdirSync(rootPath, {
+		recursive: true,
+		withFileTypes: true,
+	});
 	const dirs = dir.filter((dirent) => dirent.isDirectory());
 	return Promise.all(
-		dirs.map((dirent) => buildUIRegistry(path.resolve(rootPath, dirent.name), dirent.name))
+		dirs.map((dirent) => buildUIRegistry(path.resolve(rootPath, dirent.name), dirent.name, base))
 	);
 }
 
 async function buildUIRegistry(
 	componentPath: string,
-	componentName: string
+	componentName: string,
+	base: RegistryBase
 ): Promise<RegistryItems[number]> {
 	const dir = fs.readdirSync(componentPath, {
 		withFileTypes: true,
@@ -60,6 +67,7 @@ async function buildUIRegistry(
 	const registryDependencies = new Set<string>();
 
 	let meta: Partial<RegistryItems[number]> = {};
+	let usesUiSdk = false;
 	const files: RegistryItemFiles = [];
 
 	await Promise.all(
@@ -76,6 +84,7 @@ async function buildUIRegistry(
 			}
 
 			files.push({ path: relativePath, type: "registry:file" });
+			usesUiSdk ||= source.includes('"@ui-sdk/svelte');
 
 			const deps = await getFileDependencies(filepath, source);
 			if (!deps) return;
@@ -85,6 +94,7 @@ async function buildUIRegistry(
 
 	return {
 		...meta,
+		...(base === "ui-sdk" && usesUiSdk ? { css: { "@layer ui-sdk": {}, ...meta.css } } : {}),
 		type: "registry:ui",
 		files,
 		name: componentName,
@@ -116,7 +126,10 @@ async function buildBlockRegistry(
 	blockPath: string,
 	blockName: string
 ): Promise<RegistryItems[number]> {
-	const dir = fs.readdirSync(blockPath, { withFileTypes: true, recursive: true });
+	const dir = fs.readdirSync(blockPath, {
+		withFileTypes: true,
+		recursive: true,
+	});
 	const registryDependencies = new Set<string>();
 
 	const pagesNames = ["+page.svelte"];
@@ -246,7 +259,10 @@ async function getFileDependencies(
 			moduleAst = result.module;
 		}
 	} else {
-		ast = tsParser.parse(content, { ecmaVersion: "latest", sourceType: "module" });
+		ast = tsParser.parse(content, {
+			ecmaVersion: "latest",
+			sourceType: "module",
+		});
 	}
 
 	const registryDependencies = new Set<string>();
@@ -255,17 +271,14 @@ async function getFileDependencies(
 		if (node.type === "ImportDeclaration") {
 			const source = node.source.value as string;
 
-			if (source.startsWith(REGISTRY_DEPENDENCY) && source !== UTILS_PATH) {
-				if (source.startsWith(REGISTRY_LIB_PATH)) {
-					const lib = source.split("/").at(-1)!.split(".")[0];
-					registryDependencies.add(lib);
-				} else if (source.includes("ui")) {
-					const component = source.split("/").at(-2)!;
-					registryDependencies.add(component);
-				} else if (source.includes("hook")) {
-					const hook = source.split("/").at(-1)!.split(".")[0];
-					registryDependencies.add(hook);
-				}
+			if (!source.startsWith(REGISTRY_BASE_IMPORT)) return;
+			const [, group, entry] = source.slice(REGISTRY_BASE_IMPORT.length).split("/");
+			if (!entry) return;
+
+			if (group === "ui") {
+				registryDependencies.add(entry);
+			} else if (group === "lib" || group === "hooks") {
+				registryDependencies.add(entry.split(".")[0]);
 			}
 		}
 	};

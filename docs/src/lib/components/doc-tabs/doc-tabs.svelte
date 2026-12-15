@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
+	import * as Tabs from "$lib/registry/bases/bits-ui/ui/tabs/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

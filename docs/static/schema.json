@@ -5,6 +5,14 @@
 		"$schema": {
 			"type": "string"
 		},
+		"base": {
+			"description": "Component base used for installs. Defaults to bits-ui.",
+			"type": "string",
+			"enum": [
+				"bits-ui",
+				"ui-sdk"
+			]
+		},
 		"style": {
 			"description": "DEPRECATED IN TAILWIND v4! The style for your components. This cannot be changed after initialization.",
 			"type": "string"
@@ -86,6 +94,10 @@
 					"additionalProperties": false
 				}
 			]
+		},
+		"rtl": {
+			"description": "Adapt installed component classes for right-to-left layouts. Defaults to false.",
+			"type": "boolean"
 		},
 		"iconLibrary": {
 			"description": "The icon library to use for your components.",

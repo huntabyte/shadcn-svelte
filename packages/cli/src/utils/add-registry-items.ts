@@ -17,6 +17,7 @@ import {
 	transformImports,
 	transformIcons,
 	transformMenu,
+	transformRtl,
 	transformStripTypes,
 } from "./transformers/index.js";
 import type { RegistryItem } from "../schema/index.js";
@@ -76,7 +77,7 @@ export async function addRegistryItems(opts: AddRegistryItemsProps) {
 	const shouldApplyTheme = applyParts.includes("theme");
 	const shouldApplyFont = applyParts.includes("font");
 
-	const registryIndex = await registry.getRegistryIndex(registryUrl);
+	const registryIndex = await registry.getRegistryIndexForConfig(opts.config);
 	const resolvedItems = await registry.resolveRegistryItems({
 		registryUrl,
 		registryIndex,
@@ -207,6 +208,7 @@ export async function addRegistryItems(opts: AddRegistryItemsProps) {
 							transformIcons,
 							transformMenu,
 							transformFont,
+							transformRtl,
 							!opts.config.typescript && transformStripTypes,
 						]
 					);

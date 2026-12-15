@@ -1,0 +1,29 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "scroll-area",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "import Scrollbar from \"./scroll-area-scrollbar.svelte\";\nimport Root from \"./scroll-area.svelte\";\n\nexport {\n\tRoot,\n\tScrollbar,\n\t//,\n\tRoot as ScrollArea,\n\tScrollbar as ScrollAreaScrollbar,\n};\n",
+			"type": "registry:file",
+			"target": "scroll-area/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ScrollAreaScrollbar as ScrollAreaScrollbarPrimitive } from \"@ui-sdk/svelte/scroll-area\";\n\timport { ScrollAreaThumb } from \"@ui-sdk/svelte/scroll-area\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\torientation = \"vertical\",\n\t\tchildren: content,\n\t\t...restProps\n\t}: ComponentProps<typeof ScrollAreaScrollbarPrimitive> = $props();\n</script>\n\n<ScrollAreaScrollbarPrimitive\n\tdata-slot=\"scroll-area-scrollbar\"\n\t{orientation}\n\tdata-horizontal={orientation === \"horizontal\" ? \"\" : undefined}\n\tdata-vertical={orientation === \"vertical\" ? \"\" : undefined}\n\tdata-orientation={orientation}\n\tclass={cn(\n\t\t\"data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-s data-vertical:border-s-transparent flex touch-none p-px transition-colors select-none\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{#snippet children(state)}\n\t\t{@render content?.(state)}\n\t\t<ScrollAreaThumb\n\t\t\tdata-slot=\"scroll-area-thumb\"\n\t\t\tclass=\"rounded-none relative flex-1 bg-border\"\n\t\t/>\n\t{/snippet}\n</ScrollAreaScrollbarPrimitive>\n",
+			"type": "registry:file",
+			"target": "scroll-area/scroll-area-scrollbar.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { ScrollArea as ScrollAreaPrimitive } from \"@ui-sdk/svelte/scroll-area\";\n\timport { ScrollAreaCorner, ScrollAreaViewport } from \"@ui-sdk/svelte/scroll-area\";\n\timport { cn } from \"$UTILS$.js\";\n\timport Scrollbar from \"./scroll-area-scrollbar.svelte\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\torientation = \"vertical\",\n\t\tviewportProps,\n\t\tscrollbarXClasses,\n\t\tscrollbarYClasses,\n\t\tchildren: content,\n\t\t...restProps\n\t}: ComponentProps<typeof ScrollAreaPrimitive> & {\n\t\torientation?: \"vertical\" | \"horizontal\" | \"both\";\n\t\tviewportProps?: Omit<ComponentProps<typeof ScrollAreaViewport>, \"class\" | \"children\">;\n\t\tscrollbarXClasses?: string;\n\t\tscrollbarYClasses?: string;\n\t} = $props();\n</script>\n\n<ScrollAreaPrimitive\n\tdata-slot=\"scroll-area\"\n\tclass={cn(\"relative\", className)}\n\t{...restProps}\n>\n\t{#snippet children(state)}\n\t\t<ScrollAreaViewport\n\t\t\t{...viewportProps}\n\t\t\tdata-slot=\"scroll-area-viewport\"\n\t\t\tclass=\"size-full rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1\"\n\t\t\t>{@render content?.(state)}</ScrollAreaViewport\n\t\t>\n\t\t{#if orientation === \"vertical\" || orientation === \"both\"}\n\t\t\t<Scrollbar orientation=\"vertical\" class={scrollbarYClasses} />\n\t\t{/if}\n\t\t{#if orientation === \"horizontal\" || orientation === \"both\"}\n\t\t\t<Scrollbar orientation=\"horizontal\" class={scrollbarXClasses} />\n\t\t{/if}\n\t\t<ScrollAreaCorner />\n\t{/snippet}\n</ScrollAreaPrimitive>\n",
+			"type": "registry:file",
+			"target": "scroll-area/scroll-area.svelte"
+		}
+	]
+}

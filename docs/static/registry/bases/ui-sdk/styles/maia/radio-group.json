@@ -1,0 +1,29 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "radio-group",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "import Item from \"./radio-group-item.svelte\";\nimport Root from \"./radio-group.svelte\";\n\nexport {\n\tRoot,\n\tItem,\n\t//\n\tRoot as RadioGroup,\n\tItem as RadioGroupItem,\n};\n",
+			"type": "registry:file",
+			"target": "radio-group/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Radio as RadioPrimitive } from \"@ui-sdk/svelte/radio\";\n\timport { RadioIndicator } from \"@ui-sdk/svelte/radio\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...restProps }: ComponentProps<typeof RadioPrimitive> = $props();\n</script>\n\n<RadioPrimitive\n\tdata-slot=\"radio-group-item\"\n\tclass={cn(\n\t\t\"border-input dark:bg-input/30 data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary data-checked:border-primary aria-invalid:aria-checked:border-primary aria-invalid:border-destructive focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:border-destructive/50 flex size-4 rounded-full focus-visible:ring-3 aria-invalid:ring-3 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input group-has-[:focus-visible]/field-label:data-checked:border-primary group/radio-group-item peer relative aspect-square shrink-0 border outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t<RadioIndicator data-slot=\"radio-group-indicator\" class=\"flex size-4 items-center justify-center\">\n\t\t<span class=\"bg-primary-foreground absolute top-1/2 start-1/2 size-2 -translate-x-1/2 rtl:translate-x-1/2 -translate-y-1/2 rounded-full\"></span>\n\t</RadioIndicator>\n</RadioPrimitive>\n",
+			"type": "registry:file",
+			"target": "radio-group/radio-group-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { RadioGroup as RadioGroupPrimitive } from \"@ui-sdk/svelte/radio\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tvalue = $bindable(),\n\t\t...restProps\n\t}: ComponentProps<typeof RadioGroupPrimitive> = $props();\n</script>\n\n<RadioGroupPrimitive\n\tdata-slot=\"radio-group\"\n\tbind:value\n\tclass={cn(\"grid gap-3 w-full\", className)}\n\t{...restProps}\n/>\n",
+			"type": "registry:file",
+			"target": "radio-group/radio-group.svelte"
+		}
+	]
+}

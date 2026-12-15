@@ -427,6 +427,12 @@ importers:
       '@types/qrcode':
         specifier: ^1.5.6
         version: 1.5.6
+      '@ui-sdk/core':
+        specifier: 0.1.0-beta.23
+        version: 0.1.0-beta.23
+      '@ui-sdk/svelte':
+        specifier: 0.1.0-beta.23
+        version: 0.1.0-beta.23(@ui-sdk/core@0.1.0-beta.23)(svelte@5.57.2(@typescript-eslint/types@8.65.0))
       acorn:
         specifier: ^8.16.0
         version: 8.16.0
@@ -2955,6 +2961,15 @@ packages:
   '@typescript-eslint/visitor-keys@8.65.0':
     resolution: {integrity: sha512-8C71BQkGjiMmXtop7pHVJu1l2NNShFdkCyD6a2ezzs5vU/L3LRtb69EtcteFwz0mYMPzIgOw0n6OV4VBUWZd7A==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
+  '@ui-sdk/core@0.1.0-beta.23':
+    resolution: {integrity: sha512-lf+hlu/5gijnjXsPL/VtTPTSzzoL18lSt4WJ9jfUg7xdU3QN4WH/AjXs/z6Vdp6+Ctg2gqpliAqidlJkYg8omg==}
+
+  '@ui-sdk/svelte@0.1.0-beta.23':
+    resolution: {integrity: sha512-d6/LR5YJkN6XrXpx7ysqsaSjpz+tdwFTMsKvuIBcnjuUH3tsv0P4IUGca9+jDgiw+Euj0YTvof9ZaHmypTV9UA==}
+    peerDependencies:
+      '@ui-sdk/core': ^0.1.0-beta.23
+      svelte: '>=5.33'
 
   '@ungap/structured-clone@1.3.0':
     resolution: {integrity: sha512-WmoN8qaIAo7WTYWbAZuG8PYEhn5fkz7dZrqTBZ7dtt//lL2Gwms1IcnQ5yHqjDfX8Ft5j4YzDM23f87zBfDe9g==}
@@ -8292,6 +8307,13 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.65.0
       eslint-visitor-keys: 5.0.1
+
+  '@ui-sdk/core@0.1.0-beta.23': {}
+
+  '@ui-sdk/svelte@0.1.0-beta.23(@ui-sdk/core@0.1.0-beta.23)(svelte@5.57.2(@typescript-eslint/types@8.65.0))':
+    dependencies:
+      '@ui-sdk/core': 0.1.0-beta.23
+      svelte: 5.57.2(@typescript-eslint/types@8.65.0)
 
   '@ungap/structured-clone@1.3.0': {}
 

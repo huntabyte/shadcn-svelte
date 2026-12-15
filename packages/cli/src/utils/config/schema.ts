@@ -1,7 +1,7 @@
 // !! BROWSER SAFE !!
 
 import { z } from "zod";
-import { SITE_BASE_URL } from "../../constants.js";
+import { COMPONENT_BASES, SITE_BASE_URL } from "../../constants.js";
 import {
 	PRESET_STYLES,
 	PRESET_BASE_COLOR_KEYS,
@@ -39,6 +39,7 @@ export const DEFAULT_CONFIG = {
 	},
 	typescript: true,
 	registry: `${SITE_BASE_URL}/registry`,
+	base: "bits-ui",
 	style: "nova",
 	iconLibrary: "lucide",
 	menuColor: "default",
@@ -92,7 +93,9 @@ export const newConfigSchema = baseConfigSchema.extend({
 	}),
 	registry: z.string().default(DEFAULT_CONFIG.registry),
 	// design system
+	base: z.enum(COMPONENT_BASES).optional(),
 	style: z.string().optional(),
+	rtl: z.boolean().optional(),
 	iconLibrary: z.enum(ICON_LIBRARIES).optional(),
 	menuColor: z.enum(MENU_COLORS).optional(),
 	menuAccent: z.enum(MENU_ACCENTS).optional(),

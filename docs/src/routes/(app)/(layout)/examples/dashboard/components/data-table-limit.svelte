@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { toast } from "svelte-sonner";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
 	import type { DashboardTableFeatures } from "./data-table-features.js";
 	import type { Schema } from "./schemas.js";
 	import type { Row } from "@tanstack/svelte-table";
