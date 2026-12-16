@@ -82,11 +82,13 @@
 									{permissions.find((p) => p.value === person.permission)?.label ?? "Select"}
 								</Select.Trigger>
 								<Select.Content align="end">
-									{#each permissions as permission (permission.value)}
-										<Select.Item value={permission.value}>
-											{permission.label}
-										</Select.Item>
-									{/each}
+									<Select.Group>
+										{#each permissions as permission (permission.value)}
+											<Select.Item value={permission.value}>
+												{permission.label}
+											</Select.Item>
+										{/each}
+									</Select.Group>
 								</Select.Content>
 							</Select.Root>
 						</Item.Actions>
