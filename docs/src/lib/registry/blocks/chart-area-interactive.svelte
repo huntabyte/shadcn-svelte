@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { scaleUtc } from "d3-scale";
+	import { scalePoint } from "d3-scale";
 	import { curveNatural } from "d3-shape";
 	import { Area, AreaChart, ChartClipPath } from "layerchart";
-	import { cubicInOut } from "svelte/easing";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
@@ -127,7 +126,7 @@
 				daysToSubtract = 7;
 			}
 
-			referenceDate.setDate(referenceDate.getDate() - daysToSubtract);
+			referenceDate.setUTCDate(referenceDate.getUTCDate() - daysToSubtract);
 			return item.date >= referenceDate;
 		})
 	);
@@ -138,30 +137,38 @@
 	} satisfies Chart.ChartConfig;
 </script>
 
-<Card.Root>
+<Card.Root class="pt-0">
 	<Card.Header class="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
-		<div class="grid flex-1 gap-1 text-center sm:text-start">
+		<div class="grid flex-1 gap-1">
 			<Card.Title>Area Chart - Interactive</Card.Title>
 			<Card.Description>Showing total visitors for the last 3 months</Card.Description>
 		</div>
 		<Select.Root type="single" bind:value={timeRange}>
-			<Select.Trigger class="w-40 rounded-lg sm:ms-auto" aria-label="Select a value">
+			<Select.Trigger
+				class="hidden w-[160px] rounded-lg sm:ms-auto sm:flex"
+				aria-label="Select a value"
+			>
 				{selectedLabel}
 			</Select.Trigger>
 			<Select.Content class="rounded-xl">
-				<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
-				<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
-				<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+				<Select.Group>
+					<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
+					<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
+					<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+				</Select.Group>
 			</Select.Content>
 		</Select.Root>
 	</Card.Header>
-	<Card.Content>
-		<Chart.Container config={chartConfig} class="-ml-3 aspect-auto h-[250px] w-full">
+	<Card.Content class="px-2 pt-4 sm:px-6 sm:pt-6">
+		<Chart.Container config={chartConfig} class="aspect-auto h-[250px] w-full">
 			<AreaChart
+				axis="x"
 				legend
 				data={filteredData}
 				x="date"
-				xScale={scaleUtc()}
+				padding={{ left: 5, right: 5, top: 5, bottom: 63 }}
+				grid={{ yTicks: Chart.gridTicks }}
+				xScale={scalePoint()}
 				series={[
 					{
 						key: "mobile",
@@ -177,21 +184,24 @@
 				seriesLayout="stack"
 				props={{
 					xAxis: {
-						ticks: timeRange === "7d" ? 7 : undefined,
+						tickSpacing: null,
+						tickOcclusion: { padding: 32, priority: "start-end" },
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
+
 						format: (v) => {
 							return v.toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
+								timeZone: "UTC",
 							});
 						},
 					},
-					yAxis: { format: () => "" },
 				}}
 			>
 				{#snippet marks({ context })}
 					<defs>
 						<linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
-							<stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={1.0} />
+							<stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={0.8} />
 							<stop offset="95%" stop-color="var(--color-desktop)" stop-opacity={0.1} />
 						</linearGradient>
 						<linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
@@ -199,19 +209,13 @@
 							<stop offset="95%" stop-color="var(--color-mobile)" stop-opacity={0.1} />
 						</linearGradient>
 					</defs>
-					<ChartClipPath
-						initialWidth={0}
-						motion={{
-							width: { type: "tween", duration: 1000, easing: cubicInOut },
-						}}
-					>
+					<ChartClipPath initialWidth={0} motion={Chart.defaultClipMotion}>
 						{#each context.series.visibleSeries as s (s.key)}
 							<Area
 								seriesKey={s.key}
 								curve={curveNatural}
-								fillOpacity={0.4}
+								fillOpacity={0.6}
 								line={{ class: "stroke-1" }}
-								motion="tween"
 								{...s.props}
 								fill={s.key === "desktop" ? "url(#fillDesktop)" : "url(#fillMobile)"}
 							/>
@@ -222,10 +226,12 @@
 					<Chart.Tooltip
 						labelFormatter={(v: Date) => {
 							return v.toLocaleDateString("en-US", {
-								month: "long",
+								month: "short",
+								day: "numeric",
+								timeZone: "UTC",
 							});
 						}}
-						indicator="line"
+						indicator="dot"
 					/>
 				{/snippet}
 			</AreaChart>

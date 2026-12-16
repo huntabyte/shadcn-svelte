@@ -1,8 +1,9 @@
 <script lang="ts">
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import type { Icon } from "@tabler/icons-svelte";
+	import type DashboardIcon from "@tabler/icons-svelte/icons/dashboard";
 
-	let { items }: { items: { title: string; url: string; icon?: Icon }[] } = $props();
+	let { items }: { items: { title: string; url: string; icon?: typeof DashboardIcon }[] } =
+		$props();
 </script>
 
 <Sidebar.Group>

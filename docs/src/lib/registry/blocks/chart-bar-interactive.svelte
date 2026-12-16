@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { scaleUtc } from "d3-scale";
+	import { scaleBand } from "d3-scale";
 	import { BarChart, Highlight } from "layerchart";
-	import { cubicInOut } from "svelte/easing";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -121,9 +120,9 @@
 	]);
 </script>
 
-<Card.Root>
-	<Card.Header class="flex flex-col items-stretch space-y-0 border-b p-0 sm:flex-row">
-		<div class="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
+<Card.Root class="py-0">
+	<Card.Header class="flex flex-col items-stretch border-b p-0! sm:flex-row">
+		<div class="flex flex-1 flex-col justify-center gap-1 px-6 pt-4 pb-3 sm:py-0!">
 			<Card.Title>Bar Chart - Interactive</Card.Title>
 			<Card.Description>Showing total visitors for the last 3 months</Card.Description>
 		</div>
@@ -148,25 +147,33 @@
 	<Card.Content class="px-2 sm:p-6">
 		<Chart.Container config={chartConfig} class="aspect-auto h-[250px] w-full">
 			<BarChart
+				padding={{ left: 12, right: 12, bottom: 30 }}
+				grid={{ yTicks: Chart.gridTicks }}
+				yNice={false}
+				yDomain={[0, 600]}
 				data={chartData}
 				x="date"
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				axis="x"
 				series={activeSeries}
 				props={{
 					bars: {
 						stroke: "none",
 						rounded: "none",
-						motion: { type: "tween", duration: 500, easing: cubicInOut },
+						motion: Chart.defaultBarMotion,
 					},
 					highlight: { area: { fill: "none" } },
 					xAxis: {
+						tickSpacing: null,
+						tickOcclusion: { padding: 32, priority: "start-end" },
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (d: Date) => {
 							return d.toLocaleDateString("en-US", {
 								month: "short",
-								day: "2-digit",
+								day: "numeric",
+								timeZone: "UTC",
 							});
 						},
-						ticks: (scale) => scaleUtc(scale.domain(), scale.range()).ticks(),
 					},
 				}}
 			>
@@ -175,11 +182,13 @@
 				{/snippet}
 				{#snippet tooltip()}
 					<Chart.Tooltip
+						class="w-[150px]"
 						nameKey="views"
 						labelFormatter={(v: Date) => {
 							return v.toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
+								timeZone: "UTC",
 								year: "numeric",
 							});
 						}}

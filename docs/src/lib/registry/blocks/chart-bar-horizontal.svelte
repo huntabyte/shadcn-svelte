@@ -2,7 +2,6 @@
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
-	import { cubicInOut } from "svelte/easing";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -30,10 +29,11 @@
 			<BarChart
 				data={chartData}
 				orientation="horizontal"
-				yScale={scaleBand().padding(0.25)}
+				yScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				y="month"
 				series={[{ key: "desktop", label: "Desktop", color: chartConfig.desktop.color }]}
-				padding={{ left: 20 }}
+				padding={{ left: 40 }}
+				xDomain={[0, 320]}
 				grid={false}
 				rule={false}
 				axis="y"
@@ -41,14 +41,11 @@
 					bars: {
 						stroke: "none",
 						radius: 5,
-						insets: {
-							left: 24,
-						},
 						rounded: "all",
-						motion: { type: "tween", duration: 500, easing: cubicInOut },
+						motion: Chart.defaultBarMotion,
 					},
 					highlight: { area: { fill: "none" } },
-					yAxis: { format: (d) => d.slice(0, 3) },
+					yAxis: { tickLength: 16, format: (d) => d.slice(0, 3) },
 				}}
 			>
 				{#snippet tooltip()}
@@ -57,16 +54,12 @@
 			</BarChart>
 		</Chart.Container>
 	</Card.Content>
-	<Card.Footer>
-		<div class="flex w-full items-start gap-2 text-sm">
-			<div class="grid gap-2">
-				<div class="flex items-center gap-2 leading-none font-medium">
-					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
-				</div>
-				<div class="flex items-center gap-2 leading-none text-muted-foreground">
-					Showing total visitors for the last 6 months
-				</div>
-			</div>
+	<Card.Footer class="flex-col items-start gap-2 text-sm">
+		<div class="flex gap-2 leading-none font-medium">
+			Trending up by 5.2% this month <TrendingUpIcon class="h-4 w-4" />
+		</div>
+		<div class="leading-none text-muted-foreground">
+			Showing total visitors for the last 6 months
 		</div>
 	</Card.Footer>
 </Card.Root>

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
 	import type { WithoutChildren } from "$lib/utils.js";
-	import type { Icon } from "@tabler/icons-svelte";
+	import type SettingsIcon from "@tabler/icons-svelte/icons/settings";
 	import type { ComponentProps } from "svelte";
 
 	let {
 		items,
 		...restProps
-	}: { items: { title: string; url: string; icon: Icon }[] } & WithoutChildren<
+	}: { items: { title: string; url: string; icon: typeof SettingsIcon }[] } & WithoutChildren<
 		ComponentProps<typeof Sidebar.Group>
 	> = $props();
 </script>

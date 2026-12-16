@@ -31,16 +31,21 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<BarChart
+				padding={{ top: 5, right: 5, bottom: 35, left: 5 }}
+				yNice={false}
+				yDomain={[0, 280]}
+				grid={{ yTicks: Chart.gridTicks }}
 				data={chartData}
 				x="browser"
 				c="color"
 				y="visitors"
 				cRange={chartData.map((c) => c.color)}
-				xScale={scaleBand().padding(0.25)}
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				axis="x"
 				rule={false}
 				props={{
 					xAxis: {
+						tickLabelProps: { dy: 17.5, style: "fill: #666" },
 						format: (d) => chartConfig[d as keyof typeof chartConfig].label,
 					},
 					highlight: { area: { fill: "none" } },
@@ -52,49 +57,31 @@
 				{#snippet marks({ context })}
 					{@const s = context.series.visibleSeries[0]}
 					{#each chartData as data, i (i)}
-						{#if i === 2}
-							<!-- The "active" bar -->
-							<Bar
-								seriesKey={s.key}
-								{...s.props}
-								rounded="all"
-								radius={8}
-								motion="tween"
-								fill={data.color}
-								{data}
-								fillOpacity={0.8}
-								stroke={data.color}
-								strokeWidth={2}
-								stroke-dasharray={4}
-								stroke-dashoffset={4}
-							/>
-						{:else}
-							<Bar
-								seriesKey={s.key}
-								{...s.props}
-								rounded="all"
-								radius={8}
-								fill={data.color}
-								{data}
-								motion="tween"
-							/>
-						{/if}
+						<Bar
+							seriesKey={s.key}
+							{...s.props}
+							{data}
+							fill={data.color}
+							rounded="all"
+							radius={8}
+							motion={Chart.defaultBarMotion}
+							fillOpacity={i === 2 ? 0.8 : 1}
+							stroke={i === 2 ? data.color : "none"}
+							strokeWidth={2}
+							style="stroke-dasharray: 4"
+							stroke-dashoffset={4}
+						/>
 					{/each}
 				{/snippet}
 			</BarChart>
-			<!-- todo -->
 		</Chart.Container>
 	</Card.Content>
-	<Card.Footer>
-		<div class="flex w-full items-start gap-2 text-sm">
-			<div class="grid gap-2">
-				<div class="flex items-center gap-2 leading-none font-medium">
-					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
-				</div>
-				<div class="flex items-center gap-2 leading-none text-muted-foreground">
-					Showing total visitors for the last 6 months
-				</div>
-			</div>
+	<Card.Footer class="flex-col items-start gap-2 text-sm">
+		<div class="flex gap-2 leading-none font-medium">
+			Trending up by 5.2% this month <TrendingUpIcon class="h-4 w-4" />
+		</div>
+		<div class="leading-none text-muted-foreground">
+			Showing total visitors for the last 6 months
 		</div>
 	</Card.Footer>
 </Card.Root>
