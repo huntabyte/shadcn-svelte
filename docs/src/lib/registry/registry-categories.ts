@@ -20,18 +20,18 @@ export const registryCategories = [
 		hidden: false,
 	},
 	{
-		name: "Sign Up",
+		name: "Signup",
 		slug: "sign-up",
 		hidden: false,
 	},
 	{
 		name: "OTP",
 		slug: "otp",
-		hidden: false,
+		hidden: true,
 	},
 	{
 		name: "Calendar",
 		slug: "calendar",
-		hidden: false,
+		hidden: true,
 	},
 ];

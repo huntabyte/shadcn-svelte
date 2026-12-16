@@ -1,13 +1,11 @@
 <script lang="ts">
-	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Select from "$lib/registry/ui/select/index.js";
 	import { scaleUtc } from "d3-scale";
-	import { Area, AreaChart, ChartClipPath } from "layerchart";
 	import { curveNatural } from "d3-shape";
-	import ChartContainer from "../ui/chart/chart-container.svelte";
+	import { Area, AreaChart, ChartClipPath } from "layerchart";
 	import { cubicInOut } from "svelte/easing";
+	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import * as Select from "$lib/registry/ui/select/index.js";
 
 	const chartData = [
 		{ date: new Date("2024-04-01"), desktop: 222, mobile: 150 },
@@ -147,18 +145,20 @@
 			<Card.Description>Showing total visitors for the last 3 months</Card.Description>
 		</div>
 		<Select.Root type="single" bind:value={timeRange}>
-			<Select.Trigger class="w-[160px] rounded-lg sm:ms-auto" aria-label="Select a value">
+			<Select.Trigger class="w-40 rounded-lg sm:ms-auto" aria-label="Select a value">
 				{selectedLabel}
 			</Select.Trigger>
 			<Select.Content class="rounded-xl">
-				<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
-				<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
-				<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+				<Select.Group>
+					<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
+					<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
+					<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+				</Select.Group>
 			</Select.Content>
 		</Select.Root>
 	</Card.Header>
 	<Card.Content>
-		<ChartContainer config={chartConfig} class="aspect-auto h-[250px] w-full">
+		<Chart.Container config={chartConfig} class="-ml-3 aspect-auto h-[250px] w-full">
 			<AreaChart
 				legend
 				data={filteredData}
@@ -178,12 +178,6 @@
 				]}
 				seriesLayout="stack"
 				props={{
-					area: {
-						curve: curveNatural,
-						"fill-opacity": 0.4,
-						line: { class: "stroke-1" },
-						motion: "tween",
-					},
 					xAxis: {
 						ticks: timeRange === "7d" ? 7 : undefined,
 						format: (v) => {
@@ -193,31 +187,18 @@
 							});
 						},
 					},
-
 					yAxis: { format: () => "" },
 				}}
 			>
-				{#snippet marks({ series, getAreaProps })}
+				{#snippet marks({ context })}
 					<defs>
 						<linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
-							<stop
-								offset="5%"
-								stop-color="var(--color-desktop)"
-								stop-opacity={1.0}
-							/>
-							<stop
-								offset="95%"
-								stop-color="var(--color-desktop)"
-								stop-opacity={0.1}
-							/>
+							<stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={1.0} />
+							<stop offset="95%" stop-color="var(--color-desktop)" stop-opacity={0.1} />
 						</linearGradient>
 						<linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
 							<stop offset="5%" stop-color="var(--color-mobile)" stop-opacity={0.8} />
-							<stop
-								offset="95%"
-								stop-color="var(--color-mobile)"
-								stop-opacity={0.1}
-							/>
+							<stop offset="95%" stop-color="var(--color-mobile)" stop-opacity={0.1} />
 						</linearGradient>
 					</defs>
 					<ChartClipPath
@@ -226,12 +207,15 @@
 							width: { type: "tween", duration: 1000, easing: cubicInOut },
 						}}
 					>
-						{#each series as s, i (s.key)}
+						{#each context.series.visibleSeries as s (s.key)}
 							<Area
-								{...getAreaProps(s, i)}
-								fill={s.key === "desktop"
-									? "url(#fillDesktop)"
-									: "url(#fillMobile)"}
+								seriesKey={s.key}
+								curve={curveNatural}
+								fillOpacity={0.4}
+								line={{ class: "stroke-1" }}
+								motion="tween"
+								{...s.props}
+								fill={s.key === "desktop" ? "url(#fillDesktop)" : "url(#fillMobile)"}
 							/>
 						{/each}
 					</ChartClipPath>
@@ -247,18 +231,6 @@
 					/>
 				{/snippet}
 			</AreaChart>
-		</ChartContainer>
+		</Chart.Container>
 	</Card.Content>
-	<Card.Footer>
-		<div class="flex w-full items-start gap-2 text-sm">
-			<div class="grid gap-2">
-				<div class="flex items-center gap-2 font-medium leading-none">
-					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
-				</div>
-				<div class="text-muted-foreground flex items-center gap-2 leading-none">
-					January - June 2024
-				</div>
-			</div>
-		</div>
-	</Card.Footer>
 </Card.Root>

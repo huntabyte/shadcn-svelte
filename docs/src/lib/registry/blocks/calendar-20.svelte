@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import Calendar from "$lib/registry/ui/calendar/calendar.svelte";
-	import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
+	import { Button } from "$lib/registry/ui/button/index.js";
 
 	let value = $state<CalendarDate | undefined>(new CalendarDate(2025, 6, 12));
 	let selectedTime = $state<string | null>("10:00");
@@ -23,12 +23,12 @@
 				type="single"
 				bind:value
 				isDateUnavailable={(date) => bookedDates.some((d) => d.compare(date) === 0)}
-				class="data-unavailable:line-through data-unavailable:opacity-100 bg-transparent p-0 [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)] [&_[data-outside-month]]:hidden"
+				class="bg-transparent p-0 [--cell-size:--spacing(10)] data-unavailable:line-through data-unavailable:opacity-100 md:[--cell-size:--spacing(12)] [&_[data-outside-month]]:hidden"
 				weekdayFormat="short"
 			/>
 		</div>
 		<div
-			class="no-scrollbar inset-y-0 end-0 flex max-h-72 w-full scroll-pb-6 flex-col gap-4 overflow-y-auto border-t p-6 md:absolute md:max-h-none md:w-48 md:border-s md:border-t-0"
+			class="inset-y-0 end-0 no-scrollbar flex max-h-72 w-full scroll-pb-6 flex-col gap-4 overflow-y-auto border-t p-6 md:absolute md:max-h-none md:w-48 md:border-s md:border-t-0"
 		>
 			<div class="grid gap-2">
 				{#each timeSlots as time (time)}
@@ -43,7 +43,7 @@
 			</div>
 		</div>
 	</Card.Content>
-	<Card.Footer class="flex flex-col gap-4 border-t !py-5 px-6 md:flex-row">
+	<Card.Footer class="flex flex-col gap-4 border-t px-6 !py-5 md:flex-row">
 		<div class="text-sm">
 			{#if value && selectedTime}
 				Your meeting is booked for

@@ -1,32 +1,32 @@
-import color from "picocolors";
-import { Command, Option } from "commander";
-import { existsSync, promises as fs } from "node:fs";
 import path from "node:path";
 import process from "node:process";
-import { z } from "zod/v4";
+import { existsSync, promises as fs } from "node:fs";
 import * as p from "@clack/prompts";
-import type { TsConfigResult } from "get-tsconfig";
-import { detectConfigs } from "../../utils/auto-detect.js";
-import { error, handleError } from "../../utils/errors.js";
-import type { ResolvedConfig } from "../../utils/get-config.js";
-import * as cliConfig from "../../utils/get-config.js";
-import { cancel, intro, prettifyList } from "../../utils/prompt-helpers.js";
-import * as registry from "../../utils/registry/index.js";
-import { resolveImportAlias } from "../../utils/resolve-imports.js";
-import { syncSvelteKit } from "../../utils/sveltekit.js";
-import { SITE_BASE_URL } from "../../constants.js";
+import color from "picocolors";
+import { Command, Option } from "commander";
+import { z } from "zod";
 import { preflightInit } from "./preflight.js";
+import * as cliConfig from "../../utils/config/index.js";
+import * as project from "../../utils/project.js";
+import * as registry from "../../utils/registry/index.js";
+import { type PresetConfig, encodePreset } from "../../preset/index.js";
+import { invalidPresetMessage, promptForPreset, resolvePreset } from "../../preset/presets.js";
 import { addRegistryItems } from "../../utils/add-registry-items.js";
+import { detectConfigs } from "../../utils/auto-detect.js";
+import { highlight } from "../../utils/colors.js";
+import { error } from "../../utils/errors.js";
 import { getEnvProxy } from "../../utils/get-env-proxy.js";
-import { highlight, stripTrailingSlash } from "../../utils/utils.js";
 import { installDependencies } from "../../utils/install-deps.js";
 import { checkPreconditions } from "../../utils/preconditions.js";
+import { cancel, intro, prettifyList, handleError } from "../../utils/prompt-helpers.js";
+import type { TsConfigResult } from "get-tsconfig";
 
 const baseColors = registry.getBaseColors();
 
 const initOptionsSchema = z.object({
 	cwd: z.string(),
 	baseColor: z.string().optional(),
+	preset: z.string().optional(),
 	css: z.string().optional(),
 	componentsAlias: z.string().optional(),
 	utilsAlias: z.string().optional(),
@@ -34,8 +34,11 @@ const initOptionsSchema = z.object({
 	hooksAlias: z.string().optional(),
 	uiAlias: z.string().optional(),
 	deps: z.boolean(),
+	depsInstall: z.boolean(),
 	overwrite: z.boolean(),
 	proxy: z.string().optional(),
+	skipPreflight: z.boolean(),
+	reinstall: z.boolean().optional(),
 });
 
 type InitOptions = z.infer<typeof initOptionsSchema>;
@@ -43,9 +46,14 @@ type InitOptions = z.infer<typeof initOptionsSchema>;
 export const init = new Command()
 	.command("init")
 	.description("initialize your project and install dependencies")
+	.option("--preset <preset>", "the preset to use")
 	.option("-c, --cwd <path>", "the working directory", process.cwd())
-	.option("-o, --overwrite", "overwrite existing files", false)
-	.option("--no-deps", "disable adding & installing dependencies")
+	.addOption(new Option("-o, --overwrite", "deprecated: use --reinstall").default(false).hideHelp())
+	.addOption(new Option("--no-deps", "disable adding & installing dependencies").hideHelp())
+	.option("--no-deps-install", "add dependencies to package.json without running install")
+	.option("--skip-preflight", "ignore preflight checks and continue", false)
+	.option("--reinstall", "reinstall existing components when style changes")
+	.option("--no-reinstall", "skip reinstalling existing components when style changes")
 	.addOption(
 		new Option("--base-color <name>", "the base color for the components").choices(
 			baseColors.map((color) => color.name)
@@ -69,21 +77,45 @@ export const init = new Command()
 				throw error(`The path ${color.cyan(cwd)} does not exist. Please try again.`);
 			}
 
-			preflightInit(cwd);
+			let presetConfig: PresetConfig | null = null;
+			if (options.preset !== undefined) {
+				presetConfig = resolvePreset(options.preset);
+				if (presetConfig === null) {
+					throw error(invalidPresetMessage(options.preset));
+				}
+			}
+
+			preflightInit(cwd, { skipPreflight: options.skipPreflight });
 
 			let existingConfig = cliConfig.loadConfig(cwd);
 			if (existingConfig) {
-				existingConfig = checkPreconditions({ cwd, config: existingConfig });
+				existingConfig = checkPreconditions({
+					cwd,
+					config: existingConfig,
+					skipPreflight: options.skipPreflight,
+				});
 			}
 
-			const config = await promptForConfig(cwd, existingConfig, options);
+			const { resolvedConfig, decidedPresets, styleChanged } = await promptForConfig({
+				cwd,
+				presetConfig,
+				existingConfig,
+				options,
+			});
 
-			await runInit(cwd, config, options);
+			await runInit({ cwd, config: resolvedConfig, decidedPresets, options, styleChanged });
 
 			p.outro(`${color.green("Success!")} Project initialization completed.`);
 		} catch (e) {
 			handleError(e);
 		}
+	})
+	.on("option:overwrite", () => {
+		console.warn(
+			color.yellow(
+				`Warning: ${color.bold("--overwrite")} is deprecated. Use ${color.bold("--reinstall")} instead.\n`
+			)
+		);
 	});
 
 function validateOptions(cwd: string, options: InitOptions, tsconfig: TsConfigResult) {
@@ -98,24 +130,30 @@ function validateOptions(cwd: string, options: InitOptions, tsconfig: TsConfigRe
 	for (const [alias, path] of Object.entries(options)) {
 		if (!alias.endsWith("Alias")) continue;
 		const importPath = path as string;
-		const validationResult = validateImportAlias({ cwd, importPath, tsconfig });
+		const validationResult = cliConfig.validateImportAlias({ cwd, importPath, tsconfig });
 		if (validationResult) {
 			throw error(validationResult);
 		}
 	}
 }
 
-async function promptForConfig(
-	cwd: string,
-	existingConfig: cliConfig.RawConfig | undefined,
-	options: InitOptions
-) {
+async function promptForConfig({
+	cwd,
+	presetConfig,
+	existingConfig,
+	options,
+}: {
+	cwd: string;
+	presetConfig: PresetConfig | null;
+	existingConfig: cliConfig.RawConfig | undefined;
+	options: InitOptions;
+}) {
 	const config: cliConfig.RawConfig = existingConfig ?? structuredClone(cliConfig.DEFAULT_CONFIG);
 
 	// if it's a SvelteKit project, run sync so that the aliases are always up to date
-	await syncSvelteKit(cwd);
+	await project.syncSvelteKit(cwd);
 
-	const { cssPath, tsconfigPath } = detectConfigs(cwd, { relative: true });
+	const { cssPath, tsconfigPath, packageImportAlias } = detectConfigs(cwd, { relative: true });
 
 	let tsconfig;
 	if (existingConfig) {
@@ -127,7 +165,7 @@ async function promptForConfig(
 				// initialValue: "tsconfig.json",
 				placeholder: "tsconfig.json",
 				validate: (value) => {
-					const tsconfigPath = path.resolve(cwd, value);
+					const tsconfigPath = path.resolve(cwd, value ?? "");
 					if (value && existsSync(tsconfigPath)) {
 						return;
 					}
@@ -148,20 +186,8 @@ async function promptForConfig(
 	// Validation for any paths provided by flags
 	validateOptions(cwd, options, tsconfig);
 
-	// Base Color
-	let tailwindBaseColor = baseColors.find((color) => color.name === options.baseColor)?.name;
-	if (tailwindBaseColor === undefined) {
-		const input = await p.select({
-			message: `Which ${highlight("base color")} would you like to use?`,
-			initialValue:
-				existingConfig?.tailwind.baseColor ?? cliConfig.DEFAULT_CONFIG.tailwind.baseColor,
-			options: baseColors.map((color) => ({ label: color.label, value: color.name })),
-		});
-
-		if (p.isCancel(input)) cancel();
-
-		tailwindBaseColor = input;
-	}
+	// Design system
+	const decidedPresets = presetConfig ?? (await promptForPreset(existingConfig));
 
 	// Global CSS File
 	let globalCss = options.css;
@@ -184,43 +210,20 @@ async function promptForConfig(
 		globalCss = input;
 	}
 
-	const promptAlias = async (alias: keyof cliConfig.RawConfig["aliases"], initial: string) => {
-		let path = options[`${alias}Alias`];
-		if (path === undefined) {
-			const input = await p.text({
-				message: `Configure the import alias for ${highlight(alias)}:`,
-				initialValue: existingConfig?.aliases[alias] ?? initial,
-				placeholder: cliConfig.DEFAULT_CONFIG.aliases[alias],
-				validate: (value) => validateImportAlias({ cwd, tsconfig, importPath: value }),
-			});
+	const { utilsAlias, libAlias, componentAlias, hooksAlias, uiAlias } =
+		await cliConfig.promptForAliases({
+			...options,
+			libAliasDefault: packageImportAlias,
+			tsconfig,
+			cwd,
+			existingConfig,
+		});
 
-			if (p.isCancel(input)) cancel();
-
-			path = stripTrailingSlash(input);
-		}
-		return path;
-	};
-
-	// Lib Alias
-	const libAlias = await promptAlias("lib", "$lib");
-
-	// Components Alias
-	const componentAlias = await promptAlias("components", `${libAlias}/components`);
-
-	// UI Alias
-	const uiAlias = await promptAlias("ui", `${componentAlias}/ui`);
-
-	// Utils Alias
-	const utilsAlias = await promptAlias("utils", `${libAlias}/utils`);
-
-	// Hooks Alias
-	const hooksAlias = await promptAlias("hooks", `${libAlias}/hooks`);
-
-	const rawConfig = cliConfig.rawConfigSchema.parse({
+	const rawConfig = cliConfig.parseRawConfig({
 		...config,
 		tailwind: {
 			css: globalCss,
-			baseColor: tailwindBaseColor,
+			baseColor: decidedPresets.baseColor,
 		},
 		aliases: {
 			utils: utilsAlias,
@@ -229,25 +232,46 @@ async function promptForConfig(
 			hooks: hooksAlias,
 			ui: uiAlias,
 		},
+		style: decidedPresets.style,
+		iconLibrary: decidedPresets.iconLibrary,
+		menuColor: decidedPresets.menuColor,
+		menuAccent: decidedPresets.menuAccent,
 	});
 
-	const configPaths = await cliConfig.resolveConfig(cwd, rawConfig);
-	return configPaths;
+	let styleChanged;
+	if (existingConfig) {
+		styleChanged =
+			existingConfig.style !== decidedPresets.style ||
+			existingConfig.menuColor !== decidedPresets.menuColor ||
+			existingConfig.menuAccent !== decidedPresets.menuAccent;
+	} else {
+		styleChanged = false;
+	}
+
+	return {
+		resolvedConfig: await cliConfig.resolveConfig(cwd, rawConfig),
+		decidedPresets,
+		styleChanged,
+	};
 }
 
-function validateImportAlias(opts: Parameters<typeof resolveImportAlias>[0]) {
-	const resolvedPath = resolveImportAlias(opts);
-	if (resolvedPath !== undefined) return;
-
-	return `"${color.bold(opts.importPath)}" does not use an existing path alias defined in your ${color.bold(path.basename(opts.tsconfig.path))}. See: ${color.underline(`${SITE_BASE_URL}/docs/installation/manual#configure-path-aliases`)}`;
-}
-
-export async function runInit(cwd: string, config: ResolvedConfig, options: InitOptions) {
+export async function runInit({
+	cwd,
+	config,
+	decidedPresets,
+	options,
+	styleChanged,
+}: {
+	cwd: string;
+	config: cliConfig.ResolvedConfig;
+	decidedPresets: PresetConfig;
+	options: InitOptions;
+	styleChanged: boolean;
+}) {
 	if (options.proxy !== undefined) {
 		process.env.HTTP_PROXY = options.proxy;
 		p.log.info(`You are using the provided proxy: ${color.green(options.proxy)}`);
 	}
-	const registryUrl = registry.getRegistryUrl(config);
 
 	const tasks: p.Task[] = [];
 
@@ -265,9 +289,7 @@ export async function runInit(cwd: string, config: ResolvedConfig, options: Init
 			// Ensure all resolved paths directories exist.
 			for (const [key, resolvedPath] of Object.entries(config.resolvedPaths)) {
 				// Determine if the path is a file or directory.
-				let dirname = path.extname(resolvedPath)
-					? path.dirname(resolvedPath)
-					: resolvedPath;
+				let dirname = path.extname(resolvedPath) ? path.dirname(resolvedPath) : resolvedPath;
 
 				// If the utils alias is set to something like "@/lib/utils",
 				// assume this is a file and remove the "utils" file name.
@@ -287,32 +309,46 @@ export async function runInit(cwd: string, config: ResolvedConfig, options: Init
 
 	await p.tasks(tasks);
 
+	// we create a registry base item using the encoded preset at the /init endpoint in the docs
+	const registryUrl = registry.getRegistryUrl(config);
+	const encodedPreset = encodePreset(decidedPresets);
+	const presetUrl = new URL(`/init?preset=${encodedPreset}`, registryUrl).toString();
+
+	let selectedItems: string[] = [];
+	let overwrite = options.overwrite || options.reinstall === true;
+	// if the style has changed then we want to ask the user if they want to reinstall existing components to update their styles
+	// unless of course they user has explicitly disabled it
+	if (styleChanged && options.reinstall !== false) {
+		const registryIndex = await registry.getRegistryIndex(registryUrl);
+		const existingComponents = await project.getComponents({
+			registryIndex,
+			config,
+		});
+
+		selectedItems = existingComponents
+			.filter((component) => component.name !== "utils")
+			.map((component) => component.name);
+
+		if (selectedItems.length > 0 && !overwrite) {
+			p.log.warn(
+				`The registry style has changed to ${color.bold(color.yellow(decidedPresets.style))}.`
+			);
+
+			const choice = await p.confirm({
+				message: `Would you like to ${color.bold(color.red("overwrite"))} your existing components?`,
+				initialValue: true,
+			});
+			if (p.isCancel(choice)) cancel();
+			overwrite = choice;
+		}
+	}
+
 	const result = await addRegistryItems({
-		selectedItems: ["init"],
+		selectedItems: [presetUrl, ...selectedItems],
 		config,
 		deps: options.deps,
-		overwrite: options.overwrite,
+		overwrite,
 	});
-
-	// update stylesheet
-	await p.tasks([
-		{
-			title: "Updating stylesheet",
-			async task() {
-				const baseColor = await registry.getRegistryBaseColor(
-					registryUrl,
-					config.tailwind.baseColor
-				);
-				const relative = path.relative(cwd, config.resolvedPaths.tailwindCss);
-				await fs.writeFile(
-					config.resolvedPaths.tailwindCss,
-					baseColor.cssVarsTemplate,
-					"utf8"
-				);
-				return `${highlight("Stylesheet")} updated at ${color.dim(relative)}`;
-			},
-		},
-	]);
 
 	if (options.deps) {
 		await installDependencies({
@@ -320,6 +356,7 @@ export async function runInit(cwd: string, config: ResolvedConfig, options: Init
 			prompt: options.deps,
 			dependencies: Array.from(result.dependencies),
 			devDependencies: Array.from(result.devDependencies),
+			install: options.depsInstall,
 		});
 	} else if (result.skippedDeps.size) {
 		const prettyList = prettifyList([...result.skippedDeps], 7);

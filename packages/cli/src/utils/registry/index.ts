@@ -1,15 +1,30 @@
 import path from "node:path";
 import { fetch } from "node-fetch-native";
 import { createProxy } from "node-fetch-native/proxy";
-import { isUrl, resolveURL } from "../utils.js";
+import { parse as parseCss } from "postcss";
+import * as schemas from "../../schema/index.js";
+import { OFFICIAL_REGISTRY_URL, TW3_SITE_BASE_URL } from "../../constants.js";
+import { BASE_COLORS, type ResolvedConfig } from "../config/index.js";
 import { CLIError, error } from "../errors.js";
-import type { ResolvedConfig } from "../get-config.js";
 import { getEnvProxy } from "../get-env-proxy.js";
-import * as schemas from "@shadcn-svelte/registry";
+import { isUrl, resolveURL } from "../utils.js";
 
-export function getRegistryUrl(config: ResolvedConfig) {
-	const url = process.env.COMPONENTS_REGISTRY_URL ?? config.registry;
-	return url;
+export function getRegistryUrl(config: { registry: string; style?: string }) {
+	// so old URL's will still work
+	if (process.env.COMPONENTS_REGISTRY_URL) {
+		return process.env.COMPONENTS_REGISTRY_URL;
+	}
+	const url = process.env.REGISTRY_URL ?? config.registry;
+
+	// the legacy TW3 registry is already scoped to a style: `<TW3_SITE_BASE_URL>/registry/<style>`
+	if (url.startsWith(TW3_SITE_BASE_URL)) return url;
+
+	return new URL(url + `/styles/${config.style ?? "vega"}`).toString();
+}
+
+export function getSiteUrl(config: { registry: string }) {
+	const registryUrl = getRegistryUrl(config);
+	return new URL(registryUrl).origin;
 }
 
 export async function getRegistryIndex(registryUrl: string) {
@@ -24,27 +39,57 @@ export async function getRegistryIndex(registryUrl: string) {
 }
 
 export function getBaseColors() {
-	return [
-		{ name: "slate", label: "Slate" },
-		{ name: "gray", label: "Gray" },
-		{ name: "zinc", label: "Zinc" },
-		{ name: "neutral", label: "Neutral" },
-		{ name: "stone", label: "Stone" },
-	];
+	return BASE_COLORS.map((color) => ({
+		name: color,
+		label: `${color.charAt(0).toUpperCase()}${color.slice(1)}`,
+	}));
 }
 
-export async function getRegistryBaseColor(baseUrl: string, baseColor: string) {
+export async function getRegistryTheme(baseUrl: string, theme: string) {
 	try {
-		const url = resolveURL(baseUrl, `colors/${baseColor}.json`);
+		const url = resolveURL(baseUrl, `colors/${theme}.json`);
 		const [result] = await fetchRegistry([url]);
 
 		return schemas.registryBaseColorSchema.parse(result);
 	} catch (e) {
-		throw error(`Failed to fetch base color from registry.`, e);
+		throw error(`Failed to fetch theme: ${theme} from registry.`, e);
 	}
 }
 
+/** Last `cn-*` ident in a selector (dotted or nested/undotted). */
+function subjectCnClass(selector: string): string | undefined {
+	const matches = [...selector.matchAll(/(?:^|[\s.>+~])(cn-[\w-]+)/g)];
+	return matches.at(-1)?.[1];
+}
+
+/** Parses a style CSS file and extracts the `@apply` styles for each class */
+export function parseStyleCss(css: string): Record<string, string> {
+	const ast = parseCss(css);
+	const styles: Record<string, string> = {};
+
+	ast.walkRules((rule) => {
+		for (const selector of rule.selectors) {
+			const className = subjectCnClass(selector.trim());
+			if (!className) continue;
+
+			const applyValues: string[] = [];
+			rule.walkAtRules("apply", (atRule) => {
+				const applyValue = atRule.params.trim();
+				if (applyValue) applyValues.push(applyValue);
+			});
+
+			if (applyValues.length === 0) continue;
+
+			const next = applyValues.join(" ");
+			styles[className] = styles[className] ? `${next} ${styles[className]}` : next;
+		}
+	});
+
+	return styles;
+}
+
 type ResolveRegistryItemsProps = {
+	registryUrl: string;
 	registryIndex: schemas.RegistryIndex;
 	items: string[];
 	parentUrl?: URL;
@@ -52,6 +97,7 @@ type ResolveRegistryItemsProps = {
 
 type ResolvedRegistryItem = schemas.RegistryItem | schemas.RegistryIndexItem;
 export async function resolveRegistryItems({
+	registryUrl,
 	registryIndex,
 	items,
 	parentUrl,
@@ -76,9 +122,18 @@ export async function resolveRegistryItems({
 				const [result] = await fetchRegistry([remoteUrl]);
 				resolvedItem = schemas.registryItemSchema.parse(result);
 			} else {
-				throw error(
-					`Registry item '${item}' does not exist in the registry, nor is it a valid URL or a relative path to a registry dependency.`
-				);
+				// diff error messages depending on whether we're resolving from the user's registry or a remote URL
+				if (parentUrl) {
+					throw error(
+						`Registry item '${item}' does not exist in the remote registry at '${parentUrl.origin}', nor is it a valid URL or relative path.`
+					);
+				}
+
+				let message = `Registry item '${item}' does not exist in the registry at '${registryUrl}'.`;
+				if (registryUrl !== OFFICIAL_REGISTRY_URL) {
+					message += `\n\nIf you're trying to use shadcn-svelte components, ensure your 'registry' property in components.json is set to '${OFFICIAL_REGISTRY_URL}'.`;
+				}
+				throw error(message);
 			}
 		}
 
@@ -86,7 +141,8 @@ export async function resolveRegistryItems({
 
 		if (resolvedItem.registryDependencies?.length) {
 			const registryDeps = await resolveRegistryItems({
-				registryIndex: registryIndex,
+				registryUrl,
+				registryIndex,
 				items: resolvedItem.registryDependencies,
 				parentUrl: remoteUrl,
 			});
@@ -152,6 +208,8 @@ export function getItemAliasDir(config: ResolvedConfig, type: schemas.RegistryIt
 	if (type === "registry:lib") return config.resolvedPaths.lib;
 	if (type === "registry:hook") return config.resolvedPaths.hooks;
 	if (type === "registry:file") return config.resolvedPaths.cwd;
+	if (type === "registry:font") return config.resolvedPaths.cwd;
+	if (type === "registry:base") return config.resolvedPaths.cwd;
 
 	if (type === "registry:style" || type === "registry:theme") {
 		return path.basename(config.resolvedPaths.tailwindCss);

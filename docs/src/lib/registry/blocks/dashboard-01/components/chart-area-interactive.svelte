@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { scaleUtc } from "d3-scale";
+	import { curveNatural } from "d3-shape";
+	import { Area, AreaChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
 	import * as ToggleGroup from "$lib/registry/ui/toggle-group/index.js";
-	import { scaleUtc } from "d3-scale";
-	import { Area, AreaChart } from "layerchart";
-	import { curveNatural } from "d3-shape";
 
 	const chartData = [
 		{ date: new Date("2024-04-01"), desktop: 222, mobile: 150 },
@@ -142,7 +142,7 @@
 	<Card.Header>
 		<Card.Title>Total Visitors</Card.Title>
 		<Card.Description>
-			<span class="@[540px]/card:block hidden"> Total for the last 3 months </span>
+			<span class="hidden @[540px]/card:block"> Total for the last 3 months </span>
 			<span class="@[540px]/card:hidden">Last 3 months</span>
 		</Card.Description>
 		<Card.Action>
@@ -150,7 +150,7 @@
 				type="single"
 				bind:value={timeRange}
 				variant="outline"
-				class="@[767px]/card:flex hidden *:data-[slot=toggle-group-item]:!px-4"
+				class="hidden *:data-[slot=toggle-group-item]:!px-4 @[767px]/card:flex"
 			>
 				<ToggleGroup.Item value="90d">Last 3 months</ToggleGroup.Item>
 				<ToggleGroup.Item value="30d">Last 30 days</ToggleGroup.Item>
@@ -159,7 +159,7 @@
 			<Select.Root type="single" bind:value={timeRange}>
 				<Select.Trigger
 					size="sm"
-					class="**:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden flex w-40"
+					class="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
 					aria-label="Select a value"
 				>
 					<span data-slot="select-value">
@@ -167,9 +167,11 @@
 					</span>
 				</Select.Trigger>
 				<Select.Content class="rounded-xl">
-					<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
-					<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
-					<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+					<Select.Group>
+						<Select.Item value="90d" class="rounded-lg">Last 3 months</Select.Item>
+						<Select.Item value="30d" class="rounded-lg">Last 30 days</Select.Item>
+						<Select.Item value="7d" class="rounded-lg">Last 7 days</Select.Item>
+					</Select.Group>
 				</Select.Content>
 			</Select.Root>
 		</Card.Action>
@@ -177,7 +179,6 @@
 	<Card.Content class="px-2 pt-4 sm:px-6 sm:pt-6">
 		<Chart.Container config={chartConfig} class="aspect-auto h-[250px] w-full">
 			<AreaChart
-				legend
 				data={filteredData}
 				x="date"
 				xScale={scaleUtc()}
@@ -195,12 +196,6 @@
 				]}
 				seriesLayout="stack"
 				props={{
-					area: {
-						curve: curveNatural,
-						"fill-opacity": 0.4,
-						line: { class: "stroke-1" },
-						motion: "tween",
-					},
 					xAxis: {
 						ticks: timeRange === "7d" ? 7 : undefined,
 						format: (v) => {
@@ -210,36 +205,28 @@
 							});
 						},
 					},
-
 					yAxis: { format: () => "" },
 				}}
 			>
-				{#snippet marks({ series, getAreaProps })}
+				{#snippet marks({ context })}
 					<defs>
 						<linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
-							<stop
-								offset="5%"
-								stop-color="var(--color-desktop)"
-								stop-opacity={1.0}
-							/>
-							<stop
-								offset="95%"
-								stop-color="var(--color-desktop)"
-								stop-opacity={0.1}
-							/>
+							<stop offset="5%" stop-color="var(--color-desktop)" stop-opacity={1.0} />
+							<stop offset="95%" stop-color="var(--color-desktop)" stop-opacity={0.1} />
 						</linearGradient>
 						<linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
 							<stop offset="5%" stop-color="var(--color-mobile)" stop-opacity={0.8} />
-							<stop
-								offset="95%"
-								stop-color="var(--color-mobile)"
-								stop-opacity={0.1}
-							/>
+							<stop offset="95%" stop-color="var(--color-mobile)" stop-opacity={0.1} />
 						</linearGradient>
 					</defs>
-					{#each series as s, i (s.key)}
+					{#each context.series.visibleSeries as s (s.key)}
 						<Area
-							{...getAreaProps(s, i)}
+							seriesKey={s.key}
+							curve={curveNatural}
+							fillOpacity={0.4}
+							line={{ class: "stroke-1" }}
+							motion="tween"
+							{...s.props}
 							fill={s.key === "desktop" ? "url(#fillDesktop)" : "url(#fillMobile)"}
 						/>
 					{/each}

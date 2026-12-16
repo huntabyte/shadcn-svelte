@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { AreaChart } from "layerchart";
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import { curveNatural } from "d3-shape";
 	import { scaleUtc } from "d3-scale";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { curveNatural } from "d3-shape";
+	import { AreaChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
 		{ date: new Date("2024-01-01"), desktop: 186, mobile: 80, other: 45 },
@@ -40,7 +40,6 @@
 						key: "other",
 						label: "Other",
 						color: chartConfig.other.color,
-						props: { opacity: 0.1 },
 					},
 					{
 						key: "mobile",
@@ -56,7 +55,7 @@
 				props={{
 					area: {
 						curve: curveNatural,
-						"fill-opacity": 0.4,
+						fillOpacity: 0.4,
 						line: { class: "stroke-1" },
 						motion: "tween",
 					},
@@ -81,10 +80,10 @@
 	<Card.Footer>
 		<div class="flex w-full items-start gap-2 text-sm">
 			<div class="grid gap-2">
-				<div class="flex items-center gap-2 font-medium leading-none">
+				<div class="flex items-center gap-2 leading-none font-medium">
 					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
 				</div>
-				<div class="text-muted-foreground flex items-center gap-2 leading-none">
+				<div class="flex items-center gap-2 leading-none text-muted-foreground">
 					January - June 2024
 				</div>
 			</div>

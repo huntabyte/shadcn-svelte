@@ -1,33 +1,29 @@
 import color from "picocolors";
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import * as project from "../../src/utils/project.js";
 import { preflightInit } from "../../src/commands/init/preflight.js";
-import { SITE_BASE_URL, TW3_SITE_BASE_URL } from "../../src/constants";
-import { highlight } from "../../src/utils/utils";
-import {
-	getProjectPackageInfo,
-	getDependencyPackageInfo,
-} from "../../src/utils/get-package-info.js";
+import { SITE_BASE_URL, TW3_SITE_BASE_URL } from "../../src/constants.js";
+import { highlight } from "../../src/utils/colors.js";
 
-vi.mock("../../src/utils/get-package-info.js");
-vi.mock("../../src/utils/utils");
+vi.mock("../../src/utils/project.js");
+vi.mock("../../src/utils/colors");
+
+function mockVersions(versions: Record<string, string>) {
+	vi.mocked(project.getPackageVersion).mockImplementation((_cwd, name) => versions[name]);
+}
 
 describe("preflightInit", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-
-		vi.mocked(getDependencyPackageInfo).mockReturnValue(undefined);
 	});
 
 	it("should throw error for Tailwind v3 + Svelte v5", () => {
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "3.0.0",
-				svelte: "5.0.0",
-			},
-			devDependencies: {},
+		mockVersions({
+			tailwindcss: "3.0.0",
+			svelte: "5.0.0",
 		});
 
-		expect(() => preflightInit("/test")).toThrow(
+		expect(() => preflightInit("/test", { skipPreflight: false })).toThrow(
 			`Initializing a project with Tailwind v3 is not supported.\n\n` +
 				`This CLI version requires Tailwind v4 and Svelte v5 for the ` +
 				`${highlight("init")} command.\n\n` +
@@ -41,15 +37,12 @@ describe("preflightInit", () => {
 	});
 
 	it("should throw error for Tailwind v3 + Svelte v4", () => {
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "3.0.0",
-				svelte: "4.0.0",
-			},
-			devDependencies: {},
+		mockVersions({
+			tailwindcss: "3.0.0",
+			svelte: "4.0.0",
 		});
 
-		expect(() => preflightInit("/test")).toThrow(
+		expect(() => preflightInit("/test", { skipPreflight: false })).toThrow(
 			`Initializing a project with Tailwind v3 and Svelte v4 is not supported.\n\n` +
 				`This CLI version requires Tailwind v4 and Svelte v5 for the ` +
 				`${highlight("init")} command.\n\n` +
@@ -58,52 +51,36 @@ describe("preflightInit", () => {
 	});
 
 	it("should throw error for Tailwind v4 + Svelte v4", () => {
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "4.0.0",
-				svelte: "4.0.0",
-			},
-			devDependencies: {},
+		mockVersions({
+			tailwindcss: "4.0.0",
+			svelte: "4.0.0",
 		});
 
-		expect(() => preflightInit("/test")).toThrow(
+		expect(() => preflightInit("/test", { skipPreflight: false })).toThrow(
 			`This CLI version requires Tailwind CSS v4 and Svelte v5 to initialize a project.\n`
 		);
 	});
 
 	it("should pass for Tailwind v4 + Svelte v5", () => {
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "4.0.0",
-				svelte: "5.0.0",
-			},
-			devDependencies: {},
+		mockVersions({
+			tailwindcss: "4.0.0",
+			svelte: "5.0.0",
 		});
 
-		expect(() => preflightInit("/test")).not.toThrow();
-	});
-
-	it("should check both dependencies and devDependencies", () => {
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "4.0.0",
-			},
-			devDependencies: {
-				svelte: "5.0.0",
-			},
-		});
-
-		expect(() => preflightInit("/test")).not.toThrow();
+		expect(() => preflightInit("/test", { skipPreflight: false })).not.toThrow();
 	});
 
 	it("should handle missing dependencies", () => {
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {},
-			devDependencies: {},
-		});
+		mockVersions({});
 
-		expect(() => preflightInit("/test")).toThrow(
+		expect(() => preflightInit("/test", { skipPreflight: false })).toThrow(
 			`This CLI version requires Tailwind CSS v4 and Svelte v5 to initialize a project.\n`
 		);
+	});
+
+	it("should continue with skip-preflight flag", () => {
+		mockVersions({});
+
+		expect(() => preflightInit("/test", { skipPreflight: true })).not.toThrow();
 	});
 });

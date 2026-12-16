@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { SITE_BASE_URL } from "../../src/constants";
-import { getConf, resolvePath } from "./test-helpers";
+import { getConf, resolvePath } from "./test-helpers.js";
+import { SITE_BASE_URL } from "../../src/constants.js";
 
 vi.mock("tinyexec");
 
@@ -10,7 +10,7 @@ describe("getConfig", () => {
 	});
 
 	it("handles invalid configurations", async () => {
-		expect(getConf("config-invalid")).rejects.toThrowError();
+		await expect(getConf("config-invalid")).rejects.toThrowError();
 	});
 
 	it("handles trailing slashes in aliases", async () => {
@@ -35,6 +35,10 @@ describe("getConfig", () => {
 				ui: resolvePath("../fixtures/config-trailing-slashes/src/lib/components/ui"),
 				lib: resolvePath("../fixtures/config-trailing-slashes/src/lib"),
 			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
+			style: "nova",
 			sveltekit: true,
 			typescript: true,
 			registry: `${SITE_BASE_URL}/registry`,
@@ -63,6 +67,10 @@ describe("getConfig", () => {
 				ui: resolvePath("../fixtures/config-custom-tsconfig/src/lib/components/ui"),
 				lib: resolvePath("../fixtures/config-custom-tsconfig/src/lib"),
 			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
+			style: "nova",
 			sveltekit: true,
 			typescript: { config: "tsconfig.base.json" },
 			registry: `${SITE_BASE_URL}/registry`,
@@ -93,6 +101,10 @@ describe("getConfig", () => {
 				ui: resolvePath("../fixtures/config-partial/src/lib/components/ui"),
 				lib: resolvePath("../fixtures/config-partial/src/lib"),
 			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
+			style: "nova",
 			sveltekit: true,
 			typescript: true,
 			registry: `${SITE_BASE_URL}/registry`,
@@ -121,6 +133,10 @@ describe("getConfig", () => {
 				ui: resolvePath("../fixtures/config-full/src/lib/components/ui"),
 				lib: resolvePath("../fixtures/config-full/src/lib"),
 			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
+			style: "nova",
 			sveltekit: true,
 			typescript: true,
 			registry: `${SITE_BASE_URL}/registry`,
@@ -149,6 +165,42 @@ describe("getConfig", () => {
 				lib: resolvePath("../fixtures/config-vite/src/lib"),
 				cwd: resolvePath("../fixtures/config-vite"),
 			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
+			style: "nova",
+			sveltekit: false,
+			typescript: true,
+			registry: `${SITE_BASE_URL}/registry`,
+		});
+	});
+
+	it("handles aliases defined via package.json subpath imports without tsconfig paths", async () => {
+		expect(await getConf("config-pkg-imports")).toEqual({
+			tailwind: {
+				css: "src/app.css",
+				baseColor: "zinc",
+			},
+			aliases: {
+				utils: "#lib/utils",
+				components: "#lib/components",
+				hooks: "#lib/hooks",
+				ui: "#lib/components/ui",
+				lib: "#lib",
+			},
+			resolvedPaths: {
+				components: resolvePath("../fixtures/config-pkg-imports/src/lib/components"),
+				tailwindCss: resolvePath("../fixtures/config-pkg-imports/src/app.css"),
+				utils: resolvePath("../fixtures/config-pkg-imports/src/lib/utils"),
+				hooks: resolvePath("../fixtures/config-pkg-imports/src/lib/hooks"),
+				ui: resolvePath("../fixtures/config-pkg-imports/src/lib/components/ui"),
+				lib: resolvePath("../fixtures/config-pkg-imports/src/lib"),
+				cwd: resolvePath("../fixtures/config-pkg-imports"),
+			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
+			style: "nova",
 			sveltekit: false,
 			typescript: true,
 			registry: `${SITE_BASE_URL}/registry`,
@@ -179,6 +231,10 @@ describe("getConfig", () => {
 				lib: resolvePath("../fixtures/config-jsconfig/src/lib"),
 				cwd: resolvePath("../fixtures/config-jsconfig"),
 			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
+			style: "nova",
 			sveltekit: false,
 			typescript: false,
 			registry: `${SITE_BASE_URL}/registry`,
@@ -187,7 +243,7 @@ describe("getConfig", () => {
 
 	it("handles legacy tailwind v3 configs", async () => {
 		expect(await getConf("legacy/post-init-default")).toEqual({
-			style: "default",
+			style: "nova",
 			tailwind: {
 				css: "src/app.css",
 				baseColor: "zinc",
@@ -199,6 +255,9 @@ describe("getConfig", () => {
 				lib: "$lib",
 				ui: "$lib/components/ui",
 			},
+			iconLibrary: "lucide",
+			menuAccent: "subtle",
+			menuColor: "default",
 			typescript: true,
 			sveltekit: true,
 			registry: `${SITE_BASE_URL}/registry`,

@@ -4,6 +4,7 @@
 
 	let {
 		ref = $bindable(null),
+		inputRef = $bindable(null),
 		class: className,
 		value = $bindable(""),
 		...restProps
@@ -12,10 +13,13 @@
 
 <InputOTPPrimitive.Root
 	bind:ref
+	bind:inputRef
 	bind:value
 	data-slot="input-otp"
+	spellcheck={false}
 	class={cn(
-		"has-disabled:opacity-50 flex items-center gap-2 [&_input]:disabled:cursor-not-allowed",
+		"cn-input-otp flex items-center has-disabled:opacity-50",
+		"cn-input-otp-input disabled:cursor-not-allowed",
 		className
 	)}
 	{...restProps}

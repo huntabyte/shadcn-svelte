@@ -8,10 +8,13 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 	import Step from "$lib/components/step.svelte";
 </script>
 
@@ -32,9 +35,12 @@ links:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -42,32 +48,60 @@ Copy and paste the component source files linked at the top of this page into yo
 
 ## Usage
 
-```svelte
+```svelte showLineNumbers
 <script lang="ts">
   import * as Alert from "$lib/components/ui/alert/index.js";
 </script>
+```
 
+```svelte showLineNumbers
 <Alert.Root>
+  <InfoIcon />
   <Alert.Title>Heads up!</Alert.Title>
   <Alert.Description>
-    You can add components to your app using the cli.
+    You can add components and dependencies to your app using the cli.
   </Alert.Description>
+  <Alert.Action>
+    <Button variant="outline">Enable</Button>
+  </Alert.Action>
 </Alert.Root>
 ```
 
-## Examples
+## Basic
 
-### Default
+A basic alert with an icon, title and description.
 
-<ComponentPreview name="alert-demo">
+<ComponentPreview name="alert-basic">
 
 <div></div>
 
 </ComponentPreview>
 
-### Destructive
+## Destructive
+
+Use `variant="destructive"` to create a destructive alert.
 
 <ComponentPreview name="alert-destructive">
+
+<div></div>
+
+</ComponentPreview>
+
+## Action
+
+Use `Alert.Action` to add a button or other action element to the alert.
+
+<ComponentPreview name="alert-action">
+
+<div></div>
+
+</ComponentPreview>
+
+## Custom Colors
+
+You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the `Alert.Root` component.
+
+<ComponentPreview name="alert-colors">
 
 <div></div>
 

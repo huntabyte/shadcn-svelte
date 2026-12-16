@@ -1,15 +1,12 @@
-import { unified } from "unified";
-import rehypeParse from "rehype-parse";
-import rehypeRemark from "rehype-remark";
-import remarkStringify from "remark-stringify";
-import remarkGfm from "remark-gfm";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
-import { JSDOM } from "jsdom";
 import consola from "consola";
-import type { Plugin } from "unified";
-import type { Root, Link, Node, Paragraph, Text } from "mdast";
+import rehypeParse from "rehype-parse";
+import rehypeRemark from "rehype-remark";
+import remarkGfm from "remark-gfm";
+import remarkStringify from "remark-stringify";
+import { unified } from "unified";
 import {
 	components,
 	installation,
@@ -17,7 +14,12 @@ import {
 	migration,
 	darkMode,
 	registry,
+	utils,
+	aiElements,
 } from "../.velite";
+import type { Element, Root as HastRoot, RootContent } from "hast";
+import type { Root, Link, Node, Paragraph, Text } from "mdast";
+import type { Plugin } from "unified";
 
 consola.wrapConsole();
 
@@ -92,7 +94,10 @@ export async function collectFiles(currentDir: string, baseDir: string): Promise
 		return files;
 	} catch (error) {
 		throw new Error(
-			`Failed to collect files from ${currentDir}: ${error instanceof Error ? error.message : String(error)}`
+			`Failed to collect files from ${currentDir}: ${error instanceof Error ? error.message : String(error)}`,
+			{
+				cause: error,
+			}
 		);
 	}
 }
@@ -110,7 +115,9 @@ type VeliteData =
 	| (typeof gettingStarted)[number]
 	| (typeof migration)[number]
 	| (typeof darkMode)[number]
-	| (typeof registry)[number];
+	| (typeof registry)[number]
+	| (typeof utils)[number]
+	| (typeof aiElements)[number];
 
 type CategorizedLinks = {
 	overview: LinkData[];
@@ -126,6 +133,8 @@ type CategorizedLinks = {
 	darkMode: LinkData[];
 	migration: LinkData[];
 	registry: LinkData[];
+	utils: LinkData[];
+	aiElements: LinkData[];
 	other: LinkData[];
 };
 
@@ -146,30 +155,7 @@ const REGEX_PATTERNS = {
 } as const;
 
 async function toMarkdown(rawHtml: string) {
-	const dom = new JSDOM(rawHtml);
-	const document = dom.window.document;
-	const codeTags = document?.querySelectorAll("code");
-	if (codeTags) {
-		for (const code of codeTags) {
-			const language = code.getAttribute("data-language");
-			if (language) {
-				code.className = `${code.className || ""} language-${language}`.trim();
-			}
-		}
-	}
-	const targetElement = document.getElementById("main-content");
-
-	const elementsToRemove = Array.from(
-		document.querySelectorAll<HTMLElement>("[data-llm-ignore], [aria-hidden='true']")
-	);
-
-	for (const element of elementsToRemove) {
-		element.remove();
-	}
-
-	const html = targetElement ? targetElement.innerHTML : "";
-
-	const file = await unified()
+	const processor = unified()
 		.use(rehypeParse)
 		.use(rehypeRemark)
 		.use(remarkGfm)
@@ -180,8 +166,49 @@ async function toMarkdown(rawHtml: string) {
 			listItemIndent: "one",
 			tightDefinitions: true,
 			fences: true,
-		})
-		.process(html);
+		});
+	const tree = processor.parse(rawHtml);
+
+	const findMain = (node: HastRoot | RootContent): Element | undefined => {
+		if (node.type === "element" && node.properties.id === "main-content") return node;
+		if ("children" in node) {
+			for (const child of node.children) {
+				const main = findMain(child);
+				if (main) return main;
+			}
+		}
+	};
+
+	const clean = (node: HastRoot | RootContent) => {
+		if (node.type === "element" && node.tagName === "code") {
+			const language = node.properties.dataLanguage;
+			if (typeof language === "string" && language) {
+				const classes = node.properties.className;
+				node.properties.className = [
+					...(Array.isArray(classes) ? classes : []),
+					`language-${language}`,
+				];
+			}
+		}
+		if ("children" in node) {
+			for (let i = node.children.length - 1; i >= 0; i--) {
+				const child = node.children[i];
+				if (
+					child.type === "element" &&
+					(child.properties.dataLlmIgnore !== undefined || child.properties.ariaHidden === "true")
+				) {
+					node.children.splice(i, 1);
+				} else {
+					clean(child);
+				}
+			}
+		}
+	};
+
+	const targetElement = findMain(tree);
+	if (targetElement) clean(targetElement);
+	const root: HastRoot = { type: "root", children: targetElement?.children ?? [] };
+	const file = processor.stringify(await processor.run(root));
 
 	const sanitizedFile = String(file)
 		.replace(REGEX_PATTERNS.htmlComments, "")
@@ -224,6 +251,8 @@ async function createLLMsIndex(files: FileMap) {
 		migration,
 		darkMode,
 		registry,
+		utils,
+		aiElements,
 	};
 	const categorizedLinks: CategorizedLinks = {
 		overview: [],
@@ -239,6 +268,8 @@ async function createLLMsIndex(files: FileMap) {
 		darkMode: [],
 		migration: [],
 		registry: [],
+		utils: [],
+		aiElements: [],
 		other: [],
 	};
 
@@ -298,6 +329,10 @@ async function createLLMsIndex(files: FileMap) {
 			"typography",
 			"item",
 			"kbd",
+			"message",
+			"bubble",
+			"attachment",
+			"marker",
 		],
 		misc: ["collapsible", "toggle", "toggle-group", "pagination"],
 	};
@@ -343,6 +378,10 @@ async function createLLMsIndex(files: FileMap) {
 			categorizedLinks.migration.push(linkData);
 		} else if (dirPath.includes("registry")) {
 			categorizedLinks.registry.push(linkData);
+		} else if (dirPath.includes("ai-elements")) {
+			categorizedLinks.aiElements.push(linkData);
+		} else if (dirPath.includes("utils")) {
+			categorizedLinks.utils.push(linkData);
 		} else if (dirPath.includes("components")) {
 			let categorized = false;
 			if (componentCategories.formInput.includes(outputName)) {
@@ -378,6 +417,8 @@ async function createLLMsIndex(files: FileMap) {
 	categorizedLinks.darkMode.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.migration.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.registry.sort((a, b) => a.name.localeCompare(b.name));
+	categorizedLinks.utils.sort((a, b) => a.name.localeCompare(b.name));
+	categorizedLinks.aiElements.sort((a, b) => a.name.localeCompare(b.name));
 	categorizedLinks.other.sort((a, b) => a.name.localeCompare(b.name));
 
 	categorizedLinks.components.formInput.sort((a, b) => a.name.localeCompare(b.name));
@@ -456,6 +497,18 @@ ${categorizedLinks.migration
 ## Registry
 
 ${categorizedLinks.registry
+	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
+	.join("\n")}
+
+## AI Elements
+
+${categorizedLinks.aiElements
+	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
+	.join("\n")}
+
+## Utilities
+
+${categorizedLinks.utils
 	.map((link) => `- [${link.title || formatName(link.name)}](${link.path}): ${link.description}`)
 	.join("\n")}
 `;

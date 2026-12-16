@@ -10,11 +10,14 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import Step from "$lib/components/step.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 </script>
 
 <ComponentPreview name="toggle-demo">
@@ -42,9 +45,12 @@ Install `bits-ui`:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -56,21 +62,15 @@ Copy and paste the component source files linked at the top of this page into yo
 <script lang="ts">
   import { Toggle } from "$lib/components/ui/toggle/index.js";
 </script>
+```
 
+```svelte
 <Toggle>Toggle</Toggle>
 ```
 
-## Examples
+## Outline
 
-### Default
-
-<ComponentPreview name="toggle-demo">
-
-<div></div>
-
-</ComponentPreview>
-
-### Outline
+Use `variant="outline"` for an outline style.
 
 <ComponentPreview name="toggle-outline">
 
@@ -78,7 +78,7 @@ Copy and paste the component source files linked at the top of this page into yo
 
 </ComponentPreview>
 
-### With Text
+## With Text
 
 <ComponentPreview name="toggle-with-text">
 
@@ -86,23 +86,17 @@ Copy and paste the component source files linked at the top of this page into yo
 
 </ComponentPreview>
 
-### Small
+## Size
 
-<ComponentPreview name="toggle-sm">
+Use the `size` prop to change the size of the toggle.
 
-<div></div>
-
-</ComponentPreview>
-
-### Large
-
-<ComponentPreview name="toggle-lg">
+<ComponentPreview name="toggle-sizes">
 
 <div></div>
 
 </ComponentPreview>
 
-### Disabled
+## Disabled
 
 <ComponentPreview name="toggle-disabled">
 

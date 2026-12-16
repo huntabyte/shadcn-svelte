@@ -1,15 +1,16 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { ALIAS_DEFAULTS, ALIASES } from "../../src/constants";
-import { parseDependency, resolveURL } from "../../src/utils/utils";
-import { transformAliases, transformLocal } from "../../src/commands/registry/build";
+import { z } from "zod";
+import { transformAliases, transformLocal } from "../../src/commands/registry/build.js";
+import { ALIAS_DEFAULTS, ALIASES } from "../../src/constants.js";
+import { parseDependency } from "../../src/utils/install-deps.js";
+import { naiveDeepPartialify } from "../../src/utils/registry/schema.js";
+import { resolveURL } from "../../src/utils/utils.js";
 
 describe("resolveURL", () => {
 	it("Correctly resolves the relative url path", () => {
 		const base = "https://example.com/registry";
 
-		expect(resolveURL(base, "index.json").href).toEqual(
-			"https://example.com/registry/index.json"
-		);
+		expect(resolveURL(base, "index.json").href).toEqual("https://example.com/registry/index.json");
 
 		expect(resolveURL(base, "../index.json").href).toEqual("https://example.com/index.json");
 
@@ -25,16 +26,12 @@ describe("resolveURL", () => {
 
 	it("works with URL objects", () => {
 		const base = new URL("https://example.com/registry");
-		expect(resolveURL(base, "index.json").href).toEqual(
-			"https://example.com/registry/index.json"
-		);
+		expect(resolveURL(base, "index.json").href).toEqual("https://example.com/registry/index.json");
 	});
 
 	it("handles absolute paths", () => {
 		const base = "https://example.com/registry";
-		expect(resolveURL(base, "/absolute/path").href).toEqual(
-			"https://example.com/absolute/path"
-		);
+		expect(resolveURL(base, "/absolute/path").href).toEqual("https://example.com/absolute/path");
 	});
 
 	it("handles empty paths", () => {
@@ -44,16 +41,12 @@ describe("resolveURL", () => {
 
 	it("works with different protocols", () => {
 		const base = "http://example.com/registry";
-		expect(resolveURL(base, "index.json").href).toEqual(
-			"http://example.com/registry/index.json"
-		);
+		expect(resolveURL(base, "index.json").href).toEqual("http://example.com/registry/index.json");
 	});
 
 	it("works with query parameters", () => {
 		const base = "http://example.com/registry?foo=bar";
-		expect(resolveURL(base, "index.json").href).toEqual(
-			"http://example.com/registry/index.json"
-		);
+		expect(resolveURL(base, "index.json").href).toEqual("http://example.com/registry/index.json");
 	});
 
 	it("works with port numbers", () => {
@@ -190,5 +183,51 @@ describe("transformAliases", () => {
 		expect(out).toBe(`import X from "${placeholder}/thing.js"`);
 		// ensure preset remains untouched
 		expect(aliases[key]).toBe(preset);
+	});
+});
+
+describe("naiveDeepPartialify", () => {
+	it("should convert a zod object to a zod object with all fields optional", () => {
+		const schema = z.object({
+			a: z.string(),
+			b: z.number(),
+			c: z.boolean(),
+		});
+
+		const partialSchema = naiveDeepPartialify(schema);
+
+		const parsed = partialSchema.safeParse({});
+
+		expect(parsed.success).toBe(true);
+	});
+
+	it("should allow nested objects to be optional", () => {
+		const schema = z.object({
+			a: z.object({
+				b: z.string(),
+			}),
+		});
+
+		const partialSchema = naiveDeepPartialify(schema);
+
+		const parsed = partialSchema.safeParse({});
+
+		expect(parsed.success).toBe(true);
+	});
+
+	it("should allow nested objects properties to be optional", () => {
+		const schema = z.object({
+			a: z.object({
+				b: z.string(),
+			}),
+		});
+
+		const partialSchema = naiveDeepPartialify(schema);
+
+		const parsed = partialSchema.safeParse({
+			a: {},
+		});
+
+		expect(parsed.success).toBe(true);
 	});
 });

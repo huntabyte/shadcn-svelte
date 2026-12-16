@@ -1,4 +1,9 @@
-import type { RegistryItemFile } from "@shadcn-svelte/registry";
+import { injectStyleClasses, parseStyleCss } from "@shadcn-svelte/parity/inject-style-classes";
+import { transformIcons } from "shadcn-svelte/transformers/icons";
+import { transformMenu } from "shadcn-svelte/transformers/menu";
+import { type IconLibraryName } from "./config.js";
+import type { MenuColorValue, StyleName } from "./config.js";
+import type { RegistryItemFile } from "shadcn-svelte/schema";
 
 export type FileTree = {
 	name: string;
@@ -25,8 +30,12 @@ export function transformBlockPath(target: string, type: RegistryItemFile["type"
 }
 
 export function createFileTreeForRegistryItemFiles(
-	files: Array<{ target: string; type: RegistryItemFile["type"] }>
+	files: Array<{ target: string; type: RegistryItemFile["type"] }> | undefined
 ): FileTree[] {
+	if (!files || !Array.isArray(files)) {
+		return [];
+	}
+
 	const root: FileTree[] = [];
 
 	for (const file of files) {
@@ -46,9 +55,7 @@ export function createFileTreeForRegistryItemFiles(
 					currentLevel = existingNode.children!;
 				}
 			} else {
-				const newNode: FileTree = isFile
-					? { name: part, path }
-					: { name: part, children: [] };
+				const newNode: FileTree = isFile ? { name: part, path } : { name: part, children: [] };
 
 				currentLevel.push(newNode);
 
@@ -74,4 +81,88 @@ export function transformImportPaths(content: string): string {
 		content = content.replaceAll(`$${alias.toUpperCase()}$`, path);
 	}
 	return content;
+}
+
+export type DesignSystemConfig = {
+	style: StyleName;
+	iconLibrary: IconLibraryName;
+	menuColor?: MenuColorValue;
+};
+
+const styleCache = new Map<StyleName, Record<string, string>>();
+
+export async function transformDesignSystem(
+	content: string,
+	filePath: string,
+	designSystem: DesignSystemConfig
+): Promise<string> {
+	let styles: Record<string, string> | undefined = styleCache.get(designSystem.style);
+	if (!styles) {
+		const styleCss = await import(`./styles/style-${designSystem.style}.css?raw`);
+		styles = parseStyleCss(styleCss.default);
+		styleCache.set(designSystem.style, styles);
+	}
+
+	const config: TransformConfig = {
+		style: designSystem.style,
+		iconLibrary: designSystem.iconLibrary,
+		menuColor: designSystem.menuColor ?? "default",
+	};
+
+	const { content: transformedContent } = await transform({ content, filePath, config }, [
+		// @ts-expect-error - it's fine
+		transformIcons,
+		// @ts-expect-error - it's fine
+		transformMenu,
+		createTransformInjectStyles(styles),
+	]);
+
+	return transformedContent;
+}
+
+// below here we duplicate some of the functionality from the CLI
+
+type TransformConfig = {
+	style: StyleName;
+	iconLibrary: IconLibraryName;
+	menuColor: MenuColorValue;
+};
+
+type TransformOptions = {
+	content: string;
+	filePath: string;
+	config: TransformConfig;
+};
+
+type TransformerResult = {
+	content: string;
+	filePath: string;
+};
+
+type Transformer = (opts: TransformOptions) => Promise<Partial<TransformerResult>>;
+
+async function transform(
+	opts: TransformOptions,
+	transformers: (Transformer | false | undefined)[]
+): Promise<TransformerResult> {
+	const result = {
+		content: opts.content,
+		filePath: opts.filePath,
+	};
+	for (const transformer of transformers.filter(
+		(transformer) => transformer !== undefined && transformer !== false
+	)) {
+		const { content, filePath } = await transformer({
+			config: opts.config,
+			content: result.content,
+			filePath: result.filePath,
+		});
+		result.content = content ?? result.content;
+		result.filePath = filePath ?? result.filePath;
+	}
+	return result;
+}
+
+function createTransformInjectStyles(styles: Record<string, string>): Transformer {
+	return async ({ content }) => ({ content: injectStyleClasses(content, styles) });
 }

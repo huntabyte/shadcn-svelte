@@ -1,28 +1,36 @@
-import template from "lodash.template";
 import fs from "node:fs";
 import path from "node:path";
-import prettier from "prettier";
+import { exec, spawn } from "node:child_process";
+import { promisify } from "node:util";
+import { injectStyleClasses, parseStyleCss } from "@shadcn-svelte/parity/inject-style-classes";
 import { rimraf } from "rimraf";
+import { PRESET_STYLES, type PresetConfig } from "shadcn-svelte/preset";
 import {
 	componentsJsonSchema,
 	registryItemSchema,
 	registrySchema,
 	type Registry,
-	type RegistryItem,
 	type RegistryItemType,
-} from "@shadcn-svelte/registry";
-import { generateBaseColorTemplate, getColorsData } from "../src/lib/components/colors/colors.js";
+} from "shadcn-svelte/schema";
+import { toJSONSchema } from "zod";
 import { buildRegistry } from "./registry.js";
-import { baseColors } from "../src/lib/registry/registry-colors.js";
-import { THEME_STYLES_WITH_VARIABLES } from "../src/lib/registry/templates.js";
-import { baseColorsOKLCH } from "../src/lib/registry/registry-base-colors.js";
-import { toJSONSchema } from "zod/v4";
+import { getColorsData } from "../src/lib/components/colors/colors.js";
+import { THEMES } from "../src/lib/registry/themes.js";
 
-const prettierConfig = await prettier.resolveConfig(import.meta.url);
-if (!prettierConfig) throw new Error("Failed to resolve prettier config.");
+interface BuildRegistryItem {
+	name: string;
+	type: string;
+	files: Array<{
+		path: string;
+	}>;
+}
 
+const execAsync = promisify(exec);
+
+const INTERNAL_REGISTRY_PATH = path.resolve("src", "lib", "registry");
+const GENERATED_REGISTRY_PATH = path.resolve("src", "__registry__");
 const REGISTRY_PATH = path.resolve("static", "registry");
-const THEMES_CSS_PATH = path.resolve("static");
+const STYLE_TEMP_BASE = path.join(REGISTRY_PATH, "temp", "style");
 
 function writeFileWithDirs(
 	filePath: string,
@@ -37,76 +45,59 @@ function writeFileWithDirs(
 	fs.writeFileSync(filePath, data, options);
 }
 
-export async function build(): Promise<void> {
+function log(message: string) {
+	console.log(`[registry]: ${message}`);
+}
+
+async function build(): Promise<void> {
+	log("📦 Starting...");
+
+	log("🔍 Crawling registry (UI, examples, blocks, hooks, lib, fonts)...");
 	const registry = await buildRegistry();
+	log(`✨ Found ${registry.length} registry items`);
 
-	const selfReferenced = registry.filter((item) => item.registryDependencies.includes(item.name));
-	const selfReferenceError = selfReferenced
-		.map((item) => `Registry item '${item.name}' depends on itself`)
-		.join("\n");
-	if (selfReferenceError) {
-		throw new Error(selfReferenceError);
-	}
+	log("✅ Validating registry...");
+	validateRegistry(registry);
 
-	const initItem: RegistryItem = {
-		name: "init",
-		type: "registry:style",
-		devDependencies: ["tailwind-variants", "@lucide/svelte", "tw-animate-css"],
-		registryDependencies: ["utils"],
-		files: [],
-	};
-
-	// ----------------------------------------------------------------------------
-	// Build `registry.json` file.
-	// ----------------------------------------------------------------------------
-	const result = registrySchema.parse(
-		{
-			$schema: "./static/schema/registry.json",
-			name: "shadcn-svelte",
-			homepage: "https://shadcn-svelte.com",
-			aliases: {
-				lib: "$lib/registry/lib",
-				ui: "$lib/registry/ui",
-				components: "./components",
-				hooks: "$lib/registry/hooks",
-				utils: "$lib/utils",
-			},
-			// TODO: remove when moving from `next` to `latest`
-			overrideDependencies: ["vaul-svelte@next"],
-			items: [initItem, ...registry],
-		} as Registry,
-		// maintains the schema defined property order
-		{ jitless: true }
+	// build registry styles (each style gets its own temp dir with cn-* classes resolved)
+	log("🎨 Building registry styles...");
+	await Promise.all(
+		PRESET_STYLES.map(async (style) => {
+			log(`  📐 Processing style: ${style}`);
+			const styleTempDir = path.join(STYLE_TEMP_BASE, style);
+			try {
+				fs.mkdirSync(styleTempDir, { recursive: true });
+				const styleRegistry = await rewriteRegistryForStyle(registry, style, styleTempDir);
+				await buildRegistryJson(styleRegistry, style);
+				// The CLI only creates/overwrites files in the output dir,
+				// so we'll clean it first to prevent removed/renamed items from lingering.
+				rimraf.sync(path.resolve(REGISTRY_PATH, "styles", style));
+				await runRegistryBuild(style);
+			} finally {
+				rimraf.sync(styleTempDir);
+				const registryJsonPath = path.resolve(`registry-${style}.json`);
+				if (fs.existsSync(registryJsonPath)) {
+					fs.rmSync(registryJsonPath);
+				}
+			}
+			log(`✅ Style ${style} built`);
+		})
 	);
-
-	const ITEM_TYPES: RegistryItemType[] = [
-		"registry:ui",
-		"registry:hook",
-		"registry:style",
-		"registry:lib",
-		"registry:block",
-	];
-	const filteredItems = result.items.filter((item) => ITEM_TYPES.includes(item.type));
-	const registryJsonPath = path.resolve("registry.json");
-
-	const registryJson = JSON.stringify({ ...result, items: filteredItems }, null, "\t");
-	const formatted = await prettier.format(registryJson, {
-		...prettierConfig,
-		filepath: registryJsonPath,
-	});
-	fs.writeFileSync(registryJsonPath, formatted, "utf8");
+	log("✅ Registry styles built");
+	log("🧹 Cleaning up style temp directory...");
+	rimraf.sync(STYLE_TEMP_BASE);
 
 	// ----------------------------------------------------------------------------
 	// Build __registry__/blocks.ts
 	// ----------------------------------------------------------------------------
-	rimraf.sync(path.resolve("src", "__registry__"));
+	log("🧩 Building __registry__/blocks.ts...");
 
 	let blocksIndex = `
 // This file is autogenerated by scripts/build-registry.ts
 // Do not edit this file directly.
 export const blocks = [
 `; // Creates block index files
-	for (const block of result.items) {
+	for (const block of registry) {
 		if (block.type !== "registry:block" || block.name.startsWith("chart-")) continue;
 
 		blocksIndex += `"${block.name}",`;
@@ -128,17 +119,18 @@ export const Index = {`;
 	// the `lib/registry/examples` dir, or... do something else?
 	const CALENDAR_EXAMPLES = ["02", "13", "22", "24", "29"].map((n) => `calendar-${n}`);
 
-	// Build style index.
-	for (const item of result.items) {
+	for (const item of registry as BuildRegistryItem[]) {
 		if (item.type !== "registry:example" && !CALENDAR_EXAMPLES.includes(item.name)) {
 			continue;
 		}
 
-		const resolveFiles = item.files.map((file) => file.path.replace("src/", "../"));
+		const resolveFiles = item.files.map((file: BuildRegistryItem["files"][0]) =>
+			file.path.replace("src/", "../")
+		);
 
 		index += `
 "${item.name}": {
-	files: [${resolveFiles.map((file) => `"${file.replaceAll(path.sep, "/")}"`)}],
+	files: [${resolveFiles.map((filePath: string) => `"${filePath.replaceAll(path.sep, "/")}"`)}],
 },`;
 	}
 
@@ -147,13 +139,13 @@ export const Index = {`;
 `;
 
 	// Write style index.
-	const registryPath = path.resolve("src", "__registry__", "index.js");
-	rimraf.sync(registryPath);
+	const registryPath = path.resolve(GENERATED_REGISTRY_PATH, "index.js");
 	writeFileWithDirs(registryPath, index);
 
 	// ----------------------------------------------------------------------------
 	// Build registry/colors/index.json.
 	// ----------------------------------------------------------------------------
+	log("🎨 Building registry/colors...");
 	const colorsTargetPath = path.join(REGISTRY_PATH, "colors");
 	rimraf.sync(colorsTargetPath);
 	if (!fs.existsSync(colorsTargetPath)) {
@@ -169,66 +161,241 @@ export const Index = {`;
 	);
 
 	// ----------------------------------------------------------------------------
-	// Build registry/colors/[base].json.
+	// Build registry/colors/[theme].json
 	// ----------------------------------------------------------------------------
 
-	const themeCSS = [];
-	for (const baseColor of baseColors) {
-		const base = generateBaseColorTemplate(baseColor);
-		const zincCssVars = generateBaseColorTemplate("zinc");
-
-		themeCSS.push(
-			template(THEME_STYLES_WITH_VARIABLES)({
-				colors: {
-					...zincCssVars.cssVars,
-					...baseColorsOKLCH[baseColor as keyof typeof baseColorsOKLCH],
-				},
-				theme: baseColor,
-			})
+	for (const theme of THEMES) {
+		writeFileWithDirs(
+			path.join(REGISTRY_PATH, "colors", `${theme.name}.json`),
+			JSON.stringify(theme, null, "\t"),
+			"utf-8"
 		);
-
-		if (["zinc", "stone", "slate", "gray", "neutral"].includes(baseColor)) {
-			writeFileWithDirs(
-				path.join(REGISTRY_PATH, "colors", `${baseColor}.json`),
-				JSON.stringify(base, null, "\t"),
-				"utf-8"
-			);
-		}
 	}
-
-	// ----------------------------------------------------------------------------
-	// Build registry/themes.css
-	// ----------------------------------------------------------------------------
-
-	writeFileWithDirs(path.join(THEMES_CSS_PATH, `themes.css`), themeCSS.join("\n\n"), "utf-8");
 
 	// ----------------------------------------------------------------------------
 	// Build static/schema.json
 	// ----------------------------------------------------------------------------
+	log("📋 Writing schema files...");
 	const componentsJSON = toJSONSchema(componentsJsonSchema);
 	writeFileWithDirs(
 		path.resolve("static", "schema.json"),
 		JSON.stringify(componentsJSON, null, "\t")
 	);
 
-	// ----------------------------------------------------------------------------
-	// Build static/schema/registry.json
-	// ----------------------------------------------------------------------------
 	const SCHEMA_DIR = path.resolve("static", "schema");
 	writeFileWithDirs(
 		path.resolve(SCHEMA_DIR, "registry.json"),
 		JSON.stringify(toJSONSchema(registrySchema), null, "\t")
 	);
 
-	// ----------------------------------------------------------------------------
-	// Build static/schema/registry-item.json
-	// ----------------------------------------------------------------------------
 	writeFileWithDirs(
 		path.resolve(SCHEMA_DIR, "registry-item.json"),
 		JSON.stringify(toJSONSchema(registryItemSchema), null, "\t")
 	);
+
+	// ----------------------------------------------------------------------------
+	// Mirror static/registry into src/__registry__/json so routes can `import.meta.glob` it.
+	// ----------------------------------------------------------------------------
+	log("📁 Copying static/registry -> src/__registry__/json...");
+	// Copy into a sibling temp dir and swap it in, so the mirror is never observed
+	// half-written or missing by the (possibly running) Vite dev server.
+	const jsonDir = path.resolve(GENERATED_REGISTRY_PATH, "json");
+	const jsonTempDir = `${jsonDir}.temp`;
+	rimraf.sync(jsonTempDir);
+	fs.cpSync(REGISTRY_PATH, jsonTempDir, { recursive: true });
+	rimraf.sync(jsonDir);
+	fs.renameSync(jsonTempDir, jsonDir);
+
+	log("🎉 Done!");
+}
+
+function transformContentWithStyle(content: string, styleMap: Record<string, string>): string {
+	return injectStyleClasses(content, styleMap);
+}
+
+const TEXT_EXTENSIONS = new Set([".svelte", ".ts", ".svelte.ts"]);
+
+async function rewriteRegistryForStyle(
+	registry: Awaited<ReturnType<typeof buildRegistry>>,
+	style: PresetConfig["style"],
+	styleTempDir: string
+): Promise<Awaited<ReturnType<typeof buildRegistry>>> {
+	const styleCssPath = path.resolve(INTERNAL_REGISTRY_PATH, "styles", `style-${style}.css`);
+	const styleCss = fs.readFileSync(styleCssPath, "utf8");
+	const styleMap = parseStyleCss(styleCss);
+
+	const styleItems = await Promise.all(
+		registry.map(async (item) => {
+			if (!item.files?.length) return item;
+
+			const styleFiles = await Promise.all(
+				item.files.map(async (file) => {
+					const srcPath = path.resolve(file.path);
+					const tempPath = path.join(styleTempDir, file.path);
+					const tempDir = path.dirname(tempPath);
+
+					fs.mkdirSync(tempDir, { recursive: true });
+
+					const ext = path.extname(file.path);
+					if (TEXT_EXTENSIONS.has(ext)) {
+						let content = fs.readFileSync(srcPath, "utf8");
+						content = transformContentWithStyle(content, styleMap);
+						fs.writeFileSync(tempPath, content, "utf8");
+					} else {
+						fs.copyFileSync(srcPath, tempPath);
+					}
+
+					return { ...file, path: path.relative(process.cwd(), tempPath) };
+				})
+			);
+
+			return { ...item, files: styleFiles };
+		})
+	);
+
+	return styleItems;
+}
+
+function validateRegistry(registry: Awaited<ReturnType<typeof buildRegistry>>) {
+	const selfReferenced = registry.filter(
+		(item) => item.registryDependencies?.includes(item.name) ?? false
+	);
+	const selfReferenceError = selfReferenced
+		.map((item) => `Registry item '${item.name}' depends on itself`)
+		.join("\n");
+	if (selfReferenceError) {
+		throw new Error(selfReferenceError);
+	}
+}
+
+async function buildRegistryJson(
+	registry: Awaited<ReturnType<typeof buildRegistry>>,
+	style: PresetConfig["style"]
+) {
+	// ----------------------------------------------------------------------------
+	// Build `registry.json` file.
+	// ----------------------------------------------------------------------------
+	const result = registrySchema.parse(
+		{
+			$schema: "./static/schema/registry.json",
+			name: `shadcn-svelte/${style}`,
+			homepage: "https://shadcn-svelte.com",
+			aliases: {
+				lib: "$lib/registry/lib",
+				ui: "$lib/registry/ui",
+				components: "./components",
+				hooks: "$lib/registry/hooks",
+				utils: "$lib/utils",
+			},
+			// TODO: remove when moving from `next` to `latest`
+			overrideDependencies: ["vaul-svelte@next"],
+			items: registry,
+		} as Registry,
+		// maintains the schema defined property order
+		{ jitless: true }
+	);
+
+	const ITEM_TYPES: RegistryItemType[] = [
+		"registry:ui",
+		"registry:hook",
+		"registry:style",
+		"registry:lib",
+		"registry:block",
+		"registry:font",
+	];
+	const filteredItems = result.items.filter((item) => ITEM_TYPES.includes(item.type));
+	const registryJsonPath = path.resolve(`registry-${style}.json`);
+
+	// This file is consumed by the CLI and immediately deleted — no need to format it.
+	const registryJson = JSON.stringify({ ...result, items: filteredItems }, null, "\t");
+	fs.writeFileSync(registryJsonPath, registryJson, "utf8");
+}
+
+async function runRegistryBuild(style: PresetConfig["style"]) {
+	const cwd = process.cwd();
+	const registryJsonPath = path.resolve(cwd, `registry-${style}.json`);
+	const outputPath = path.resolve(cwd, "static", "registry", "styles", style);
+	const workspaceCliPath = path.resolve(cwd, "..", "packages", "cli", "dist", "index.mjs");
+
+	await execAsync(
+		`node "${workspaceCliPath}" registry build "${registryJsonPath}" --output "${outputPath}" -c "${cwd}"`,
+		{ cwd }
+	);
+}
+
+const WATCH_DEBOUNCE_MS = 300;
+
+/**
+ * Runs a one-off `build-registry` in a child process. Imported constants, such as `THEMES`, `fonts`
+ * and the colors data, are static imports _in this module_, so re-running `build()` inside this long-lived
+ * watcher process would keep using the values captured on the first run.
+ */
+function runBuildInChildProcess() {
+	return new Promise<void>((resolve, reject) => {
+		const child = spawn(
+			process.execPath,
+			[...process.execArgv, process.argv[1], "build-registry"],
+			{ stdio: "inherit", cwd: process.cwd() }
+		);
+		child.on("error", reject);
+		child.on("exit", (code, signal) => {
+			if (code === 0) resolve();
+			else reject(new Error(`registry build exited with ${signal ?? `code ${code}`}`));
+		});
+	});
+}
+
+/**
+ * Rebuilds the registry once, then again (debounced) whenever a file under
+ * `src/lib/registry` changes. Generated icon wrappers are ignored since they are
+ * rewritten by `build-icons.ts` and are not registry items. Examples are ignored
+ * too.
+ */
+async function watchAndBuild() {
+	let building = false;
+	let pending = false;
+	let timer: NodeJS.Timeout | undefined;
+
+	const run = async () => {
+		if (building) {
+			pending = true;
+			return;
+		}
+		building = true;
+		try {
+			await runBuildInChildProcess();
+		} catch (error) {
+			console.error("❌ Registry build failed:", error);
+		} finally {
+			building = false;
+			if (pending) {
+				pending = false;
+				schedule();
+			}
+		}
+	};
+
+	const schedule = () => {
+		clearTimeout(timer);
+		timer = setTimeout(run, WATCH_DEBOUNCE_MS);
+	};
+
+	await run();
+
+	log(`👀 Watching ${path.relative(process.cwd(), INTERNAL_REGISTRY_PATH)} for changes...`);
+	fs.watch(INTERNAL_REGISTRY_PATH, { recursive: true }, (_, filename) => {
+		if (!filename) return;
+		const normalized = filename.split(path.sep).join("/");
+		if (normalized.startsWith("icons/__")) return;
+		if (normalized.startsWith("examples/")) return;
+		schedule();
+	});
 }
 
 if (process.argv.includes("build-registry")) {
-	build();
+	if (process.argv.includes("--watch")) {
+		watchAndBuild();
+	} else {
+		build();
+	}
 }

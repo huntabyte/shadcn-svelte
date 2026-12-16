@@ -1,9 +1,9 @@
 <script lang="ts">
+	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
-	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
 		{ month: "January", visitors: 186 },
@@ -62,10 +62,10 @@
 	<Card.Footer>
 		<div class="flex w-full items-start gap-2 text-sm">
 			<div class="grid gap-2">
-				<div class="flex items-center gap-2 font-medium leading-none">
+				<div class="flex items-center gap-2 leading-none font-medium">
 					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
 				</div>
-				<div class="text-muted-foreground flex items-center gap-2 leading-none">
+				<div class="flex items-center gap-2 leading-none text-muted-foreground">
 					Showing total visitors for the last 6 months
 				</div>
 			</div>

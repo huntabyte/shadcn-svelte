@@ -1,6 +1,6 @@
 ---
-title: CLI
-description: Use the CLI to add components to your project.
+title: shadcn-svelte
+description: Use the shadcn-svelte CLI to add components to your project.
 ---
 
 <script>
@@ -27,18 +27,21 @@ Configure the import alias for hooks: › $lib/hooks
 Configure the import alias for ui: › $lib/components/ui
 ```
 
-### Options
+**Options**
 
-```txt
+```bash
 Usage: shadcn-svelte init [options]
 
 initialize your project and install dependencies
 
 Options:
-  -c, --cwd <path>           the working directory (default: the current directory)
-  -o, --overwrite            overwrite existing files (default: false)
-  --no-deps                  disable adding & installing dependencies
-  --base-color <name>        the base color for the components (choices: "slate", "gray", "zinc", "neutral", "stone")
+  --preset <preset>          the preset to use
+  -c, --cwd <path>           the working directory
+  --no-deps-install          add dependencies to package.json without running install
+  --skip-preflight           ignore preflight checks and continue (default: false)
+  --reinstall                reinstall existing components when style changes
+  --no-reinstall             skip reinstalling existing components when style changes
+  --base-color <name>        the base color for the components (choices: "neutral", "stone", "zinc", "mauve", "olive", "mist", "taupe")
   --css <path>               path to the global CSS file
   --components-alias <path>  import alias for components
   --lib-alias <path>         import alias for lib
@@ -49,32 +52,17 @@ Options:
   -h, --help                 display help for command
 ```
 
+---
+
 ## add
 
 Use the `add` command to add components and dependencies to your project.
 
 <PMExecute command="shadcn-svelte@latest add [component]" />
 
-You will be presented with a list of components to choose from:
+**Options**
 
-```txt
-Which components would you like to add? › Space to select. Return to submit.
-
-◯  accordion
-◯  alert
-◯  alert-dialog
-◯  aspect-ratio
-◯  avatar
-◯  badge
-◯  button
-◯  card
-◯  checkbox
-◯  collapsible
-```
-
-### Options
-
-```txt
+```bash
 Usage: shadcn-svelte add [options] [components...]
 
 add components to your project
@@ -84,13 +72,52 @@ Arguments:
 
 Options:
   -c, --cwd <path>   the working directory (default: the current directory)
-  --no-deps          skips adding & installing package dependencies
-  -a, --all          install all components to your project (default: false)
-  -y, --yes          skip confirmation prompt (default: false)
-  -o, --overwrite    overwrite existing files (default: false)
-  --proxy <proxy>    fetch components from registry using a proxy
+  --no-deps-install add dependencies to package.json without running install
+  --skip-preflight  ignore preflight checks and continue (default: false)
+  -a, --all         install all components to your project (default: false)
+  -y, --yes         skip confirmation prompt (default: false)
+  -o, --overwrite   overwrite existing files (default: false)
+  --proxy <proxy>   fetch components from registry using a proxy
+  -h, --help        display help for command
+```
+
+---
+
+## apply
+
+Use the `apply` command to apply a preset to an existing project.
+
+<PMExecute command="shadcn-svelte@latest apply a2r6bw" />
+
+You can apply only the theme or fonts from a preset without reinstalling UI components:
+
+<PMExecute command="shadcn-svelte@latest apply a2r6bw --only theme" />
+
+Supported values for `--only` are `theme` and `font`.
+
+**Options**
+
+```bash
+Usage: shadcn-svelte apply [options]
+
+apply a preset to an existing project
+
+Arguments:
+  preset             the preset to apply
+
+Options:
+  --preset <preset>  the preset to apply
+  --only [parts]     apply only parts of a preset: theme, font
+  -c, --cwd <path>   the working directory (default: the current directory)
+  -y, --yes          overwrite existing files without confirmation (default: false)
+  -s, --silent       mute output (default: false)
+  --no-deps-install  add dependencies to package.json without running install
+  --skip-preflight   ignore preflight checks and continue (default: false)
+  --proxy <proxy>    fetch items from registry using a proxy
   -h, --help         display help for command
 ```
+
+---
 
 ## registry build
 
@@ -100,9 +127,9 @@ Use the `registry build` command to generate the registry JSON files.
 
 This command reads the `registry.json` file and generates the registry JSON files into the `static/r` directory.
 
-### Options
+**Options**
 
-```txt
+```bash
 Usage: shadcn-svelte registry build [options] [registry]
 
 build components for a shadcn-svelte registry
@@ -115,6 +142,8 @@ Options:
   -o, --output <path>  destination directory for json files (default: ./static/r)
   -h, --help           display help for command
 ```
+
+---
 
 ## Outgoing Requests
 

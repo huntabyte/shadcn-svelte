@@ -1,7 +1,4 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
-	import ChartCodeViewer from "./chart-code-viewer.svelte";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import AreaChartIcon from "@lucide/svelte/icons/area-chart";
 	import BarChartBigIcon from "@lucide/svelte/icons/bar-chart-big";
 	import HexagonIcon from "@lucide/svelte/icons/hexagon";
@@ -9,9 +6,12 @@
 	import MousePointer2Icon from "@lucide/svelte/icons/mouse-pointer-2";
 	import PieChartIcon from "@lucide/svelte/icons/pie-chart";
 	import RadarIcon from "@lucide/svelte/icons/radar";
+	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import { cn } from "$lib/utils.js";
+	import ChartCodeViewer from "./chart-code-viewer.svelte";
 	import ChartCopyButton from "./chart-copy-button.svelte";
-	import type { HTMLAttributes } from "svelte/elements";
 	import type { HighlightedBlock } from "../../routes/api/block/[block]/+server.js";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
 		chart,
@@ -28,7 +28,7 @@
 			return;
 		}
 
-		const highlighted = file.highlightedContent ?? "";
+		const highlighted = file?.highlightedContent ?? "";
 
 		const pre = document.createElement("pre");
 		pre.innerHTML = highlighted;
@@ -38,17 +38,17 @@
 
 {#snippet ChartTitle(chart: HighlightedBlock)}
 	{#if chart.name.includes("chart-line")}
-		<LineChartIcon /> Chart
+		<LineChartIcon /> Line Chart
 	{:else if chart.name.includes("chart-bar")}
-		<BarChartBigIcon /> Chart
+		<BarChartBigIcon /> Bar Chart
 	{:else if chart.name.includes("chart-pie")}
-		<PieChartIcon /> Chart
+		<PieChartIcon /> Pie Chart
 	{:else if chart.name.includes("chart-area")}
-		<AreaChartIcon /> Chart
+		<AreaChartIcon /> Area Chart
 	{:else if chart.name.includes("chart-radar")}
-		<HexagonIcon /> Chart
+		<HexagonIcon /> Radar Chart
 	{:else if chart.name.includes("chart-radial")}
-		<RadarIcon /> Chart
+		<RadarIcon /> Radial Chart
 	{:else if chart.name.includes("chart-tooltip")}
 		<MousePointer2Icon /> Tooltip
 	{:else}
@@ -58,16 +58,19 @@
 
 <div class={cn("flex items-center gap-2", className)}>
 	<div
-		class="text-muted-foreground flex items-center gap-1.5 ps-1 text-[13px] [&>svg]:h-[0.9rem] [&>svg]:w-[0.9rem]"
+		class="flex items-center gap-1.5 ps-1 text-[13px] text-muted-foreground [&>svg]:h-[0.9rem] [&>svg]:w-[0.9rem]"
 	>
 		{@render ChartTitle(chart)}
 	</div>
 	<div class="ms-auto flex items-center gap-2 [&>form]:flex">
 		<ChartCopyButton
 			{code}
-			class="text-foreground hover:bg-muted dark:text-foreground h-6 w-6 rounded-[6px] bg-transparent shadow-none [&_svg]:h-3 [&_svg]:w-3"
+			class="h-6 w-6 rounded-[6px] bg-transparent text-foreground shadow-none hover:bg-muted dark:text-foreground [&_svg]:h-3 [&_svg]:w-3"
 		/>
-		<Separator orientation="vertical" class="mx-0 hidden !h-4 md:flex" />
+		<Separator
+			orientation="vertical"
+			class="mx-0 hidden md:flex data-vertical:h-4 data-vertical:self-auto"
+		/>
 		<ChartCodeViewer {chart} {code}>{@render children?.()}</ChartCodeViewer>
 	</div>
 </div>

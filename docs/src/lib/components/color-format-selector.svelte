@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getColorFormat, type Color } from "$lib/colors.js";
 	import * as Select from "$lib/registry/ui/select/index.js";
+	import { getColorFormat, type Color } from "$lib/colors.js";
 	import { UserConfigContext } from "$lib/user-config.svelte.js";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
@@ -29,23 +29,25 @@
 >
 	<Select.Trigger
 		size="sm"
-		class={cn("bg-secondary text-secondary-foreground border-secondary shadow-none", className)}
+		class={cn("border-secondary bg-secondary text-secondary-foreground shadow-none", className)}
 		{...restProps}
 	>
 		<span class="font-medium">Format: </span>
-		<span class="text-muted-foreground font-mono">{userConfig.current.colorFormat}</span>
+		<span class="font-mono text-muted-foreground">{userConfig.current.colorFormat}</span>
 	</Select.Trigger>
 	<Select.Content align="end" class="rounded-xl">
-		{#each Object.entries(formats) as [format, value] (format)}
-			<Select.Item
-				value={format}
-				class="gap-2 rounded-lg [&>span]:flex [&>span]:items-center [&>span]:gap-2"
-			>
-				<span class="font-medium">{format}</span>
-				<span class="text-muted-foreground font-mono text-xs">
-					{value}
-				</span>
-			</Select.Item>
-		{/each}
+		<Select.Group>
+			{#each Object.entries(formats) as [format, value] (format)}
+				<Select.Item
+					value={format}
+					class="gap-2 rounded-lg [&>span]:flex [&>span]:items-center [&>span]:gap-2"
+				>
+					<span class="font-medium">{format}</span>
+					<span class="font-mono text-xs text-muted-foreground">
+						{value}
+					</span>
+				</Select.Item>
+			{/each}
+		</Select.Group>
 	</Select.Content>
 </Select.Root>

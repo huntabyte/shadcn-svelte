@@ -15,7 +15,8 @@
 	data-slot="sidebar-menu-sub"
 	data-sidebar="menu-sub"
 	class={cn(
-		"border-sidebar-border mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-s px-2.5 py-0.5",
+		"cn-sidebar-menu-sub flex min-w-0 flex-col",
+		// parity-ignore: the docs load style CSS in the base layer, where cn-sidebar-menu-sub's hidden variant loses to the flex utility
 		"group-data-[collapsible=icon]:hidden",
 		className
 	)}

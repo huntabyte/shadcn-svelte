@@ -1,11 +1,11 @@
 <script lang="ts">
-	import CheckIcon from "@lucide/svelte/icons/check";
-	import ClipboardIcon from "@lucide/svelte/icons/clipboard";
-	import { cn } from "$lib/utils.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import CheckIcon from "@tabler/icons-svelte/icons/check";
+	import CopyIcon from "@tabler/icons-svelte/icons/copy";
 	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
-	import type { ComponentProps } from "svelte";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
+	import { cn } from "$lib/utils.js";
+	import type { ComponentProps } from "svelte";
 
 	let {
 		class: className,
@@ -33,7 +33,7 @@
 				{#if clipboard.copied}
 					<CheckIcon />
 				{:else}
-					<ClipboardIcon />
+					<CopyIcon />
 				{/if}
 			</Button>
 		{/snippet}

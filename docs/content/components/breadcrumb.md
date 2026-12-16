@@ -8,11 +8,14 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import Step from "$lib/components/step.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 </script>
 
 <ComponentPreview name="breadcrumb-demo">
@@ -32,9 +35,12 @@ links:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -42,11 +48,13 @@ Copy and paste the component source files linked at the top of this page into yo
 
 ## Usage
 
-```svelte
+```svelte showLineNumbers
 <script lang="ts">
   import * as Breadcrumb from "$lib/components/ui/breadcrumb/index.js";
 </script>
+```
 
+```svelte showLineNumbers
 <Breadcrumb.Root>
   <Breadcrumb.List>
     <Breadcrumb.Item>
@@ -64,11 +72,19 @@ Copy and paste the component source files linked at the top of this page into yo
 </Breadcrumb.Root>
 ```
 
-## Examples
+## Basic
 
-### Custom separator
+A basic breadcrumb with a home link and a components link.
 
-Use a custom component in the `<slot>` of `<Breadcrumb.Separator />` to create a custom separator.
+<ComponentPreview name="breadcrumb-basic">
+
+<div></div>
+
+</ComponentPreview>
+
+## Custom separator
+
+Use a custom component as `children` for `<Breadcrumb.Separator />` to create a custom separator.
 
 <ComponentPreview name="breadcrumb-separator">
 
@@ -76,9 +92,7 @@ Use a custom component in the `<slot>` of `<Breadcrumb.Separator />` to create a
 
 </ComponentPreview>
 
----
-
-### Dropdown
+## Dropdown
 
 You can compose `<Breadcrumb.Item />` with a `<DropdownMenu />` to create a dropdown in the breadcrumb.
 
@@ -88,9 +102,7 @@ You can compose `<Breadcrumb.Item />` with a `<DropdownMenu />` to create a drop
 
 </ComponentPreview>
 
----
-
-### Collapsed
+## Collapsed
 
 We provide a `<Breadcrumb.Ellipsis />` component to show a collapsed state when the breadcrumb is too long.
 
@@ -100,27 +112,11 @@ We provide a `<Breadcrumb.Ellipsis />` component to show a collapsed state when 
 
 </ComponentPreview>
 
----
+## Link component
 
-### Link component
-
-To use a custom link component from your routing library, you can use the `asChild` prop on `<Breadcrumb.Link />`.
+To use a link just add the `href` prop to `<Breadcrumb.Link />`.
 
 <ComponentPreview name="breadcrumb-link">
-
-<div></div>
-
-</ComponentPreview>
-
----
-
-### Responsive
-
-Here's an example of a responsive breadcrumb that composes `<Breadcrumb.Item />` with `<Breadcrumb.Ellipsis />`, `<DropdownMenu />`, and `<Drawer />`.
-
-It displays a dropdown on desktop and a drawer on mobile.
-
-<ComponentPreview name="breadcrumb-responsive">
 
 <div></div>
 

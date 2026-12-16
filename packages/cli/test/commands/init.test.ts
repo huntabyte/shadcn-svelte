@@ -2,16 +2,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { exec } from "tinyexec";
 import { afterEach, expect, it, vi } from "vitest";
-import { runInit } from "../../src/commands/init";
-import * as registry from "../../src/utils/registry";
-import { getConfig } from "../../src/utils/get-config";
+import * as registry from "../../src/utils/registry/index.js";
+import { runInit } from "../../src/commands/init/index.js";
+import { getConfig } from "../../src/utils/config/index.js";
 
 vi.mock("fs/promises", () => ({ writeFile: vi.fn(), mkdir: vi.fn(), readFile: vi.fn() }));
 
 vi.mock("tinyexec", () => ({ exec: vi.fn(() => ({})) }));
 
-vi.mock(import("@clack/prompts"), async (importOriginal) => {
-	const actual = await importOriginal();
+vi.mock("@clack/prompts", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@clack/prompts")>();
 	return {
 		...actual,
 		taskLog: vi.fn(() => ({ message: vi.fn(), error: vi.fn(), success: vi.fn() })),
@@ -19,17 +19,11 @@ vi.mock(import("@clack/prompts"), async (importOriginal) => {
 });
 
 it("init (config-full)", async () => {
-	vi.spyOn(registry, "getRegistryBaseColor").mockResolvedValue({
-		inlineColors: {
-			light: {},
-			dark: {},
-		},
+	vi.spyOn(registry, "getRegistryTheme").mockResolvedValue({
 		cssVars: {
 			light: {},
 			dark: {},
 		},
-		inlineColorsTemplate: "@import 'tailwindcss';\n",
-		cssVarsTemplate: "@import 'tailwindcss';\n",
 	});
 
 	vi.spyOn(registry, "resolveRegistryItems").mockResolvedValue([
@@ -42,10 +36,10 @@ it("init (config-full)", async () => {
 		{
 			name: "utils",
 			type: "registry:lib",
-			devDependencies: ["clsx@latest", "tailwind-merge@latest"],
+			devDependencies: ["cn@latest"],
 			files: [
 				{
-					content: 'import { clsx, type ClassValue } from "clsx";',
+					content: 'export { cn } from "cn";',
 					type: "registry:lib",
 					target: "utils.ts",
 				},
@@ -74,12 +68,13 @@ it("init (config-full)", async () => {
 			devDependencies: ["tailwind-variants", "@lucide/svelte", "tw-animate-css"],
 			registryDependencies: ["utils"],
 			files: [],
+			css: { "@import 'tailwindcss'": {} },
 			$schema: "...",
 		},
 		{
 			name: "utils",
 			type: "registry:lib",
-			devDependencies: ["clsx", "tailwind-merge"],
+			devDependencies: ["cn"],
 			files: [{ content: "<UTILS CONTENT>", type: "registry:lib", target: "utils.ts" }],
 			$schema: "...",
 		},
@@ -93,7 +88,29 @@ it("init (config-full)", async () => {
 	const config = await getConfig(targetDir);
 	if (!config) throw new Error("config is undefined");
 
-	await runInit(targetDir, config, { deps: true, cwd: targetDir, overwrite: true });
+	await runInit({
+		cwd: targetDir,
+		config,
+		decidedPresets: {
+			style: "vega",
+			theme: "neutral",
+			font: "inter",
+			radius: "default",
+			baseColor: "zinc",
+			iconLibrary: "lucide",
+			menuColor: "default",
+			menuAccent: "subtle",
+			fontHeading: "inter",
+		},
+		options: {
+			cwd: targetDir,
+			deps: true,
+			depsInstall: true,
+			overwrite: true,
+			skipPreflight: false,
+		},
+		styleChanged: false,
+	});
 
 	// mkDir mocks
 
@@ -110,21 +127,12 @@ it("init (config-full)", async () => {
 		"utf8"
 	);
 
-	expect(mockMkdir).toHaveBeenNthCalledWith(1, expect.stringContaining("src"), expect.anything());
-	expect(mockMkdir).toHaveBeenNthCalledWith(
-		2,
-		expect.stringContaining(path.join("src", "lib")),
-		expect.anything()
-	);
-	expect(mockMkdir).toHaveBeenNthCalledWith(
-		3,
-		expect.stringContaining(path.join("src", "lib", "hooks")),
-		expect.anything()
-	);
-	expect(mockMkdir).toHaveBeenNthCalledWith(
-		4,
-		expect.stringContaining(path.join("src", "lib", "components")),
-		expect.anything()
+	// Verify key directories were created (order may vary)
+	const mkdirCalls = mockMkdir.mock.calls.map((call) => call[0]);
+	expect(mkdirCalls.some((p) => String(p).includes(path.join("src", "lib")))).toBe(true);
+	expect(mkdirCalls.some((p) => String(p).includes(path.join("src", "lib", "hooks")))).toBe(true);
+	expect(mkdirCalls.some((p) => String(p).includes(path.join("src", "lib", "components")))).toBe(
+		true
 	);
 
 	expect(mockWriteFileSync).toHaveBeenNthCalledWith(
@@ -142,8 +150,7 @@ it("init (config-full)", async () => {
 			"tailwind-variants@latest",
 			"@lucide/svelte@latest",
 			"tw-animate-css@latest",
-			"clsx@latest",
-			"tailwind-merge@latest",
+			"cn@latest",
 		],
 		{ throwOnError: true, nodeOptions: { cwd: targetDir } }
 	);

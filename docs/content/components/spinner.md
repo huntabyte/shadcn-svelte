@@ -8,10 +8,13 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 	import Step from "$lib/components/step.svelte";
 </script>
 
@@ -40,9 +43,12 @@ Install `@lucide/svelte`:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -54,13 +60,15 @@ Copy and paste the component source files linked at the top of this page into yo
 <script lang="ts">
   import { Spinner } from "$lib/components/ui/spinner/index.js";
 </script>
+```
 
+```svelte
 <Spinner />
 ```
 
 ## Customization
 
-You can replace the default spinner icon with any other icon by editing the Spinner component.
+You can replace the default spinner icon with any other icon by editing the `Spinner` component.
 
 <ComponentPreview name="spinner-custom-demo">
 
@@ -68,9 +76,25 @@ You can replace the default spinner icon with any other icon by editing the Spin
 
 </ComponentPreview>
 
-## Examples
+```svelte showLineNumbers title="components/ui/spinner/spinner.svelte"
+<script lang="ts">
+  import LoaderIcon from "@lucide/svelte/icons/loader";
+  import { cn } from "$lib/utils.js";
+  import type { SVGAttributes } from "svelte/elements";
 
-### Size
+  let { class: className, ...restProps }: SVGAttributes<SVGSVGElement> =
+    $props();
+</script>
+
+<LoaderIcon
+  role="status"
+  aria-label="Loading"
+  class={cn("size-4 animate-spin", className)}
+  {...restProps}
+/>
+```
+
+## Size
 
 Use the `size-*` utility class to change the size of the spinner.
 
@@ -80,19 +104,9 @@ Use the `size-*` utility class to change the size of the spinner.
 
 </ComponentPreview>
 
-### Color
+## Button
 
-Use the `text-*` utility class to change the color of the spinner.
-
-<ComponentPreview name="spinner-color-demo">
-
-<div></div>
-
-</ComponentPreview>
-
-### Button
-
-Add a spinner to a button to indicate a loading state. The `<Button />` will handle the spacing between the spinner and the text.
+Add a spinner to a button to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.
 
 <ComponentPreview name="spinner-button-demo">
 
@@ -100,9 +114,9 @@ Add a spinner to a button to indicate a loading state. The `<Button />` will han
 
 </ComponentPreview>
 
-### Badge
+## Badge
 
-You can also use a spinner inside a badge.
+Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before the label with `data-icon="inline-start"` for a start position, or after the label with `data-icon="inline-end"` for an end position.
 
 <ComponentPreview name="spinner-badge-demo">
 
@@ -110,9 +124,7 @@ You can also use a spinner inside a badge.
 
 </ComponentPreview>
 
-### Input Group
-
-Input Group can have spinners inside `<InputGroup.Addon>`.
+## Input Group
 
 <ComponentPreview name="spinner-input-group-demo">
 
@@ -120,19 +132,9 @@ Input Group can have spinners inside `<InputGroup.Addon>`.
 
 </ComponentPreview>
 
-### Empty
+## Empty
 
 <ComponentPreview name="spinner-empty-demo">
-
-<div></div>
-
-</ComponentPreview>
-
-### Item
-
-Use the spinner inside `<Item.Media>` to indicate a loading state.
-
-<ComponentPreview name="spinner-item-demo">
 
 <div></div>
 

@@ -1,31 +1,39 @@
 <script lang="ts">
-	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
 	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+	import * as Field from "$lib/registry/ui/field/index.js";
+	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
 </script>
 
 <Dialog.Root>
-	<Dialog.Trigger class={buttonVariants({ variant: "outline" })}>Edit Profile</Dialog.Trigger>
-	<Dialog.Content class="sm:max-w-[425px]">
-		<Dialog.Header>
-			<Dialog.Title>Edit profile</Dialog.Title>
-			<Dialog.Description>
-				Make changes to your profile here. Click save when you're done.
-			</Dialog.Description>
-		</Dialog.Header>
-		<div class="grid gap-4 py-4">
-			<div class="grid grid-cols-4 items-center gap-4">
-				<Label for="name" class="text-end">Name</Label>
-				<Input id="name" value="Pedro Duarte" class="col-span-3" />
-			</div>
-			<div class="grid grid-cols-4 items-center gap-4">
-				<Label for="username" class="text-end">Username</Label>
-				<Input id="username" value="@peduarte" class="col-span-3" />
-			</div>
-		</div>
-		<Dialog.Footer>
-			<Button type="submit">Save changes</Button>
-		</Dialog.Footer>
-	</Dialog.Content>
+	<form>
+		<Dialog.Trigger type="button" class={buttonVariants({ variant: "outline" })}>
+			Open Dialog
+		</Dialog.Trigger>
+		<Dialog.Content class="sm:max-w-sm">
+			<Dialog.Header>
+				<Dialog.Title>Edit profile</Dialog.Title>
+				<Dialog.Description>
+					Make changes to your profile here. Click save when you&apos;re done.
+				</Dialog.Description>
+			</Dialog.Header>
+			<Field.Group>
+				<Field.Field>
+					<Label for="name-1">Name</Label>
+					<Input id="name-1" name="name" defaultValue="Pedro Duarte" />
+				</Field.Field>
+				<Field.Field>
+					<Label for="username-1">Username</Label>
+					<Input id="username-1" name="username" defaultValue="@peduarte" />
+				</Field.Field>
+			</Field.Group>
+			<Dialog.Footer>
+				<Dialog.Close type="button" class={buttonVariants({ variant: "outline" })}>
+					Cancel
+				</Dialog.Close>
+				<Button type="submit">Save changes</Button>
+			</Dialog.Footer>
+		</Dialog.Content>
+	</form>
 </Dialog.Root>

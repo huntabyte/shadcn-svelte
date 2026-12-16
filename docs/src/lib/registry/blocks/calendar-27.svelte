@@ -1,15 +1,15 @@
 <script lang="ts">
 	import CalendarIcon from "@lucide/svelte/icons/calendar";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { BarChart, Highlight, type ChartContextValue } from "layerchart";
-	import RangeCalendar from "$lib/registry/ui/range-calendar/range-calendar.svelte";
-	import type { DateRange } from "bits-ui";
 	import { CalendarDate, getLocalTimeZone } from "@internationalized/date";
 	import { scaleBand } from "d3-scale";
+	import { BarChart, Highlight } from "layerchart";
 	import { cubicInOut } from "svelte/easing";
+	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import * as Popover from "$lib/registry/ui/popover/index.js";
+	import RangeCalendar from "$lib/registry/ui/range-calendar/range-calendar.svelte";
+	import { Button } from "$lib/registry/ui/button/index.js";
+	import type { DateRange } from "bits-ui";
 
 	let value = $state<DateRange | undefined>({
 		start: new CalendarDate(2025, 6, 5),
@@ -70,15 +70,13 @@
 			return dateObj >= startDate && dateObj <= endDate;
 		});
 	});
-
-	let context = $state<ChartContextValue>();
 </script>
 
 <Card.Root class="@container/card w-full max-w-xl">
-	<Card.Header class="@md/card:grid flex flex-col border-b">
+	<Card.Header class="flex flex-col border-b @md/card:grid">
 		<Card.Title>Web Analytics</Card.Title>
 		<Card.Description>Showing total visitors for this month.</Card.Description>
-		<Card.Action class="@md/card:mt-0 mt-2">
+		<Card.Action class="mt-2 @md/card:mt-0">
 			<Popover.Root>
 				<Popover.Trigger>
 					{#snippet child({ props })}
@@ -105,7 +103,6 @@
 	<Card.Content class="px-4">
 		<Chart.Container config={chartConfig} class="aspect-auto h-[250px] w-full">
 			<BarChart
-				bind:context
 				data={filteredData}
 				xScale={scaleBand().padding(0.25)}
 				x="date"
@@ -116,15 +113,7 @@
 						stroke: "none",
 						rounded: "all",
 						radius: 4,
-						// use the height of the chart to animate the bars
-						initialY: context?.height,
-						initialHeight: 0,
-						motion: {
-							x: { type: "tween", duration: 500, easing: cubicInOut },
-							width: { type: "tween", duration: 500, easing: cubicInOut },
-							height: { type: "tween", duration: 500, easing: cubicInOut },
-							y: { type: "tween", duration: 500, easing: cubicInOut },
-						},
+						motion: { type: "tween", duration: 500, easing: cubicInOut },
 					},
 					xAxis: { format: (d) => d.toLocaleDateString("en-US", { day: "numeric" }) },
 				}}

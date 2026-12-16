@@ -1,13 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import * as acorn from "acorn";
+import * as svelte from "svelte/compiler";
 import { tsPlugin } from "@sveltejs/acorn-typescript";
 import { walk, type Node } from "estree-walker";
-import * as svelte from "svelte/compiler";
-import { registryItemSchema, type Registry } from "@shadcn-svelte/registry";
+import { registryItemSchema, type Registry } from "shadcn-svelte/schema";
+import { fonts } from "../src/lib/registry/fonts.js";
 
 const REGISTRY_DEPENDENCY = "$lib/";
 const UTILS_PATH = "$lib/utils.js";
+const REGISTRY_LIB_PATH = "$lib/registry/lib/";
 
 const tsParser = acorn.Parser.extend(tsPlugin());
 
@@ -16,7 +18,6 @@ type RegistryItemFiles = Registry["items"][number]["files"];
 
 export async function buildRegistry(): Promise<RegistryItems> {
 	const registryRootPath = path.resolve("src", "lib", "registry");
-	const items: RegistryItems = [];
 
 	const paths = {
 		ui: path.resolve(registryRootPath, "ui"),
@@ -24,34 +25,27 @@ export async function buildRegistry(): Promise<RegistryItems> {
 		blocks: path.resolve(registryRootPath, "blocks"),
 		hooks: path.resolve(registryRootPath, "hooks"),
 		lib: path.resolve(registryRootPath, "lib"),
+		fonts: path.resolve(registryRootPath, "fonts.ts"),
 	};
 
-	const resolvedItems = await Promise.all([
-		crawlUI(paths.ui),
-		crawlExamples(paths.examples),
-		crawlBlocks(paths.blocks),
-		crawlHooks(paths.hooks),
-		crawlLib(paths.lib),
-	]);
-
-	resolvedItems.forEach((i) => items.push(...i));
-
-	return items;
+	return (
+		await Promise.all([
+			crawlUI(paths.ui),
+			crawlExamples(paths.examples),
+			crawlBlocks(paths.blocks),
+			crawlHooks(paths.hooks),
+			crawlLib(paths.lib),
+			assembleFonts(),
+		])
+	).flat();
 }
 
 async function crawlUI(rootPath: string): Promise<RegistryItems> {
 	const dir = fs.readdirSync(rootPath, { recursive: true, withFileTypes: true });
-	const items: RegistryItems = [];
-
-	for (const dirent of dir) {
-		if (!dirent.isDirectory()) continue;
-
-		const componentPath = path.resolve(rootPath, dirent.name);
-		const ui = await buildUIRegistry(componentPath, dirent.name);
-		items.push(ui);
-	}
-
-	return items;
+	const dirs = dir.filter((dirent) => dirent.isDirectory());
+	return Promise.all(
+		dirs.map((dirent) => buildUIRegistry(path.resolve(rootPath, dirent.name), dirent.name))
+	);
 }
 
 async function buildUIRegistry(
@@ -62,29 +56,32 @@ async function buildUIRegistry(
 		withFileTypes: true,
 	});
 
-	const files: RegistryItemFiles = [];
+	const fileEntries = dir.filter((d) => d.isFile());
 	const registryDependencies = new Set<string>();
 
-	let meta = {};
+	let meta: Partial<RegistryItems[number]> = {};
+	const files: RegistryItemFiles = [];
 
-	for (const dirent of dir) {
-		if (!dirent.isFile()) continue;
-		const filepath = path.join(componentPath, dirent.name);
-		const relativePath = path.relative(process.cwd(), filepath);
-		const source = fs.readFileSync(filepath, { encoding: "utf8" });
+	await Promise.all(
+		fileEntries.map(async (dirent) => {
+			const filepath = path.join(componentPath, dirent.name);
+			const relativePath = path.relative(process.cwd(), filepath);
+			const source = fs.readFileSync(filepath, { encoding: "utf8" });
 
-		if (dirent.name === "meta.json") {
-			meta = registryItemSchema.partial().parse(JSON.parse(source));
-			continue;
-		}
+			if (dirent.name === "meta.json") {
+				meta = registryItemSchema.parse(JSON.parse(source));
+				// dependencies that can't be inferred from imports (e.g. a hook used alongside the component)
+				meta.registryDependencies?.forEach((dep) => registryDependencies.add(dep));
+				return;
+			}
 
-		files.push({ path: relativePath, type: "registry:file" });
+			files.push({ path: relativePath, type: "registry:file" });
 
-		const deps = await getFileDependencies(filepath, source);
-		if (!deps) continue;
-
-		deps.registryDependencies.forEach((dep) => registryDependencies.add(dep));
-	}
+			const deps = await getFileDependencies(filepath, source);
+			if (!deps) return;
+			deps.registryDependencies.forEach((dep) => registryDependencies.add(dep));
+		})
+	);
 
 	return {
 		...meta,
@@ -97,28 +94,22 @@ async function buildUIRegistry(
 
 async function crawlExamples(rootPath: string): Promise<RegistryItems> {
 	const dir = fs.readdirSync(rootPath, { withFileTypes: true });
-	const items: RegistryItems = [];
-
-	for (const dirent of dir) {
-		if (!dirent.name.endsWith(".svelte") || !dirent.isFile()) continue;
-
-		const [name] = dirent.name.split(".svelte");
-
-		const filepath = path.join(rootPath, dirent.name);
-		const source = fs.readFileSync(filepath, { encoding: "utf8" });
-		const relativePath = path.relative(process.cwd(), filepath);
-
-		const { registryDependencies } = await getFileDependencies(filepath, source);
-
-		items.push({
-			name,
-			type: "registry:example",
-			files: [{ path: relativePath, type: "registry:component" }],
-			registryDependencies: Array.from(registryDependencies),
-		});
-	}
-
-	return items;
+	const files = dir.filter((d) => d.name.endsWith(".svelte") && d.isFile());
+	return Promise.all(
+		files.map(async (dirent) => {
+			const [name] = dirent.name.split(".svelte");
+			const filepath = path.join(rootPath, dirent.name);
+			const source = fs.readFileSync(filepath, { encoding: "utf8" });
+			const relativePath = path.relative(process.cwd(), filepath);
+			const { registryDependencies } = await getFileDependencies(filepath, source);
+			return {
+				name,
+				type: "registry:example" as const,
+				files: [{ path: relativePath, type: "registry:component" as const }],
+				registryDependencies: Array.from(registryDependencies),
+			};
+		})
+	);
 }
 
 async function buildBlockRegistry(
@@ -126,34 +117,31 @@ async function buildBlockRegistry(
 	blockName: string
 ): Promise<RegistryItems[number]> {
 	const dir = fs.readdirSync(blockPath, { withFileTypes: true, recursive: true });
-	const files: RegistryItemFiles = [];
 	const registryDependencies = new Set<string>();
 
 	const pagesNames = ["+page.svelte"];
 	const fileNames = ["data.json", "data.ts"];
-	for (const dirent of dir) {
-		if (!dirent.isFile()) continue;
-		const isPage = pagesNames.includes(dirent.name);
-		const isFile = fileNames.includes(dirent.name);
+	const fileEntries = dir.filter((d) => d.isFile());
 
-		const type = isPage || isFile ? "registry:page" : "registry:component";
+	const files = await Promise.all(
+		fileEntries.map(async (dirent) => {
+			const isPage = pagesNames.includes(dirent.name);
+			const isFile = fileNames.includes(dirent.name);
+			const type = isPage || isFile ? "registry:page" : "registry:component";
 
-		// TODO: fix
-		const compPath =
-			isPage || isFile
-				? dirent.name
-				: path.join(path.basename(dirent.parentPath), dirent.name);
-		const filepath = path.join(blockPath, compPath);
-		const relativePath = path.relative(process.cwd(), filepath);
-		const source = fs.readFileSync(filepath, { encoding: "utf8" });
+			// TODO: fix
+			const compPath =
+				isPage || isFile ? dirent.name : path.join(path.basename(dirent.parentPath), dirent.name);
+			const filepath = path.join(blockPath, compPath);
+			const relativePath = path.relative(process.cwd(), filepath);
+			const source = fs.readFileSync(filepath, { encoding: "utf8" });
 
-		files.push({ path: relativePath, type });
+			const deps = await getFileDependencies(filepath, source);
+			if (deps) deps.registryDependencies.forEach((dep) => registryDependencies.add(dep));
 
-		const deps = await getFileDependencies(filepath, source);
-		if (!deps) continue;
-
-		deps.registryDependencies.forEach((dep) => registryDependencies.add(dep));
-	}
+			return { path: relativePath, type } satisfies RegistryItemFiles[number];
+		})
+	);
 
 	return {
 		type: "registry:block",
@@ -165,54 +153,58 @@ async function buildBlockRegistry(
 
 async function crawlBlocks(rootPath: string): Promise<RegistryItems> {
 	const dir = fs.readdirSync(rootPath, { withFileTypes: true });
-	const items: RegistryItems = [];
+	return Promise.all(
+		dir.map(async (dirent) => {
+			const filepath = path.join(rootPath, dirent.name);
+			if (!dirent.isFile()) {
+				return buildBlockRegistry(filepath, dirent.name);
+			}
+			if (!dirent.name.endsWith(".svelte")) return null;
 
-	for (const dirent of dir) {
-		const filepath = path.join(rootPath, dirent.name);
-		if (!dirent.isFile()) {
-			const result = await buildBlockRegistry(filepath, dirent.name);
-			items.push(result);
-			continue;
-		}
-		if (!dirent.name.endsWith(".svelte") || !dirent.isFile()) continue;
-
-		const [name] = dirent.name.split(".svelte");
-
-		const source = fs.readFileSync(filepath, { encoding: "utf8" });
-		const relativePath = path.relative(process.cwd(), filepath);
-
-		const { registryDependencies } = await getFileDependencies(filepath, source);
-
-		items.push({
-			name,
-			type: "registry:block",
-			files: [{ path: relativePath, type: "registry:component" }],
-			registryDependencies: Array.from(registryDependencies),
-		});
-	}
-
-	return items;
+			const [name] = dirent.name.split(".svelte");
+			const source = fs.readFileSync(filepath, { encoding: "utf8" });
+			const relativePath = path.relative(process.cwd(), filepath);
+			const { registryDependencies } = await getFileDependencies(filepath, source);
+			return {
+				name,
+				type: "registry:block" as const,
+				files: [{ path: relativePath, type: "registry:component" as const }],
+				registryDependencies: Array.from(registryDependencies),
+			};
+		})
+	).then((results) => results.filter((r) => r !== null));
 }
 
 async function crawlLib(rootPath: string): Promise<RegistryItems> {
 	const dir = fs.readdirSync(rootPath, { withFileTypes: true });
+	const files = dir.filter((d) => d.isFile());
+	return Promise.all(
+		files.map(async (dirent) => {
+			const [name] = dirent.name.split(".ts");
+			const filepath = path.join(rootPath, dirent.name);
+			const source = fs.readFileSync(filepath, { encoding: "utf8" });
+			const relativePath = path.relative(process.cwd(), filepath);
+			const { registryDependencies } = await getFileDependencies(filepath, source);
+			return {
+				name,
+				type: "registry:lib" as const,
+				files: [{ path: relativePath, type: "registry:lib" as const }],
+				registryDependencies: Array.from(registryDependencies),
+			};
+		})
+	);
+}
+
+async function assembleFonts(): Promise<RegistryItems> {
 	const items: RegistryItems = [];
-	for (const dirent of dir) {
-		if (!dirent.isFile()) continue;
 
-		const [name] = dirent.name.split(".ts");
-
-		const filepath = path.join(rootPath, dirent.name);
-		const source = fs.readFileSync(filepath, { encoding: "utf8" });
-		const relativePath = path.relative(process.cwd(), filepath);
-
-		const { registryDependencies } = await getFileDependencies(filepath, source);
-
+	for (const font of fonts) {
 		items.push({
-			name,
-			type: "registry:lib",
-			files: [{ path: relativePath, type: "registry:lib" }],
-			registryDependencies: Array.from(registryDependencies),
+			name: `font-${font.name.replace("font-", "")}`,
+			type: "registry:font",
+			font: font.font,
+			files: [],
+			registryDependencies: [],
 		});
 	}
 
@@ -221,28 +213,22 @@ async function crawlLib(rootPath: string): Promise<RegistryItems> {
 
 async function crawlHooks(rootPath: string): Promise<RegistryItems> {
 	const dir = fs.readdirSync(rootPath, { withFileTypes: true });
-	const items: RegistryItems = [];
-
-	for (const dirent of dir) {
-		if (!dirent.isFile()) continue;
-
-		const [name] = dirent.name.split(".svelte.ts");
-
-		const filepath = path.join(rootPath, dirent.name);
-		const source = fs.readFileSync(filepath, { encoding: "utf8" });
-		const relativePath = path.relative(process.cwd(), filepath);
-
-		const { registryDependencies } = await getFileDependencies(filepath, source);
-
-		items.push({
-			name,
-			type: "registry:hook",
-			files: [{ path: relativePath, type: "registry:hook" }],
-			registryDependencies: Array.from(registryDependencies),
-		});
-	}
-
-	return items;
+	const files = dir.filter((d) => d.isFile());
+	return Promise.all(
+		files.map(async (dirent) => {
+			const [name] = dirent.name.split(".svelte.ts");
+			const filepath = path.join(rootPath, dirent.name);
+			const source = fs.readFileSync(filepath, { encoding: "utf8" });
+			const relativePath = path.relative(process.cwd(), filepath);
+			const { registryDependencies } = await getFileDependencies(filepath, source);
+			return {
+				name,
+				type: "registry:hook" as const,
+				files: [{ path: relativePath, type: "registry:hook" as const }],
+				registryDependencies: Array.from(registryDependencies),
+			};
+		})
+	);
 }
 
 async function getFileDependencies(
@@ -270,7 +256,10 @@ async function getFileDependencies(
 			const source = node.source.value as string;
 
 			if (source.startsWith(REGISTRY_DEPENDENCY) && source !== UTILS_PATH) {
-				if (source.includes("ui")) {
+				if (source.startsWith(REGISTRY_LIB_PATH)) {
+					const lib = source.split("/").at(-1)!.split(".")[0];
+					registryDependencies.add(lib);
+				} else if (source.includes("ui")) {
 					const component = source.split("/").at(-2)!;
 					registryDependencies.add(component);
 				} else if (source.includes("hook")) {

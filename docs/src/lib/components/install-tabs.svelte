@@ -14,7 +14,7 @@
 
 <CodeTabs>
 	<DocTabs.List>
-		<DocTabs.Trigger value="cli">CLI</DocTabs.Trigger>
+		<DocTabs.Trigger value="cli">Command</DocTabs.Trigger>
 		<DocTabs.Trigger value="manual">Manual</DocTabs.Trigger>
 	</DocTabs.List>
 	<DocTabs.Content value="cli">

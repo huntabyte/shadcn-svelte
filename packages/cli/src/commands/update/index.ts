@@ -1,20 +1,32 @@
 import path from "node:path";
 import process from "node:process";
 import { existsSync, promises as fs } from "node:fs";
-import color from "picocolors";
-import { z } from "zod/v4";
-import merge from "deepmerge";
-import { Command } from "commander";
-import { error, handleError } from "../../utils/errors.js";
-import * as cliConfig from "../../utils/get-config.js";
-import { getEnvProxy } from "../../utils/get-env-proxy.js";
-import { cancel, intro, prettifyList } from "../../utils/prompt-helpers.js";
 import * as p from "@clack/prompts";
+import merge from "deepmerge";
+import color from "picocolors";
+import { Command, Option } from "commander";
+import { z } from "zod";
+import * as cliConfig from "../../utils/config/index.js";
+import * as project from "../../utils/project.js";
 import * as registry from "../../utils/registry/index.js";
-import { transformContent, transformCss } from "../../utils/transformers.js";
-import { checkPreconditions } from "../../utils/preconditions.js";
-import { highlight } from "../../utils/utils.js";
+import { highlight } from "../../utils/colors.js";
+import { shadcnSvelteTailwindCssImport } from "../../utils/css.js";
+import { error } from "../../utils/errors.js";
+import { getSupportedFontMarkers, type FontMarkerSource } from "../../utils/font-markers.js";
+import { setupFonts, type Font } from "../../utils/fonts.js";
+import { getEnvProxy } from "../../utils/get-env-proxy.js";
 import { installDependencies } from "../../utils/install-deps.js";
+import { checkPreconditions } from "../../utils/preconditions.js";
+import { cancel, intro, prettifyList, handleError } from "../../utils/prompt-helpers.js";
+import { transformCss } from "../../utils/transform-css.js";
+import {
+	transform,
+	transformFont,
+	transformImports,
+	transformIcons,
+	transformMenu,
+	transformStripTypes,
+} from "../../utils/transformers/index.js";
 
 const updateOptionsSchema = z.object({
 	all: z.boolean(),
@@ -22,6 +34,9 @@ const updateOptionsSchema = z.object({
 	cwd: z.string(),
 	proxy: z.string().optional(),
 	yes: z.boolean(),
+	skipPreflight: z.boolean(),
+	deps: z.boolean(),
+	depsInstall: z.boolean(),
 });
 
 type UpdateOptions = z.infer<typeof updateOptionsSchema>;
@@ -31,6 +46,9 @@ export const update = new Command()
 	.description("update components in your project")
 	.argument("[components...]", "name of components")
 	.option("-c, --cwd <path>", "the working directory", process.cwd())
+	.option("--skip-preflight", "ignore preflight checks and continue", false)
+	.addOption(new Option("--no-deps", "skips adding & installing package dependencies").hideHelp())
+	.option("--no-deps-install", "add dependencies to package.json without running install")
 	.option("-a, --all", "update all existing components", false)
 	.option("-y, --yes", "skip confirmation prompt", false)
 	.option("--proxy <proxy>", "fetch components from registry using a proxy", getEnvProxy())
@@ -56,12 +74,12 @@ export const update = new Command()
 				);
 			}
 
-			const updatedConfig = checkPreconditions({ config, cwd });
+			const updatedConfig = checkPreconditions({
+				config,
+				cwd,
+				skipPreflight: options.skipPreflight,
+			});
 			await runUpdate(cwd, updatedConfig, options);
-
-			p.note(
-				`This action ${color.underline("does not")} update your ${highlight("dependencies")} to their ${color.bold("latest")} versions.\n\nConsider updating them as well.`
-			);
 
 			p.outro(`${color.green("Success!")} Component update completed.`);
 		} catch (e) {
@@ -80,32 +98,8 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 	const registryUrl = registry.getRegistryUrl(config);
 	const registryIndex = await registry.getRegistryIndex(registryUrl);
 
-	const dirs = {
-		ui: config.resolvedPaths.ui,
-		components: config.resolvedPaths.components,
-		hooks: config.resolvedPaths.hooks,
-	};
-
 	// Retrieve existing items in the user's project
-	const existingComponents: typeof registryIndex = [];
-	for (const dir of Object.values(dirs)) {
-		if (!existsSync(dir)) continue;
-
-		const files = await fs.readdir(dir, { withFileTypes: true });
-		for (const file of files) {
-			if (file.isDirectory()) {
-				const item = registryIndex.find((item) => item.name === file.name);
-				// is a valid shadcn item
-				if (item) existingComponents.push(item);
-			}
-		}
-	}
-
-	// Always offer to update the `utils`
-	const utilsItem = registryIndex.find((item) => item.name === "utils");
-	if (utilsItem) {
-		existingComponents.push(utilsItem);
-	}
+	const existingComponents = await project.getComponents({ registryIndex, config });
 
 	// If the user specifies component args
 	let selectedComponents = options.all ? existingComponents : [];
@@ -150,7 +144,8 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 	const tasks: p.Task[] = [];
 
 	const resolvedItems = await registry.resolveRegistryItems({
-		registryIndex: registryIndex,
+		registryUrl,
+		registryIndex,
 		items: selectedComponents.map((comp) => comp.name),
 	});
 
@@ -160,10 +155,23 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 	});
 	payload.sort((a, b) => a.name.localeCompare(b.name));
 
+	const fontMarkerSources: FontMarkerSource[] = [];
+	for (const item of payload) {
+		if (item.cssVars) {
+			fontMarkerSources.push({ cssVars: item.cssVars });
+		}
+		if (item.type === "registry:font" && item.font) {
+			fontMarkerSources.push({ fonts: [{ font: item.font }] });
+		}
+	}
+	const registryFontMarkers = getSupportedFontMarkers(fontMarkerSources);
+
 	const componentsToRemove: Record<string, string[]> = {};
 	const dependencies = new Set<string>();
 	const devDependencies = new Set<string>();
+	const fonts: Font[] = [];
 	let cssVars = {};
+	let css = {};
 	for (const item of payload) {
 		const aliasDir = registry.getItemAliasDir(config, item.type);
 
@@ -171,34 +179,61 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 		item.dependencies?.forEach((dep) => dependencies.add(dep));
 		item.devDependencies?.forEach((dep) => devDependencies.add(dep));
 
+		if (item.type === "registry:font") {
+			fonts.push({
+				name: item.name,
+				...item.font,
+			});
+		}
+
 		// Update Components
 		tasks.push({
 			title: `Updating ${highlight(item.name)}`,
 			async task() {
-				for (const file of item.files) {
-					let filePath = registry.resolveItemFilePath(config, item, file);
+				for (const file of item.files ?? []) {
+					const filePath = registry.resolveItemFilePath(config, item, file);
 
-					// Run transformers.
-					const content = await transformContent(file.content, filePath, config);
+					const {
+						content,
+						dependencies: transformDependencies,
+						devDependencies: transformDevDependencies,
+						filePath: transformFilePath,
+					} = await transform(
+						{
+							content: file.content,
+							filePath,
+							config,
+							supportedFontMarkers: registryFontMarkers,
+						},
+						[
+							transformImports,
+							transformIcons,
+							transformMenu,
+							transformFont,
+							!config.typescript && transformStripTypes,
+						]
+					);
 
-					const dir = path.parse(filePath).dir;
+					transformDependencies?.forEach((dep) => dependencies.add(dep));
+					transformDevDependencies?.forEach((dep) => devDependencies.add(dep));
+
+					const dir = path.parse(transformFilePath).dir;
 					if (!existsSync(dir)) {
 						await fs.mkdir(dir, { recursive: true });
 					}
 
-					if (!config.typescript && filePath.endsWith(".ts")) {
-						filePath = filePath.replace(".ts", ".js");
-					}
-
-					await fs.writeFile(filePath, content, "utf8");
+					await fs.writeFile(transformFilePath, content, "utf8");
 				}
 
+				if (item.css) {
+					css = merge(css, item.css);
+				}
 				if (item.cssVars) {
 					cssVars = merge(cssVars, item.cssVars);
 				}
 
 				const itemDir = path.resolve(aliasDir, item.name);
-				if (item.files.length > 1) {
+				if (item.files && item.files?.length > 1) {
 					const remoteFiles = item.files.map((file) => {
 						const filepath = registry.resolveItemFilePath(config, item, file);
 						if (!config.typescript && filepath.endsWith(".ts")) {
@@ -223,7 +258,18 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 		});
 	}
 
-	if (Object.keys(cssVars).length > 0) {
+	const {
+		css: fontsCss,
+		cssVars: fontsCssVars,
+		dependencies: fontsDependencies,
+	} = setupFonts(fonts);
+
+	css = merge(css, fontsCss);
+	cssVars = merge(cssVars, fontsCssVars);
+	fontsDependencies.forEach((dep) => devDependencies.add(dep));
+
+	if (Object.keys(cssVars).length > 0 || Object.keys(css).length > 0) {
+		css = merge(css, shadcnSvelteTailwindCssImport);
 		// Update the stylesheet
 		tasks.push({
 			title: "Updating stylesheet",
@@ -231,7 +277,7 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 				const cssPath = config.resolvedPaths.tailwindCss;
 				const cssSource = await fs.readFile(cssPath, "utf8");
 
-				const modifiedCss = transformCss(cssSource, cssVars);
+				const modifiedCss = transformCss(cssSource, { css, cssVars });
 				await fs.writeFile(cssPath, modifiedCss, "utf8");
 
 				const relative = path.relative(cwd, cssPath);
@@ -242,12 +288,20 @@ async function runUpdate(cwd: string, config: cliConfig.ResolvedConfig, options:
 
 	await p.tasks(tasks);
 
-	await installDependencies({
-		cwd,
-		dependencies: Array.from(dependencies),
-		devDependencies: Array.from(devDependencies),
-		prompt: true,
-	});
+	if (options.deps) {
+		await installDependencies({
+			cwd,
+			dependencies: Array.from(dependencies),
+			devDependencies: Array.from(devDependencies),
+			prompt: true,
+			install: options.depsInstall,
+		});
+	} else if (dependencies.size > 0 || devDependencies.size > 0) {
+		const prettyList = prettifyList([...dependencies, ...devDependencies], 7);
+		p.log.warn(
+			`Components have been updated ${color.bold(color.red("without"))} the following ${highlight("dependencies")}:\n${color.gray(prettyList)}`
+		);
+	}
 
 	for (const [component, files] of Object.entries(componentsToRemove)) {
 		p.log.warn(

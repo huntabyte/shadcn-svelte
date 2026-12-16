@@ -1,77 +1,234 @@
 <script lang="ts">
-	import type { Color, ColorPalette } from "$lib/colors.js";
-	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
-	import { useIsMac } from "$lib/hooks/use-is-mac.svelte.js";
-	import { getCommand } from "$lib/package-manager.js";
-	import * as Command from "$lib/registry/ui/command/index.js";
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
-	import { cn } from "$lib/utils.js";
-	import type { HTMLAttributes } from "svelte/elements";
-	import { sidebarNavItems } from "$lib/navigation.js";
-	import type { Component } from "svelte";
+	import { goto } from "$app/navigation";
+	import { base } from "$app/paths";
 	import ArrowRightIcon from "@lucide/svelte/icons/arrow-right";
 	import CornerDownLeftIcon from "@lucide/svelte/icons/corner-down-left";
 	import SquareDashedIcon from "@lucide/svelte/icons/square-dashed";
+	import { flushSync, onMount } from "svelte";
+	import { SvelteSet } from "svelte/reactivity";
+	import * as Command from "$lib/registry/ui/command/index.js";
+	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+	import * as Kbd from "$lib/registry/ui/kbd/index.js";
+	import type { ColorPalette } from "$lib/colors.js";
+	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
+	import { mainNavItems, sidebarNavItems } from "$lib/navigation.js";
+	import { getCommand } from "$lib/package-manager.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import { UserConfigContext, type PackageManager } from "$lib/user-config.svelte.js";
+	import { cn } from "$lib/utils.js";
+	import { createContentIndex, searchContentIndex } from "$lib/utils/search.js";
 	import CommandMenuItem from "./command-menu-item.svelte";
-	import { goto } from "$app/navigation";
-	import { UserConfigContext } from "$lib/user-config.svelte.js";
 
 	let {
 		colors,
 		blocks,
+		closeMobileMenu,
 	}: {
 		colors: ColorPalette[];
 		blocks?: { name: string; description: string; categories: string[] }[];
+		closeMobileMenu?: () => void;
 	} = $props();
 
-	const isMac = useIsMac();
 	let open = $state(false);
-	let selectedType = $state<"color" | "page" | "component" | "block" | null>(null);
-	let copyPayload = $state("");
+	// The currently highlighted item's value (bound to the command). Everything the footer
+	// shows is derived from it, which is far cheaper than observing every item for changes.
+	let value = $state("");
 
 	const userConfig = UserConfigContext.get();
 	const clipboard = new UseClipboard();
 
-	function handlePageHighlight(isComponent: boolean, item: { href: string; title?: string }) {
-		if (isComponent) {
-			const componentName = item.href.split("/").pop();
-			selectedType = "component";
-			const cmd = getCommand(
-				userConfig.current.packageManager,
-				"execute",
-				`shadcn-svelte add ${componentName}`
-			);
-			copyPayload = `${cmd.command} ${cmd.args.join(" ")}`.trim();
-		} else {
-			selectedType = "page";
-			copyPayload = "";
+	const COMMAND_MENU_GROUP_ORDER = [
+		"Components",
+		"AI Elements",
+		"Get Started",
+		"Changelog",
+		"Utilities",
+		"Installation",
+		"Dark Mode",
+		"Registry",
+		"Forms",
+		"Migration",
+	] as const;
+
+	const orderedSidebarGroups = COMMAND_MENU_GROUP_ORDER.map((title) =>
+		sidebarNavItems.find((group) => group.title === title)
+	)
+		.filter((group): group is (typeof sidebarNavItems)[number] => group !== undefined)
+		.map((group) => ({
+			...group,
+			items:
+				group.items.length > 0
+					? group.items
+					: group.href
+						? [{ title: group.title, href: group.href, items: [] }]
+						: [],
+		}));
+
+	type SelectedType = "color" | "page" | "component" | "block" | "search";
+
+	function pageValue(groupTitle: string, title: string | undefined) {
+		return title?.toString() ? `${groupTitle} ${title}` : "";
+	}
+
+	function addCommandPayload(pm: PackageManager, name: string) {
+		const cmd = getCommand(pm, "execute", `shadcn-svelte add ${name}`);
+		return `${cmd.command} ${cmd.args.join(" ")}`.trim();
+	}
+
+	// Maps each item's command value to what the footer should show when it is highlighted.
+	const selections = $derived.by(() => {
+		const pm = userConfig.current.packageManager;
+		const map: Record<string, { type: SelectedType; payload: string }> = {};
+		for (const item of mainNavItems) {
+			map[pageValue("Pages", item.title)] = { type: "page", payload: "" };
 		}
+		for (const group of orderedSidebarGroups) {
+			for (const item of group.items) {
+				const isComponent = item.href?.includes("/components/") ?? false;
+				map[pageValue(group.title, item.title)] = isComponent
+					? { type: "component", payload: addCommandPayload(pm, item.href?.split("/").pop() ?? "") }
+					: { type: "page", payload: "" };
+			}
+		}
+		for (const block of blocks ?? []) {
+			map[block.name] = { type: "block", payload: addCommandPayload(pm, block.name) };
+		}
+		for (const palette of colors) {
+			for (const color of palette.colors) {
+				map[color.class] = { type: "color", payload: color.class };
+			}
+		}
+		for (const result of contentResults) {
+			map[`Search ${result.href}`] = { type: "search", payload: "" };
+		}
+		return map;
+	});
+
+	const selected = $derived(selections[value]);
+	const selectedType = $derived(selected?.type ?? null);
+	const copyPayload = $derived(selected?.payload ?? "");
+	// Only the small "Pages" group is rendered in the frame the dialog opens (like shadcn/ui);
+	// the docs groups mount right after that frame paints so opening the menu is instant.
+	let renderDelayedGroups = $state(false);
+	// Bound to the input. Reset on open rather than close so the dialog never remounts items
+	// it is about to tear down.
+	let search = $state("");
+	let searchInput = $state<HTMLInputElement | null>(null);
+
+	$effect(() => {
+		if (!open) {
+			renderDelayedGroups = false;
+			return;
+		}
+		let timeout: ReturnType<typeof setTimeout> | undefined;
+		const frame = requestAnimationFrame(() => {
+			timeout = setTimeout(() => {
+				renderDelayedGroups = true;
+			});
+		});
+		return () => {
+			cancelAnimationFrame(frame);
+			clearTimeout(timeout);
+		};
+	});
+
+	// Filtering is done here instead of by the command primitive so that only matching items
+	// are ever mounted. The primitive would mount all ~340 items (250 of them colors) and
+	// re-filter/re-sort every one of them on each keystroke, which is what made the menu lag.
+	// Matching is the same plain substring check shadcn/ui uses.
+	const normalizedSearch = $derived(search.trim().toLowerCase());
+
+	function matches(haystack: string) {
+		return normalizedSearch === "" || haystack.includes(normalizedSearch);
 	}
 
-	function handleBlockHighlight(block: {
-		name: string;
-		description: string;
-		categories: string[];
-	}) {
-		selectedType = "block";
-		const cmd = getCommand(
-			userConfig.current.packageManager,
-			"execute",
-			`shadcn-svelte add ${block.name}`
+	const pageResults = $derived(
+		mainNavItems.filter((item) => matches(`pages ${item.title} page`.toLowerCase()))
+	);
+
+	const groupResults = $derived(
+		orderedSidebarGroups
+			.map((group) => ({
+				...group,
+				items: group.items.filter((item) => {
+					const isComponent = item.href?.includes("/components/") ?? false;
+					return matches(
+						`${group.title} ${item.title}${isComponent ? " component" : ""}`.toLowerCase()
+					);
+				}),
+			}))
+			.filter((group) => group.items.length > 0)
+	);
+
+	const blockResults = $derived(
+		(blocks ?? []).filter((block) =>
+			matches(
+				`${block.name} block ${block.description} ${block.categories.join(" ")}`.toLowerCase()
+			)
+		)
+	);
+
+	// Colors are only shown while searching, and only the ones whose class name matches, so a
+	// query like "c" does not mount every color in the palette.
+	const colorResults = $derived(
+		normalizedSearch === ""
+			? []
+			: colors
+					.map((palette) => ({
+						...palette,
+						colors: palette.colors.filter((color) => color.class.includes(normalizedSearch)),
+					}))
+					.filter((palette) => palette.colors.length > 0)
+	);
+
+	let searchReady = $state(false);
+	onMount(async () => {
+		try {
+			const response = await fetch(`${base}/api/search.json`);
+			if (!response.ok) return;
+			await createContentIndex(await response.json());
+		} catch {
+			// Navigation search remains usable if the content index fails to load.
+		} finally {
+			searchReady = true;
+		}
+	});
+
+	const contentResults = $derived.by(() => {
+		if (!searchReady || !normalizedSearch) return [];
+		const pageHrefs = new Set(
+			groupResults.flatMap((group) => group.items.map((item) => item.href))
 		);
-		copyPayload = `${cmd.command} ${cmd.args.join(" ")}`.trim();
-	}
+		const seen = new SvelteSet<string>();
+		return searchContentIndex(search).filter((result) => {
+			if (pageHrefs.has(result.href.split("#")[0]) || seen.has(result.href)) return false;
+			seen.add(result.href);
+			return true;
+		});
+	});
 
-	function handleColorHighlight(color: Color) {
-		selectedType = "color";
-		copyPayload = color.class;
-	}
+	const hasResults = $derived(
+		contentResults.length > 0 ||
+			pageResults.length > 0 ||
+			groupResults.length > 0 ||
+			blockResults.length > 0 ||
+			colorResults.length > 0
+	);
 
 	function runCommand(command: () => unknown) {
 		open = false;
 		command();
+	}
+
+	function openCommandMenu() {
+		// iPad Safari needs the input focused during the opening gesture.
+		flushSync(() => {
+			closeMobileMenu?.();
+			search = "";
+			open = true;
+		});
+		searchInput?.focus({ preventScroll: true });
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
@@ -86,7 +243,11 @@
 			}
 
 			e.preventDefault();
-			open = !open;
+			if (open) {
+				open = false;
+			} else {
+				openCommandMenu();
+			}
 		}
 
 		if (open && e.key === "c" && (e.metaKey || e.ctrlKey)) {
@@ -109,44 +270,19 @@
 
 <svelte:document onkeydown={handleKeydown} />
 
-{#snippet CommandMenuKbd({
-	class: className,
-	content,
-	...restProps
-}: HTMLAttributes<HTMLElement> & { content: string | Component })}
-	{@const Content = content}
-	<kbd
-		class={cn(
-			"bg-background text-muted-foreground pointer-events-none flex h-5 select-none items-center justify-center gap-1 rounded border px-1 font-sans text-[0.7rem] font-medium [&_svg:not([class*='size-'])]:size-3",
-			className
-		)}
-		{...restProps}
-	>
-		{#if typeof Content === "string"}
-			{Content}
-		{:else}
-			<Content />
-		{/if}
-	</kbd>
-{/snippet}
-
 <Dialog.Root bind:open>
 	<Dialog.Trigger>
 		{#snippet child({ props })}
 			<Button
 				{...props}
-				variant="secondary"
+				variant="outline"
 				class={cn(
-					"bg-surface text-surface-foreground/60 dark:bg-card relative h-8 w-full justify-start ps-2.5 font-normal shadow-none sm:pe-12 md:w-40 lg:w-56 xl:w-64"
+					"relative h-8 w-full justify-start rounded-lg border-none bg-muted pl-3 text-foreground shadow-none transition-colors hover:bg-muted/50 md:w-48 lg:w-40 xl:w-64 dark:bg-card"
 				)}
-				onclick={() => (open = true)}
+				onclick={openCommandMenu}
 			>
-				<span class="hidden lg:inline-flex">Search documentation...</span>
-				<span class="inline-flex lg:hidden">Search...</span>
-				<div class="absolute end-1.5 top-1.5 hidden gap-1 sm:flex">
-					{@render CommandMenuKbd({ content: isMac.current ? "⌘" : "Ctrl" })}
-					{@render CommandMenuKbd({ content: "K", class: "aspect-square" })}
-				</div>
+				<span class="hidden xl:inline-flex">Search documentation...</span>
+				<span class="inline-flex xl:hidden">Search...</span>
 			</Button>
 		{/snippet}
 	</Dialog.Trigger>
@@ -158,30 +294,25 @@
 			<Dialog.Title>Search documentation...</Dialog.Title>
 			<Dialog.Description>Search for a command to run...</Dialog.Description>
 		</Dialog.Header>
-		<Command.Root
-			class="**:data-[slot=command-input-wrapper]:bg-input/50 **:data-[slot=command-input-wrapper]:border-input **:data-[slot=command-input]:!h-9 **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:!h-9 **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border rounded-none bg-transparent"
-		>
-			<Command.Input placeholder="Search documentation..." />
-			<Command.List class="no-scrollbar min-h-80 scroll-pb-1.5 scroll-pt-2">
-				<Command.Empty class="text-muted-foreground py-12 text-center text-sm">
-					No results found.
-				</Command.Empty>
-				{#each sidebarNavItems as group (group.title)}
+		<Command.Root class="rounded-none bg-transparent" bind:value shouldFilter={false}>
+			<Command.Input
+				bind:ref={searchInput}
+				bind:value={search}
+				placeholder="Search documentation..."
+			/>
+			<Command.List tabindex={-1} class="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
+				{#if !hasResults}
+					<div class="py-12 text-center text-sm text-muted-foreground">No results found.</div>
+				{/if}
+				{#if pageResults.length}
 					<Command.Group
-						heading={group.title}
+						heading="Pages"
 						class="!p-0 [&_[data-command-group-heading]]:scroll-mt-16 [&_[data-command-group-heading]]:!p-3 [&_[data-command-group-heading]]:!pb-1"
 					>
-						{#each group.items as item, i (i)}
-							{@const isComponent = item.href?.includes("/components/") ?? false}
-
+						{#each pageResults as item (item.href)}
 							<CommandMenuItem
-								value={item.title?.toString() ? `${group.title} ${item.title}` : ""}
-								keywords={isComponent ? ["component"] : undefined}
-								onHighlight={() =>
-									handlePageHighlight(isComponent, {
-										href: item.href ?? "",
-										title: item.title,
-									})}
+								value={pageValue("Pages", item.title)}
+								keywords={["page", item.title.toLowerCase()]}
 								onSelect={() => {
 									runCommand(() => {
 										if (item.href) {
@@ -190,40 +321,103 @@
 									});
 								}}
 							>
-								{#if isComponent}
-									<div
-										class="border-muted-foreground aspect-square size-4 rounded-full border border-dashed"
-									></div>
-								{:else}
-									<ArrowRightIcon />
-								{/if}
+								<ArrowRightIcon />
 								{item.title}
 							</CommandMenuItem>
 						{/each}
 					</Command.Group>
-				{/each}
-				{#each colors as colorPalette (colorPalette.name)}
+				{/if}
+				{#if renderDelayedGroups}
+					{#each groupResults as group (group.title)}
+						<Command.Group
+							heading={group.title}
+							class="!p-0 [&_[data-command-group-heading]]:scroll-mt-16 [&_[data-command-group-heading]]:!p-3 [&_[data-command-group-heading]]:!pb-1"
+						>
+							{#each group.items as item (item.href ?? item.title)}
+								{@const isComponent = item.href?.includes("/components/") ?? false}
+
+								<CommandMenuItem
+									value={pageValue(group.title, item.title)}
+									keywords={isComponent ? ["component"] : undefined}
+									onSelect={() => {
+										runCommand(() => {
+											if (item.href) {
+												goto(item.href);
+											}
+										});
+									}}
+								>
+									{#if isComponent}
+										<div
+											class="aspect-square size-4 rounded-full border border-dashed border-muted-foreground"
+										></div>
+									{:else}
+										<ArrowRightIcon />
+									{/if}
+									{item.title}
+								</CommandMenuItem>
+							{/each}
+						</Command.Group>
+					{/each}
+					{#if blockResults.length}
+						<Command.Group heading="Blocks" class="!p-0 [&_[data-command-group-heading]]:!p-3">
+							{#each blockResults as block (block.name)}
+								<CommandMenuItem
+									value={block.name}
+									keywords={["block", block.name, block.description, ...block.categories]}
+									onSelect={() => {
+										runCommand(() => {
+											goto(`/blocks/${block.categories[0]}#${block.name}`);
+										});
+									}}
+								>
+									<SquareDashedIcon />
+									{block.description}
+									<span
+										class="ms-auto font-mono text-xs font-normal text-muted-foreground tabular-nums"
+									>
+										{block.name}
+									</span>
+								</CommandMenuItem>
+							{/each}
+						</Command.Group>
+					{/if}
+				{/if}
+				{#if contentResults.length}
 					<Command.Group
-						heading={colorPalette.name.charAt(0).toUpperCase() +
-							colorPalette.name.slice(1)}
+						heading="Search Results"
+						class="!p-0 [&_[data-command-group-heading]]:scroll-mt-16 [&_[data-command-group-heading]]:!p-3 [&_[data-command-group-heading]]:!pb-1"
+					>
+						{#each contentResults as result (result.href)}
+							<CommandMenuItem
+								value={`Search ${result.href}`}
+								onSelect={() => runCommand(() => goto(result.href))}
+							>
+								<div class="line-clamp-1 text-sm">{result.title}</div>
+							</CommandMenuItem>
+						{/each}
+					</Command.Group>
+				{/if}
+				{#each colorResults as colorPalette (colorPalette.name)}
+					<Command.Group
+						heading={colorPalette.name.charAt(0).toUpperCase() + colorPalette.name.slice(1)}
 						class="!p-0 [&_[data-command-group-heading]]:!p-3"
 					>
 						{#each colorPalette.colors as color (color.hex)}
 							<CommandMenuItem
 								value={color.class}
 								keywords={["color", color.name, color.class]}
-								onHighlight={() => handleColorHighlight(color)}
 								onSelect={() => {
 									runCommand(() => clipboard.copy(color.oklch));
 								}}
 							>
 								<div
-									class="border-ghost bg-(--color) aspect-square size-4 rounded-sm after:rounded-sm"
+									class="border-ghost aspect-square size-4 rounded-sm bg-(--color) after:rounded-sm"
 									style="--color: {color.oklch};"
 								></div>
 								{color.class}
 								<span
-									class="text-muted-foreground ms-auto font-mono text-xs font-normal tabular-nums"
+									class="ms-auto font-mono text-xs font-normal text-muted-foreground tabular-nums"
 								>
 									{color.oklch}
 								</span>
@@ -231,46 +425,14 @@
 						{/each}
 					</Command.Group>
 				{/each}
-				{#if blocks?.length}
-					<Command.Group
-						heading="Blocks"
-						class="!p-0 [&_[data-command-group-heading]]:!p-3"
-					>
-						{#each blocks as block (block.name)}
-							<CommandMenuItem
-								value={block.name}
-								onHighlight={() => handleBlockHighlight(block)}
-								keywords={[
-									"block",
-									block.name,
-									block.description,
-									...block.categories,
-								]}
-								onSelect={() => {
-									runCommand(() => {
-										goto(`/blocks/${block.categories[0]}#${block.name}`);
-									});
-								}}
-							>
-								<SquareDashedIcon />
-								{block.description}
-								<span
-									class="text-muted-foreground ms-auto font-mono text-xs font-normal tabular-nums"
-								>
-									{block.name}
-								</span>
-							</CommandMenuItem>
-						{/each}
-					</Command.Group>
-				{/if}
 			</Command.List>
 		</Command.Root>
 		<div
-			class="text-muted-foreground absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium dark:border-t-neutral-700 dark:bg-neutral-800"
+			class="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium text-muted-foreground dark:border-t-neutral-700 dark:bg-neutral-800"
 		>
 			<div class="flex items-center gap-2">
-				{@render CommandMenuKbd({ content: CornerDownLeftIcon })}
-				{#if selectedType === "page" || selectedType === "component"}
+				<Kbd.Root class="border bg-background"><CornerDownLeftIcon /></Kbd.Root>
+				{#if selectedType === "page" || selectedType === "component" || selectedType === "search"}
 					Go to Page
 				{/if}
 				{#if selectedType === "color"}
@@ -278,10 +440,15 @@
 				{/if}
 			</div>
 			{#if copyPayload}
-				<Separator orientation="vertical" class="!h-4" />
+				<Separator
+					orientation="vertical"
+					class="!h-4 !self-center bg-neutral-200 dark:bg-neutral-700"
+				/>
 				<div class="flex items-center gap-1">
-					{@render CommandMenuKbd({ content: isMac.current ? "⌘" : "Ctrl" })}
-					{@render CommandMenuKbd({ content: "C" })}
+					<Kbd.Group
+						><Kbd.Root class="border bg-background">⌘</Kbd.Root>
+						<Kbd.Root class="border bg-background">C</Kbd.Root>
+					</Kbd.Group>
 					{copyPayload}
 				</div>
 			{/if}

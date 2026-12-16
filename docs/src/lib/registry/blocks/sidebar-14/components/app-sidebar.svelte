@@ -20,7 +20,7 @@
 				],
 			},
 			{
-				title: "Building Your Application",
+				title: "Build Your Application",
 				url: "#",
 				items: [
 					{
@@ -165,10 +165,7 @@
 								<Sidebar.MenuSub>
 									{#each item.items as subItem (subItem.title)}
 										<Sidebar.MenuSubItem>
-											<Sidebar.MenuSubButton
-												href={subItem.url}
-												isActive={subItem.isActive}
-											>
+											<Sidebar.MenuSubButton href={subItem.url} isActive={subItem.isActive}>
 												{subItem.title}
 											</Sidebar.MenuSubButton>
 										</Sidebar.MenuSubItem>

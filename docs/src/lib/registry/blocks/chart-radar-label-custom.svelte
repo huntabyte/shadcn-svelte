@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { Axis, LineChart, Text } from "layerchart";
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import { curveLinearClosed } from "d3-shape";
 	import { scaleBand } from "d3-scale";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { curveLinearClosed } from "d3-shape";
+	import { Axis, LineChart, Text } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
 		{ month: "January", desktop: 186, mobile: 80 },
@@ -79,25 +79,22 @@
 					},
 				}}
 			>
-				{#snippet axis({ getAxisProps })}
-					<Axis {...getAxisProps("x")}>
+				{#snippet axis()}
+					<Axis placement="angle" tickLength={0}>
 						{#snippet tickLabel({ props, index })}
 							{@const y = props.y
 								? typeof props.y === "number"
 									? props.y
-									: Number.parseInt(props.y)
+									: typeof props.y === "string"
+										? Number.parseInt(props.y)
+										: 0
 								: 0}
 							{@const data = chartData[index]}
-							<Text
-								{...props}
-								{y}
-								value="{data.desktop} / {data.mobile}"
-								class="fill-foreground"
-							/>
+							<Text {...props} {y} value="{data.desktop} / {data.mobile}" class="fill-foreground" />
 							<Text {...props} y={y + 14} />
 						{/snippet}
 					</Axis>
-					<Axis {...getAxisProps("y")} />
+					<Axis placement="radius" format={() => ""} />
 				{/snippet}
 				{#snippet tooltip()}
 					<Chart.Tooltip />
@@ -106,10 +103,10 @@
 		</Chart.Container>
 	</Card.Content>
 	<Card.Footer class="flex-col gap-2 text-sm">
-		<div class="flex items-center gap-2 font-medium leading-none">
+		<div class="flex items-center gap-2 leading-none font-medium">
 			Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
 		</div>
-		<div class="text-muted-foreground flex items-center gap-2 leading-none">
+		<div class="flex items-center gap-2 leading-none text-muted-foreground">
 			January - June 2024
 		</div>
 	</Card.Footer>

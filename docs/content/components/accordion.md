@@ -10,15 +10,18 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
 	import Step from "$lib/components/step.svelte";
 
+	let { viewerData } = $props();
+
 </script>
 
-<ComponentPreview name="accordion-demo" class="[&_.preview>[data-orientation=vertical]]:sm:max-w-[80%] **:[.preview]:min-h-[400px]" description="An accordion with three items" align="start">
+<ComponentPreview name="accordion-demo" class="**:[.preview]:min-h-[300px] [&_.preview>[data-slot=accordion]]:max-w-sm" description="An accordion with three items" align="start">
 
 <div></div>
 
@@ -48,9 +51,13 @@ Install `bits-ui`
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+
+{#if viewerData}
+<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 
@@ -60,11 +67,13 @@ Copy and paste the component source files linked at the top of this page into yo
 
 ## Usage
 
-```svelte
+```svelte showLineNumbers
 <script lang="ts">
   import * as Accordion from "$lib/components/ui/accordion/index.js";
 </script>
+```
 
+```svelte showLineNumbers
 <Accordion.Root type="single">
   <Accordion.Item value="item-1">
     <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
@@ -74,3 +83,53 @@ Copy and paste the component source files linked at the top of this page into yo
   </Accordion.Item>
 </Accordion.Root>
 ```
+
+## Basic
+
+A basic accordion that shows one item at a time. The first item is open by default.
+
+<ComponentPreview name="accordion-basic" align="start" class="**:[.preview]:min-h-[300px] [&_.preview>[data-slot=accordion]]:max-w-sm">
+
+<div></div>
+
+</ComponentPreview>
+
+## Multiple
+
+Use `type="multiple"` to allow multiple items to be open at the same time.
+
+<ComponentPreview name="accordion-multiple" align="start" class="**:[.preview]:min-h-[450px] [&_.preview>[data-slot=accordion]]:max-w-sm">
+
+<div></div>
+
+</ComponentPreview>
+
+## Disabled
+
+Use the `disabled` prop on `Accordion.Item` to disable individual items.
+
+<ComponentPreview name="accordion-disabled" align="start" class="**:[.preview]:min-h-[300px] [&_.preview>[data-slot=accordion]]:max-w-sm">
+
+<div></div>
+
+</ComponentPreview>
+
+## Borders
+
+Add `border` to the `Accordion.Root` and `border-b last:border-b-0` to the `Accordion.Item` to add borders to the items.
+
+<ComponentPreview name="accordion-borders" align="start" class="**:[.preview]:min-h-[300px] [&_.preview>[data-slot=accordion]]:max-w-sm">
+
+<div></div>
+
+</ComponentPreview>
+
+## Card
+
+Wrap the `Accordion.Root` in a `Card` component.
+
+<ComponentPreview name="accordion-card" align="start" class="**:[.preview]:min-h-[435px] [&_.preview>[data-slot=accordion]]:max-w-sm">
+
+<div></div>
+
+</ComponentPreview>

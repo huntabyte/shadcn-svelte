@@ -1,17 +1,5 @@
-import { components, installation, migration } from "$content/index.js";
+import { aiElements, components, forms, installation, migration, utils } from "$content/index.js";
 import type { Component } from "svelte";
-
-/** List new components here to highlight them in the sidebar */
-export const NEW_COMPONENTS = new Set([
-	"item",
-	"button-group",
-	"kbd",
-	"spinner",
-	"input-group",
-	"field",
-	"empty",
-	"native-select",
-]);
 
 export type NavItem = {
 	title: string;
@@ -20,7 +8,6 @@ export type NavItem = {
 	external?: boolean;
 	label?: string;
 	icon?: Component;
-	indicator?: "new";
 };
 
 export type SidebarNavItem = NavItem & {
@@ -31,13 +18,64 @@ export type NavItemWithChildren = NavItem & {
 	items: NavItemWithChildren[];
 };
 
-function generateGetStartedNav(): SidebarNavItem[] {
-	const getStartedNavItems: SidebarNavItem[] = [
+export const PAGES_NEW = ["/docs/components/trace", "/docs/components/code-block"];
+
+export const PAGES_UPDATED: string[] = [];
+
+function generateSectionsNav(): SidebarNavItem[] {
+	const sectionsNavItems: SidebarNavItem[] = [
 		{
-			title: "Introduction",
+			title: "Get Started",
 			href: "/docs",
 			items: [],
 		},
+		{
+			title: "Components",
+			href: "/docs/components",
+			items: [],
+		},
+		{
+			title: "AI Elements",
+			href: "/docs/ai-elements",
+			items: [],
+		} /*
+		{
+			title: "Directory",
+			href: "/docs/directory",
+			items: [],
+		},
+		{
+			title: "MCP Server",
+			href: "/docs/mcp",
+			items: [],
+		},
+		{
+			title: "Forms",
+			href: "/docs/forms",
+			items: [],
+			},*/,
+		{
+			title: "Typeset",
+			href: "/docs/typeset",
+			items: [],
+		},
+		{
+			title: "Skills",
+			href: "/docs/skills",
+			items: [],
+		},
+		{
+			title: "Changelog",
+			href: "/docs/changelog",
+			items: [],
+		},
+	];
+
+	return sectionsNavItems;
+}
+
+function generateGetStartedNav(): SidebarNavItem[] {
+	const getStartedNavItems: SidebarNavItem[] = [
 		{
 			title: "Installation",
 			href: "/docs/installation",
@@ -54,6 +92,11 @@ function generateGetStartedNav(): SidebarNavItem[] {
 			items: [],
 		},
 		{
+			title: "Typeset",
+			href: "/docs/typeset",
+			items: [],
+		},
+		{
 			title: "Dark Mode",
 			href: "/docs/dark-mode",
 			items: [],
@@ -61,6 +104,11 @@ function generateGetStartedNav(): SidebarNavItem[] {
 		{
 			title: "CLI",
 			href: "/docs/cli",
+			items: [],
+		},
+		{
+			title: "Skills",
+			href: "/docs/skills",
 			items: [],
 		},
 		{
@@ -81,11 +129,6 @@ function generateGetStartedNav(): SidebarNavItem[] {
 		{
 			title: "llms.txt",
 			href: "/llms.txt",
-			items: [],
-		},
-		{
-			title: "Changelog",
-			href: "/docs/changelog",
 			items: [],
 		},
 		{
@@ -138,11 +181,13 @@ function generateComponentsNav(): SidebarNavItem[] {
 		});
 	}
 
-	for (const doc of components) {
-		if (doc.title === "Components") continue;
+	const sorted = components
+		.filter((doc) => doc.title !== "Components")
+		.sort((a, b) => a.title.localeCompare(b.title));
+
+	for (const doc of sorted) {
 		componentsNavItems.push({
 			title: doc.title,
-			indicator: NEW_COMPONENTS.has(doc.slug) ? "new" : undefined,
 			href: `/docs/components/${doc.slug}`,
 			items: [],
 		});
@@ -166,6 +211,46 @@ function generateDarkModeNav(): SidebarNavItem[] {
 	];
 
 	return darkModeNavItems;
+}
+
+function generateAiElementsNav(): SidebarNavItem[] {
+	const aiElementsNavItems: SidebarNavItem[] = [
+		{
+			title: "Introduction",
+			href: "/docs/ai-elements",
+			items: [],
+		},
+	];
+
+	const sorted = [...aiElements]
+		.filter((doc) => doc.path !== "ai-elements")
+		.sort((a, b) => a.title.localeCompare(b.title));
+
+	for (const doc of sorted) {
+		aiElementsNavItems.push({
+			title: doc.title,
+			href: `/docs/${doc.path}`,
+			items: [],
+		});
+	}
+
+	return aiElementsNavItems;
+}
+
+function generateUtilsNav(): SidebarNavItem[] {
+	const utilsNavItems: SidebarNavItem[] = [];
+
+	const sorted = [...utils].sort((a, b) => a.title.localeCompare(b.title));
+
+	for (const doc of sorted) {
+		utilsNavItems.push({
+			title: doc.title,
+			href: `/docs/utils/${doc.slug}`,
+			items: [],
+		});
+	}
+
+	return utilsNavItems;
 }
 
 function generateRegistryNav(): SidebarNavItem[] {
@@ -205,6 +290,20 @@ function generateRegistryNav(): SidebarNavItem[] {
 	return registryNavItems;
 }
 
+function generateFormsNav(): SidebarNavItem[] {
+	const formsNavItems: SidebarNavItem[] = [];
+
+	for (const doc of forms) {
+		formsNavItems.push({
+			title: doc.title,
+			href: doc.path === "forms" ? "/docs/forms" : `/docs/forms/${doc.slug}`,
+			items: [],
+		});
+	}
+
+	return formsNavItems;
+}
+
 function generateMigrationNav(): SidebarNavItem[] {
 	const migrationNavItems: SidebarNavItem[] = [];
 
@@ -228,27 +327,43 @@ function generateMigrationNav(): SidebarNavItem[] {
 
 	return migrationNavItems;
 }
-
+const sectionsNav = generateSectionsNav();
 const getStartedNav = generateGetStartedNav();
 const migrationNav = generateMigrationNav();
 const componentsNav = generateComponentsNav();
 const installationNav = generateInstallationNav();
 const darkModeNav = generateDarkModeNav();
 const registryNav = generateRegistryNav();
+const utilsNav = generateUtilsNav();
+const aiElementsNav = generateAiElementsNav();
+const formsNav = generateFormsNav();
 
 export const sidebarNavItems: SidebarNavItem[] = [
 	{
-		title: "Get Started",
-		items: getStartedNav,
-	},
-	{
-		title: "Migration",
-		items: migrationNav.filter((item) => item.title !== "Migration"),
+		title: "Sections",
+		items: sectionsNav,
 	},
 	{
 		title: "Components",
 		items: componentsNav.filter((item) => item.title !== "Components"),
 	},
+	{
+		title: "AI Elements",
+		items: aiElementsNav,
+	},
+	{
+		title: "Get Started",
+		items: getStartedNav,
+	},
+	{
+		title: "Forms",
+		items: formsNav,
+	},
+	{
+		title: "Utilities",
+		items: utilsNav,
+	},
+	{ title: "Changelog", href: "/docs/changelog", items: [] },
 	{
 		title: "Installation",
 		items: installationNav.filter((item) => item.title !== "Installation"),
@@ -261,12 +376,17 @@ export const sidebarNavItems: SidebarNavItem[] = [
 		title: "Registry",
 		items: registryNav,
 	},
+	{
+		title: "Migration",
+		items: migrationNav.filter((item) => item.title !== "Migration"),
+	},
 ];
 
 export const mainNavItems: NavItem[] = [
+	{ title: "Home", href: "/" },
 	{
 		title: "Docs",
-		href: "/docs",
+		href: "/docs/installation",
 	},
 	{
 		title: "Components",
@@ -281,23 +401,26 @@ export const mainNavItems: NavItem[] = [
 		href: "/charts/area",
 	},
 	{
-		title: "Themes",
-		href: "/themes",
+		title: "Typeset",
+		href: "/typeset",
 	},
 	{
-		title: "Colors",
-		href: "/colors",
+		title: "Create",
+		href: "/create",
 	},
 ];
 
 export function getFullNavItems(): Array<SidebarNavItem & { index: number }> {
 	return [
-		...getStartedNav,
-		...migrationNav,
 		...componentsNav,
+		...aiElementsNav,
+		...getStartedNav,
+		...utilsNav,
 		...installationNav.filter((item) => item.title !== "Installation"),
 		...darkModeNav.filter((item) => item.title !== "Dark Mode"),
 		...registryNav,
+		...formsNav,
+		...migrationNav,
 	].map((item, index) => ({
 		...item,
 		index,

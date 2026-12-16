@@ -1,27 +1,34 @@
 <script lang="ts">
+	import { Button } from "$lib/registry/ui/button/index.js";
+	import { cn } from "$lib/utils.js";
+	import type { PresetConfig } from "shadcn-svelte/preset";
 	import type { Component, Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { cn } from "$lib/utils.js";
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
 
 	let {
 		class: className,
+		previewClassName,
 		align = "center",
-		hideCode = false,
 		component,
 		example,
 		children,
 		name,
+		hideCode = false,
+		chromeLessOnMobile = false,
+		previewStyle,
 		...restProps
 	}: HTMLAttributes<HTMLElement> & {
+		previewClassName?: string;
 		align?: "center" | "start" | "end";
 		hideCode?: boolean;
+		chromeLessOnMobile?: boolean;
+		previewStyle?: PresetConfig["style"];
 		example?: Snippet;
 		component?: Component;
 		name: string;
 	} = $props();
 
-	let value: "code" | "preview" = $state("preview");
+	let codeVisible = $state(false);
 </script>
 
 {#snippet ExampleFallback()}
@@ -29,9 +36,9 @@
 		{@const Component = component}
 		<Component />
 	{:else}
-		<p class="text-muted-foreground text-sm">
+		<p class="text-sm text-muted-foreground">
 			Component
-			<code class="bg-muted relative rounded px-[0.3rem] py-[0.2rem] font-mono text-sm">
+			<code class="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm">
 				{name}
 			</code>
 			not found in registry.
@@ -39,54 +46,58 @@
 	{/if}
 {/snippet}
 
-<div class={cn("group relative mb-12 mt-4 flex flex-col gap-2", className)} {...restProps}>
-	<Tabs.Root class="relative me-auto w-full" bind:value>
-		<div class="flex items-center justify-between" data-llm-ignore>
-			{#if !hideCode}
-				<Tabs.List class="justify-start gap-4 rounded-none bg-transparent px-2 md:px-0">
-					<Tabs.Trigger
-						value="preview"
-						class="text-muted-foreground data-[state=active]:text-foreground px-0 text-base data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent"
-					>
-						Preview
-					</Tabs.Trigger>
-					<Tabs.Trigger
-						value="code"
-						class="text-muted-foreground data-[state=active]:text-foreground px-0 text-base data-[state=active]:shadow-none dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-transparent"
-					>
-						Code
-					</Tabs.Trigger>
-				</Tabs.List>
+<div
+	data-not-typeset
+	data-slot="component-preview"
+	class={cn(
+		"group relative mt-4 mb-12 flex flex-col overflow-hidden rounded-2xl border",
+		className
+	)}
+	{...restProps}
+>
+	<div data-slot="preview" data-llm-ignore>
+		<div
+			data-align={align}
+			data-chromeless={chromeLessOnMobile}
+			class={cn(
+				"preview relative flex min-h-72 w-full justify-center p-10 data-[align=center]:items-center data-[align=end]:items-start data-[align=start]:items-start data-[chromeless=true]:h-auto data-[chromeless=true]:p-0 sm:data-[align=end]:items-end",
+				previewStyle && `style-${previewStyle}`,
+				previewClassName
+			)}
+		>
+			{#if example}
+				{@render example()}
+			{:else}
+				{@render ExampleFallback()}
 			{/if}
 		</div>
-	</Tabs.Root>
-	<div
-		data-tab={value}
-		class="data-[tab=code]:border-code relative min-h-[450px] rounded-lg border md:-mx-4"
-	>
-		<div
-			data-slot="preview"
-			data-active={value === "preview"}
-			class="hidden data-[active=true]:block"
-			data-llm-ignore
-		>
-			<div
-				data-align={align}
-				class="preview flex min-h-[450px] w-full justify-center p-10 data-[align=start]:items-start data-[align=end]:items-end data-[align=center]:items-center"
-			>
-				{#if example}
-					{@render example()}
-				{:else}
-					{@render ExampleFallback()}
-				{/if}
-			</div>
-		</div>
+	</div>
+	{#if !hideCode}
 		<div
 			data-slot="code"
-			data-active={value === "code"}
-			class="**:[figure]:!m-0 **:[pre]:h-[450px] absolute inset-0 hidden overflow-hidden data-[active=true]:block"
+			data-code-visible={codeVisible}
+			class="relative overflow-hidden **:data-rehype-pretty-code-figure:m-0! **:data-rehype-pretty-code-figure:rounded-t-none **:data-rehype-pretty-code-figure:border-t data-[code-visible=false]:**:data-rehype-pretty-code-figure:max-h-28 data-[code-visible=false]:**:data-rehype-pretty-code-figure:overflow-hidden **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[code-visible=true]:**:data-[slot=copy-button]:flex data-[code-visible=true]:[&_pre]:max-h-72"
 		>
 			{@render children?.()}
+			{#if !codeVisible}
+				<div class="absolute inset-0 flex items-center justify-center pb-4">
+					<div
+						class="absolute inset-0"
+						style="background: linear-gradient(to top, var(--color-code), color-mix(in oklab, var(--color-code) 60%, transparent), transparent)"
+					></div>
+					<Button
+						type="button"
+						size="sm"
+						variant="outline"
+						class="relative z-10 rounded-lg bg-background text-foreground shadow-none hover:bg-muted dark:bg-background dark:text-foreground dark:hover:bg-muted"
+						onclick={() => {
+							codeVisible = true;
+						}}
+					>
+						View Code
+					</Button>
+				</div>
+			{/if}
 		</div>
-	</div>
+	{/if}
 </div>

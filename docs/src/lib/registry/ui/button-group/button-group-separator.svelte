@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
 
 	let {
 		ref = $bindable(null),
@@ -15,6 +15,9 @@
 	bind:ref
 	data-slot="button-group-separator"
 	{orientation}
-	class={cn("bg-input relative !m-0 self-stretch data-[orientation=vertical]:h-auto", className)}
+	class={cn(
+		"cn-button-group-separator relative self-stretch data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
+		className
+	)}
 	{...restProps}
 />

@@ -1,9 +1,15 @@
 <script lang="ts">
-	import Loader2Icon from "@lucide/svelte/icons/loader-2";
 	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Spinner } from "$lib/registry/ui/spinner/index.js";
 </script>
 
-<Button disabled>
-	<Loader2Icon class="animate-spin" />
-	Please wait
-</Button>
+<div class="flex gap-2">
+	<Button variant="outline" disabled>
+		<Spinner data-icon="inline-start" />
+		Generating
+	</Button>
+	<Button variant="secondary" disabled>
+		Downloading
+		<Spinner data-icon="inline-end" />
+	</Button>
+</div>

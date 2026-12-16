@@ -1,8 +1,8 @@
 <script lang="ts">
+	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
+	import { Arc, ArcChart, Text } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
-	import { Arc, ArcChart, Text } from "layerchart";
-	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 
 	const chartData = [
 		{ browser: "other", visitors: 90, color: "var(--color-other)" },
@@ -51,13 +51,13 @@
 				{#snippet tooltip()}
 					<Chart.Tooltip hideLabel nameKey="browser" />
 				{/snippet}
-				{#snippet arc({ props, seriesIndex, visibleSeries })}
+				{#snippet arc({ props, seriesIndex, context })}
 					<Arc {...props}>
 						{#snippet children({ getTrackTextProps })}
 							<Text
 								{...getTrackTextProps("middle", { startOffset: "1%" })}
-								class="pointer-events-none select-none capitalize"
-								value={visibleSeries[seriesIndex].label}
+								class="pointer-events-none capitalize select-none"
+								value={context.series.visibleSeries[seriesIndex].label}
 								fill="white"
 							/>
 						{/snippet}
@@ -67,10 +67,10 @@
 		</Chart.Container>
 	</Card.Content>
 	<Card.Footer class="flex-col gap-2 text-sm">
-		<div class="flex items-center gap-2 font-medium leading-none">
+		<div class="flex items-center gap-2 leading-none font-medium">
 			Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
 		</div>
-		<div class="text-muted-foreground flex items-center gap-2 leading-none">
+		<div class="flex items-center gap-2 leading-none text-muted-foreground">
 			January - June 2024
 		</div>
 	</Card.Footer>

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { beforeNavigate } from "$app/navigation";
 	import { dev, browser } from "$app/environment";
+	import { beforeNavigate } from "$app/navigation";
 
 	beforeNavigate((navigation) => {
-		const isDocIndex = navigation.from?.route.id === "/(app)/docs";
+		const isDocIndex = navigation.from?.route.id === "/(app)/(layout)/docs";
 		if (isDocIndex) return;
-		const goingToDocIndex = navigation.to?.route.id === "/(app)/docs";
+		const goingToDocIndex = navigation.to?.route.id === "/(app)/(layout)/docs";
 		if (goingToDocIndex) return;
 		refreshEthicalAds();
 	});

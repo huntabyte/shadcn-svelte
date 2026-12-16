@@ -8,11 +8,22 @@ links:
 
 <script>
     import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
     import PMAddComp from "$lib/components/pm-add-comp.svelte";
     import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
     import Step from "$lib/components/step.svelte";
     import Steps from "$lib/components/steps.svelte";
+    import Callout from "$lib/components/callout.svelte";
+    import InfoIcon from "@lucide/svelte/icons/info";
 </script>
+
+<Callout variant="info" icon={InfoIcon} class="!translate-y-[3px]" >
+
+For a styled select component, see the [Select](/docs/components/select) component.
+
+</Callout>
 
 <ComponentPreview name="native-select-demo" />
 
@@ -27,9 +38,12 @@ links:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -41,7 +55,9 @@ Copy and paste the component source files linked at the top of this page into yo
 <script lang="ts">
   import * as NativeSelect from "$lib/components/ui/native-select/index.js";
 </script>
+```
 
+```svelte showLineNumbers
 <NativeSelect.Root>
   <NativeSelect.Option value="">Select a fruit</NativeSelect.Option>
   <NativeSelect.Option value="apple">Apple</NativeSelect.Option>
@@ -52,72 +68,40 @@ Copy and paste the component source files linked at the top of this page into yo
 </NativeSelect.Root>
 ```
 
-## Examples
+## Groups
 
-### With Groups
+Use `NativeSelect.OptGroup` to organize options into categories.
 
-Organize options using `NativeSelect.OptGroup` for better categorization.
+<ComponentPreview name="native-select-groups">
 
-<ComponentPreview name="native-select-groups" />
+<div></div>
 
-```svelte showLineNumbers
-<NativeSelect.Root>
-  <NativeSelect.Option value="">Select a food</NativeSelect.Option>
-  <NativeSelect.OptGroup label="Fruits">
-    <NativeSelect.Option value="apple">Apple</NativeSelect.Option>
-    <NativeSelect.Option value="banana">Banana</NativeSelect.Option>
-    <NativeSelect.Option value="blueberry">Blueberry</NativeSelect.Option>
-  </NativeSelect.OptGroup>
-  <NativeSelect.OptGroup label="Vegetables">
-    <NativeSelect.Option value="carrot">Carrot</NativeSelect.Option>
-    <NativeSelect.Option value="broccoli">Broccoli</NativeSelect.Option>
-    <NativeSelect.Option value="spinach">Spinach</NativeSelect.Option>
-  </NativeSelect.OptGroup>
-</NativeSelect.Root>
-```
+</ComponentPreview>
 
-### Disabled State
+## Disabled
 
-Disable individual options or the entire select component.
+Add the `disabled` prop to the `NativeSelect.Root` component to disable the select.
 
-<ComponentPreview name="native-select-disabled" />
+<ComponentPreview name="native-select-disabled">
 
-### Invalid State
+<div></div>
 
-Show validation errors with the `aria-invalid` attribute and error styling.
+</ComponentPreview>
 
-<ComponentPreview name="native-select-invalid" />
+## Invalid
 
-```svelte showLineNumbers
-<NativeSelect.Root aria-invalid="true">
-  <NativeSelect.Option value="">Select a country</NativeSelect.Option>
-  <NativeSelect.Option value="us">United States</NativeSelect.Option>
-  <NativeSelect.Option value="uk">United Kingdom</NativeSelect.Option>
-  <NativeSelect.Option value="ca">Canada</NativeSelect.Option>
-</NativeSelect.Root>
-```
+Use `aria-invalid` to show validation errors and the `data-invalid` attribute to the `Field.Field` component for styling.
+
+<ComponentPreview name="native-select-invalid">
+
+<div></div>
+
+</ComponentPreview>
 
 ## Native Select vs Select
 
-- Use `NativeSelect` when you need native browser behavior, better performance, or mobile-optimized dropdowns.
-- Use `Select` when you need custom styling, animations, or complex interactions.
-
-The `NativeSelect` component provides native HTML select functionality with consistent styling that matches your design system.
-
-## Accessibility
-
-- The component maintains all native HTML select accessibility features.
-- Screen readers can navigate through options using arrow keys.
-- The chevron icon is marked as `aria-hidden="true"` to avoid duplication.
-- Use `aria-label` or `aria-labelledby` for additional context when needed.
-
-```tsx showLineNumbers
-<NativeSelect aria-label="Choose your preferred language">
-  <NativeSelectOption value="en">English</NativeSelectOption>
-  <NativeSelectOption value="es">Spanish</NativeSelectOption>
-  <NativeSelectOption value="fr">French</NativeSelectOption>
-</NativeSelect>
-```
+- Use `NativeSelect` for native browser behavior, better performance, or mobile-optimized dropdowns.
+- Use `Select` for custom styling, animations, or complex interactions.
 
 ## API Reference
 

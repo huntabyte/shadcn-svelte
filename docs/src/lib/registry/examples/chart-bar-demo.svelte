@@ -1,7 +1,7 @@
 <script lang="ts">
-	import * as Chart from "$lib/registry/ui/chart/index.js";
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
 		{ month: "January", desktop: 186, mobile: 80 },
@@ -31,7 +31,7 @@
 		x="month"
 		axis="x"
 		seriesLayout="group"
-		tooltip={false}
+		tooltipContext={false}
 		series={[
 			{
 				key: "desktop",

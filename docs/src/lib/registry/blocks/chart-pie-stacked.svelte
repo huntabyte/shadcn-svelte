@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Arc, PieChart } from "layerchart";
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { Arc, PieChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const desktopData = [
 		{ month: "january", desktop: 186, color: "var(--color-january)" },
@@ -20,6 +20,14 @@
 		{ month: "may", mobile: 130, color: "var(--color-may)" },
 	];
 
+	type PieDataItem = { month: string; value: number; color: string };
+
+	const monthOrder = ["january", "february", "march", "april", "may"];
+
+	const sortMonths = (a: PieDataItem, b: PieDataItem) => {
+		return monthOrder.indexOf(a.month) - monthOrder.indexOf(b.month);
+	};
+
 	const chartConfig = {
 		desktop: { label: "Desktop" },
 		mobile: { label: "Mobile" },
@@ -29,6 +37,10 @@
 		april: { label: "April", color: "var(--chart-4)" },
 		may: { label: "May", color: "var(--chart-5)" },
 	} satisfies Chart.ChartConfig;
+
+	const tooltipLabelFormatter = (_: unknown, payload: Array<{ key: string }>) => {
+		return chartConfig[payload?.[0].key as keyof typeof chartConfig].label;
+	};
 </script>
 
 <Card.Root class="flex flex-col">
@@ -39,16 +51,12 @@
 	<Card.Content class="flex-1">
 		<Chart.Container config={chartConfig} class="mx-auto aspect-square max-h-[250px]">
 			<PieChart
+				key="month"
 				label="month"
-				c={(d) => {
-					return d.color;
-				}}
+				c="color"
 				props={{
 					pie: {
-						sort: (a, b) => {
-							const monthOrder = ["january", "february", "march", "april", "may"];
-							return monthOrder.indexOf(a.month) - monthOrder.indexOf(b.month);
-						},
+						sort: sortMonths,
 						motion: "tween",
 					},
 					tooltip: {
@@ -60,23 +68,21 @@
 				series={[
 					{
 						key: "desktop",
-						value: "desktop",
+						value: "value",
 						data: desktopData.map((d) => ({
 							month: d.month,
 							value: d.desktop,
 							color: d.color,
-							key: "desktop",
 						})),
 						props: { innerRadius: -20 },
 					},
 					{
 						key: "mobile",
-						value: "mobile",
+						value: "value",
 						data: mobileData.map((d) => ({
 							month: d.month,
 							value: d.mobile,
 							color: d.color,
-							key: "mobile",
 						})),
 						props: { outerRadius: -30 },
 					},
@@ -87,23 +93,16 @@
 					<Arc {...props} fill={props.data.color} />
 				{/snippet}
 				{#snippet tooltip()}
-					<Chart.Tooltip
-						labelKey="visitors"
-						nameKey="month"
-						indicator="line"
-						labelFormatter={(_, payload) => {
-							return chartConfig[payload?.[0].key as keyof typeof chartConfig].label;
-						}}
-					/>
+					<Chart.Tooltip nameKey="month" indicator="line" labelFormatter={tooltipLabelFormatter} />
 				{/snippet}
 			</PieChart>
 		</Chart.Container>
 	</Card.Content>
 	<Card.Footer class="flex-col gap-2 text-sm">
-		<div class="flex items-center gap-2 font-medium leading-none">
+		<div class="flex items-center gap-2 leading-none font-medium">
 			Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
 		</div>
-		<div class="text-muted-foreground leading-none">
+		<div class="leading-none text-muted-foreground">
 			Showing total visitors for the last 6 months
 		</div>
 	</Card.Footer>

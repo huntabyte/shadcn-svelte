@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { Input } from "$lib/registry/ui/input/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
-	import { Input } from "$lib/registry/ui/input/index.js";
 
 	let {
 		ref = $bindable(null),
@@ -14,10 +14,7 @@
 <Input
 	bind:ref
 	data-slot="input-group-control"
-	class={cn(
-		"flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent",
-		className
-	)}
+	class={cn("cn-input-group-input flex-1", className)}
 	bind:value
 	{...props}
 />

@@ -1,14 +1,13 @@
 <script lang="ts">
+	import CheckIcon from "@lucide/svelte/icons/check";
 	import MinusIcon from "@tabler/icons-svelte/icons/minus";
 	import PlusIcon from "@tabler/icons-svelte/icons/plus";
-	import CheckIcon from "@lucide/svelte/icons/check";
-	import { Button } from "$lib/registry/ui/button/index.js";
 	import * as ButtonGroup from "$lib/registry/ui/button-group/index.js";
 	import * as Field from "$lib/registry/ui/field/index.js";
+	import * as RadioGroup from "$lib/registry/ui/radio-group/index.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
 	import { Input } from "$lib/registry/ui/input/index.js";
 	import { Label } from "$lib/registry/ui/label/index.js";
-	import * as RadioGroup from "$lib/registry/ui/radio-group/index.js";
-
 	import { Switch } from "$lib/registry/ui/switch/index.js";
 
 	const accents = [
@@ -81,9 +80,7 @@
 								aria-label={accent.name}
 								class="peer sr-only"
 							/>
-							<CheckIcon
-								class="hidden size-4 stroke-white peer-data-[state=checked]:block"
-							/>
+							<CheckIcon class="hidden size-4 stroke-white peer-data-[state=checked]:block" />
 						</Label>
 					{/each}
 				</RadioGroup.Root>
@@ -100,7 +97,7 @@
 					id="number-of-gpus-f6l"
 					placeholder="8"
 					size={3}
-					class="h-8 !w-14 font-mono"
+					class="w-14! font-mono"
 					maxlength={3}
 				/>
 				<Button variant="outline" size="icon-sm" type="button">

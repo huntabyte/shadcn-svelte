@@ -1,9 +1,9 @@
-import { z } from "zod/v4";
-
+import lodash from "lodash";
+import { z } from "zod";
 import { colorMapping, colors, type BaseColor } from "../../registry/registry-colors.js";
-import template from "lodash.template";
-import { BASE_STYLES, BASE_STYLES_WITH_VARIABLES } from "../../registry/templates.js";
-import { baseColorsV4 } from "../../registry/registry-base-colors.js";
+import { BASE_STYLES } from "../../registry/templates.js";
+
+const template = lodash.template as unknown as (s: string) => (data: unknown) => string;
 
 const colorSchema = z.object({
 	name: z.string(),
@@ -55,10 +55,7 @@ export function getColors() {
 							id: `${name}-${color.scale}`,
 							className: `${name}-${color.scale}`,
 							rgb,
-							hsl: color.hsl.replace(
-								/^hsl\(([\d.]+),([\d.]+%),([\d.]+%)\)$/,
-								"$1 $2 $3"
-							),
+							hsl: color.hsl.replace(/^hsl\(([\d.]+),([\d.]+%),([\d.]+%)\)$/, "$1 $2 $3"),
 							oklch: color.oklch.replace(
 								/^oklch\(([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\)$/,
 								"$1 $2 $3"
@@ -121,17 +118,6 @@ export function generateBaseColorTemplate(baseColor: BaseColor) {
 
 	// Build css vars.
 	base.inlineColorsTemplate = template(BASE_STYLES)({});
-
-	if (["stone", "slate", "gray", "zinc", "neutral"].includes(baseColor)) {
-		base.cssVarsTemplate = template(BASE_STYLES_WITH_VARIABLES)({
-			colors: baseColorsV4[baseColor as keyof typeof baseColorsV4],
-		});
-		base.cssVars = baseColorsV4[baseColor as keyof typeof baseColorsV4];
-	} else {
-		base.cssVarsTemplate = template(BASE_STYLES_WITH_VARIABLES)({
-			colors: base.cssVars,
-		});
-	}
 
 	return base;
 }

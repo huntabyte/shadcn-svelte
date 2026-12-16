@@ -1,5 +1,175 @@
 # shadcn-svelte
 
+## 1.8.2
+
+### Patch Changes
+
+- fix(cli): report and resolve the configured utils path when installing utils ([#2992](https://github.com/huntabyte/shadcn-svelte/pull/2992))
+
+## 1.8.1
+
+### Patch Changes
+
+- fix(cli): apply shimmer reduced motion to variants ([#2976](https://github.com/huntabyte/shadcn-svelte/pull/2976))
+
+## 1.8.0
+
+### Minor Changes
+
+- feat(cli): accept the name of a style (e.g. `luma`) for `--preset` in `init` and `apply` ([#2959](https://github.com/huntabyte/shadcn-svelte/pull/2959))
+
+## 1.7.2
+
+### Patch Changes
+
+- fix(cli): run `svelte-kit sync` when `node_modules/$app` is missing in SvelteKit v3 projects ([#2954](https://github.com/huntabyte/shadcn-svelte/pull/2954))
+
+## 1.7.1
+
+### Patch Changes
+
+- fix(cli): keep the legacy style for Tailwind v3 projects and stop appending `/styles/<style>` to the TW3 registry URL ([#2947](https://github.com/huntabyte/shadcn-svelte/pull/2947))
+
+## 1.7.0
+
+### Minor Changes
+
+- feat: use `cn` instead of `clsx` + `tailwind-merge` ([#2888](https://github.com/huntabyte/shadcn-svelte/pull/2888))
+
+## 1.6.1
+
+### Patch Changes
+
+- feat: update `tailwind.css` with `scroll-fade` and `shimmer` utils ([#2868](https://github.com/huntabyte/shadcn-svelte/pull/2868))
+
+## 1.6.0
+
+### Minor Changes
+
+- feat: auto-detect `#lib` subpath imports from `package.json` ([#2862](https://github.com/huntabyte/shadcn-svelte/pull/2862))
+
+### Patch Changes
+
+- chore: upgrade `@svecosystem/strip-types` ([#2860](https://github.com/huntabyte/shadcn-svelte/pull/2860))
+
+## 1.5.1
+
+### Patch Changes
+
+- fix: don't throw an import alias error when a subpath import is already defined ([#2853](https://github.com/huntabyte/shadcn-svelte/pull/2853))
+
+## 1.5.0
+
+### Minor Changes
+
+- feat: add `--no-deps-install` flag to `add`, `init`, `update`, and `apply` to write dependencies to `package.json` without running install ([#2828](https://github.com/huntabyte/shadcn-svelte/pull/2828))
+
+- feat: if present, preserve the dependency's location in the `package.json` ([#2828](https://github.com/huntabyte/shadcn-svelte/pull/2828))
+
+### Patch Changes
+
+- fix: resolve wildcard path alias roots for components.json directory aliases ([#2822](https://github.com/huntabyte/shadcn-svelte/pull/2822))
+
+- fix: match deep imports with a path boundary and ignore `sv` / `shadcn-svelte` tooling deps ([#2826](https://github.com/huntabyte/shadcn-svelte/pull/2826))
+
+- chore: deprecate the `--no-deps` flag (use `--no-deps-install` instead) ([#2828](https://github.com/huntabyte/shadcn-svelte/pull/2828))
+
+## 1.4.2
+
+### Patch Changes
+
+- fix: detect the nearest `tsconfig.json`/`jsconfig.json` so a nested JS project no longer picks up an unrelated parent `tsconfig.json` (fixes false `$lib` path alias errors in monorepos) ([#2806](https://github.com/huntabyte/shadcn-svelte/pull/2806))
+
+## 1.4.1
+
+### Patch Changes
+
+- fix: provide default value to deprecated --overrite option ([#2796](https://github.com/huntabyte/shadcn-svelte/pull/2796))
+
+## 1.4.0
+
+### Minor Changes
+
+- feat: Add `apply` command ([#2751](https://github.com/huntabyte/shadcn-svelte/pull/2751))
+
+- feat: `--[no]-reinstall` flags for the `init` command ([#2751](https://github.com/huntabyte/shadcn-svelte/pull/2751))
+
+## 1.3.0
+
+### Minor Changes
+
+- feat: add rhea style preset ([#2715](https://github.com/huntabyte/shadcn-svelte/pull/2715))
+
+## 1.2.7
+
+### Patch Changes
+
+- fix: Fix `tailwind.css` styles ([#2620](https://github.com/huntabyte/shadcn-svelte/pull/2620))
+
+## 1.2.6
+
+### Patch Changes
+
+- fix: Use `@import "shadcn-svelte/tailwind.css";` instead of adding each utility ([#2614](https://github.com/huntabyte/shadcn-svelte/pull/2614))
+
+- feat: Support new preset options ([#2614](https://github.com/huntabyte/shadcn-svelte/pull/2614))
+
+## 1.2.5
+
+### Patch Changes
+
+- fix: add missing fields to components.json schema ([#2602](https://github.com/huntabyte/shadcn-svelte/pull/2602))
+
+## 1.2.4
+
+### Patch Changes
+
+- fix: Ensure tailwind utilities are installed on `add`/`update` ([#2598](https://github.com/huntabyte/shadcn-svelte/pull/2598))
+
+- fix: Only prompt the user to update the stylesheet if the stylesheet actually changes ([#2598](https://github.com/huntabyte/shadcn-svelte/pull/2598))
+
+## 1.2.3
+
+### Patch Changes
+
+- fix: Ensure imports are not duplicated when updating stylesheets ([#2583](https://github.com/huntabyte/shadcn-svelte/pull/2583))
+
+## 1.2.2
+
+### Patch Changes
+
+- fix: Warn users when they are using an unsupported registry style and default to `nova` ([#2579](https://github.com/huntabyte/shadcn-svelte/pull/2579))
+
+## 1.2.1
+
+### Patch Changes
+
+- fix: Ensure type stripping is only activated when in js mode ([#2574](https://github.com/huntabyte/shadcn-svelte/pull/2574))
+
+## 1.2.0
+
+### Minor Changes
+
+- feat: New project initialization options ([#2471](https://github.com/huntabyte/shadcn-svelte/pull/2471))
+
+## 1.1.1
+
+### Patch Changes
+
+- Improve error message when registry item not found to include the configured registry URL and suggest using the official registry ([#2466](https://github.com/huntabyte/shadcn-svelte/pull/2466))
+
+## 1.1.0
+
+### Minor Changes
+
+- feat: add `--skip-preflight` flag to bypass initialization preflight checks ([#2437](https://github.com/huntabyte/shadcn-svelte/pull/2437))
+
+- feat: add `--no-deps` flag to `update` command ([#2436](https://github.com/huntabyte/shadcn-svelte/pull/2436))
+
+### Patch Changes
+
+- fix: Fix an issue where dev dependencies were not shown in `--no-deps` prompt ([#2436](https://github.com/huntabyte/shadcn-svelte/pull/2436))
+
 ## 1.0.12
 
 ### Patch Changes

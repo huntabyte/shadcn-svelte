@@ -1,5 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html
+	lang="en"
+	class="[--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)]"
+>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.ico" />
@@ -17,7 +20,7 @@
 			const userConfigCookie = cookieMap[USER_CONFIG_COOKIE_NAME];
 			if (userConfigCookie) {
 				try {
-					const userConfig = JSON.parse(userConfigCookie);
+					const userConfig = JSON.parse(decodeURIComponent(userConfigCookie));
 					if (userConfig.activeTheme) {
 						document.documentElement.classList.add(`theme-${userConfig.activeTheme}`);
 						document.documentElement.setAttribute("data-theme", userConfig.activeTheme);
@@ -30,17 +33,13 @@
 				}
 			}
 		</script>
-		<script
-			defer
-			data-domain="shadcn-svelte.com"
-			src="https://server.hj.run/js/script.js"
-		></script>
+		<script defer data-domain="shadcn-svelte.com" src="https://server.hj.run/js/script.js"></script>
 		<script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>
 		%sveltekit.head%
 	</head>
 	<body
 		data-sveltekit-preload-data="hover"
-		class="text-foreground group/body theme-blue overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] xl:[--footer-height:calc(var(--spacing)*24)]"
+		class="style-nova overscroll-none font-sans text-foreground antialiased [--footer-height:calc(var(--spacing)*14)] xl:[--footer-height:calc(var(--spacing)*24)]"
 	>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>

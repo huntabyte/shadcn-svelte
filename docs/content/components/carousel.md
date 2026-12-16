@@ -4,17 +4,20 @@ description: A carousel with motion and swipe built using Embla.
 component: true
 links:
   source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/carousel
-  doc: https://www.embla-carousel.com/get-started/svelte
-  api: https://www.embla-carousel.com/api
+  doc: https://www.embla-carousel.com/docs/v8/get-started/svelte
+  api: https://www.embla-carousel.com/docs/v8/api
 ---
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import Step from "$lib/components/step.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 </script>
 
 <ComponentPreview name="carousel-demo">
@@ -25,7 +28,7 @@ links:
 
 ## About
 
-The carousel component is built using the [Embla Carousel](https://www.embla-carousel.com/get-started/svelte/) library.
+The carousel component is built using the [Embla Carousel](https://www.embla-carousel.com/docs/v8/get-started/svelte) library.
 
 ## Installation
 
@@ -46,9 +49,12 @@ Install `embla-carousel-svelte`:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -56,11 +62,13 @@ Copy and paste the component source files linked at the top of this page into yo
 
 ## Usage
 
-```svelte
+```svelte showLineNumbers
 <script lang="ts">
   import * as Carousel from "$lib/components/ui/carousel/index.js";
 </script>
+```
 
+```svelte showLineNumbers
 <Carousel.Root>
   <Carousel.Content>
     <Carousel.Item>...</Carousel.Item>
@@ -72,9 +80,7 @@ Copy and paste the component source files linked at the top of this page into yo
 </Carousel.Root>
 ```
 
-## Examples
-
-### Sizes
+## Sizes
 
 To set the size of the items, you can use the `basis` utility class on the `<Carousel.Item />`.
 
@@ -84,7 +90,7 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 
 </ComponentPreview>
 
-```svelte title="Example" showLineNumbers {4-6}
+```svelte showLineNumbers {4-6}
 <!-- 33% of the carousel width. -->
 <Carousel.Root>
   <Carousel.Content>
@@ -95,7 +101,7 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 </Carousel.Root>
 ```
 
-```svelte title="Responsive" showLineNumbers {4-6}
+```svelte showLineNumbers {4-6}
 <!-- 50% on small screens and 33% on larger screens. -->
 <Carousel.Root>
   <Carousel.Content>
@@ -106,7 +112,7 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 </Carousel.Root>
 ```
 
-### Spacing
+## Spacing
 
 To set the spacing between the items, we use a `ps-[VALUE]` utility on the `<Carousel.Item />` and a negative `-ms-[VALUE]` on the `<Carousel.Content />`.
 
@@ -116,7 +122,7 @@ To set the spacing between the items, we use a `ps-[VALUE]` utility on the `<Car
 
 </ComponentPreview>
 
-```svelte title="Example" showLineNumbers /-ms-4/ /ps-4/
+```svelte showLineNumbers /-ms-4/ /ps-4/
 <Carousel.Root>
   <Carousel.Content class="-ms-4">
     <Carousel.Item class="ps-4">...</Carousel.Item>
@@ -126,7 +132,7 @@ To set the spacing between the items, we use a `ps-[VALUE]` utility on the `<Car
 </Carousel.Root>
 ```
 
-```svelte title="Responsive" showLineNumbers /-ms-2/ /ps-2/ /md:-ms-4/ /md:ps-4/
+```svelte showLineNumbers /-ms-2/ /ps-2/ /md:-ms-4/ /md:ps-4/
 <Carousel.Root>
   <Carousel.Content class="-ms-2 md:-ms-4">
     <Carousel.Item class="ps-2 md:ps-4">...</Carousel.Item>
@@ -136,7 +142,7 @@ To set the spacing between the items, we use a `ps-[VALUE]` utility on the `<Car
 </Carousel.Root>
 ```
 
-### Orientation
+## Orientation
 
 Use the `orientation` prop to set the orientation of the carousel.
 
@@ -158,7 +164,7 @@ Use the `orientation` prop to set the orientation of the carousel.
 
 ## Options
 
-You can pass options to the carousel using the `opts` prop. See the [Embla Carousel docs](https://www.embla-carousel.com/api/options/) for more information.
+You can pass options to the carousel using the `opts` prop. See the [Embla Carousel docs](https://www.embla-carousel.com/docs/v8/api/options) for more information.
 
 ```svelte showLineNumbers {2-5}
 <Carousel.Root
@@ -177,7 +183,7 @@ You can pass options to the carousel using the `opts` prop. See the [Embla Carou
 
 ## API
 
-Use reactive state and the `setApi` callback to get an instance of the carousel API.
+Use reactive state and the `setApi` prop to get an instance of the carousel API.
 
 <ComponentPreview name="carousel-api">
 
@@ -215,7 +221,7 @@ Use reactive state and the `setApi` callback to get an instance of the carousel 
 
 ## Events
 
-You can listen to events using the api instance from `bind:api`.
+You can listen to events using the api instance from `setApi`.
 
 ```svelte showLineNumbers {2,5,7-13,16}
 <script lang="ts">
@@ -227,7 +233,7 @@ You can listen to events using the api instance from `bind:api`.
   $effect(() => {
     if (api) {
       api.on("select", () => {
-        // do something
+        // Do something on select.
       });
     }
   });
@@ -241,6 +247,8 @@ You can listen to events using the api instance from `bind:api`.
   </Carousel.Content>
 </Carousel.Root>
 ```
+
+See the [Embla Carousel docs](https://www.embla-carousel.com/docs/v8/api/events) for more information on using events.
 
 ## Plugins
 
@@ -269,4 +277,4 @@ You can use the `plugins` prop to add plugins to the carousel.
 
 </ComponentPreview>
 
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/plugins/) for more information on using plugins.
+See the [Embla Carousel docs](https://www.embla-carousel.com/docs/v8/plugins) for more information on using plugins.

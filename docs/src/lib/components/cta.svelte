@@ -1,20 +1,32 @@
-<script lang="ts">
-	import { cn } from "$lib/utils.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-
-	let { class: className }: { class?: string } = $props();
-</script>
-
-<div
-	class={cn(
-		"bg-surface text-surface-foreground group relative flex flex-col gap-2 rounded-lg p-6 text-sm",
-		className
-	)}
+<a
+	href="https://github.com/EpicenterHQ/epicenter"
+	class="group relative block h-[150px] w-full overflow-hidden rounded-xl border border-foreground/5 bg-muted/40 transition-all select-none hover:border-foreground/10 dark:bg-background"
 >
-	<div class="text-balance text-base font-semibold leading-tight group-hover:underline">
-		Special sponsor
+	<div
+		class="absolute -top-12 -right-12 h-32 w-32 rounded-full bg-[#FFD4B2] opacity-10 blur-[50px] transition-opacity group-hover:opacity-20"
+	></div>
+	<div
+		class="absolute -bottom-12 -left-12 h-32 w-32 rounded-full bg-[#CBA6F7] opacity-10 blur-[50px] transition-opacity group-hover:opacity-20"
+	></div>
+
+	<div class="relative z-10 flex h-full flex-col justify-between p-3.5">
+		<div class="flex items-center justify-between">
+			<span class="text-[10px] font-medium tracking-wide text-muted-foreground uppercase"
+				>Special Sponsor</span
+			>
+			<div
+				class="size-10 overflow-hidden rounded-lg opacity-80 transition-opacity group-hover:opacity-100"
+			>
+				<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+					<rect width="400" height="400" fill="#000" />
+					<circle cx="170" cy="170" r="100" fill="#ccc" />
+					<circle cx="230" cy="230" r="100" fill="#fff" />
+				</svg>
+			</div>
+		</div>
+		<div>
+			<h3 class="text-lg font-semibold tracking-tight text-foreground">Epicenter</h3>
+			<p class="text-xs leading-relaxed text-foreground/85">Local-first, open source apps</p>
+		</div>
 	</div>
-	<div class="text-muted-foreground">We're looking for one partner to be featured here.</div>
-	<div class="text-muted-foreground">Support the project and reach thousands of developers.</div>
-	<Button size="sm" class="mt-2 w-fit" href="mailto:sponsorship@huntabyte.com">Reach out</Button>
-</div>
+</a>

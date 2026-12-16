@@ -1,14 +1,14 @@
 <script lang="ts">
+	import { page } from "$app/state";
 	import CheckIcon from "@tabler/icons-svelte/icons/check";
 	import ChevronDownIcon from "@tabler/icons-svelte/icons/chevron-down";
 	import CopyIcon from "@tabler/icons-svelte/icons/copy";
-	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { UseClipboard } from "$lib/hooks/use-clipboard.svelte.js";
+	import { Button, buttonVariants } from "$lib/registry/ui/button/index.js";
+	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import { cn } from "$lib/utils.js";
-	import { page } from "$app/state";
 
 	const pageUrl = $derived(page.url.origin + page.url.pathname);
 
@@ -22,6 +22,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 
 	const menuItems = {
 		markdown: Markdown,
+		v0: v0,
 		chatgpt: ChatGPT,
 		claude: Claude,
 	};
@@ -44,10 +45,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 		{...props}
 		variant="secondary"
 		size="sm"
-		class={cn(
-			"peer -ms-0.5 size-8 shadow-none md:size-7 md:text-[0.8rem]",
-			props.class as string
-		)}
+		class={cn("peer -ms-0.5 size-8 shadow-none md:size-7 md:text-[0.8rem]", props.class as string)}
 	>
 		<ChevronDownIcon class="rotate-180 sm:rotate-0" />
 	</Button>
@@ -64,6 +62,18 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 			/>
 		</svg>
 		View as Markdown
+	</a>
+{/snippet}
+
+{#snippet v0({ props }: { props: PropsType })}
+	<a {...props} href={getPromptUrl("https://v0.dev")} target="_blank" rel="noopener noreferrer">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 147 70" fill="currentColor">
+			<path
+				d="M56 50.203V14h14v46.156C70 65.593 65.593 70 60.156 70c-2.596 0-5.158-1-7-2.843L0 14h19.797L56 50.203ZM147 56h-14V23.953L100.953 56H133v14H96.687C85.814 70 77 61.186 77 50.312V14h14v32.156L123.156 14H91V0h36.312C138.186 0 147 8.814 147 19.688V56Z"
+				fill="currentColor"
+			/>
+		</svg>
+		Open in v0
 	</a>
 {/snippet}
 
@@ -103,15 +113,15 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 
 <Popover.Root>
 	<div
-		class="bg-secondary group/buttons *:[[data-slot=button]]:focus-visible:relative *:[[data-slot=button]]:focus-visible:z-10 relative flex rounded-lg"
+		class="group/buttons relative flex rounded-lg bg-secondary *:data-[slot=button]:focus-visible:relative *:data-[slot=button]:focus-visible:z-10"
 		data-llm-ignore
 	>
 		<div bind:this={customAnchor}></div>
 		<Button
 			variant="secondary"
 			size="sm"
-			class="h-8 select-none shadow-none md:h-7 md:text-[0.8rem]"
-			onclick={async () => await copyPage()}
+			class="h-8 shadow-none md:h-7 md:text-[0.8rem]"
+			onclick={copyPage}
 		>
 			{#if clipboard.copied}
 				<CheckIcon />
@@ -126,11 +136,16 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 					{@render Trigger({ props })}
 				{/snippet}
 			</DropdownMenu.Trigger>
-			<DropdownMenu.Content align="end" class="shadow-none">
+			<DropdownMenu.Content align="end" class="w-max shadow-none">
 				{#each Object.entries(menuItems) as [key, value] (key)}
 					<DropdownMenu.Item>
 						{#snippet child({ props })}
-							{@render value({ props })}
+							{@render value({
+								props: {
+									...props,
+									class: cn(props.class as string, "whitespace-nowrap"),
+								},
+							})}
 						{/snippet}
 					</DropdownMenu.Item>
 				{/each}
@@ -138,7 +153,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 		</DropdownMenu.Root>
 		<Separator
 			orientation="vertical"
-			class="!bg-foreground/10 absolute end-8 top-0 z-0 !h-8 peer-focus-visible:opacity-0 sm:end-7 sm:!h-7"
+			class="absolute end-8 top-1 z-0 h-6! bg-foreground/5! peer-focus-visible:opacity-0 sm:end-7 sm:h-5!"
 		/>
 		<Popover.Trigger class="flex sm:hidden">
 			{#snippet child({ props })}
@@ -146,7 +161,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 			{/snippet}
 		</Popover.Trigger>
 		<Popover.Content
-			class="bg-background/70 dark:bg-background/60 w-52 !origin-center rounded-lg p-1 shadow-sm backdrop-blur-sm"
+			class="w-52 origin-center! rounded-lg bg-background/70 p-1 shadow-none backdrop-blur-sm dark:bg-background/60"
 			align="start"
 			{customAnchor}
 		>
@@ -158,7 +173,7 @@ Help me understand how to use it. Be ready to explain concepts, give examples, o
 								variant: "ghost",
 								size: "lg",
 							}),
-							"*:[svg]:text-muted-foreground w-full justify-start text-base font-normal"
+							"*:[svg]:text-muted-foreground w-full justify-start whitespace-nowrap text-base font-normal"
 						),
 					},
 				})}

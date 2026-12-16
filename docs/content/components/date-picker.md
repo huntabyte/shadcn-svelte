@@ -24,7 +24,7 @@ See installations instructions for the [Popover](/docs/components/popover#instal
 
 ## Usage
 
-```svelte
+```svelte showLineNumbers title="lib/components/example-date-picker.svelte"
 <script lang="ts">
   import CalendarIcon from "@lucide/svelte/icons/calendar";
   import {
@@ -66,35 +66,72 @@ See installations instructions for the [Popover](/docs/components/popover#instal
 </Popover.Root>
 ```
 
-## Examples
+## Composition
 
-### Date Picker
+A date picker is built from `Popover` and `Calendar` (there is no `DatePicker` root component):
 
-<ComponentPreview name="date-picker-demo">
+```text
+Popover.Root
+├── Popover.Trigger
+└── Popover.Content
+    └── Calendar
+```
 
-<div></div>
+## Basic
 
-</ComponentPreview>
+A basic date picker component.
 
-### Date Range Picker
-
-<ComponentPreview name="date-picker-with-range">
-
-<div></div>
-
-</ComponentPreview>
-
-### With Presets
-
-<ComponentPreview name="date-picker-with-presets">
+<ComponentPreview name="date-picker-basic">
 
 <div></div>
 
 </ComponentPreview>
 
-### Form
+## Range Picker
 
-<ComponentPreview name="date-picker-form">
+A date picker component for selecting a range of dates.
+
+<ComponentPreview name="date-picker-range">
+
+<div></div>
+
+</ComponentPreview>
+
+## Date of Birth
+
+A date picker component for selecting a date of birth. This component includes a dropdown caption layout for date and month selection.
+
+<ComponentPreview name="date-picker-dob">
+
+<div></div>
+
+</ComponentPreview>
+
+## Input
+
+A date picker component with an input field for selecting a date.
+
+<ComponentPreview name="date-picker-input">
+
+<div></div>
+
+</ComponentPreview>
+
+## Time Picker
+
+A date picker component with a time input field for selecting a time.
+
+<ComponentPreview name="date-picker-time">
+
+<div></div>
+
+</ComponentPreview>
+
+## Natural Language Picker
+
+This component uses the `chrono-node` library to parse natural language dates.
+
+<ComponentPreview name="date-picker-natural-language">
 
 <div></div>
 

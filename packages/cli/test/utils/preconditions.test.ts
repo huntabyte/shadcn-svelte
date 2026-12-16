@@ -1,11 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
+import * as project from "../../src/utils/project.js";
 import { TW3_SITE_BASE_URL } from "../../src/constants.js";
+import { getConfig, writeConfig } from "../../src/utils/config/index.js";
 import { checkPreconditions } from "../../src/utils/preconditions.js";
-import { getConfig, writeConfig } from "../../src/utils/get-config.js";
-import {
-	getProjectPackageInfo,
-	getDependencyPackageInfo,
-} from "../../src/utils/get-package-info.js";
 
 const resolvedPaths = {
 	cwd: "n/a",
@@ -57,55 +54,51 @@ const configLegacyUpdated = {
 	style: undefined,
 };
 
-vi.mock("../../src/utils/get-package-info.js");
-vi.mock("../../src/utils/utils.js");
+vi.mock("../../src/utils/project.js");
 
-vi.mock("../../src/utils/get-config.js", async () => ({
-	...(await vi.importActual<typeof import("../../src/utils/get-config.js")>(
-		"../../src/utils/get-config.js"
+vi.mock("../../src/utils/config/index.js", async () => ({
+	...(await vi.importActual<typeof import("../../src/utils/config/index.js")>(
+		"../../src/utils/config/index.js"
 	)),
 	writeConfig: vi.fn(),
 	getConfig: vi.fn(),
 }));
+
+function mockVersions(versions: Record<string, string>) {
+	vi.mocked(project.getPackageVersion).mockImplementation((_cwd, name) => versions[name]);
+}
 
 describe("checkPreconditions", () => {
 	const mockCwd = "/test/cwd";
 
 	beforeEach(() => {
 		vi.resetAllMocks();
-		vi.mocked(getDependencyPackageInfo).mockReturnValue(undefined);
 	});
 
 	it("should pass for Tailwind v4 + Svelte v5", async () => {
 		// @ts-expect-error - we're mocking the config
 		vi.mocked(getConfig).mockResolvedValue(configFull);
 
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "4.0.0",
-				svelte: "5.0.0",
-			},
-			devDependencies: {},
+		mockVersions({
+			tailwindcss: "4.0.0",
+			svelte: "5.0.0",
 		});
 
 		const config = (await getConfig(mockCwd))!;
 
-		expect(() => checkPreconditions({ cwd: mockCwd, config })).not.toThrow();
+		expect(() => checkPreconditions({ cwd: mockCwd, config, skipPreflight: false })).not.toThrow();
 	});
 
 	it("should update legacy config for Tailwind v3 + Svelte v5", async () => {
 		// @ts-expect-error - we're mocking the config
 		vi.mocked(getConfig).mockResolvedValue(configLegacy);
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "3.0.0",
-				svelte: "5.0.0",
-			},
-			devDependencies: {},
+		mockVersions({
+			tailwindcss: "3.0.0",
+			svelte: "5.0.0",
 		});
 
 		const config = (await getConfig(mockCwd))!;
-		const updatedConfig = checkPreconditions({ cwd: mockCwd, config });
+		const updatedConfig = checkPreconditions({ cwd: mockCwd, config, skipPreflight: false });
 
 		const expectedConfig = {
 			...configLegacy,
@@ -118,26 +111,13 @@ describe("checkPreconditions", () => {
 	it("should not update config for Tailwind v3 + Svelte v5 if no style field", async () => {
 		// @ts-expect-error - we're mocking the config
 		vi.mocked(getConfig).mockResolvedValue(configLegacyUpdated);
-		vi.mocked(getDependencyPackageInfo).mockReturnValue({
-			pkg: {
-				dependencies: {
-					tailwindcss: "3.0.0",
-					svelte: "5.0.0",
-				},
-				devDependencies: {},
-			},
-			path: "test/path",
-		});
-		vi.mocked(getProjectPackageInfo).mockReturnValue({
-			dependencies: {
-				tailwindcss: "3.0.0",
-				svelte: "5.0.0",
-			},
-			devDependencies: {},
+		mockVersions({
+			tailwindcss: "3.0.0",
+			svelte: "5.0.0",
 		});
 
 		const config = (await getConfig(mockCwd))!;
-		checkPreconditions({ cwd: mockCwd, config });
+		checkPreconditions({ cwd: mockCwd, config, skipPreflight: false });
 
 		expect(writeConfig).not.toHaveBeenCalled();
 	});
@@ -153,13 +133,10 @@ describe("checkPreconditions", () => {
 		for (const deps of testCases) {
 			// @ts-expect-error - we're mocking the config
 			vi.mocked(getConfig).mockResolvedValue({ ...configFull, resolvedPaths });
-			vi.mocked(getProjectPackageInfo).mockReturnValue({
-				dependencies: deps,
-				devDependencies: {},
-			});
+			mockVersions(deps);
 
 			const config = (await getConfig(mockCwd))!;
-			expect(() => checkPreconditions({ cwd: mockCwd, config })).toThrow(
+			expect(() => checkPreconditions({ cwd: mockCwd, config, skipPreflight: false })).toThrow(
 				"requires Tailwind CSS (v3 or v4) and Svelte v5"
 			);
 		}

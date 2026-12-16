@@ -1,10 +1,10 @@
 <script lang="ts">
-	import * as Card from "$lib/registry/ui/card/index.js";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scaleUtc } from "d3-scale";
 	import { curveNatural } from "d3-shape";
 	import { Area, AreaChart, LinearGradient } from "layerchart";
-	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
+	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
 		{ date: new Date("2024-01-01"), desktop: 186, mobile: 80 },
@@ -47,12 +47,6 @@
 				]}
 				seriesLayout="stack"
 				props={{
-					area: {
-						curve: curveNatural,
-						"fill-opacity": 0.4,
-						line: { class: "stroke-1" },
-						motion: "tween",
-					},
 					xAxis: {
 						format: (v: Date) => v.toLocaleDateString("en-US", { month: "short" }),
 					},
@@ -69,17 +63,22 @@
 						}}
 					/>
 				{/snippet}
-				{#snippet marks({ series, getAreaProps })}
-					{#each series as s, i (s.key)}
+				{#snippet marks({ context })}
+					{#each context.series.visibleSeries as s (s.key)}
 						<LinearGradient
-							stops={[
-								s.color ?? "",
-								"color-mix(in lch, " + s.color + " 10%, transparent)",
-							]}
+							stops={[s.color ?? "", "color-mix(in lch, " + s.color + " 10%, transparent)"]}
 							vertical
 						>
 							{#snippet children({ gradient })}
-								<Area {...getAreaProps(s, i)} fill={gradient} />
+								<Area
+									seriesKey={s.key}
+									curve={curveNatural}
+									fillOpacity={0.4}
+									line={{ class: "stroke-1" }}
+									motion="tween"
+									{...s.props}
+									fill={gradient}
+								/>
 							{/snippet}
 						</LinearGradient>
 					{/each}
@@ -90,10 +89,10 @@
 	<Card.Footer>
 		<div class="flex w-full items-start gap-2 text-sm">
 			<div class="grid gap-2">
-				<div class="flex items-center gap-2 font-medium leading-none">
+				<div class="flex items-center gap-2 leading-none font-medium">
 					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
 				</div>
-				<div class="text-muted-foreground flex items-center gap-2 leading-none">
+				<div class="flex items-center gap-2 leading-none text-muted-foreground">
 					January - June 2024
 				</div>
 			</div>

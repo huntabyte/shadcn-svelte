@@ -1,65 +1,24 @@
 <script lang="ts">
-	import { setTheme } from "mode-watcher";
 	import * as Select from "$lib/registry/ui/select/index.js";
-	import type { HTMLAttributes } from "svelte/elements";
-	import { cn } from "$lib/utils.js";
 	import Label from "$lib/registry/ui/label/label.svelte";
+	import { THEMES } from "$lib/registry/themes.js";
 	import { UserConfigContext } from "$lib/user-config.svelte.js";
+	import { cn } from "$lib/utils.js";
+	import type { HTMLAttributes } from "svelte/elements";
 
 	let { class: className, ...restProps }: HTMLAttributes<HTMLElement> = $props();
 
-	const DEFAULT_THEMES = [
-		{
-			name: "Default",
-			value: "default",
-		},
-		{
-			name: "Scaled",
-			value: "scaled",
-		},
-		{
-			name: "Mono",
-			value: "mono",
-		},
-	];
-
-	const COLOR_THEMES = [
-		{
-			name: "Blue",
-			value: "blue",
-		},
-		{
-			name: "Green",
-			value: "green",
-		},
-		{
-			name: "Amber",
-			value: "amber",
-		},
-		{
-			name: "Rose",
-			value: "rose",
-		},
-		{
-			name: "Purple",
-			value: "purple",
-		},
-		{
-			name: "Orange",
-			value: "orange",
-		},
-		{
-			name: "Teal",
-			value: "teal",
-		},
-	];
-
 	const userConfig = UserConfigContext.get();
 
-	const label = $derived(
-		[...DEFAULT_THEMES, ...COLOR_THEMES].find((t) => t.value === userConfig.current.activeTheme)
-			?.name ?? "Default"
+	const themesList = THEMES.map((theme) => ({
+		name: theme.title,
+		value: theme.name,
+	})).sort((a, b) => a.name.localeCompare(b.name));
+
+	const value = $derived(
+		userConfig.current.activeTheme === "default" ? "neutral" : userConfig.current.activeTheme
 	);
+	const label = $derived(themesList.find((t) => t.value === value)?.name ?? "Neutral");
 </script>
 
 <div class={cn("flex items-center gap-2", className)} {...restProps}>
@@ -67,17 +26,14 @@
 
 	<Select.Root
 		type="single"
-		bind:value={
-			() => userConfig.current.activeTheme,
-			(v) => {
-				userConfig.setConfig({ activeTheme: v ?? "default" });
-				setTheme(v ?? "default");
-			}
-		}
+		{value}
+		onValueChange={(activeTheme) => {
+			if (activeTheme) userConfig.setConfig({ activeTheme });
+		}}
 	>
 		<Select.Trigger
 			size="sm"
-			class="bg-secondary text-secondary-foreground border-secondary justify-start shadow-none"
+			class="justify-start border-secondary bg-secondary text-secondary-foreground shadow-none"
 			id="theme-selector"
 		>
 			<span class="font-medium"> Theme: </span>
@@ -85,25 +41,11 @@
 				{label}
 			</span>
 		</Select.Trigger>
-		<Select.Content align="end">
+		<Select.Content align="end" class="max-h-80">
 			<Select.Group>
-				<Select.GroupHeading class="sr-only">Default</Select.GroupHeading>
-				{#each DEFAULT_THEMES as theme (theme.value)}
-					<Select.Item
-						value={theme.value}
-						label={theme.name}
-						class="data-[selected]:opacity-50">{theme.name}</Select.Item
-					>
-				{/each}
-			</Select.Group>
-			<Select.Separator />
-			<Select.Group>
-				<Select.GroupHeading>Colors</Select.GroupHeading>
-				{#each COLOR_THEMES as theme (theme.value)}
-					<Select.Item
-						value={theme.value}
-						label={theme.name}
-						class="data-[selected]:opacity-50">{theme.name}</Select.Item
+				{#each themesList as theme (theme.value)}
+					<Select.Item value={theme.value} label={theme.name} class="data-[selected]:opacity-50"
+						>{theme.name}</Select.Item
 					>
 				{/each}
 			</Select.Group>

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { LineChart, Points } from "layerchart";
-	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import GitCommitVerticalIcon from "@lucide/svelte/icons/git-commit-vertical";
+	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scaleUtc } from "d3-scale";
 	import { curveNatural } from "d3-shape";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
+	import { LineChart, Points } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
+	import * as Chart from "$lib/registry/ui/chart/index.js";
 
 	const chartData = [
 		{ date: new Date("2024-01-01"), desktop: 186 },
@@ -56,9 +56,9 @@
 				{#snippet tooltip()}
 					<Chart.Tooltip hideLabel />
 				{/snippet}
-				{#snippet points({ visibleSeries, getPointsProps })}
-					{#each visibleSeries as s, i (i)}
-						<Points {...getPointsProps(s, i)}>
+				{#snippet points({ context })}
+					{#each context.series.visibleSeries as s (s.key)}
+						<Points seriesKey={s.key} {...s.props}>
 							{#snippet children({ points })}
 								{#each points as p, i (i)}
 									{@const r = 24}
@@ -81,10 +81,10 @@
 	<Card.Footer>
 		<div class="flex w-full items-start gap-2 text-sm">
 			<div class="grid gap-2">
-				<div class="flex items-center gap-2 font-medium leading-none">
+				<div class="flex items-center gap-2 leading-none font-medium">
 					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
 				</div>
-				<div class="text-muted-foreground flex items-center gap-2 leading-none">
+				<div class="flex items-center gap-2 leading-none text-muted-foreground">
 					January - June 2024
 				</div>
 			</div>

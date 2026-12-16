@@ -10,11 +10,14 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import Step from "$lib/components/step.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 </script>
 
 <ComponentPreview name="dropdown-menu-demo">
@@ -42,9 +45,12 @@ Install `bits-ui`:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -52,19 +58,23 @@ Copy and paste the component source files linked at the top of this page into yo
 
 ## Usage
 
-```svelte
+```svelte showLineNumbers
 <script lang="ts">
   import * as DropdownMenu from "$lib/components/ui/dropdown-menu/index.js";
 </script>
+```
 
+```svelte showLineNumbers
 <DropdownMenu.Root>
   <DropdownMenu.Trigger>Open</DropdownMenu.Trigger>
   <DropdownMenu.Content>
     <DropdownMenu.Group>
       <DropdownMenu.Label>My Account</DropdownMenu.Label>
-      <DropdownMenu.Separator />
       <DropdownMenu.Item>Profile</DropdownMenu.Item>
       <DropdownMenu.Item>Billing</DropdownMenu.Item>
+    </DropdownMenu.Group>
+    <DropdownMenu.Separator />
+    <DropdownMenu.Group>
       <DropdownMenu.Item>Team</DropdownMenu.Item>
       <DropdownMenu.Item>Subscription</DropdownMenu.Item>
     </DropdownMenu.Group>
@@ -72,9 +82,49 @@ Copy and paste the component source files linked at the top of this page into yo
 </DropdownMenu.Root>
 ```
 
-## Examples
+## Basic
 
-### Checkboxes
+A basic dropdown menu with labels and separators.
+
+<ComponentPreview name="dropdown-menu-basic">
+
+<div></div>
+
+</ComponentPreview>
+
+## Submenu
+
+Use `DropdownMenu.Sub` to nest secondary actions.
+
+<ComponentPreview name="dropdown-menu-submenu">
+
+<div></div>
+
+</ComponentPreview>
+
+## Shortcuts
+
+Add `DropdownMenu.Shortcut` to show keyboard hints.
+
+<ComponentPreview name="dropdown-menu-shortcuts">
+
+<div></div>
+
+</ComponentPreview>
+
+## Icons
+
+Combine icons with labels for quick scanning.
+
+<ComponentPreview name="dropdown-menu-icons">
+
+<div></div>
+
+</ComponentPreview>
+
+## Checkboxes
+
+Use `DropdownMenu.CheckboxItem` for toggles.
 
 <ComponentPreview name="dropdown-menu-checkboxes">
 
@@ -82,7 +132,19 @@ Copy and paste the component source files linked at the top of this page into yo
 
 </ComponentPreview>
 
-### Radio Group
+## Checkboxes Icons
+
+Add icons to checkbox items.
+
+<ComponentPreview name="dropdown-menu-checkboxes-icons">
+
+<div></div>
+
+</ComponentPreview>
+
+## Radio Group
+
+Use `DropdownMenu.RadioGroup` for exclusive choices.
 
 <ComponentPreview name="dropdown-menu-radio-group">
 
@@ -90,9 +152,42 @@ Copy and paste the component source files linked at the top of this page into yo
 
 </ComponentPreview>
 
-## Changelog
+## Radio Icons
 
-### 2024-10-30 Classes for DropdownMenu.SubTrigger
+Show radio options with icons.
 
-- Added `gap-2 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0` to the `<DropdownMenu.SubTrigger>` to automatically style icon inside the dropdown menu sub trigger.
-- Removed `size-4` from the icon inside the `<DropdownMenu.SubTrigger>` since it is now handled by the parent `<DropdownMenu.SubTrigger>`.
+<ComponentPreview name="dropdown-menu-radio-icons">
+
+<div></div>
+
+</ComponentPreview>
+
+## Destructive
+
+Use `variant="destructive"` for irreversible actions.
+
+<ComponentPreview name="dropdown-menu-destructive">
+
+<div></div>
+
+</ComponentPreview>
+
+## Avatar
+
+An account switcher dropdown triggered by an avatar.
+
+<ComponentPreview name="dropdown-menu-avatar">
+
+<div></div>
+
+</ComponentPreview>
+
+## Complex
+
+A richer example combining groups, icons, and submenus.
+
+<ComponentPreview name="dropdown-menu-complex">
+
+<div></div>
+
+</ComponentPreview>

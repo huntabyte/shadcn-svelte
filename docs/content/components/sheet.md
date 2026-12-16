@@ -10,10 +10,13 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 	import Step from "$lib/components/step.svelte";
 </script>
 
@@ -42,9 +45,12 @@ Install `bits-ui`:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -52,11 +58,13 @@ Copy and paste the component source files linked at the top of this page into yo
 
 ## Usage
 
-```svelte
+```svelte showLineNumbers
 <script lang="ts">
   import * as Sheet from "$lib/components/ui/sheet/index.js";
 </script>
+```
 
+```svelte showLineNumbers
 <Sheet.Root>
   <Sheet.Trigger>Open</Sheet.Trigger>
   <Sheet.Content>
@@ -71,27 +79,22 @@ Copy and paste the component source files linked at the top of this page into yo
 </Sheet.Root>
 ```
 
-## Examples
+## Side
 
-### Side
+Use the `side` prop on `Sheet.Content` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, or `left`.
 
-Pass the `side` property to `<Sheet.Content />` to indicate the edge of the screen where the component will appear. The values can be `top`, `right`, `bottom` or `left`.
+<ComponentPreview name="sheet-side">
 
-### Size
+<div></div>
 
-You can adjust the size of the sheet using CSS classes:
+</ComponentPreview>
 
-```svelte showLineNumbers {3}
-<Sheet.Root>
-  <Sheet.Trigger>Open</Sheet.Trigger>
-  <Sheet.Content class="w-[400px] sm:w-[540px]">
-    <Sheet.Header>
-      <Sheet.Title>Are you absolutely sure?</Sheet.Title>
-      <Sheet.Description>
-        This action cannot be undone. This will permanently delete your account
-        and remove your data from our servers.
-      </Sheet.Description>
-    </Sheet.Header>
-  </Sheet.Content>
-</Sheet.Root>
-```
+## No Close Button
+
+Use `showCloseButton={false}` on `Sheet.Content` to hide the close button.
+
+<ComponentPreview name="sheet-no-close-button">
+
+<div></div>
+
+</ComponentPreview>

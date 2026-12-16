@@ -10,22 +10,29 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
   release:
+    permissions:
+      contents: write # to create release (changesets/action)
+      pull-requests: write # to create pull request (changesets/action)
+      id-token: write # Required for OIDC
     name: Build & Publish Release
     if: github.repository == 'huntabyte/shadcn-svelte'
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version-file: package.json
           cache: pnpm
 
+      # npm 12 ships `sigstore` nested under workspaces/libnpmpublish, where
+      # provenance.js can't resolve it. https://github.com/npm/cli/issues/9722
+      - run: npm install -g npm@11
+
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm ci
 
       - name: Create Release Pull Request or Publish
         id: changesets
@@ -35,6 +42,6 @@ jobs:
           title: "chore(release): version package"
           publish: pnpm ci:release
         env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
           NODE_ENV: production

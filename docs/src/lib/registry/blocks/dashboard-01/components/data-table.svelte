@@ -1,203 +1,126 @@
-<script lang="ts" module>
-	export const columns: ColumnDef<Schema>[] = [
-		{
+<script lang="ts">
+	import ChevronDownIcon from "@tabler/icons-svelte/icons/chevron-down";
+	import ChevronLeftIcon from "@tabler/icons-svelte/icons/chevron-left";
+	import ChevronRightIcon from "@tabler/icons-svelte/icons/chevron-right";
+	import ChevronsLeftIcon from "@tabler/icons-svelte/icons/chevrons-left";
+	import ChevronsRightIcon from "@tabler/icons-svelte/icons/chevrons-right";
+	import LayoutColumnsIcon from "@tabler/icons-svelte/icons/layout-columns";
+	import PlusIcon from "@tabler/icons-svelte/icons/plus";
+	import { DragDropProvider } from "@dnd-kit-svelte/svelte";
+	import { useSortable } from "@dnd-kit-svelte/svelte/sortable";
+	import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
+	import { move } from "@dnd-kit/helpers";
+	import {
+		FlexRender,
+		type RowSelectionState,
+		createColumnHelper,
+		createTable,
+		createTableState,
+		renderComponent,
+		type Row,
+	} from "@tanstack/svelte-table";
+	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
+	import * as Select from "$lib/registry/ui/select/index.js";
+	import * as Table from "$lib/registry/ui/table/index.js";
+	import * as Tabs from "$lib/registry/ui/tabs/index.js";
+	import { Badge } from "$lib/registry/ui/badge/index.js";
+	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Label } from "$lib/registry/ui/label/index.js";
+	import DataTableActions from "./data-table-actions.svelte";
+	import DataTableCellViewer from "./data-table-cell-viewer.svelte";
+	import DataTableCheckbox from "./data-table-checkbox.svelte";
+	import DataTableDragHandle from "./data-table-drag-handle.svelte";
+	import DataTableHeaderLimit from "./data-table-header-limit.svelte";
+	import DataTableHeaderTarget from "./data-table-header-target.svelte";
+	import DataTableLimit from "./data-table-limit.svelte";
+	import DataTableReviewer from "./data-table-reviewer.svelte";
+	import DataTableStatus from "./data-table-status.svelte";
+	import DataTableTarget from "./data-table-target.svelte";
+	import DataTableType from "./data-table-type.svelte";
+	import { features, type DashboardTableFeatures } from "./data-table-features.js";
+	import type { Schema } from "./schemas.js";
+
+	let { data }: { data: Schema[] } = $props();
+
+	const columnHelper = createColumnHelper<DashboardTableFeatures, Schema>();
+
+	const columns = columnHelper.columns([
+		columnHelper.display({
 			id: "drag",
 			header: () => null,
-			cell: () => renderSnippet(DragHandle),
-		},
-		{
+		}),
+		columnHelper.display({
 			id: "select",
 			header: ({ table }) =>
 				renderComponent(DataTableCheckbox, {
 					checked: table.getIsAllPageRowsSelected(),
-					indeterminate:
-						table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
-					onCheckedChange: (value) => table.toggleAllPageRowsSelected(!!value),
+					indeterminate: table.getIsSomePageRowsSelected() && !table.getIsAllPageRowsSelected(),
+					onCheckedChange: (value: boolean) => table.toggleAllPageRowsSelected(!!value),
 					"aria-label": "Select all",
 				}),
 			cell: ({ row }) =>
 				renderComponent(DataTableCheckbox, {
 					checked: row.getIsSelected(),
-					onCheckedChange: (value) => row.toggleSelected(!!value),
+					onCheckedChange: (value: boolean) => row.toggleSelected(!!value),
 					"aria-label": "Select row",
 				}),
 			enableSorting: false,
 			enableHiding: false,
-		},
-		{
-			accessorKey: "header",
+		}),
+		columnHelper.accessor("header", {
 			header: "Header",
 			cell: ({ row }) => renderComponent(DataTableCellViewer, { item: row.original }),
 			enableHiding: false,
-		},
-		{
-			accessorKey: "type",
+		}),
+		columnHelper.accessor("type", {
 			header: "Section Type",
-			cell: ({ row }) => renderSnippet(DataTableType, { row }),
-		},
-		{
-			accessorKey: "status",
+			cell: ({ row }) => renderComponent(DataTableType, { row }),
+		}),
+		columnHelper.accessor("status", {
 			header: "Status",
-			cell: ({ row }) => renderSnippet(DataTableStatus, { row }),
-		},
-		{
-			accessorKey: "target",
-			header: () =>
-				renderSnippet(
-					createRawSnippet(() => ({
-						render: () => '<div class="w-full text-end">Target</div>',
-					}))
-				),
-			cell: ({ row }) => renderSnippet(DataTableTarget, { row }),
-		},
-		{
-			accessorKey: "limit",
-			header: () =>
-				renderSnippet(
-					createRawSnippet(() => ({
-						render: () => '<div class="w-full text-end">Limit</div>',
-					}))
-				),
-			cell: ({ row }) => renderSnippet(DataTableLimit, { row }),
-		},
-		{
-			accessorKey: "reviewer",
+			cell: ({ row }) => renderComponent(DataTableStatus, { row }),
+		}),
+		columnHelper.accessor("target", {
+			header: () => renderComponent(DataTableHeaderTarget, {}),
+			cell: ({ row }) => renderComponent(DataTableTarget, { row }),
+		}),
+		columnHelper.accessor("limit", {
+			header: () => renderComponent(DataTableHeaderLimit, {}),
+			cell: ({ row }) => renderComponent(DataTableLimit, { row }),
+		}),
+		columnHelper.accessor("reviewer", {
 			header: "Reviewer",
 			cell: ({ row }) => renderComponent(DataTableReviewer, { row }),
-		},
-		{
+		}),
+		columnHelper.display({
 			id: "actions",
-			cell: () => renderSnippet(DataTableActions),
-		},
-	];
-</script>
+			cell: () => renderComponent(DataTableActions, {}),
+		}),
+	]);
 
-<script lang="ts">
-	import {
-		getCoreRowModel,
-		getFacetedRowModel,
-		getFacetedUniqueValues,
-		getFilteredRowModel,
-		getPaginationRowModel,
-		getSortedRowModel,
-		type ColumnDef,
-		type ColumnFiltersState,
-		type PaginationState,
-		type Row,
-		type RowSelectionState,
-		type SortingState,
-		type VisibilityState,
-	} from "@tanstack/table-core";
-	import type { Schema } from "./schemas.js";
-	import type { Attachment } from "svelte/attachments";
-	import { RestrictToVerticalAxis } from "@dnd-kit/abstract/modifiers";
-	import { createSvelteTable } from "$lib/registry/ui/data-table/data-table.svelte.js";
-	import * as Tabs from "$lib/registry/ui/tabs/index.js";
-	import * as Table from "$lib/registry/ui/table/index.js";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
-	import { Badge } from "$lib/registry/ui/badge/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import {
-		FlexRender,
-		renderComponent,
-		renderSnippet,
-	} from "$lib/registry/ui/data-table/index.js";
-	import LayoutColumnsIcon from "@tabler/icons-svelte/icons/layout-columns";
-	import GripVerticalIcon from "@tabler/icons-svelte/icons/grip-vertical";
-	import ChevronDownIcon from "@tabler/icons-svelte/icons/chevron-down";
-	import PlusIcon from "@tabler/icons-svelte/icons/plus";
-	import ChevronsLeftIcon from "@tabler/icons-svelte/icons/chevrons-left";
-	import ChevronLeftIcon from "@tabler/icons-svelte/icons/chevron-left";
-	import ChevronRightIcon from "@tabler/icons-svelte/icons/chevron-right";
-	import ChevronsRightIcon from "@tabler/icons-svelte/icons/chevrons-right";
-	import CircleCheckFilledIcon from "@tabler/icons-svelte/icons/circle-check-filled";
-	import LoaderIcon from "@tabler/icons-svelte/icons/loader";
-	import DotsVerticalIcon from "@tabler/icons-svelte/icons/dots-vertical";
-	import { toast } from "svelte-sonner";
-	import DataTableCheckbox from "./data-table-checkbox.svelte";
-	import DataTableCellViewer from "./data-table-cell-viewer.svelte";
-	import { createRawSnippet } from "svelte";
-	import DataTableReviewer from "./data-table-reviewer.svelte";
-	import { DragDropProvider } from "@dnd-kit-svelte/svelte";
-	import { move } from "@dnd-kit/helpers";
-	import { useSortable } from "@dnd-kit-svelte/svelte/sortable";
+	// Keep row selection outside the table so the rest of the app can read or update it.
+	const [rowSelection, setRowSelection] = createTableState<RowSelectionState>({});
 
-	let { data }: { data: Schema[] } = $props();
-	let pagination = $state<PaginationState>({ pageIndex: 0, pageSize: 10 });
-	let sorting = $state<SortingState>([]);
-	let columnFilters = $state<ColumnFiltersState>([]);
-	let rowSelection = $state<RowSelectionState>({});
-	let columnVisibility = $state<VisibilityState>({});
-
-	const table = createSvelteTable({
+	// v9 manages the rest of its state internally — reads like
+	// `table.getRowModel()` are rune-reactive, so no `$state` mirrors are needed.
+	const table = createTable({
+		features,
 		get data() {
 			return data;
 		},
 		columns,
-		state: {
-			get pagination() {
-				return pagination;
-			},
-			get sorting() {
-				return sorting;
-			},
-			get columnVisibility() {
-				return columnVisibility;
-			},
-			get rowSelection() {
-				return rowSelection;
-			},
-			get columnFilters() {
-				return columnFilters;
-			},
-		},
 		getRowId: (row) => row.id.toString(),
 		enableRowSelection: true,
-		getCoreRowModel: getCoreRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
-		getSortedRowModel: getSortedRowModel(),
-		getFacetedRowModel: getFacetedRowModel(),
-		getFacetedUniqueValues: getFacetedUniqueValues(),
-		getFilteredRowModel: getFilteredRowModel(),
-		onPaginationChange: (updater) => {
-			if (typeof updater === "function") {
-				pagination = updater(pagination);
-			} else {
-				pagination = updater;
-			}
+		autoResetPageIndex: false,
+		state: {
+			get rowSelection() {
+				return rowSelection();
+			},
 		},
-		onSortingChange: (updater) => {
-			if (typeof updater === "function") {
-				sorting = updater(sorting);
-			} else {
-				sorting = updater;
-			}
-		},
-		onColumnFiltersChange: (updater) => {
-			if (typeof updater === "function") {
-				columnFilters = updater(columnFilters);
-			} else {
-				columnFilters = updater;
-			}
-		},
-		onColumnVisibilityChange: (updater) => {
-			if (typeof updater === "function") {
-				columnVisibility = updater(columnVisibility);
-			} else {
-				columnVisibility = updater;
-			}
-		},
-		onRowSelectionChange: (updater) => {
-			if (typeof updater === "function") {
-				rowSelection = updater(rowSelection);
-			} else {
-				rowSelection = updater;
-			}
-		},
+		onRowSelectionChange: setRowSelection,
 	});
+
+	const pagination = $derived(table.atoms.pagination.get());
 
 	let views = [
 		{
@@ -230,17 +153,19 @@
 	<div class="flex items-center justify-between px-4 lg:px-6">
 		<Label for="view-selector" class="sr-only">View</Label>
 		<Select.Root type="single" bind:value={view}>
-			<Select.Trigger class="@4xl/main:hidden flex w-fit" size="sm" id="view-selector">
+			<Select.Trigger class="flex w-fit @4xl/main:hidden" size="sm" id="view-selector">
 				{viewLabel}
 			</Select.Trigger>
 			<Select.Content>
-				{#each views as view (view.id)}
-					<Select.Item value={view.id}>{view.label}</Select.Item>
-				{/each}
+				<Select.Group>
+					{#each views as view (view.id)}
+						<Select.Item value={view.id}>{view.label}</Select.Item>
+					{/each}
+				</Select.Group>
 			</Select.Content>
 		</Select.Root>
 		<Tabs.List
-			class="**:data-[slot=badge]:bg-muted-foreground/30 **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:px-1 @4xl/main:flex hidden"
+			class="hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:rounded-full **:data-[slot=badge]:bg-muted-foreground/30 **:data-[slot=badge]:px-1 @4xl/main:flex"
 		>
 			{#each views as view (view.id)}
 				<Tabs.Trigger value={view.id}>
@@ -293,16 +218,13 @@
 				onDragEnd={(e) => (data = move(data, e))}
 			>
 				<Table.Root>
-					<Table.Header class="bg-muted sticky top-0 z-10">
+					<Table.Header class="sticky top-0 z-10 bg-muted">
 						{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 							<Table.Row>
 								{#each headerGroup.headers as header (header.id)}
 									<Table.Head colspan={header.colSpan}>
 										{#if !header.isPlaceholder}
-											<FlexRender
-												content={header.column.columnDef.header}
-												context={header.getContext()}
-											/>
+											<FlexRender {header} />
 										{/if}
 									</Table.Head>
 								{/each}
@@ -311,8 +233,8 @@
 					</Table.Header>
 					<Table.Body class="**:data-[slot=table-cell]:first:w-8">
 						{#if table.getRowModel().rows?.length}
-							{#each table.getRowModel().rows as row, index (row.id)}
-								{@render DraggableRow({ row, index })}
+							{#each table.getRowModel().rows as row (row.id)}
+								{@render DraggableRow({ row })}
 							{/each}
 						{:else}
 							<Table.Row>
@@ -325,8 +247,8 @@
 				</Table.Root>
 			</DragDropProvider>
 		</div>
-		<div class="flex items-center justify-between px-4">
-			<div class="text-muted-foreground hidden flex-1 text-sm lg:flex">
+		<div class="relative flex items-center justify-between px-4">
+			<div class="hidden flex-1 text-sm text-muted-foreground lg:flex">
 				{table.getFilteredSelectedRowModel().rows.length} of
 				{table.getFilteredRowModel().rows.length} row(s) selected.
 			</div>
@@ -335,25 +257,24 @@
 					<Label for="rows-per-page" class="text-sm font-medium">Rows per page</Label>
 					<Select.Root
 						type="single"
-						bind:value={
-							() => `${table.getState().pagination.pageSize}`,
-							(v) => table.setPageSize(Number(v))
-						}
+						bind:value={() => `${pagination.pageSize}`, (v) => table.setPageSize(Number(v))}
 					>
 						<Select.Trigger size="sm" class="w-20" id="rows-per-page">
-							{table.getState().pagination.pageSize}
+							{pagination.pageSize}
 						</Select.Trigger>
 						<Select.Content side="top">
-							{#each [10, 20, 30, 40, 50] as pageSize (pageSize)}
-								<Select.Item value={pageSize.toString()}>
-									{pageSize}
-								</Select.Item>
-							{/each}
+							<Select.Group>
+								{#each [10, 20, 30, 40, 50] as pageSize (pageSize)}
+									<Select.Item value={pageSize.toString()}>
+										{pageSize}
+									</Select.Item>
+								{/each}
+							</Select.Group>
 						</Select.Content>
 					</Select.Root>
 				</div>
 				<div class="flex w-fit items-center justify-center text-sm font-medium">
-					Page {table.getState().pagination.pageIndex + 1} of
+					Page {pagination.pageIndex + 1} of
 					{table.getPageCount()}
 				</div>
 				<div class="ms-auto flex items-center gap-2 lg:ms-0">
@@ -411,89 +332,10 @@
 	</Tabs.Content>
 </Tabs.Root>
 
-{#snippet DataTableLimit({ row }: { row: Row<Schema> })}
-	<form
-		onsubmit={(e) => {
-			e.preventDefault();
-			toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-				loading: `Saving ${row.original.header}`,
-				success: "Done",
-				error: "Error",
-			});
-		}}
-	>
-		<Label for="{row.original.id}-limit" class="sr-only">Limit</Label>
-		<Input
-			class="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-end shadow-none focus-visible:border dark:bg-transparent"
-			value={row.original.limit}
-			id="{row.original.id}-limit"
-		/>
-	</form>
-{/snippet}
-
-{#snippet DataTableTarget({ row }: { row: Row<Schema> })}
-	<form
-		onsubmit={(e) => {
-			e.preventDefault();
-			toast.promise(new Promise((resolve) => setTimeout(resolve, 1000)), {
-				loading: `Saving ${row.original.header}`,
-				success: "Done",
-				error: "Error",
-			});
-		}}
-	>
-		<Label for="{row.original.id}-target" class="sr-only">Target</Label>
-		<Input
-			class="hover:bg-input/30 focus-visible:bg-background dark:hover:bg-input/30 dark:focus-visible:bg-input/30 h-8 w-16 border-transparent bg-transparent text-end shadow-none focus-visible:border dark:bg-transparent"
-			value={row.original.target}
-			id="{row.original.id}-target"
-		/>
-	</form>
-{/snippet}
-
-{#snippet DataTableType({ row }: { row: Row<Schema> })}
-	<div class="w-32">
-		<Badge variant="outline" class="text-muted-foreground px-1.5">
-			{row.original.type}
-		</Badge>
-	</div>
-{/snippet}
-
-{#snippet DataTableStatus({ row }: { row: Row<Schema> })}
-	<Badge variant="outline" class="text-muted-foreground px-1.5">
-		{#if row.original.status === "Done"}
-			<CircleCheckFilledIcon class="fill-green-500 dark:fill-green-400" />
-		{:else}
-			<LoaderIcon />
-		{/if}
-		{row.original.status}
-	</Badge>
-{/snippet}
-
-{#snippet DataTableActions()}
-	<DropdownMenu.Root>
-		<DropdownMenu.Trigger class="data-[state=open]:bg-muted text-muted-foreground flex size-8">
-			{#snippet child({ props })}
-				<Button variant="ghost" size="icon" {...props}>
-					<DotsVerticalIcon />
-					<span class="sr-only">Open menu</span>
-				</Button>
-			{/snippet}
-		</DropdownMenu.Trigger>
-		<DropdownMenu.Content align="end" class="w-32">
-			<DropdownMenu.Item>Edit</DropdownMenu.Item>
-			<DropdownMenu.Item>Make a copy</DropdownMenu.Item>
-			<DropdownMenu.Item>Favorite</DropdownMenu.Item>
-			<DropdownMenu.Separator />
-			<DropdownMenu.Item variant="destructive">Delete</DropdownMenu.Item>
-		</DropdownMenu.Content>
-	</DropdownMenu.Root>
-{/snippet}
-
-{#snippet DraggableRow({ row, index }: { row: Row<Schema>; index: number })}
+{#snippet DraggableRow({ row }: { row: Row<DashboardTableFeatures, Schema> })}
 	{@const { ref, isDragging, handleRef } = useSortable({
 		id: row.original.id,
-		index: () => index,
+		index: () => row.index,
 	})}
 
 	<Table.Row
@@ -504,24 +346,14 @@
 	>
 		{#each row.getVisibleCells() as cell (cell.id)}
 			<Table.Cell>
-				<FlexRender
-					attach={handleRef}
-					content={cell.column.columnDef.cell}
-					context={cell.getContext()}
-				/>
+				{#if cell.column.id === "drag"}
+					<!-- The drag handle needs this row's sortable handleRef, so it renders
+						here instead of through the column def. -->
+					<DataTableDragHandle attach={handleRef} />
+				{:else}
+					<FlexRender {cell} />
+				{/if}
 			</Table.Cell>
 		{/each}
 	</Table.Row>
-{/snippet}
-
-{#snippet DragHandle({ attach }: { attach: Attachment })}
-	<Button
-		{@attach attach}
-		variant="ghost"
-		size="icon"
-		class="text-muted-foreground size-7 hover:bg-transparent"
-	>
-		<GripVerticalIcon class="text-muted-foreground size-3" />
-		<span class="sr-only">Drag to reorder</span>
-	</Button>
 {/snippet}

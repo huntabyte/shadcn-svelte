@@ -4,7 +4,6 @@ description: Beautiful charts. Built using LayerChart. Copy and paste into your 
 component: true
 links:
   source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/chart
-  doc: https://next.layerchart.com
 ---
 
 <script>
@@ -18,6 +17,8 @@ links:
 	import Steps from "$lib/components/steps.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
 	import Step from "$lib/components/step.svelte";
+
+	let { viewerData } = $props();
 </script>
 
 <ComponentPreview name="chart-bar-interactive" class="-mt-2 [&_.preview]:p-0 [&_.preview]:border-t [&_.preview>div]:shadow-none [&_.preview]:border-none [&_.preview>div]:w-full [&_.preview]:lg:min-h-[404px] [&_[data-slot='card-footer']]:hidden [&_[data-slot='card']]:py-0 [&_[data-slot='card-header'].border-b]:pb-0 [&_[data-slot='card']]:bg-background [&_[data-slot='card']]:border-none" hideCode>
@@ -26,23 +27,15 @@ links:
 
 </ComponentPreview>
 
-<Callout class="bg-blue-50 mt-6 border-blue-600 dark:border-blue-900 dark:bg-blue-950 mb-6 [&_code]:bg-blue-100 dark:[&_code]:bg-blue-900 text-foreground">
-
-**Important:** LayerChart v2 is still in pre-release and is actively evolving. Only use if you're comfortable with potential breaking changes before stable v2.
-
-Your feedback will be invaluable in shaping the release and features. Current development status can be tracked [here](https://github.com/techniq/layerchart/pull/449).
-
-</Callout>
-
 Introducing **Charts**. A collection of chart components that you can copy and paste into your apps.
 
-Charts are designed to look great out of the box. They work well with other components are are fully customizable to fit your project.
+Charts are designed to look great out of the box. They work well with the other components and are fully customizable to fit your project.
 
-[Browse the Charts Library](/charts)
+[Browse the Charts Library](/charts).
 
 ## Component
 
-We use [LayerChart](https://next.layerchart.com) under the hood.
+We use [LayerChart](https://layerchart.com) under the hood.
 
 We designed the `Chart` component with composition in mind. **You build your charts using LayerChart components and only bring in custom components, such as `ChartTooltip`, when and where you need it**
 
@@ -84,7 +77,7 @@ Install `layerchart`:
 
 </Step>
 
-<PMInstall command="layerchart@next -D" />
+<PMInstall command="layerchart@latest -D" />
 
 <Step>
 
@@ -92,7 +85,7 @@ Add the following colors to your CSS file
 
 </Step>
 
-```css
+```css title="src/app.css" showLineNumbers
 :root {
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -120,7 +113,7 @@ Add the following colors to your CSS file
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
 
@@ -184,11 +177,9 @@ You can now build your chart using LayerChart components. We're using the `BarCh
 
 These components handle a lot of the common chart scaffolding for you, while allowing you to customize them to your liking.
 
-<ComponentSource name="chart-bar-demo" title="lib/components/example-chart.svelte">
-
-<div></div>
-
-</ComponentSource>
+{#if viewerData}
+<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 <ComponentPreview name="chart-bar-demo" class="[&_.preview]:p-4">
 
@@ -217,7 +208,7 @@ The `props` prop is how you can pass custom props to the various components that
     xScale={scaleBand().padding(0.25)}
     x="month"
     axis="x"
-    tooltip={false}
+    tooltipContext={false}
     seriesLayout="group"
     series={[
       {
@@ -258,7 +249,7 @@ To add a tooltip, we'll use the custom `Chart.Tooltip` component from `chart`.
 
 ### Add the `Chart.Tooltip` component to the chart
 
-We'll replace the `tooltip={false}` prop with the `tooltip` snippet where we'll place the `Chart.Tooltip` component.
+We'll replace the `tooltipContext={false}` prop with the `tooltip` snippet where we'll place the `Chart.Tooltip` component.
 
 ```svelte showLineNumbers {26-28}
 <Chart.Container config={chartConfig} class="min-h-[200px] w-full">

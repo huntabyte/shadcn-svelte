@@ -10,11 +10,14 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import Step from "$lib/components/step.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 </script>
 
 <ComponentPreview name="toggle-group-demo">
@@ -42,9 +45,12 @@ Install `bits-ui`:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -56,7 +62,9 @@ Copy and paste the component source files linked at the top of this page into yo
 <script lang="ts">
   import * as ToggleGroup from "$lib/components/ui/toggle-group/index.js";
 </script>
+```
 
+```svelte
 <ToggleGroup.Root type="single">
   <ToggleGroup.Item value="a">A</ToggleGroup.Item>
   <ToggleGroup.Item value="b">B</ToggleGroup.Item>
@@ -64,17 +72,9 @@ Copy and paste the component source files linked at the top of this page into yo
 </ToggleGroup.Root>
 ```
 
-## Examples
+## Outline
 
-### Default
-
-<ComponentPreview name="toggle-group-demo">
-
-<div></div>
-
-</ComponentPreview>
-
-### Outline
+Use `variant="outline"` for an outline style.
 
 <ComponentPreview name="toggle-group-outline">
 
@@ -82,33 +82,49 @@ Copy and paste the component source files linked at the top of this page into yo
 
 </ComponentPreview>
 
-### Single
+## Size
 
-<ComponentPreview name="toggle-group-single">
+Use the `size` prop to change the size of the toggle group.
 
-<div></div>
-
-</ComponentPreview>
-
-### Small
-
-<ComponentPreview name="toggle-group-sm">
+<ComponentPreview name="toggle-group-sizes">
 
 <div></div>
 
 </ComponentPreview>
 
-### Large
+## Spacing
 
-<ComponentPreview name="toggle-group-lg">
+Use `spacing` to add spacing between toggle group items.
+
+<ComponentPreview name="toggle-group-spacing">
 
 <div></div>
 
 </ComponentPreview>
 
-### Disabled
+## Vertical
+
+Use `orientation="vertical"` for vertical toggle groups.
+
+<ComponentPreview name="toggle-group-vertical">
+
+<div></div>
+
+</ComponentPreview>
+
+## Disabled
 
 <ComponentPreview name="toggle-group-disabled">
+
+<div></div>
+
+</ComponentPreview>
+
+## Custom
+
+A custom toggle group example.
+
+<ComponentPreview name="toggle-group-font-weight-selector" class="[&_[data-align]>[data-slot=field]]:max-w-xs">
 
 <div></div>
 

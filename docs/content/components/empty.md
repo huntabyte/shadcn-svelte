@@ -1,6 +1,6 @@
 ---
 title: Empty
-description: Use the Empty component to display a empty state.
+description: Use the Empty component to display an empty state.
 component: true
 links:
   source: https://github.com/huntabyte/shadcn-svelte/tree/next/sites/docs/src/lib/registry/ui/empty
@@ -8,10 +8,13 @@ links:
 
 <script>
 	import ComponentPreview from "$lib/components/component-preview.svelte";
+	import ComponentSource from "$lib/components/component-source.svelte";
 	import PMAddComp from "$lib/components/pm-add-comp.svelte";
 	import PMInstall from "$lib/components/pm-install.svelte";
 	import Steps from "$lib/components/steps.svelte";
 	import InstallTabs from "$lib/components/install-tabs.svelte";
+
+	let { viewerData } = $props();
 	import Step from "$lib/components/step.svelte";
 </script>
 
@@ -32,9 +35,12 @@ links:
 
 <Step>
 
-Copy and paste the component source files linked at the top of this page into your project.
+Copy and paste the following code into your project.
 
 </Step>
+{#if viewerData}
+	<ComponentSource item={viewerData} data-llm-ignore/>
+{/if}
 
 </Steps>
 {/snippet}
@@ -47,7 +53,9 @@ Copy and paste the component source files linked at the top of this page into yo
   import * as Empty from "$lib/components/ui/empty/index.js";
   import FolderCodeIcon from "@tabler/icons-svelte/icons/folder-code";
 </script>
+```
 
+```svelte
 <Empty.Root>
   <Empty.Header>
     <Empty.Media variant="icon">
@@ -62,11 +70,9 @@ Copy and paste the component source files linked at the top of this page into yo
 </Empty.Root>
 ```
 
-## Examples
+## Outline
 
-### Outline
-
-Use the `border` utility class to create a outline empty state.
+Use the `border` utility class to create an outline empty state.
 
 <ComponentPreview name="empty-outline-demo">
 
@@ -74,7 +80,7 @@ Use the `border` utility class to create a outline empty state.
 
 </ComponentPreview>
 
-### Background
+## Background
 
 Use the `bg-*` and `bg-gradient-*` utilities to add a background to the empty state.
 
@@ -84,9 +90,9 @@ Use the `bg-*` and `bg-gradient-*` utilities to add a background to the empty st
 
 </ComponentPreview>
 
-### Avatar
+## Avatar
 
-Use the `EmptyMedia` component to display an avatar in the empty state.
+Use the `Empty.Media` component to display an avatar in the empty state.
 
 <ComponentPreview name="empty-avatar-demo">
 
@@ -94,9 +100,9 @@ Use the `EmptyMedia` component to display an avatar in the empty state.
 
 </ComponentPreview>
 
-### Avatar Group
+## Avatar Group
 
-Use the `EmptyMedia` component to display an avatar group in the empty state.
+Use the `Empty.Media` component to display an avatar group in the empty state.
 
 <ComponentPreview name="empty-avatar-group-demo">
 
@@ -104,9 +110,9 @@ Use the `EmptyMedia` component to display an avatar group in the empty state.
 
 </ComponentPreview>
 
-### InputGroup
+## InputGroup
 
-You can add an `InputGroup` component to the `EmptyContent` component.
+You can add an `InputGroup` component to the `Empty.Content` component.
 
 <ComponentPreview name="empty-input-group-demo">
 
