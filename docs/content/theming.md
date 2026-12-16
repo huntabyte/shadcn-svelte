@@ -144,6 +144,8 @@ The following is the full default `neutral` theme scaffold. Copy it into your gl
 
 ```css showLineNumbers title="src/routes/layout.css"
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn-svelte/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
