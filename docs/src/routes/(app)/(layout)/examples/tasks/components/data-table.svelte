@@ -159,11 +159,13 @@
 						{String(table.atoms.pagination.get().pageSize)}
 					</Select.Trigger>
 					<Select.Content side="top">
-						{#each [10, 20, 30, 40, 50] as pageSize (pageSize)}
-							<Select.Item value={`${pageSize}`}>
-								{pageSize}
-							</Select.Item>
-						{/each}
+						<Select.Group>
+							{#each [10, 20, 30, 40, 50] as pageSize (pageSize)}
+								<Select.Item value={`${pageSize}`}>
+									{pageSize}
+								</Select.Item>
+							{/each}
+						</Select.Group>
 					</Select.Content>
 				</Select.Root>
 			</div>
