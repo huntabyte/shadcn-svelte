@@ -53,26 +53,26 @@ The `background` color of the following component will be `var(--primary)` and t
 
 These tokens live in your CSS file under `:root` and `.dark`.
 
-| Token                                            | What it controls                                       |
-| ------------------------------------------------ | ------------------------------------------------------ |
-| `background` / `foreground`                      | The default app background and text color.             |
-| `card` / `card-foreground`                       | Elevated surfaces and the content inside them.         |
-| `popover` / `popover-foreground`                 | Floating surfaces and the content inside them.         |
-| `primary` / `primary-foreground`                 | High-emphasis actions and brand surfaces.              |
-| `secondary` / `secondary-foreground`             | Lower-emphasis filled actions and supporting surfaces. |
-| `muted` / `muted-foreground`                     | Subtle surfaces and lower-emphasis content.            |
-| `accent` / `accent-foreground`                   | Interactive hover, focus, and active surfaces.         |
-| `destructive`                                    | Destructive actions and error emphasis.                |
-| `border`                                         | Default borders and separators.                        |
-| `input`                                          | Form control borders and input surface treatment.      |
-| `ring`                                           | Focus rings and outlines.                              |
-| `chart-1` ... `chart-5`                          | The default chart palette.                             |
-| `sidebar` / `sidebar-foreground`                 | The base sidebar surface and default sidebar text.     |
-| `sidebar-primary` / `sidebar-primary-foreground` | High-emphasis actions inside the sidebar.              |
-| `sidebar-accent` / `sidebar-accent-foreground`   | Hover and selected states inside the sidebar.          |
-| `sidebar-border`                                 | Sidebar-specific borders and separators.               |
-| `sidebar-ring`                                   | Sidebar-specific focus rings.                          |
-| `radius`                                         | The base corner radius scale.                          |
+| Token                                            | What it controls                                       | Used by                                                                      |
+| ------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `background` / `foreground`                      | The default app background and text color.             | The page shell, page sections, and default text.                             |
+| `card` / `card-foreground`                       | Elevated surfaces and the content inside them.         | `Card`, dashboard panels, settings panels.                                   |
+| `popover` / `popover-foreground`                 | Floating surfaces and the content inside them.         | `Popover`, `DropdownMenu`, `ContextMenu`, and other overlays.                |
+| `primary` / `primary-foreground`                 | High-emphasis actions and brand surfaces.              | Default `Button`, selected states, badges, and active accents.               |
+| `secondary` / `secondary-foreground`             | Lower-emphasis filled actions and supporting surfaces. | Secondary buttons, secondary badges, and supporting UI.                      |
+| `muted` / `muted-foreground`                     | Subtle surfaces and lower-emphasis content.            | Descriptions, placeholders, empty states, helper text, and subdued surfaces. |
+| `accent` / `accent-foreground`                   | Interactive hover, focus, and active surfaces.         | Ghost buttons, menu highlight states, hovered rows, and selected items.      |
+| `destructive`                                    | Destructive actions and error emphasis.                | Destructive buttons, invalid states, and destructive menu items.             |
+| `border`                                         | Default borders and separators.                        | Cards, menus, tables, separators, and layout dividers.                       |
+| `input`                                          | Form control borders and input surface treatment.      | `Input`, `Textarea`, `Select`, and outline-style controls.                   |
+| `ring`                                           | Focus rings and outlines.                              | Buttons, inputs, checkboxes, menus, and other focusable controls.            |
+| `chart-1` ... `chart-5`                          | The default chart palette.                             | Charts and chart-driven dashboard blocks.                                    |
+| `sidebar` / `sidebar-foreground`                 | The base sidebar surface and default sidebar text.     | The `Sidebar` container and its default content.                             |
+| `sidebar-primary` / `sidebar-primary-foreground` | High-emphasis actions inside the sidebar.              | Active items, icon tiles, badges, and sidebar CTAs.                          |
+| `sidebar-accent` / `sidebar-accent-foreground`   | Hover and selected states inside the sidebar.          | Sidebar menu hover states, open items, and interactive rows.                 |
+| `sidebar-border`                                 | Sidebar-specific borders and separators.               | Sidebar headers, groups, and internal dividers.                              |
+| `sidebar-ring`                                   | Sidebar-specific focus rings.                          | Focused controls inside the sidebar.                                         |
+| `radius`                                         | The base corner radius scale.                          | Cards, inputs, buttons, popovers, and the derived `radius-*` tokens.         |
 
 <Callout class="mt-4">
 
