@@ -16,6 +16,8 @@
 	const mergedProps = $derived({
 		class: cn(
 			"cn-sidebar-group-label flex shrink-0 items-center outline-hidden [&>svg]:shrink-0",
+			// parity-ignore: the hidden label still covers the last item of the group when collapsed to icons, see shadcn-ui/ui#8037
+			"group-data-[collapsible=icon]:pointer-events-none",
 			className
 		),
 		"data-slot": "sidebar-group-label",
