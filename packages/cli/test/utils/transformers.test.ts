@@ -723,6 +723,58 @@ describe("transformStripTypes", () => {
 		});
 		expect(result.content).not.toMatch(/\n\s*\n\s*\n/);
 	});
+
+	it("defaults class prop in $props() so JS consumers do not get a required-prop error", async () => {
+		const content = `
+<script lang="ts">
+	import type { HTMLAttributes } from "svelte/elements";
+	let {
+		ref = $bindable(null),
+		class: className,
+		...restProps
+	}: HTMLAttributes<HTMLDivElement> & { ref?: HTMLDivElement | null } = $props();
+</script>
+<div bind:this={ref} class={className} {...restProps}></div>
+`;
+		const result = await transformStripTypes({
+			content,
+			filePath: "badge.svelte",
+			config: { ...mockConfig, typescript: false },
+		});
+		expect(result.content).toContain('class: className = "",');
+	});
+
+	it("preserves an existing default for class prop in $props()", async () => {
+		const content = `
+<script lang="ts">
+	let { class: className = "base" }: { class?: string } = $props();
+</script>
+<div class={className}></div>
+`;
+		const result = await transformStripTypes({
+			content,
+			filePath: "box.svelte",
+			config: { ...mockConfig, typescript: false },
+		});
+		expect(result.content).toContain('class: className = "base"');
+		expect(result.content).not.toContain('= "base" = ""');
+	});
+
+	it("does not modify class properties outside $props()", async () => {
+		const content = `
+<script lang="ts">
+	const className = "x";
+	const obj = { class: className };
+</script>
+<div>{obj.class}</div>
+`;
+		const result = await transformStripTypes({
+			content,
+			filePath: "plain.svelte",
+			config: { ...mockConfig, typescript: false },
+		});
+		expect(result.content).toContain("{ class: className }");
+	});
 });
 
 describe("transform", () => {
