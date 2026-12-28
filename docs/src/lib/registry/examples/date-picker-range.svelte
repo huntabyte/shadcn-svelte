@@ -17,6 +17,12 @@
 		start: new CalendarDate(year, 1, 20),
 		end: new CalendarDate(year, 1, 20).add({ days: 20 }),
 	});
+	let calendarRef = $state<HTMLElement | null>(null);
+
+	function focusDay(e: Event) {
+		e.preventDefault();
+		calendarRef?.querySelector<HTMLElement>("[data-bits-day][data-focused]")?.focus();
+	}
 </script>
 
 <Field.Field class="mx-auto w-60">
@@ -40,8 +46,8 @@
 				</Button>
 			{/snippet}
 		</Popover.Trigger>
-		<Popover.Content class="w-auto p-0" align="start">
-			<RangeCalendar bind:value numberOfMonths={2} />
+		<Popover.Content class="w-auto p-0" align="start" onOpenAutoFocus={focusDay}>
+			<RangeCalendar bind:value bind:ref={calendarRef} numberOfMonths={2} />
 		</Popover.Content>
 	</Popover.Root>
 </Field.Field>

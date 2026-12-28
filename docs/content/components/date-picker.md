@@ -42,6 +42,15 @@ See installations instructions for the [Popover](/docs/components/popover#instal
   });
 
   let value = $state<DateValue>();
+  let calendarRef = $state<HTMLElement | null>(null);
+
+  function focusDay(e: Event) {
+    // Keep the popover from focusing the "Previous" button and focus the day.
+    e.preventDefault();
+    calendarRef
+      ?.querySelector<HTMLElement>("[data-bits-day][data-focused]")
+      ?.focus();
+  }
 </script>
 
 <Popover.Root>
@@ -60,8 +69,13 @@ See installations instructions for the [Popover](/docs/components/popover#instal
       </Button>
     {/snippet}
   </Popover.Trigger>
-  <Popover.Content class="w-auto p-0">
-    <Calendar bind:value type="single" initialFocus captionLayout="dropdown" />
+  <Popover.Content class="w-auto p-0" onOpenAutoFocus={focusDay}>
+    <Calendar
+      bind:value
+      bind:ref={calendarRef}
+      type="single"
+      captionLayout="dropdown"
+    />
   </Popover.Content>
 </Popover.Root>
 ```

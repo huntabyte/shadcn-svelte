@@ -13,6 +13,12 @@
 
 	let open = $state(false);
 	let value = $state<DateValue | undefined>();
+	let calendarRef = $state<HTMLElement | null>(null);
+
+	function focusDay(e: Event) {
+		e.preventDefault();
+		calendarRef?.querySelector<HTMLElement>("[data-bits-day][data-focused]")?.focus();
+	}
 </script>
 
 <Field.Group class="mx-auto max-w-xs flex-row">
@@ -27,10 +33,11 @@
 					</Button>
 				{/snippet}
 			</Popover.Trigger>
-			<Popover.Content class="w-auto overflow-hidden p-0" align="start">
+			<Popover.Content class="w-auto overflow-hidden p-0" align="start" onOpenAutoFocus={focusDay}>
 				<Calendar
 					type="single"
 					bind:value
+					bind:ref={calendarRef}
 					captionLayout="dropdown"
 					onValueChange={() => {
 						open = false;
