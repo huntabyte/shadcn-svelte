@@ -818,7 +818,7 @@ function applyIgnoredTokensFromSource(json: ClassOccurrence[], source: ClassOccu
 
 function resolveUiSourcePath(target: string): string | undefined {
 	const candidates = [
-		path.join(ROOT, "src/lib/registry/ui", target),
+		path.join(ROOT, "src/lib/registry/bases/bits-ui/ui", target),
 		path.join(ROOT, "src/lib/registry", target),
 	];
 	return candidates.find((candidate) => fs.existsSync(candidate));
@@ -866,7 +866,7 @@ function collectFromContent(content: string, relPath?: string): ClassString[] {
 }
 
 function listUiSourceFiles(name: string): string[] {
-	const dir = path.join(ROOT, "src/lib/registry/ui", name);
+	const dir = path.join(ROOT, "src/lib/registry/bases/bits-ui/ui", name);
 	if (!fs.existsSync(dir)) return [];
 	const files: string[] = [];
 	const walk = (current: string) => {

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { FieldErrors as FormsnapFieldErrors, type FieldErrorsProps } from "formsnap";
-	import { FieldError } from "$lib/registry/ui/field/index.js";
+	import { FieldError } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import type { WithoutChildrenOrChild } from "$lib/utils.js";
 
 	let { ref = $bindable(null), ...restProps }: WithoutChildrenOrChild<FieldErrorsProps> = $props();

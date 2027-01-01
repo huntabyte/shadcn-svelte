@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { SquareLock01Icon, SquareUnlock01Icon } from "@hugeicons/core-free-icons";
 	import { HugeiconsIcon } from "@hugeicons/svelte";
-	import * as Tooltip from "$lib/registry/ui/tooltip/index.js";
+	import * as Tooltip from "$lib/registry/bases/bits-ui/ui/tooltip/index.js";
 	import { cn } from "$lib/utils.js";
 
 	type Props = {

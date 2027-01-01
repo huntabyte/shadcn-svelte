@@ -47,7 +47,7 @@ it("init (config-full)", async () => {
 		},
 	]);
 
-	vi.spyOn(registry, "getRegistryIndex").mockResolvedValue([
+	vi.spyOn(registry, "getRegistryIndexForConfig").mockResolvedValue([
 		{
 			name: "init",
 			type: "registry:style",

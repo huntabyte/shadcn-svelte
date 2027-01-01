@@ -2,9 +2,9 @@
 	import CodeIcon from "@lucide/svelte/icons/code";
 	import { Context } from "runed";
 	import { MediaQuery } from "svelte/reactivity";
-	import * as Dialog from "$lib/registry/ui/dialog/index.js";
+	import * as Dialog from "$lib/registry/bases/bits-ui/ui/dialog/index.js";
+	import { badgeVariants } from "$lib/registry/bases/bits-ui/ui/badge/badge.svelte";
 	import { createFileTreeForRegistryItemFiles } from "$lib/registry/registry-utils.js";
-	import { badgeVariants } from "$lib/registry/ui/badge/badge.svelte";
 	import ComponentCodeViewerCode from "./component-code-viewer-code.svelte";
 	import type { HighlightedBlock } from "../../../routes/api/block/[block]/+server.js";
 	import type { Pane } from "paneforge";

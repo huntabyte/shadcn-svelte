@@ -1,0 +1,39 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "popover",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "export { PopoverTrigger as Trigger } from \"@ui-sdk/svelte/popover\";\nexport { PopoverTrigger as PopoverTrigger } from \"@ui-sdk/svelte/popover\";\nexport { Popover as Root } from \"@ui-sdk/svelte/popover\";\nexport { Popover as Popover } from \"@ui-sdk/svelte/popover\";\nexport { default as Content } from \"./popover-content.svelte\";\nexport { default as PopoverContent } from \"./popover-content.svelte\";\nexport { default as Header } from \"./popover-header.svelte\";\nexport { default as PopoverHeader } from \"./popover-header.svelte\";\nexport { default as Title } from \"./popover-title.svelte\";\nexport { default as PopoverTitle } from \"./popover-title.svelte\";\nexport { default as Description } from \"./popover-description.svelte\";\nexport { default as PopoverDescription } from \"./popover-description.svelte\";\nexport { PopoverClose as Close } from \"@ui-sdk/svelte/popover\";\nexport { PopoverClose as PopoverClose } from \"@ui-sdk/svelte/popover\";\n",
+			"type": "registry:file",
+			"target": "popover/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { PopoverContent as Primitive } from \"@ui-sdk/svelte/popover\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tside = \"bottom\",\n\t\tsideOffset = 4,\n\t\talign = \"center\",\n\t\talignOffset = 0,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{side}\n\t{sideOffset}\n\t{align}\n\t{alignOffset}\n\tclass={cn(\n\t\t\"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 flex flex-col gap-4 rounded-lg p-2.5 text-xs shadow-md ring-1 duration-100 w-72 origin-(--transform-origin) outline-hidden transition-none data-open:data-starting-style:animate-none! data-open:data-starting-style:opacity-0 data-closed:fill-mode-forwards\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "popover/popover-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { PopoverDescription as Primitive } from \"@ui-sdk/svelte/popover\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-muted-foreground\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "popover/popover-description.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { cn, type WithElementRef } from \"$UTILS$.js\";\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tchildren,\n\t\t...props\n\t}: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n\tbind:this={ref}\n\tdata-slot=\"popover-header\"\n\tclass={cn(\"flex flex-col gap-1 text-xs\", className)}\n\t{...props}\n>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "popover/popover-header.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { PopoverTitle as Primitive } from \"@ui-sdk/svelte/popover\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-sm font-medium\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "popover/popover-title.svelte"
+		}
+	]
+}

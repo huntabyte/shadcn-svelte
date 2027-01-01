@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Field from "$lib/registry/ui/field/index.js";
-	import { Checkbox } from "$lib/registry/ui/checkbox/index.js";
+	import * as Field from "$lib/registry/bases/bits-ui/ui/field/index.js";
+	import { Checkbox } from "$lib/registry/bases/bits-ui/ui/checkbox/index.js";
 </script>
 
 <Field.Label for="checkbox-demo">

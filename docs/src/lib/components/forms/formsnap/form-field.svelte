@@ -1,6 +1,6 @@
 <script lang="ts" generics="T extends Record<string, unknown>, U extends FormPath<T>">
 	import { Field as FormsnapField, type FieldProps } from "formsnap";
-	import { Field } from "$lib/registry/ui/field/index.js";
+	import { Field } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import type { WithoutChildren } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 	import type { FormPath } from "sveltekit-superforms";

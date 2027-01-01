@@ -1,0 +1,24 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "hover-card",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport { HoverCardContent as Primitive } from \"@ui-sdk/svelte/hover-card\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tside = \"bottom\",\n\t\tsideOffset = 4,\n\t\talign = \"center\",\n\t\talignOffset = 4,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{side}\n\t{sideOffset}\n\t{align}\n\t{alignOffset}\n\tclass={cn(\n\t\t\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground w-64 rounded-lg p-2.5 text-sm shadow-md ring-1 duration-100 origin-(--transform-origin) outline-hidden transition-none data-open:data-starting-style:animate-none! data-open:data-starting-style:opacity-0 data-closed:fill-mode-forwards\",\n\t\tclassName\n\t)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "hover-card/hover-card-content.svelte"
+		},
+		{
+			"content": "export { HoverCardTrigger as Trigger } from \"@ui-sdk/svelte/hover-card\";\nexport { HoverCardTrigger as HoverCardTrigger } from \"@ui-sdk/svelte/hover-card\";\nexport { HoverCard as Root } from \"@ui-sdk/svelte/hover-card\";\nexport { HoverCard as HoverCard } from \"@ui-sdk/svelte/hover-card\";\nexport { default as Content } from \"./hover-card-content.svelte\";\nexport { default as HoverCardContent } from \"./hover-card-content.svelte\";\n",
+			"type": "registry:file",
+			"target": "hover-card/index.ts"
+		}
+	]
+}

@@ -10,6 +10,7 @@ import { globby } from "globby";
 import { toString } from "hast-util-to-string";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
+import { getDocSlug } from "../src/lib/doc-paths.js";
 
 const CONTENT_DIR = path.resolve(process.cwd(), "content");
 const OUTPUT_PATH = path.resolve(process.cwd(), "src/routes/api/search.json/search.json");
@@ -79,16 +80,14 @@ function relativeContentPath(filePath: string): string {
 }
 
 function deriveHref(filePath: string): string {
-	let rel = relativeContentPath(filePath);
-	rel = rel.replace(/\.md$/, "");
-	rel = rel.replace(/\/index$/, "");
+	const rel = getDocSlug(relativeContentPath(filePath));
 	if (rel === "index") return "/docs";
 	return `/docs/${rel}`;
 }
 
 function deriveCategory(filePath: string): string {
 	const rel = relativeContentPath(filePath);
-	const firstSegment = rel.split("/")[0];
+	const [firstSegment] = rel.split("/");
 
 	if (!firstSegment) return "Getting Started";
 

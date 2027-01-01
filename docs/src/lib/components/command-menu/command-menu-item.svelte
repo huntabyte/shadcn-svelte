@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Command from "$lib/registry/ui/command/index.js";
+	import * as Command from "$lib/registry/bases/bits-ui/ui/command/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { ComponentProps } from "svelte";
 

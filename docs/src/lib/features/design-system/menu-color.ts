@@ -15,39 +15,37 @@ export function syncMenuColor(menuColor: MenuColorValue): () => void {
 	let frameId = 0;
 
 	const updateMenuElements = () => {
-		const allElements = document.querySelectorAll<HTMLElement>(
+		const menus = document.querySelectorAll<HTMLElement>(
 			".cn-menu-target, [data-menu-translucent]"
 		);
+		const changes = Array.from(menus).flatMap((element) => {
+			const invert =
+				element.classList.contains("cn-menu-target") &&
+				element.classList.contains("dark") !== isInvertedMenu;
+			const translucent = element.classList.contains("cn-menu-translucent") !== isTranslucentMenu;
+			return invert || translucent
+				? [{ element, invert, translucent, transition: element.style.transition }]
+				: [];
+		});
 
-		if (allElements.length === 0) return;
+		// Subtree updates also happen while popups animate. Skip the style writes and
+		// layout flush when the palette already matches.
+		if (changes.length === 0) return;
 
-		allElements.forEach((element) => {
+		for (const { element, invert, translucent } of changes) {
 			element.style.transition = "none";
-		});
-
-		allElements.forEach((element) => {
-			if (element.classList.contains("cn-menu-target")) {
-				if (isInvertedMenu) {
-					element.classList.add("dark");
-				} else {
-					element.classList.remove("dark");
-				}
+			if (invert) element.classList.toggle("dark", isInvertedMenu);
+			if (translucent) {
+				element.classList.toggle("cn-menu-translucent", isTranslucentMenu);
+				element.toggleAttribute("data-menu-translucent", !isTranslucentMenu);
 			}
-
-			if (isTranslucentMenu) {
-				element.classList.add("cn-menu-translucent");
-				element.removeAttribute("data-menu-translucent");
-			} else if (element.classList.contains("cn-menu-translucent")) {
-				element.classList.remove("cn-menu-translucent");
-				element.setAttribute("data-menu-translucent", "");
-			}
-		});
+		}
 
 		void document.body.offsetHeight;
 
-		allElements.forEach((element) => {
-			element.style.transition = "";
-		});
+		for (const { element, transition } of changes) {
+			element.style.transition = transition;
+		}
 	};
 
 	updateMenuElements();

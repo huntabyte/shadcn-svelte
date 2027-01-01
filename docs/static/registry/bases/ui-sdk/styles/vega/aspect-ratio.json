@@ -1,0 +1,17 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "aspect-ratio",
+	"type": "registry:ui",
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport type { HTMLAttributes } from \"svelte/elements\";\n\tlet {\n\t\tchildren,\n\t\tratio = 1,\n\t\tref = $bindable(null),\n\t\tstyle,\n\t\t...props\n\t}: HTMLAttributes<HTMLDivElement> & { ratio?: number; ref?: HTMLDivElement | null } = $props();\n</script>\n\n<div {...props} bind:this={ref} data-slot=\"aspect-ratio\" {style} style:aspect-ratio={ratio}>\n\t{@render children?.()}\n</div>\n",
+			"type": "registry:file",
+			"target": "aspect-ratio/aspect-ratio.svelte"
+		},
+		{
+			"content": "import Root from \"./aspect-ratio.svelte\";\n\nexport { Root, Root as AspectRatio };\n",
+			"type": "registry:file",
+			"target": "aspect-ratio/index.ts"
+		}
+	]
+}

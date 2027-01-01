@@ -7,6 +7,7 @@ import { Command, Option } from "commander";
 import { z } from "zod";
 import * as cliConfig from "../../utils/config/index.js";
 import * as registry from "../../utils/registry/index.js";
+import { COMPONENT_BASES } from "../../constants.js";
 import { addRegistryItems } from "../../utils/add-registry-items.js";
 import { highlight } from "../../utils/colors.js";
 import { ConfigError, error } from "../../utils/errors.js";
@@ -16,6 +17,7 @@ import { checkPreconditions } from "../../utils/preconditions.js";
 import { cancel, intro, prettifyList, handleError } from "../../utils/prompt-helpers.js";
 
 const addOptionsSchema = z.object({
+	base: z.enum(COMPONENT_BASES).optional(),
 	components: z.string().array().optional(),
 	yes: z.boolean(),
 	all: z.boolean(),
@@ -34,6 +36,9 @@ export const add = new Command()
 	.description("add components to your project")
 	.argument("[components...]", "the components to add or a url to the component")
 	.option("-c, --cwd <path>", "the working directory", process.cwd())
+	.addOption(
+		new Option("-b, --base <name>", "component base for this run").choices(COMPONENT_BASES)
+	)
 	.addOption(new Option("--no-deps", "skips adding & installing package dependencies").hideHelp())
 	.option("--no-deps-install", "add dependencies to package.json without running install")
 	.option("--skip-preflight", "ignore preflight checks and continue", false)
@@ -61,11 +66,12 @@ export const add = new Command()
 
 			const updatedConfig = checkPreconditions({
 				config,
+				base: options.base,
 				cwd,
 				skipPreflight: options.skipPreflight,
 			});
 
-			await runAdd(cwd, updatedConfig, options);
+			await runAdd(cwd, { ...updatedConfig, base: options.base ?? updatedConfig.base }, options);
 
 			p.outro(`${color.green("Success!")} Components added.`);
 		} catch (e) {
@@ -79,8 +85,7 @@ async function runAdd(cwd: string, config: cliConfig.ResolvedConfig, options: Ad
 		p.log.info(`You are using the provided proxy: ${color.green(options.proxy)}`);
 	}
 
-	const registryUrl = registry.getRegistryUrl(config);
-	const shadcnIndex = await registry.getRegistryIndex(registryUrl);
+	const shadcnIndex = await registry.getRegistryIndexForConfig(config);
 	const uiOnly = shadcnIndex.filter((f) => f.type === "registry:ui");
 
 	let selectedComponents = new Set(

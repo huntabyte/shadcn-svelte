@@ -1,0 +1,68 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "command",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23"
+	],
+	"registryDependencies": [
+		"./dialog.json",
+		"./input-group.json"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n\timport {\n\t\tRoot,\n\t\tContent,\n\t\tHeader,\n\t\tTitle,\n\t\tDescription,\n\t} from \"$UI$/dialog/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\topen = $bindable(),\n\t\ttitle = \"Command Palette\",\n\t\tdescription = \"Search for a command to run...\",\n\t\tchildren,\n\t\tclass: className,\n\t\tshowCloseButton = false,\n\t\t...props\n\t}: ComponentProps<typeof Root> & {\n\t\ttitle?: string;\n\t\tdescription?: string;\n\t\tclass?: string;\n\t\tshowCloseButton?: boolean;\n\t} = $props();\n</script>\n\n<Root bind:open {...props}>\n\t<Content\n\t\tclass={cn(\n\t\t\t\"rounded-xl! top-1/3 flex max-h-[calc(100dvh_*_2_/_3_-_1rem)] translate-y-0 flex-col overflow-hidden p-0\",\n\t\t\tclassName\n\t\t)}\n\t\t{showCloseButton}\n\t>\n\t\t<Header class=\"sr-only\">\n\t\t\t<Title>{title}</Title>\n\t\t\t<Description>{description}</Description>\n\t\t</Header>\n\t\t{@render children?.()}\n\t</Content>\n</Root>\n",
+			"type": "registry:file",
+			"target": "command/command-dialog.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CommandEmpty as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"py-6 text-center text-sm not-data-empty:py-0\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "command/command-empty.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CommandGroup as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { CommandGroupLabel } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps, Snippet } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\theading,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & { heading?: string | Snippet } = $props();\n</script>\n\n<Primitive class={cn(\"text-foreground **:[[cmdk-group-heading]]:text-muted-foreground overflow-hidden p-1 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium\", className)} {...props}>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{#if heading}\n\t\t\t<CommandGroupLabel cmdk-group-heading=\"\">\n\t\t\t\t{#if typeof heading === \"string\"}{heading}{:else}{@render heading()}{/if}\n\t\t\t</CommandGroupLabel>\n\t\t{/if}\n\t\t{@render content?.(state)}\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "command/command-group.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CommandInput } from \"@ui-sdk/svelte/command\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { InputGroup, InputGroupAddon } from \"$UI$/input-group/index.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\tlet {\n\t\tclass: className,\n\t\tid,\n\t\tplaceholder,\n\t\t...props\n\t}: ComponentProps<typeof CommandInput> = $props();\n</script>\n\n<div data-slot=\"command-input-wrapper\" class=\"p-1 pb-0 shrink-0\">\n\t<InputGroup class=\"bg-input/30 border-input/30 h-8! rounded-lg! shadow-none! *:data-[slot=input-group-addon]:ps-2!\">\n\t\t<CommandInput\n\t\t\t{id}\n\t\t\t{placeholder}\n\t\t\taria-label={placeholder || \"Search\"}\n\t\t\tclass={cn(\n\t\t\t\t\"w-full text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50\",\n\t\t\t\tclassName\n\t\t\t)}\n\t\t\t{...props}\n\t\t/>\n\t\t<InputGroupAddon>\n\t\t\t<IconPlaceholder\n\t\t\t\tlucide=\"SearchIcon\"\n\t\t\t\ttabler=\"IconSearch\"\n\t\t\t\thugeicons=\"SearchIcon\"\n\t\t\t\tphosphor=\"MagnifyingGlassIcon\"\n\t\t\t\tremixicon=\"RiSearchLine\"\n\t\t\t\tclass=\"size-4 shrink-0 opacity-50\"\n\t\t\t/>\n\t\t</InputGroupAddon>\n\t</InputGroup>\n</div>\n",
+			"type": "registry:file",
+			"target": "command/command-input.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CommandItem as Primitive } from \"@ui-sdk/svelte/command\";\n\timport IconPlaceholder from \"$lib/components/icon-placeholder/icon-placeholder.svelte\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tchildren: content,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\n\t\t\"data-selected:bg-muted data-selected:text-foreground data-selected:*:[svg]:text-foreground relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-lg! [&_svg:not([class*='size-'])]:size-4 data-highlighted:bg-muted data-highlighted:text-foreground data-highlighted:*:[svg]:text-foreground group/command-item data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\tclassName\n\t)}\n\t{...props}\n>\n\t{#snippet children(\n\t\tstate: Parameters<NonNullable<ComponentProps<typeof Primitive>[\"children\"]>>[0]\n\t)}\n\t\t{@render content?.(state)}\n\t\t<IconPlaceholder\n\t\t\tlucide=\"CheckIcon\"\n\t\t\ttabler=\"IconCheck\"\n\t\t\thugeicons=\"Tick02Icon\"\n\t\t\tphosphor=\"CheckIcon\"\n\t\t\tremixicon=\"RiCheckLine\"\n\t\t\tclass=\"ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100\"\n\t\t/>\n\t{/snippet}\n</Primitive>\n",
+			"type": "registry:file",
+			"target": "command/command-item.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CommandList as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\"no-scrollbar max-h-72 scroll-py-1 outline-none min-h-0 overflow-x-hidden overflow-y-auto\", className)}\n\t{...props}\n/>\n",
+			"type": "registry:file",
+			"target": "command/command-list.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CommandSeparator as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"bg-border -mx-1 h-px\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "command/command-separator.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { CommandShortcut as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive class={cn(\"text-muted-foreground group-data-selected/command-item:text-foreground ms-auto text-xs tracking-widest group-data-highlighted/command-item:text-foreground\", className)} {...props} />\n",
+			"type": "registry:file",
+			"target": "command/command-shortcut.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { Command as Primitive } from \"@ui-sdk/svelte/command\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\tclass: className,\n\t\tvalue = $bindable(),\n\t\tquery = $bindable(),\n\t\tpages = $bindable(),\n\t\t...props\n\t}: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\tclass={cn(\"bg-popover text-popover-foreground rounded-xl! p-1 flex size-full min-h-0 flex-col overflow-hidden\", className)}\n\t{...props}\n\tbind:value\n\tbind:query\n\tbind:pages\n/>\n",
+			"type": "registry:file",
+			"target": "command/command.svelte"
+		},
+		{
+			"content": "export { default as Root } from \"./command.svelte\";\nexport { default as Command } from \"./command.svelte\";\nexport { default as Empty } from \"./command-empty.svelte\";\nexport { default as CommandEmpty } from \"./command-empty.svelte\";\nexport { default as List } from \"./command-list.svelte\";\nexport { default as CommandList } from \"./command-list.svelte\";\nexport { default as Separator } from \"./command-separator.svelte\";\nexport { default as CommandSeparator } from \"./command-separator.svelte\";\nexport { default as Shortcut } from \"./command-shortcut.svelte\";\nexport { default as CommandShortcut } from \"./command-shortcut.svelte\";\nexport { default as Group } from \"./command-group.svelte\";\nexport { default as CommandGroup } from \"./command-group.svelte\";\nexport { default as Item } from \"./command-item.svelte\";\nexport { default as CommandItem } from \"./command-item.svelte\";\nexport { default as Dialog } from \"./command-dialog.svelte\";\nexport { default as CommandDialog } from \"./command-dialog.svelte\";\nexport { default as Input } from \"./command-input.svelte\";\nexport { default as CommandInput } from \"./command-input.svelte\";\nexport { CommandStatus as Status } from \"@ui-sdk/svelte/command\";\nexport { CommandStatus as CommandStatus } from \"@ui-sdk/svelte/command\";\nexport { CommandItems as Items } from \"@ui-sdk/svelte/command\";\nexport { CommandItems as CommandItems } from \"@ui-sdk/svelte/command\";\n",
+			"type": "registry:file",
+			"target": "command/index.ts"
+		}
+	]
+}
