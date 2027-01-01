@@ -70,14 +70,16 @@
 						</span>
 					</Select.Trigger>
 					<Select.Content align="end">
-						{#each formats as format (format.format)}
-							<Select.Item value={format.format}>
-								<span>
-									<span>{format.format}</span>
-									<span class="font-mono text-muted-foreground">{format.hint}</span>
-								</span>
-							</Select.Item>
-						{/each}
+						<Select.Group>
+							{#each formats as format (format.format)}
+								<Select.Item value={format.format}>
+									<span>
+										<span>{format.format}</span>
+										<span class="font-mono text-muted-foreground">{format.hint}</span>
+									</span>
+								</Select.Item>
+							{/each}
+						</Select.Group>
 					</Select.Content>
 				</Select.Root>
 			</div>
