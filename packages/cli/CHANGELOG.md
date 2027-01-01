@@ -1,5 +1,23 @@
 # shadcn-svelte
 
+## 1.8.2
+
+### Patch Changes
+
+- fix(cli): report and resolve the configured utils path when installing utils ([#2992](https://github.com/huntabyte/shadcn-svelte/pull/2992))
+
+## 1.8.1
+
+### Patch Changes
+
+- fix(cli): apply shimmer reduced motion to variants ([#2976](https://github.com/huntabyte/shadcn-svelte/pull/2976))
+
+## 1.8.0
+
+### Minor Changes
+
+- feat(cli): accept the name of a style (e.g. `luma`) for `--preset` in `init` and `apply` ([#2959](https://github.com/huntabyte/shadcn-svelte/pull/2959))
+
 ## 1.7.2
 
 ### Patch Changes

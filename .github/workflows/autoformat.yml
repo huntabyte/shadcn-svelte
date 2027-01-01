@@ -93,12 +93,12 @@ jobs:
       - uses: actions/setup-node@v7
         if: steps.check-permission.outputs.should-continue == 'true'
         with:
-          node-version: 24
+          node-version-file: package.json
           cache: pnpm
 
       - name: Install dependencies
         if: steps.check-permission.outputs.should-continue == 'true'
-        run: pnpm install
+        run: pnpm ci
 
       - name: Run formatter
         if: steps.check-permission.outputs.should-continue == 'true'
