@@ -25,11 +25,9 @@
 </script>
 
 <header class="sticky top-0 z-50 w-full bg-background">
-	<div
-		class="container-wrapper px-6 group-has-data-[slot=designer]/layout:max-w-none 3xl:fixed:px-0"
-	>
+	<div class="container-wrapper px-6 group-data-designer/layout:max-w-none 3xl:fixed:px-0">
 		<div
-			class="flex h-(--header-height) items-center **:data-[slot=separator]:h-4! **:data-[slot=separator]:self-center group-has-data-[slot=designer]/layout:fixed:max-w-none 3xl:fixed:container"
+			class="flex h-(--header-height) items-center **:data-[slot=separator]:h-4! **:data-[slot=separator]:self-center group-data-designer/layout:fixed:max-w-none 3xl:fixed:container"
 		>
 			<MobileNav bind:this={mobileNavRef} class="flex lg:hidden" />
 
