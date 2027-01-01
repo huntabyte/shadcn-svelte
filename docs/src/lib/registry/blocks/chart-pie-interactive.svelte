@@ -63,8 +63,8 @@
 								</div>
 							</Select.Item>
 						{/if}
-					{/each}</Select.Group
-				>
+					{/each}
+				</Select.Group>
 			</Select.Content>
 		</Select.Root>
 	</Card.Header>
