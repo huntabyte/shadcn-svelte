@@ -3,9 +3,9 @@
 	import ChevronsUpDownIcon from "@lucide/svelte/icons/chevrons-up-down";
 	import { useId } from "bits-ui";
 	import { tick } from "svelte";
-	import * as Command from "$lib/registry/ui/command/index.js";
-	import * as Popover from "$lib/registry/ui/popover/index.js";
-	import { buttonVariants } from "$lib/registry/ui/button/index.js";
+	import * as Command from "$lib/registry/bases/bits-ui/ui/command/index.js";
+	import * as Popover from "$lib/registry/bases/bits-ui/ui/popover/index.js";
+	import { buttonVariants } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { Preset } from "../(data)/presets.js";
 

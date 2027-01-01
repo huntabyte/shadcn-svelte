@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
-	import Button from "$lib/registry/ui/button/button.svelte";
+	import Button from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
 	import { siteConfig } from "$lib/config.js";
 	import { FALLBACK_STAR_COUNT } from "$lib/constants.js";
 	import GithubIcon from "./github.svelte";

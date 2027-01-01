@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import { getColors } from "$lib/colors.js";
-	import { ScrollArea } from "$lib/registry/ui/scroll-area/index.js";
+	import { ScrollArea } from "$lib/registry/bases/bits-ui/ui/scroll-area/index.js";
 	import { cn } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 

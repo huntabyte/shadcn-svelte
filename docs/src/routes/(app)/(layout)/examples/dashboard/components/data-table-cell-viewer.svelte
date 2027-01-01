@@ -3,14 +3,14 @@
 	import { scaleUtc } from "d3-scale";
 	import { curveNatural } from "d3-shape";
 	import { AreaChart } from "layerchart";
-	import * as Chart from "$lib/registry/ui/chart/index.js";
-	import * as Drawer from "$lib/registry/ui/drawer/index.js";
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
-	import { Input } from "$lib/registry/ui/input/index.js";
-	import { Label } from "$lib/registry/ui/label/index.js";
-	import { Separator } from "$lib/registry/ui/separator/index.js";
+	import * as Chart from "$lib/registry/bases/bits-ui/ui/chart/index.js";
+	import * as Drawer from "$lib/registry/bases/bits-ui/ui/drawer/index.js";
+	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
+	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
+	import { Label } from "$lib/registry/bases/bits-ui/ui/label/index.js";
+	import { Separator } from "$lib/registry/bases/bits-ui/ui/separator/index.js";
 	import type { Schema } from "./schemas.js";
 
 	const chartData = [

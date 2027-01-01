@@ -5,7 +5,7 @@ date: 2026-07-10
 ---
 
 <script>
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 </script>
 
 Today we're releasing **shadcn-svelte/typeset**: a styling system for HTML and rendered markdown, in one CSS file.

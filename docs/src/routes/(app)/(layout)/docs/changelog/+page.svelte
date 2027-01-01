@@ -4,7 +4,7 @@
 	import Ethical from "$lib/components/ethical.svelte";
 	import Metadata from "$lib/components/metadata.svelte";
 	import type { ChangelogPage } from "$lib/docs.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 
 	let { data } = $props();
 

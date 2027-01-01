@@ -1,5 +1,5 @@
 <script lang="ts">
-	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
+	import * as Sidebar from "$lib/registry/bases/bits-ui/ui/sidebar/index.js";
 	import DocsSidebar from "$lib/components/docs-sidebar.svelte";
 	import { sidebarNavItems } from "$lib/navigation.js";
 	let { children } = $props();

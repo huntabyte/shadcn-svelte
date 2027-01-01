@@ -1,5 +1,5 @@
 import { Form as Root } from "@formisch/svelte";
-import { FieldLegend as Legend } from "$lib/registry/ui/field/index.js";
+import { FieldLegend as Legend } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 import Control from "./form-control.svelte";
 import Description from "./form-description.svelte";
 import FieldErrors from "./form-field-errors.svelte";

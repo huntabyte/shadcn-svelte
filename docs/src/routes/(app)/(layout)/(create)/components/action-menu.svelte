@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { goto } from "$app/navigation";
 	import { page } from "$app/state";
-	import * as Command from "$lib/registry/ui/command/index.js";
-	import { examples } from "$lib/registry/examples/create/index.js";
+	import * as Command from "$lib/registry/bases/bits-ui/ui/command/index.js";
+	import { examples } from "$lib/registry/bases/bits-ui/examples/create/index.js";
 	import { ActionMenuContext, ActionMenuCtx } from "./action-menu-context.svelte.js";
 	import { groupItemsByType } from "../lib/utils.js";
 	import type { Snippet } from "svelte";

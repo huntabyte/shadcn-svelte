@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { MediaQuery } from "svelte/reactivity";
-	import * as Drawer from "$lib/registry/ui/drawer/index.js";
-	import * as Sheet from "$lib/registry/ui/sheet/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as Drawer from "$lib/registry/bases/bits-ui/ui/drawer/index.js";
+	import * as Sheet from "$lib/registry/bases/bits-ui/ui/sheet/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 	import { cn } from "$lib/utils.js";
 	import ChartCopyButton from "./chart-copy-button.svelte";
 	import { getIconForLanguageExtension } from "./icons/icons.js";

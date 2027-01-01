@@ -1,7 +1,7 @@
 <script lang="ts">
 	import DotsVerticalIcon from "@tabler/icons-svelte/icons/dots-vertical";
-	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
-	import { Button } from "$lib/registry/ui/button/index.js";
+	import * as DropdownMenu from "$lib/registry/bases/bits-ui/ui/dropdown-menu/index.js";
+	import { Button } from "$lib/registry/bases/bits-ui/ui/button/index.js";
 </script>
 
 <DropdownMenu.Root>

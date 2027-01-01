@@ -1,6 +1,6 @@
 <script lang="ts" generics="T extends Record<string, unknown>, U extends FormPath<T>">
 	import { Fieldset as FormsnapFieldset, type FieldsetProps } from "formsnap";
-	import { FieldSet } from "$lib/registry/ui/field/index.js";
+	import { FieldSet } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import type { WithoutChild } from "$lib/utils.js";
 	import type { FormPath } from "sveltekit-superforms";
 

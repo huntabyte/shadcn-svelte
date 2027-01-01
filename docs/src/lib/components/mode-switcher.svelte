@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { toggleMode } from "mode-watcher";
-	import Button from "$lib/registry/ui/button/button.svelte";
+	import Button from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
 	import { cn } from "$lib/utils.js";
 
 	type Props = {
