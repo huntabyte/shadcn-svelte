@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { scaleUtc } from "d3-scale";
-	import { curveNatural } from "d3-shape";
+	import { scalePoint } from "d3-scale";
+	import { curveMonotoneX } from "d3-shape";
 	import { LineChart } from "layerchart";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
@@ -121,9 +121,9 @@
 	]);
 </script>
 
-<Card.Root>
-	<Card.Header class="flex flex-col items-stretch space-y-0 border-b p-0 sm:flex-row">
-		<div class="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
+<Card.Root class="py-4 sm:py-0">
+	<Card.Header class="flex flex-col items-stretch border-b p-0! sm:flex-row">
+		<div class="flex flex-1 flex-col justify-center gap-1 px-6 pb-3 sm:pb-0">
 			<Card.Title>Line Chart - Interactive</Card.Title>
 			<Card.Description>Showing total visitors for the last 3 months</Card.Description>
 		</div>
@@ -132,7 +132,7 @@
 				{@const chart = key as keyof typeof chartConfig}
 				<button
 					data-active={activeChart === chart}
-					class="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-start even:border-s data-[active=true]:bg-muted/50 sm:border-s sm:border-t-0 sm:px-8 sm:py-6"
+					class="flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-start even:border-s data-[active=true]:bg-muted/50 sm:border-s sm:border-t-0 sm:px-8 sm:py-6"
 					onclick={() => (activeChart = chart)}
 				>
 					<span class="text-xs text-muted-foreground">
@@ -150,16 +150,23 @@
 			<LineChart
 				data={chartData}
 				x="date"
-				xScale={scaleUtc()}
+				padding={{ left: 12, right: 12, bottom: 30 }}
+				grid={{ yTicks: Chart.gridTicks }}
+				yDomain={[0, 600]}
+				xScale={scalePoint()}
 				axis="x"
 				series={activeSeries}
 				props={{
-					spline: { curve: curveNatural, motion: "tween", strokeWidth: 2 },
+					spline: { draw: Chart.lineDraw(), curve: curveMonotoneX, strokeWidth: 2 },
 					xAxis: {
+						tickSpacing: null,
+						tickOcclusion: { padding: 32, priority: "start-end" },
+						tickLabelProps: { dy: 15.5, style: "fill: #666" },
 						format: (v: Date) => {
 							return v.toLocaleDateString("en-US", {
 								month: "short",
 								day: "numeric",
+								timeZone: "UTC",
 							});
 						},
 					},
@@ -167,7 +174,17 @@
 				}}
 			>
 				{#snippet tooltip()}
-					<Chart.Tooltip hideLabel />
+					<Chart.Tooltip
+						class="w-[150px]"
+						nameKey="views"
+						labelFormatter={(v: Date) =>
+							v.toLocaleDateString("en-US", {
+								month: "short",
+								day: "numeric",
+								year: "numeric",
+								timeZone: "UTC",
+							})}
+					/>
 				{/snippet}
 			</LineChart>
 		</Chart.Container>

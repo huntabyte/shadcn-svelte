@@ -2,7 +2,6 @@
 	import TrendingUpIcon from "@lucide/svelte/icons/trending-up";
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
-	import { cubicInOut } from "svelte/easing";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -28,9 +27,13 @@
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<BarChart
+				padding={{ top: 20, bottom: 30 }}
+				yNice={false}
+				yDomain={[0, 320]}
+				grid={{ yTicks: Chart.gridTicks }}
 				labels={{ offset: 12 }}
 				data={chartData}
-				xScale={scaleBand().padding(0.25)}
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				x="month"
 				series={[{ key: "desktop", label: "Desktop", color: chartConfig.desktop.color }]}
 				axis="x"
@@ -40,10 +43,13 @@
 						stroke: "none",
 						radius: 8,
 						rounded: "all",
-						motion: { type: "tween", duration: 500, easing: cubicInOut },
+						motion: Chart.defaultBarMotion,
 					},
 					highlight: { area: { fill: "none" } },
-					xAxis: { format: (d) => d.slice(0, 3) },
+					xAxis: {
+						tickLabelProps: { dy: 17.5, style: "fill: #666" },
+						format: (d) => d.slice(0, 3),
+					},
 				}}
 			>
 				{#snippet tooltip()}
@@ -52,16 +58,12 @@
 			</BarChart>
 		</Chart.Container>
 	</Card.Content>
-	<Card.Footer>
-		<div class="flex w-full items-start gap-2 text-sm">
-			<div class="grid gap-2">
-				<div class="flex items-center gap-2 leading-none font-medium">
-					Trending up by 5.2% this month <TrendingUpIcon class="size-4" />
-				</div>
-				<div class="flex items-center gap-2 leading-none text-muted-foreground">
-					Showing total visitors for the last 6 months
-				</div>
-			</div>
+	<Card.Footer class="flex-col items-start gap-2 text-sm">
+		<div class="flex gap-2 leading-none font-medium">
+			Trending up by 5.2% this month <TrendingUpIcon class="h-4 w-4" />
+		</div>
+		<div class="leading-none text-muted-foreground">
+			Showing total visitors for the last 6 months
 		</div>
 	</Card.Footer>
 </Card.Root>

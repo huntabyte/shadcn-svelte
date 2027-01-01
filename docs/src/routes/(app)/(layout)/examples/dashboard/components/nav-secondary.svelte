@@ -1,6 +1,6 @@
 <script lang="ts">
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import type { Icon } from "@tabler/icons-svelte";
+	import type SettingsIcon from "@tabler/icons-svelte/icons/settings";
 	import type { ComponentProps } from "svelte";
 
 	let {
@@ -10,7 +10,7 @@
 		items: {
 			title: string;
 			url: string;
-			icon: Icon;
+			icon: typeof SettingsIcon;
 		}[];
 	} & ComponentProps<typeof Sidebar.Group> = $props();
 </script>

@@ -5,9 +5,8 @@
 	import TrashIcon from "@tabler/icons-svelte/icons/trash";
 	import * as DropdownMenu from "$lib/registry/ui/dropdown-menu/index.js";
 	import * as Sidebar from "$lib/registry/ui/sidebar/index.js";
-	import type { Icon } from "@tabler/icons-svelte";
 
-	let { items }: { items: { name: string; url: string; icon?: Icon }[] } = $props();
+	let { items }: { items: { name: string; url: string; icon?: typeof FolderIcon }[] } = $props();
 
 	const sidebar = Sidebar.useSidebar();
 </script>

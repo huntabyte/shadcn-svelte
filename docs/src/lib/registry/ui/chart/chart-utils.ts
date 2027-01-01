@@ -66,3 +66,9 @@ export function setChartContext(value: ChartContextValue) {
 export function useChart() {
 	return getContext<ChartContextValue>(chartContextKey);
 }
+
+/** Divide the measured numeric domain into four equal grid intervals. */
+export function gridTicks(scale: { domain(): number[] }) {
+	const [min, max] = scale.domain();
+	return Array.from({ length: 5 }, (_, i) => min + ((max - min) * i) / 4);
+}

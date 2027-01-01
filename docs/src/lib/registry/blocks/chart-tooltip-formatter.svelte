@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { scaleBand } from "d3-scale";
 	import { BarChart } from "layerchart";
-	import { cubicInOut } from "svelte/easing";
 	import * as Card from "$lib/registry/ui/card/index.js";
 	import * as Chart from "$lib/registry/ui/chart/index.js";
 
@@ -23,13 +22,15 @@
 <Card.Root>
 	<Card.Header>
 		<Card.Title>Tooltip - Formatter</Card.Title>
-		<Card.Description>Tooltip with custom formatter.</Card.Description>
+		<Card.Description>Tooltip with custom formatter .</Card.Description>
 	</Card.Header>
 	<Card.Content>
 		<Chart.Container config={chartConfig}>
 			<BarChart
+				padding={{ top: 5, right: 5, bottom: 35, left: 5 }}
+				yDomain={[0, 1000]}
 				data={chartData}
-				xScale={scaleBand().padding(0.25)}
+				xScale={scaleBand().paddingInner(0.2).paddingOuter(0.1)}
 				x="date"
 				axis="x"
 				rule={false}
@@ -52,23 +53,19 @@
 				props={{
 					bars: {
 						stroke: "none",
-						motion: { type: "tween", duration: 500, easing: cubicInOut },
+						motion: Chart.defaultBarMotion,
 					},
 					xAxis: {
 						format: (d) =>
 							new Date(d).toLocaleDateString("en-US", {
 								weekday: "short",
 							}),
-						tickLabelProps: {
-							svgProps: {
-								y: 13,
-							},
-						},
+						tickLabelProps: { dy: 17.5, style: "fill: #666" },
 					},
 				}}
 			>
 				{#snippet tooltip()}
-					<Chart.Tooltip hideLabel>
+					<Chart.Tooltip defaultIndex={1} hideLabel>
 						{#snippet formatter({ name, value })}
 							<div class="flex min-w-[130px] items-center text-xs text-muted-foreground">
 								{chartConfig[name as keyof typeof chartConfig]?.label || name}
