@@ -1,7 +1,7 @@
 <script lang="ts" generics="TData extends RowData">
 	import XIcon from "@lucide/svelte/icons/x";
-	import Button from "$lib/registry/ui/button/button.svelte";
-	import { Input } from "$lib/registry/ui/input/index.js";
+	import Button from "$lib/registry/bases/bits-ui/ui/button/button.svelte";
+	import { Input } from "$lib/registry/bases/bits-ui/ui/input/index.js";
 	import { DataTableFacetedFilter, DataTableViewOptions } from "./index.js";
 	import { priorities, statuses } from "../data/data.js";
 	import type { TasksTableFeatures } from "./data-table-features.js";

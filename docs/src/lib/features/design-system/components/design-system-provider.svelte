@@ -2,6 +2,7 @@
 	import { browser } from "$app/environment";
 	import { watch } from "runed";
 	import { onDestroy, type Snippet } from "svelte";
+	import { cn } from "$lib/registry/bases/bits-ui/lib/utils.js";
 	import {
 		buildRegistryTheme,
 		DEFAULT_CONFIG,
@@ -9,7 +10,6 @@
 		RADII,
 		type DesignSystemConfig,
 	} from "$lib/registry/config.js";
-	import { cn } from "$lib/registry/lib/utils.js";
 	import { setupDesignSystem } from "./design-system-provider-state.svelte.js";
 	import { syncMenuColor } from "../menu-color.js";
 

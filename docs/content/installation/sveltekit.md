@@ -4,7 +4,7 @@ description: How to setup shadcn-svelte in a SvelteKit project.
 ---
 
 <script>
-	import * as Alert from "$lib/registry/ui/alert/index.js";
+	import * as Alert from "$lib/registry/bases/bits-ui/ui/alert/index.js";
 	import Steps from "$lib/components/steps.svelte";
 	import PMCreate from "$lib/components/pm-create.svelte";
 	import PMExecute from "$lib/components/pm-execute.svelte";

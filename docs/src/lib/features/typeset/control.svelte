@@ -2,7 +2,7 @@
 	import { tick } from "svelte";
 	import * as Picker from "$lib/components/picker/index.js";
 	import LockButton from "$lib/components/lock-button.svelte";
-	import { IsMobile } from "$lib/registry/hooks/is-mobile.svelte.js";
+	import { IsMobile } from "$lib/registry/bases/bits-ui/hooks/is-mobile.svelte.js";
 	import { cn } from "$lib/utils.js";
 	import { useTypesetPreviewOverride } from "./preview-override.svelte.js";
 	import type { LockableParam, TypesetState } from "./typeset.svelte.js";

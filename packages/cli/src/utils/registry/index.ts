@@ -3,13 +3,15 @@ import { fetch } from "node-fetch-native";
 import { createProxy } from "node-fetch-native/proxy";
 import { parse as parseCss } from "postcss";
 import * as schemas from "../../schema/index.js";
-import { OFFICIAL_REGISTRY_URL, TW3_SITE_BASE_URL } from "../../constants.js";
+import { OFFICIAL_REGISTRY_URL, TW3_SITE_BASE_URL, type ComponentBase } from "../../constants.js";
 import { BASE_COLORS, type ResolvedConfig } from "../config/index.js";
 import { CLIError, error } from "../errors.js";
 import { getEnvProxy } from "../get-env-proxy.js";
 import { isUrl, resolveURL } from "../utils.js";
 
-export function getRegistryUrl(config: { registry: string; style?: string }) {
+type RegistryConfig = { registry: string; style?: string; base?: ComponentBase };
+
+export function getRegistryUrl(config: RegistryConfig) {
 	// so old URL's will still work
 	if (process.env.COMPONENTS_REGISTRY_URL) {
 		return process.env.COMPONENTS_REGISTRY_URL;
@@ -19,12 +21,40 @@ export function getRegistryUrl(config: { registry: string; style?: string }) {
 	// the legacy TW3 registry is already scoped to a style: `<TW3_SITE_BASE_URL>/registry/<style>`
 	if (url.startsWith(TW3_SITE_BASE_URL)) return url;
 
-	return new URL(url + `/styles/${config.style ?? "vega"}`).toString();
+	const basePath = config.base === "ui-sdk" ? "/bases/ui-sdk" : "";
+	return new URL(
+		url.replace(/\/$/, "") + `${basePath}/styles/${config.style ?? "vega"}`
+	).toString();
 }
 
 export function getSiteUrl(config: { registry: string }) {
 	const registryUrl = getRegistryUrl(config);
 	return new URL(registryUrl).origin;
+}
+
+export async function getRegistryIndexForConfig(config: RegistryConfig) {
+	const registryUrl = getRegistryUrl(config);
+	const sharedUrl = getRegistryUrl({ ...config, base: "bits-ui" });
+	if (sharedUrl === registryUrl) return getRegistryIndex(registryUrl);
+
+	// Presets use the same utils and fonts regardless of the component base.
+	const [items, sharedItems] = await Promise.all([
+		getRegistryIndex(registryUrl),
+		getRegistryIndex(sharedUrl),
+	]);
+	return [
+		...items,
+		...sharedItems
+			.filter(
+				(item) =>
+					(item.name === "utils" || item.type === "registry:font") &&
+					!items.some(({ name }) => name === item.name)
+			)
+			.map((item) => ({
+				...item,
+				relativeUrl: resolveURL(sharedUrl, item.relativeUrl).toString(),
+			})),
+	];
 }
 
 export async function getRegistryIndex(registryUrl: string) {
@@ -143,7 +173,9 @@ export async function resolveRegistryItems({
 			const registryDeps = await resolveRegistryItems({
 				registryUrl,
 				registryIndex,
-				items: resolvedItem.registryDependencies,
+				items: resolvedItem.registryDependencies.map((dependency) =>
+					remoteUrl ? dependency : dependency.replace(/^local:/, "")
+				),
 				parentUrl: remoteUrl,
 			});
 			resolvedItems.push(...registryDeps);

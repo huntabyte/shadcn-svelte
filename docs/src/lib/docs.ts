@@ -11,6 +11,7 @@ import {
 	changelog,
 } from "$content/index.js";
 import { error } from "@sveltejs/kit";
+import { getDocSlug } from "$lib/doc-paths.js";
 import type { Component } from "svelte";
 
 const allDocs = [
@@ -32,6 +33,7 @@ type ChangelogMetadata = (typeof changelog)[number];
 type ChangelogResolver = () => Promise<{ default: Component }>;
 type ChangelogPageEntry = ChangelogPage & { resolver: ChangelogResolver };
 
+const modules = import.meta.glob("/content/**/*.md");
 const changelogModules = import.meta.glob("/content/changelog/**/*.md");
 
 export type ChangelogPage = {
@@ -43,7 +45,11 @@ export type ChangelogPage = {
 };
 
 function transformPath(path: string): string {
-	return path.replace("/content/", "").replace(".md", "").replace("/index", "").trim();
+	return getDocSlug(path.replace("/content/", ""));
+}
+
+export function getDocEntries() {
+	return Object.keys(modules).map((path) => ({ slug: transformPath(path) }));
 }
 
 function getDocMetadata(slug: string): DocMetadata | undefined {
@@ -69,7 +75,6 @@ function getChangelogDate(page: ChangelogMetadata): Date | null {
 export async function getDoc(
 	_slug: string
 ): Promise<{ component: Component; metadata: DocMetadata }> {
-	const modules = import.meta.glob("/content/**/*.md");
 	const slug = _slug === "" ? "index" : _slug;
 
 	let match: { path?: string; resolver?: DocResolver } = {};

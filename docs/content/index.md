@@ -4,7 +4,7 @@ description: Re-usable components built with Bits UI and Tailwind CSS.
 ---
 
 <script>
-  import * as Accordion from '$lib/registry/ui/accordion/index.js';
+  import * as Accordion from '$lib/registry/bases/bits-ui/ui/accordion/index.js';
   import Callout from '$lib/components/callout.svelte';
 </script>
 

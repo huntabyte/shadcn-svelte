@@ -11,6 +11,7 @@ import { SITE_BASE_URL, TW3_SITE_BASE_URL } from "../constants.js";
 type PreconditionOptions<Config extends cliConfig.RawConfig> = {
 	cwd: string;
 	config: Config;
+	base?: Config["base"];
 	skipPreflight: boolean;
 };
 
@@ -18,10 +19,24 @@ type PreconditionOptions<Config extends cliConfig.RawConfig> = {
 export function checkPreconditions<Config extends cliConfig.RawConfig>({
 	cwd,
 	config,
+	base = config.base,
 	skipPreflight,
 }: PreconditionOptions<Config>): Config {
 	const svelte = project.getPackageVersion(cwd, "svelte");
 	const tailwindcss = project.getPackageVersion(cwd, "tailwindcss");
+
+	if (base === "ui-sdk") {
+		if (config.registry.startsWith(TW3_SITE_BASE_URL) || semver.coerce(tailwindcss)?.major === 3) {
+			throw error(
+				"The UI SDK base requires Tailwind CSS v4. Use the bits-ui base for Tailwind CSS v3."
+			);
+		}
+
+		const version = semver.coerce(svelte);
+		if (version?.major === 5 && semver.lt(version, "5.33.0")) {
+			throw error("The UI SDK base requires Svelte 5.33 or later.");
+		}
+	}
 
 	const result = checkDependencies({ svelte, tailwindcss }, cwd, config);
 	if (result.ok) return result.config;

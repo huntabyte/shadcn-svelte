@@ -89,6 +89,34 @@ describe("checkPreconditions", () => {
 		expect(() => checkPreconditions({ cwd: mockCwd, config, skipPreflight: false })).not.toThrow();
 	});
 
+	it("rejects UI SDK on Tailwind v3 before rewriting the old registry URL", () => {
+		mockVersions({ tailwindcss: "3.0.0", svelte: "5.0.0" });
+
+		expect(() =>
+			checkPreconditions({
+				cwd: mockCwd,
+				config: configLegacy,
+				base: "ui-sdk",
+				skipPreflight: false,
+			})
+		).toThrow("The UI SDK base requires Tailwind CSS v4.");
+		expect(writeConfig).not.toHaveBeenCalled();
+	});
+
+	it("rejects UI SDK on Svelte releases before its minimum peer version", () => {
+		mockVersions({ tailwindcss: "4.0.0", svelte: "5.32.0" });
+
+		expect(() =>
+			checkPreconditions({
+				cwd: mockCwd,
+				config: configFull,
+				base: "ui-sdk",
+				skipPreflight: false,
+			})
+		).toThrow("The UI SDK base requires Svelte 5.33 or later.");
+		expect(writeConfig).not.toHaveBeenCalled();
+	});
+
 	it("should update legacy config for Tailwind v3 + Svelte v5", async () => {
 		// @ts-expect-error - we're mocking the config
 		vi.mocked(getConfig).mockResolvedValue(configLegacy);

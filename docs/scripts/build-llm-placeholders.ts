@@ -8,15 +8,15 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { globby } from "globby";
+import { getDocSlug } from "../src/lib/doc-paths.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 async function main() {
 	try {
 		const files = (await globby(["content/**/*.md"])).map((filePath) => {
-			const newPath = filePath.replace("content/", "docs/");
-			if (newPath.endsWith("/index.md")) return newPath.replace("/index.md", ".md");
-			return newPath;
+			const slug = getDocSlug(filePath.replace(/^content\//, ""));
+			return slug === "index" ? "docs.md" : `docs/${slug}.md`;
 		});
 
 		for (const file of files) {

@@ -7,6 +7,9 @@
 		"@internationalized/date@^3.12.0",
 		"tailwind-variants@^3.3.0"
 	],
+	"registryDependencies": [
+		"use-direction"
+	],
 	"files": [
 		{
 			"content": "import Content from \"./navigation-menu-content.svelte\";\nimport Indicator from \"./navigation-menu-indicator.svelte\";\nimport Item from \"./navigation-menu-item.svelte\";\nimport Link from \"./navigation-menu-link.svelte\";\nimport List from \"./navigation-menu-list.svelte\";\nimport Trigger from \"./navigation-menu-trigger.svelte\";\nimport Viewport from \"./navigation-menu-viewport.svelte\";\nimport Root from \"./navigation-menu.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tIndicator,\n\tItem,\n\tLink,\n\tList,\n\tTrigger,\n\tViewport,\n\t//\n\tRoot as NavigationMenu,\n\tContent as NavigationMenuContent,\n\tIndicator as NavigationMenuIndicator,\n\tItem as NavigationMenuItem,\n\tLink as NavigationMenuLink,\n\tList as NavigationMenuList,\n\tTrigger as NavigationMenuTrigger,\n\tViewport as NavigationMenuViewport,\n};\n",
@@ -49,7 +52,7 @@
 			"target": "navigation-menu/navigation-menu-viewport.svelte"
 		},
 		{
-			"content": "<script lang=\"ts\">\n\timport { NavigationMenu as NavigationMenuPrimitive } from \"bits-ui\";\n\timport { cn } from \"$UTILS$.js\";\n\timport NavigationMenuViewport from \"./navigation-menu-viewport.svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tclass: className,\n\t\tviewport = true,\n\t\tchildren,\n\t\t...restProps\n\t}: NavigationMenuPrimitive.RootProps & {\n\t\tviewport?: boolean;\n\t} = $props();\n</script>\n\n<NavigationMenuPrimitive.Root\n\tbind:ref\n\tdata-slot=\"navigation-menu\"\n\tdata-viewport={viewport}\n\tclass={cn(\n\t\t\"max-w-max group/navigation-menu relative flex max-w-max flex-1 items-center justify-center\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n\t{#if viewport}\n\t\t<NavigationMenuViewport />\n\t{/if}\n</NavigationMenuPrimitive.Root>\n",
+			"content": "<script lang=\"ts\">\n\timport { NavigationMenu as NavigationMenuPrimitive } from \"bits-ui\";\n\timport {\n\t\tuseDirection,\n\t\ttype Direction,\n\t} from \"$HOOKS$/use-direction.svelte.js\";\n\timport { cn } from \"$UTILS$.js\";\n\timport NavigationMenuViewport from \"./navigation-menu-viewport.svelte\";\n\n\tlet {\n\t\tref = $bindable(null),\n\t\tdir,\n\t\tclass: className,\n\t\tviewport = true,\n\t\tchildren,\n\t\t...restProps\n\t}: NavigationMenuPrimitive.RootProps & {\n\t\tviewport?: boolean;\n\t} = $props();\n\n\tconst direction = useDirection(\n\t\t() => ref?.parentElement,\n\t\t() => dir\n\t);\n</script>\n\n<NavigationMenuPrimitive.Root\n\tbind:ref\n\tdir={direction() as Direction | undefined}\n\tdata-slot=\"navigation-menu\"\n\tdata-viewport={viewport}\n\tclass={cn(\n\t\t\"max-w-max group/navigation-menu relative flex max-w-max flex-1 items-center justify-center\",\n\t\tclassName\n\t)}\n\t{...restProps}\n>\n\t{@render children?.()}\n\t{#if viewport}\n\t\t<NavigationMenuViewport />\n\t{/if}\n</NavigationMenuPrimitive.Root>\n",
 			"type": "registry:file",
 			"target": "navigation-menu/navigation-menu.svelte"
 		}

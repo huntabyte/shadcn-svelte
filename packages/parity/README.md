@@ -28,7 +28,7 @@ node packages/parity/src/index.ts variants mira/empty --verbose
 
 ### `parity base [item]` (default)
 
-Compares our UI source in `docs/src/lib/registry/ui/**` against upstream's radix base components in `apps/v4/registry/bases/radix/ui/*.tsx`. Both sides are read before style injection, so `cn-*` tokens are compared literally.
+Compares our UI source in `docs/src/lib/registry/bases/bits-ui/ui/**` against upstream's radix base components in `apps/v4/registry/bases/radix/ui/*.tsx`. Both sides are read before style injection, so `cn-*` tokens are compared literally.
 
 `item` limits the run to one registry item, for example `parity base command`.
 

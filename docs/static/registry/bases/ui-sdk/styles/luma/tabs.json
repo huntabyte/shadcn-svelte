@@ -1,0 +1,40 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "tabs",
+	"type": "registry:ui",
+	"devDependencies": [
+		"@ui-sdk/svelte@0.1.0-beta.23",
+		"@ui-sdk/core@0.1.0-beta.23",
+		"tailwind-variants@^3.3.0"
+	],
+	"css": {
+		"@layer ui-sdk": {}
+	},
+	"files": [
+		{
+			"content": "import Content from \"./tabs-content.svelte\";\nimport Trigger from \"./tabs-trigger.svelte\";\nimport Root from \"./tabs.svelte\";\nimport List, { tabsListVariants, type TabsListVariant } from \"./tabs-list.svelte\";\n\nexport {\n\tRoot,\n\tContent,\n\tList,\n\tTrigger,\n\ttabsListVariants,\n\ttype TabsListVariant,\n\t//\n\tRoot as Tabs,\n\tContent as TabsContent,\n\tList as TabsList,\n\tTrigger as TabsTrigger,\n};\n",
+			"type": "registry:file",
+			"target": "tabs/index.ts"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { TabsPanel as Primitive } from \"@ui-sdk/svelte/tabs\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive {...props} class={cn(\"text-sm flex-1 outline-none\", className)} />\n",
+			"type": "registry:file",
+			"target": "tabs/tabs-content.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" module>\n\timport { tv, type VariantProps } from \"tailwind-variants\";\n\texport const tabsListVariants = tv({\n\t\tbase: \"rounded-full p-1 group-data-horizontal/tabs:h-9 group-data-vertical/tabs:rounded-2xl data-[variant=line]:rounded-none group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col\",\n\t\tvariants: {\n\t\t\tvariant: {\n\t\t\t\tdefault: \"bg-muted\",\n\t\t\t\tline: \"gap-1 bg-transparent\",\n\t\t\t},\n\t\t},\n\t\tdefaultVariants: { variant: \"default\" },\n\t});\n\texport type TabsListVariant = VariantProps<typeof tabsListVariants>[\"variant\"];\n</script>\n\n<script lang=\"ts\">\n\timport { TabsList as Primitive } from \"@ui-sdk/svelte/tabs\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\tlet {\n\t\tvariant = \"default\",\n\t\tclass: className,\n\t\t...props\n\t}: ComponentProps<typeof Primitive> & VariantProps<typeof tabsListVariants> = $props();\n</script>\n\n<Primitive {...props} data-variant={variant} class={cn(tabsListVariants({ variant }), className)} />\n",
+			"type": "registry:file",
+			"target": "tabs/tabs-list.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n\timport { TabsTab as Primitive } from \"@ui-sdk/svelte/tabs\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet { class: className, ...props }: ComponentProps<typeof Primitive> = $props();\n</script>\n\n<Primitive\n\t{...props}\n\tclass={cn(\n\t\t\"gap-2 rounded-full border border-transparent! px-3 py-1 text-sm font-medium group-data-vertical/tabs:px-3 group-data-vertical/tabs:py-1.5 group-data-vertical/tabs:rounded-2xl [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 relative inline-flex h-[calc(100%_-_1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n\t\t\"group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-[selected]:bg-transparent dark:group-data-[variant=line]/tabs-list:data-[selected]:border-transparent dark:group-data-[variant=line]/tabs-list:data-[selected]:bg-transparent\",\n\t\t\"data-[selected]:bg-background data-[selected]:text-foreground dark:data-[selected]:border-input dark:data-[selected]:bg-input/30 dark:data-[selected]:text-foreground\",\n\t\t\"after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-end-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-[selected]:after:opacity-100\",\n\t\tclassName\n\t)}\n/>\n",
+			"type": "registry:file",
+			"target": "tabs/tabs-trigger.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" generics=\"T extends string = string\">\n\timport { Tabs as Primitive } from \"@ui-sdk/svelte/tabs\";\n\timport { cn } from \"$UTILS$.js\";\n\timport type { ComponentProps } from \"svelte\";\n\n\tlet {\n\t\torientation = \"horizontal\",\n\t\tvalue = $bindable(),\n\t\tclass: className,\n\t\t...props\n\t}: ComponentProps<typeof Primitive<T>> = $props();\n</script>\n\n<Primitive\n\t{...props}\n\t{orientation}\n\tclass={cn(\"gap-2 group/tabs flex data-horizontal:flex-col\", className)}\n\tbind:value\n/>\n",
+			"type": "registry:file",
+			"target": "tabs/tabs.svelte"
+		}
+	]
+}

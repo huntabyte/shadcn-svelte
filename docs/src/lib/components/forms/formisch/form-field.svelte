@@ -7,7 +7,7 @@
 		type RequiredPath,
 		type ValidPath,
 	} from "@formisch/svelte";
-	import { Field } from "$lib/registry/ui/field/index.js";
+	import { Field } from "$lib/registry/bases/bits-ui/ui/field/index.js";
 	import type { WithoutChildren } from "$lib/utils.js";
 	import { FormFieldState } from "./context.svelte.js";
 	import type { ComponentProps, Snippet } from "svelte";

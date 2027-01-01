@@ -5,6 +5,7 @@ import { toPosixPath } from "./test-helpers.js";
 import {
 	getRegistryUrl,
 	getRegistryIndex,
+	getRegistryIndexForConfig,
 	getBaseColors,
 	getRegistryTheme,
 	resolveRegistryItems,
@@ -77,6 +78,18 @@ describe("Registry Utilities", () => {
 			expect(getRegistryUrl(mockConfig)).toBe("https://example.com/registry/styles/vega");
 		});
 
+		it("keeps the original URL for an explicit Bits UI base", () => {
+			expect(getRegistryUrl({ ...mockConfig, base: "bits-ui" })).toBe(
+				"https://example.com/registry/styles/vega"
+			);
+		});
+
+		it("routes UI SDK installs to the selected style under its base", () => {
+			expect(getRegistryUrl({ ...mockConfig, base: "ui-sdk", style: "nova" })).toBe(
+				"https://example.com/registry/bases/ui-sdk/styles/nova"
+			);
+		});
+
 		it("should not append the style to the legacy TW3 registry URL", () => {
 			expect(
 				getRegistryUrl({
@@ -114,6 +127,24 @@ describe("Registry Utilities", () => {
 				"Failed to fetch registry."
 			);
 		});
+	});
+
+	it("includes shared preset assets without falling back to Bits UI components", async () => {
+		const sdkButton = { ...mockRegistryIndex[0]!, registryDependencies: [], title: "SDK Button" };
+		const utils = { name: "utils", type: "registry:lib", relativeUrl: "utils.json" };
+		const font = { name: "font-inter", type: "registry:font", relativeUrl: "font-inter.json" };
+		vi.mocked(fetch)
+			.mockResolvedValueOnce({ ok: true, json: async () => [sdkButton] } as Response)
+			.mockResolvedValueOnce({
+				ok: true,
+				json: async () => [...mockRegistryIndex, utils, font],
+			} as Response);
+
+		expect(await getRegistryIndexForConfig({ ...mockConfig, base: "ui-sdk" })).toEqual([
+			sdkButton,
+			{ ...utils, relativeUrl: "https://example.com/registry/styles/vega/utils.json" },
+			{ ...font, relativeUrl: "https://example.com/registry/styles/vega/font-inter.json" },
+		]);
 	});
 
 	describe("getBaseColors", () => {
@@ -170,6 +201,15 @@ describe("Registry Utilities", () => {
 			expect(result).toHaveLength(2); // button + theme dependency
 			expect(result[0]?.name).toBe("button");
 			expect(result[1]?.name).toBe("theme");
+		});
+
+		it("resolves local manifest dependencies within the selected index", async () => {
+			const registryIndex = mockRegistryIndex.map((item) =>
+				item.name === "button" ? { ...item, registryDependencies: ["local:theme"] } : item
+			);
+
+			const result = await resolveRegistryItems({ registryUrl, registryIndex, items: ["button"] });
+			expect(result.map(({ name }) => name)).toEqual(["button", "theme"]);
 		});
 
 		it("should handle remote items", async () => {

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Select from "$lib/registry/ui/select/index.js";
-	import Label from "$lib/registry/ui/label/label.svelte";
+	import * as Select from "$lib/registry/bases/bits-ui/ui/select/index.js";
+	import Label from "$lib/registry/bases/bits-ui/ui/label/label.svelte";
 	import { THEMES } from "$lib/registry/themes.js";
 	import { UserConfigContext } from "$lib/user-config.svelte.js";
 	import { cn } from "$lib/utils.js";

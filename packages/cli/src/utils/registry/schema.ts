@@ -1,6 +1,7 @@
 // !! BROWSER SAFE !!
 
 import { z } from "zod";
+import { COMPONENT_BASES } from "../../constants.js";
 import { ICON_LIBRARIES, MENU_ACCENTS, MENU_COLORS, rawConfigSchema } from "../config/schema.js";
 
 const registryItemFileType = [
@@ -240,6 +241,10 @@ export const registrySchema = z.object({
 /** Schema for a project's `components.json` config file. */
 export const componentsJsonSchema = z.object({
 	$schema: z.string().optional(),
+	base: z
+		.enum(COMPONENT_BASES)
+		.optional()
+		.describe("Component base used for installs. Defaults to bits-ui."),
 	style: z
 		.string()
 		.optional()
@@ -296,6 +301,10 @@ export const componentsJsonSchema = z.object({
 		.describe(
 			"Used to determine if Typescript is used for this project. When set to `false`, `.js` files will be installed instead. Defaults to `true`."
 		),
+	rtl: z
+		.boolean()
+		.optional()
+		.describe("Adapt installed component classes for right-to-left layouts. Defaults to false."),
 	iconLibrary: z
 		.enum(ICON_LIBRARIES)
 		.optional()
